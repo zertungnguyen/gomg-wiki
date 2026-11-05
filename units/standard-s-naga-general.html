@@ -327,7 +327,39 @@
 <p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
 </blockquote>
 <h2>Activities</h2>
-<p><em>(No active skill data for <code>M11307</code> in <code>activities.json</code>.)</em></p>
+<p><strong>Spiral Slash</strong> (<code>UniqueDataTable.M11307</code>)</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Trigger Timing</th>
+<th>Trigger</th>
+<th>Target</th>
+<th>Target Condition</th>
+<th>Effect #</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>#1</strong></td>
+<td>Cast Skill</td>
+<td>Skill — Spiral Slash</td>
+<td>1 Enemy</td>
+<td>Front Target</td>
+<td>1.1</td>
+<td><strong>+4</strong> <a href="../keywords/buff-soothe.html">Soothe</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
+<ul>
+<li>Targets the front enemy first, dealing 4 hits of 2 DMG.</li>
+<li>DMG increases by 10% per hit, up to 100%.</li>
+</ul>
+<blockquote>
+<p><strong>Filled description:</strong> Slashes with all four arms in rapid succession. Targets the front enemy first, dealing 4 hits of 2 DMG. Each hit grants 4 stacks of Soothe to self. DMG increases by 10% per hit, up to 100%.</p>
+</blockquote>
 <h2>Attack (Normal Attack)</h2>
 <p><strong>Normal Attack</strong> (<code>BD30001</code>) — UnlockStar 1</p>
 <blockquote>
