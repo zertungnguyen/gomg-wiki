@@ -60,8 +60,8 @@ the source unit isn't already fielded.</p>
 <p><strong>Constraints repeated:</strong> each support unit serves only ONE main per team; a
 main borrows only ONE slot per support. Trio = 3 mains + 3 supports = 6 unique
 units total.</p>
-<p><strong>Step distribution:</strong> S = 73 · A = 77 · B = 40 · C = 24 · total 214.</p>
-<h2>Step S (73)</h2>
+<p><strong>Step distribution:</strong> S = 78 · A = 81 · B = 41 · C = 24 · total 224.</p>
+<h2>Step S (78)</h2>
 <table>
 <thead>
 <tr>
@@ -227,6 +227,22 @@ units total.</p>
 <td><strong>Rising Heat</strong> — [Debuff] All enemies take +<strong>1</strong> Burn stacks after casting skill.</td>
 </tr>
 <tr>
+<td><code>M11305</code> Fang Warrior</td>
+<td>Warrior · Spirit · Earth</td>
+<td>Crocodilian</td>
+<td><strong>Combative</strong> — [DMG+] Deal +<strong>1</strong> Skill DMG after applying Expose.</td>
+<td><strong>Render</strong> — [Debuff] Apply <strong>3</strong> stacks of Expose after attacking.</td>
+<td><strong>Lockjaw</strong> — [Debuff] The nearest Stunned enemy is immune to Cleanse from enemies.</td>
+</tr>
+<tr>
+<td><code>M11305_000</code> Fang Warrior</td>
+<td>Mage · Spirit · Dark</td>
+<td>High Troll</td>
+<td><strong>Combative</strong> — [Debuff] Apply <strong>2</strong> stacks of Hinder to all enemies after being attacked, but cannot Counter.</td>
+<td><strong>Blocker</strong> — [Debuff] Apply <strong>3</strong> stacks of Hinder after attacking.</td>
+<td><strong>Prism Spray</strong> — [Debuff] Apply +<strong>4</strong> Hinder stacks this turn after casting a single-target attack skill.</td>
+</tr>
+<tr>
 <td><code>M14301</code> Flawless Sage</td>
 <td>Priest · Spirit · Light</td>
 <td>Aquatic</td>
@@ -273,6 +289,14 @@ units total.</p>
 <td><strong>Indifferent</strong> — [Drain] Enemies with Chill lose <strong>3</strong> HP per Follow-Up hit.</td>
 <td><strong>Freezer</strong> — [Debuff] Apply <strong>3</strong> stacks of Chill after attacking.</td>
 <td><strong>Frostweb</strong> — [Drain] Inflict +<strong>1</strong> HP Loss on the target per <strong>15</strong> stacks of Chill they have.</td>
+</tr>
+<tr>
+<td><code>M22301_000</code> Frost Spider Queen</td>
+<td>Warrior · Construct · Dark</td>
+<td>Machine Spirit</td>
+<td><strong>Indifferent</strong> — [Debuff] Apply <strong>5</strong> stacks of Hinder to enemies at their action end, but cannot perform Basic Attack.</td>
+<td><strong>Bushwhacker</strong> — [DMG+] Deal +<strong>16</strong> Total DMG on the first attack each turn.</td>
+<td><strong>Web Sense</strong> — [Action] After each enemy target with Hinder acts <strong>3</strong> times, immediately cast <strong>1</strong> single-hit attack skill(s) on it.</td>
 </tr>
 <tr>
 <td><code>M41301</code> Ghost Captain</td>
@@ -491,6 +515,22 @@ units total.</p>
 <td><strong>Pale Mirror</strong> — [Last Words] Front allies gain +<strong>3</strong> stacks of Shield when defeated.</td>
 </tr>
 <tr>
+<td><code>M12209</code> Silent Hunter</td>
+<td>Archer · Spirit · Dark</td>
+<td>Lizardkin</td>
+<td><strong>Timid</strong> — [Debuff] Apply <strong>2</strong> stacks of Hinder to all enemies after becoming Weakness Exposed.</td>
+<td><strong>Blocker</strong> — [Debuff] Apply <strong>3</strong> stacks of Hinder after attacking.</td>
+<td><strong>Deep Lungs</strong> — [Debuff] Apply +<strong>100</strong>% Hinder stacks while not in the Weakness Exposed state.</td>
+</tr>
+<tr>
+<td><code>M12209_000</code> Silent Hunter</td>
+<td>Archer · Spirit · Dark</td>
+<td>Lizardkin</td>
+<td><strong>Timid</strong> — [Special] Gain +<strong>2</strong> Attack Range at turn start.</td>
+<td><strong>Demon Hunter</strong> — [Debuff] Apply <strong>2</strong> stacks of Decay to the target after dealing DMG.</td>
+<td><strong>Elusive</strong> — [Debuff] When casting a skill, apply +<strong>3</strong> Decay stacks to the target per <strong>1</strong> Attack Range.</td>
+</tr>
+<tr>
 <td><code>M23301</code> Slime Queen</td>
 <td>Mage · Demon · Light</td>
 <td>Gelatinous</td>
@@ -608,7 +648,7 @@ units total.</p>
 <td>Insectoid</td>
 <td><strong>Studious</strong> — [Drain] All hindered enemies lose <strong>2</strong> HP at action end.</td>
 <td><strong>Blocker</strong> — [Debuff] Apply <strong>3</strong> stacks of Hinder after attacking.</td>
-<td><strong>Life Fade</strong> — [Loss] Inflict +<strong>2</strong> HP Loss at action end.</td>
+<td><strong>Life Fade</strong> — [CN: 【失去】行动结束后使自身释放单段技能时造成阻碍层数+<strong>2</strong>。]</td>
 </tr>
 <tr>
 <td><code>M13304_001</code> Wasp Witch</td>
@@ -660,7 +700,7 @@ units total.</p>
 </tr>
 </tbody>
 </table>
-<h2>Step A (77)</h2>
+<h2>Step A (81)</h2>
 <table>
 <thead>
 <tr>
@@ -954,6 +994,14 @@ units total.</p>
 <td><strong>Trample</strong> — [Action] Take <strong>1</strong> extra action immediately after casting skill if SPD is higher than target.</td>
 </tr>
 <tr>
+<td><code>M12107</code> Lizard Archer</td>
+<td>Archer · Spirit · Earth</td>
+<td>Lizardkin</td>
+<td><strong>Nimble</strong> — [Basic Attack] Gain +<strong>1</strong> Basic Attack targets, but deal -<strong>50</strong>% total DMG to targets without Hinder.</td>
+<td><strong>Blocker</strong> — [Debuff] Apply <strong>3</strong> stacks of Hinder after attacking.</td>
+<td><strong>Venom Within</strong> — [DMG+] Deal +<strong>50</strong>% Total DMG to targets at max Hinder stacks.</td>
+</tr>
+<tr>
 <td><code>M31202</code> Lost Aegis</td>
 <td>Warrior · Construct · Light</td>
 <td>Relic Soul</td>
@@ -1000,6 +1048,22 @@ units total.</p>
 <td><strong>Cunning</strong> — [Buff] Apply +<strong>3</strong> stacks of Soothe.</td>
 <td><strong>Tiderider</strong> — [Buff] Apply <strong>2</strong> stacks of Soothe to all enemies at action end.</td>
 <td><strong>Splash Hit</strong> — [DMG+] Deal +<strong>1</strong> Skill DMG per <strong>30</strong> stacks of Soothe on both self and targets.</td>
+</tr>
+<tr>
+<td><code>M11211</code> Marshes Nymph</td>
+<td>Warrior · Spirit · Earth</td>
+<td>Florakin</td>
+<td><strong>Voracious</strong> — [Counter] Gain +<strong>1</strong> Counter Range while not at max Growth stacks. At max Growth stacks, deal +<strong>1</strong> Counter Attacks.</td>
+<td><strong>Devourer</strong> — [Buff] Gain <strong>4</strong> stacks of Growth after attacking or healing.</td>
+<td><strong>Predatory Urge</strong> — [DMG+] Deal +<strong>1</strong> Counter DMG this turn per <strong>5</strong> stacks of Growth gained.</td>
+</tr>
+<tr>
+<td><code>M14212</code> Marshes Traveler</td>
+<td>Priest · Spirit · Water</td>
+<td>Frogkin</td>
+<td><strong>Easygoing</strong> — [Buff] Apply +<strong>3</strong> stacks of Inspire at high Toughness.</td>
+<td><strong>Rallier</strong> — [Buff] Target and self gain <strong>3</strong> stacks of Inspire after basic healing.</td>
+<td><strong>Travel Expert</strong> — [Buff] Other allies gain <strong>5</strong> stacks of Fortitude at action start.</td>
 </tr>
 <tr>
 <td><code>M12210</code> Mercenary Gunner</td>
@@ -1088,6 +1152,14 @@ units total.</p>
 <td><strong>Devout</strong> — [Stat] Gain +<strong>4</strong> Luck. Doubles in battle.</td>
 <td><strong>Lucky</strong> — [Stat] Luck +<strong>5</strong> at turn start.</td>
 <td><strong>Bane Turn</strong> — [Resist] Take -<strong>1</strong> debuff stacks per <strong>50</strong> Luck.</td>
+</tr>
+<tr>
+<td><code>M13208</code> Silent Shaman</td>
+<td>Mage · Spirit · Dark</td>
+<td>Lizardkin</td>
+<td><strong>Taciturn</strong> — [Debuff] Apply <strong>2</strong> stacks of Decay to Hindered enemies at action start.</td>
+<td><strong>Eraser</strong> — [Debuff] Apply <strong>3</strong> stacks of Decay after casting a skill.</td>
+<td><strong>Silencing Toxin</strong> — [Debuff] Apply <strong>12</strong> stacks of Decay to enemies at max Hinder stacks at their action end.</td>
 </tr>
 <tr>
 <td><code>M14210</code> Silver Fox Oracle</td>
@@ -1291,7 +1363,7 @@ units total.</p>
 </tr>
 </tbody>
 </table>
-<h2>Step B (40)</h2>
+<h2>Step B (41)</h2>
 <table>
 <thead>
 <tr>
@@ -1431,6 +1503,14 @@ units total.</p>
 <td><strong>Fervent</strong> — [Stat] Gain +<strong>1</strong> ATK per <strong>10</strong> levels.</td>
 <td><strong>Wanderer</strong> — [Follow-Up] Deal +<strong>6</strong> Follow-Up DMG.</td>
 <td><strong>Skill Focus</strong> — [Skill] Deal +<strong>8</strong> skill DMG.</td>
+</tr>
+<tr>
+<td><code>M11116</code> Lizard Warrior</td>
+<td>Warrior · Spirit · Dark</td>
+<td>Lizardkin</td>
+<td><strong>Bold</strong> — [Stat] Gain +<strong>1</strong> SPI per <strong>10</strong> levels.</td>
+<td><strong>Impure</strong> — [Debuff] Apply <strong>2</strong> stacks of Hinder to the attacker after being attacked.</td>
+<td><strong>Immune Boost</strong> — [Resist] Take -<strong>12</strong> stacks of Hinder.</td>
 </tr>
 <tr>
 <td><code>M43101</code> Lost Soul</td>

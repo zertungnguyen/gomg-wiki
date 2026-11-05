@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marshes Traveler — Guild of Monster Girls Wiki</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<aside class="sidenav">
+  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
+  <a class="brand" href="../index.html">GMG Wiki</a>
+  <nav>
+    <a href="../units/index.html">Units</a>
+    <a href="../keywords/index.html">Keywords</a>
+    <a href="../gacha-optimizer.html">Gacha Optimizer</a>
+    <a href="../talent-simulator.html">Talent Simulator</a>
+    <a href="../talent-manage.html">My Talents</a>
+    <a href="../build-team.html">Build Team</a>
+    <a href="../search-unit.html">Search &middot; Units</a>
+    <a href="../search-talent.html">Search &middot; Talents (facet)</a>
+    <a href="../search-talent-new.html">Search &middot; Talents (fulltext)</a>
+    <a href="../search-gear.html">Search &middot; Gear</a>
+    <a href="../gear-drop-rates.html">Gear Drop Rates</a>
+    <a href="../search-runes.html">Search &middot; Runes</a>
+    <a href="../search-godstone.html">Search &middot; Jewels</a>
+    <a href="../search-blessing.html">Search &middot; Blessings</a>
+    <a href="../search-limes.html">Ryms (Limes)</a>
+    <a href="../search-vault.html">Shops &amp; Vaults</a>
+    <a href="../search-foretell.html">Prophecies</a>
+    <a href="../news.html">News</a>
+  </nav>
+</aside>
+<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
+<script>
+(function(){
+  var KEY='mgg-sidenav-collapsed';
+  function apply(){
+    var c=localStorage.getItem(KEY)==='1';
+    document.body.classList.toggle('sn-collapsed',c);
+  }
+  window.toggleSidenav=function(){
+    var now=document.body.classList.toggle('sn-collapsed');
+    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+})();
+</script>
+<script src="../assets/js/nes-switcher.js"></script>
+<div class="page">
+<main class="content">
+<h1>Marshes Traveler</h1>
+<p><strong>ID:</strong> <code>M14212</code> · <strong>Step:</strong> A · <strong>Weight:</strong> 100 · <strong>CharacterRole:</strong> Healer,Support</p>
+<!-- imagery:start -->
+
+<h2>Animated</h2>
+<div class="anim-grid">
+<figure><div class="thumb"><img src="../assets/icons/animated/idle/M14212.gif" alt="M14212 idle"></div><figcaption>Idle</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/animated/walk/M14212.gif" alt="M14212 walk"></div><figcaption>Walk</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/animated/celebrate/M14212.gif" alt="M14212 celebrate"></div><figcaption>Celebrate</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/animated/special/M14212.gif" alt="M14212 special"></div><figcaption>Special (Ult)</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/animated/death/M14212.gif" alt="M14212 death"></div><figcaption>Death</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/animated/abnormal/M14212.gif" alt="M14212 abnormal"></div><figcaption>Abnormal</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/animated/_single/M14212.gif" alt="M14212 _single"></div><figcaption>Alt idle</figcaption></figure>
+</div>
+<h2>Still</h2>
+<div class="still-grid">
+<figure><div class="thumb"><img src="../assets/icons/Header/M14212.png" alt="M14212 Avatar (Header)"></div><figcaption>Avatar (Header)</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/ActorAnim/Role/M14212.png" alt="M14212 Battle sprite"></div><figcaption>Battle sprite</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/ActorAnim/RoleDraw/M14212.png" alt="M14212 Illustration (RoleDraw)"></div><figcaption>Illustration (RoleDraw)</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/RoleCard/MD14212.png" alt="M14212 Card art (RoleCard)"></div><figcaption>Card art (RoleCard)</figcaption></figure>
+<figure><div class="thumb"><img src="../assets/icons/SkillHeader/MD14212.png" alt="M14212 Skill banner (SkillHeader)"></div><figcaption>Skill banner (SkillHeader)</figcaption></figure>
+</div>
+<!-- imagery:end -->
+
+<p><strong>Archetypes:</strong> <a href="../keywords/mechanic-healing.html">Skill Healing</a>, <a href="../keywords/instant-inspire.html">Inspire</a>, <a href="../keywords/instant-fortitude.html">Fortitude</a></p>
+<h2>Attributes (Class · Type · Element · Terrain)</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Type</th>
+<th>Element</th>
+<th>Terrain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="../keywords/class-priest.html">Priest</a></strong></td>
+<td><strong><a href="../keywords/race-spirit.html">Spirit</a></strong></td>
+<td><strong><a href="../keywords/element-water.html">Water</a></strong></td>
+<td><strong><a href="../keywords/terrain-swamp.html">Swamp</a></strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Race name</strong> (used for talent filter): <code>Frogkin</code> (race name ≠ Type race-family <code>Spirit</code>).</p>
+</blockquote>
+<h2>Codex (Insight)</h2>
+<p><strong>Croak Score</strong> (<code>XD13001_079</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step</td>
+<td><strong>A</strong></td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Unique</td>
+</tr>
+<tr>
+<td>Race lock</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Element/Class lock</td>
+<td>Any</td>
+</tr>
+<tr>
+<td>MaxLevel</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Effect (L1 base)</td>
+<td>Apply 1 more <a href="../keywords/mechanic-stacks.html">stack</a> of <a href="../keywords/instant-inspire.html">Inspire</a>.</td>
+</tr>
+<tr>
+<td>SpecifyRoleIDs</td>
+<td><code>M14212</code></td>
+</tr>
+<tr>
+<td>Description</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tier ladder</strong> <em>(verified formula: digit × (level + 1) per <code>decompiled_relic.cs:240-258 RelicsDataItem.GetDescription</code>)</em></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Multiplier</th>
+<th>Filled effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 (☆)</td>
+<td>×1</td>
+<td>Apply 1 more <a href="../keywords/mechanic-stacks.html">stack</a> of <a href="../keywords/instant-inspire.html">Inspire</a>.</td>
+</tr>
+<tr>
+<td>L1 (★)</td>
+<td>×2</td>
+<td>Apply 2 more <a href="../keywords/mechanic-stacks.html">stack</a> of <a href="../keywords/instant-inspire.html">Inspire</a>.</td>
+</tr>
+<tr>
+<td>L2 (★★)</td>
+<td>×3</td>
+<td>Apply 3 more <a href="../keywords/mechanic-stacks.html">stack</a> of <a href="../keywords/instant-inspire.html">Inspire</a>.</td>
+</tr>
+<tr>
+<td>L3 (★★★)</td>
+<td>×4</td>
+<td>Apply 4 more <a href="../keywords/mechanic-stacks.html">stack</a> of <a href="../keywords/instant-inspire.html">Inspire</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2>Stats</h2>
+<h3>Base Stats (L1, no modifiers)</h3>
+<table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Priest</th>
+<th>Water</th>
+<th>Spirit</th>
+<th>Swamp</th>
+<th>A</th>
+<th><strong>Base L1</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HP</strong></td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>4</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td><strong>STR</strong></td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>SPI</strong></td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>AGI</strong></td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><strong><a href="../keywords/stat-spd.html">SPD</a></strong></td>
+<td>6</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td><strong>14</strong></td>
+</tr>
+<tr>
+<td><strong><a href="../keywords/stat-toughness.html">Toughness</a></strong></td>
+<td>10</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+<td><strong>16</strong></td>
+</tr>
+<tr>
+<td><strong><a href="../keywords/stat-luck.html">LUK</a></strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>0</strong> <em>(only from gear / Lucky-Streak talent)</em></td>
+</tr>
+<tr>
+<td><strong><a href="../keywords/mechanic-starting-mana.html">Starting Mana</a></strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>10</strong> <em>(game default)</em></td>
+</tr>
+<tr>
+<td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>30</strong> <em>(game default)</em></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
+</blockquote>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-priest.html">Priest</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<table>
+<thead>
+<tr>
+<th>Pool</th>
+<th>Priest</th>
+<th>Water</th>
+<th>Spirit</th>
+<th>Swamp</th>
+<th>A</th>
+<th>Sum</th>
+<th>→ Adds to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>initialAttack</td>
+<td>10</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>4</td>
+<td>16</td>
+<td><strong>TBD</strong></td>
+</tr>
+<tr>
+<td>initialDefence</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>4</td>
+<td><strong>TBD</strong></td>
+</tr>
+<tr>
+<td>initialWeak</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>TBD</strong></td>
+</tr>
+</tbody>
+</table>
+<p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):
+- Raw: HP 10 · STR 2 · SPI 2 · AGI 4 · SPD 14 · Toughness 16 · LUK 0 · Mana 10/30
+- <em>(Combat pools — Attack: 16, Defence: 4, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></p>
+<blockquote>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+</blockquote>
+<h2>Activities</h2>
+<p><em>(No active skill data for <code>M14212</code> in <code>activities.json</code>.)</em></p>
+<h2>Attack (Normal Attack)</h2>
+<p><strong>Basic Heal</strong> (<code>BD30301</code>) — UnlockStar 1</p>
+<blockquote>
+<p>Restore <strong>1</strong> HP to the ally with most damage taken.</p>
+<p><em>(Value0=1.)</em></p>
+</blockquote>
+<h2>Race</h2>
+<p><strong>Frogkin</strong> (<code>BD20113</code>) — UnlockStar 2</p>
+<blockquote>
+<p>While not in the Weakness Exposed state, apply +<strong>3</strong> instant status <a href="../keywords/mechanic-stacks.html">stacks</a> to allies.</p>
+<p><em>(Value0=3.)</em></p>
+</blockquote>
+<h2>Trait</h2>
+<p><strong>Easygoing</strong> (<code>BD10570</code>) — UnlockStar 3</p>
+<blockquote>
+<p>[Buff] Apply +<strong>3</strong> <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/instant-inspire.html">Inspire</a> at high <a href="../keywords/stat-toughness.html">Toughness</a>.</p>
+<p><em>(Value0=3.)</em></p>
+</blockquote>
+<h2>Title</h2>
+<p><strong>Rallier</strong> (<code>BD51024</code>) — UnlockStar 4</p>
+<blockquote>
+<p>[Buff] Target and self gain <strong>3</strong> <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/instant-inspire.html">Inspire</a> after basic healing.</p>
+<p><em>(Value0=3.)</em></p>
+</blockquote>
+<h2>Perk</h2>
+<p><strong>Travel Expert</strong> (<code>BD41004</code>) — UnlockStar 5</p>
+<blockquote>
+<p>[Buff] Other allies gain <strong>5</strong> <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/instant-fortitude.html">Fortitude</a> at action start.</p>
+<p><em>(Value0=5.)</em></p>
+</blockquote>
+<h2>Level-up Materials</h2>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mana Crystal</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Darkback</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sea Beast Meat</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Glowfish</td>
+</tr>
+</tbody>
+</table>
+<h2>Talents</h2>
+<p>Talents unlock at <strong>5★</strong>, rolled / rerolled with <strong>Talent Fruit</strong>. Eligible pool for this unit = <strong>100</strong> total = 1 exclusive + 10 race + 21 class + 10 element + 58 generic.</p>
+<blockquote>
+<p><strong>Format:</strong> Effect column = canonical <code>TalentDataTable.Effect_EN</code> with <strong>highest-tier values filled</strong> (bold). <code>Tiers</code> column lists which tiers the talent has (e.g. <code>CBAS</code>, <code>AS</code>, <code>S</code>). Per-tier values in italic at end as <code>Value0[/Value1[/Value2]]</code>. Talent names are canonical from <code>Name_EN</code> — do NOT paraphrase.</p>
+</blockquote>
+<h3>Exclusive (1)</h3>
+<p><strong>TF01070 — Rally</strong> (tiers: S)
+- <em>Gain 2 Mana when another ally becomes Weakness Exposed.</em></p>
+<blockquote>
+<p><em>(per-tier values: S: 2)</em></p>
+</blockquote>
+<h3>Race-restricted: Frogkin (10 talents across 5 base IDs)</h3>
+<table>
+<thead>
+<tr>
+<th>Base ID</th>
+<th>Name</th>
+<th>Tiers</th>
+<th>Effect (highest-tier filled) &amp; per-tier values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TF17301</td>
+<td><strong>Powerful Hind Legs</strong></td>
+<td>CBAS</td>
+<td><strong>Gain +4 <a href="../keywords/mechanic-action-mana.html">Action Mana</a>. Gain extra +1 <a href="../keywords/mechanic-action-mana.html">Action Mana</a> per 200 STR.</strong> <em>(C: 1/500/1 · B: 2/400/1 · A: 3/300/1 · S: 4/200/1)</em></td>
+</tr>
+<tr>
+<td>TF17302</td>
+<td><strong>Motion Vision</strong></td>
+<td>AS</td>
+<td><strong>Gain +1 <a href="../keywords/stat-spd.html">SPD</a> per 5 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/buff-precision.html">Precision</a>.</strong> <em>(A: 10/1 · S: 5/1)</em></td>
+</tr>
+<tr>
+<td>TF17303</td>
+<td><strong>Absorbent Skin</strong></td>
+<td>AS</td>
+<td><strong>After becoming Weakness Exposed, consume up to 20 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/buff-soothe.html">Soothe</a> and gain the same number of <a href="../keywords/instant-fortitude.html">Fortitude</a> <a href="../keywords/mechanic-stacks.html">stacks</a>.</strong> <em>(A: 10 · S: 20)</em></td>
+</tr>
+<tr>
+<td>TF17304</td>
+<td><strong>Crisp Croak</strong></td>
+<td>S</td>
+<td><strong>Other allies at high <a href="../keywords/stat-toughness.html">Toughness</a> gain 4 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/instant-inspire.html">Inspire</a> before the action start.</strong> <em>(S: 4)</em></td>
+</tr>
+<tr>
+<td>TF17305</td>
+<td><strong>Hibernation</strong></td>
+<td>S</td>
+<td><strong>Take -10 <a href="../keywords/stat-toughness.html">Toughness</a> Loss at low HP. Receive +10 <a href="../keywords/stat-toughness.html">Toughness</a> Gain at high HP.</strong> <em>(S: 10/10)</em></td>
+</tr>
+</tbody>
+</table>
+<h3>Class-restricted: Priest (21 talents across 10 base IDs)</h3>
+<table>
+<thead>
+<tr>
+<th>Base ID</th>
+<th>Name</th>
+<th>Tiers</th>
+<th>Effect (highest-tier filled) &amp; per-tier values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TF10401</td>
+<td><strong>Inspiration</strong></td>
+<td>S</td>
+<td><strong>Take 1 extra actions immediately after casting a skill, but <a href="../keywords/mechanic-total-dmg.html">total DMG</a> dealt and HP restored is reduced by 50%.</strong> <em>(S: 1/50)</em></td>
+</tr>
+<tr>
+<td>TF10402</td>
+<td><strong>Life Abundant</strong></td>
+<td>S</td>
+<td><strong>Gain 15% of overflow HP after healing.</strong> <em>(S: 15)</em></td>
+</tr>
+<tr>
+<td>TF10403</td>
+<td><strong>Deny Death</strong></td>
+<td>S</td>
+<td><strong>Survive with 1 HP when taking fatal DMG for the first 2 times and take -20 <a href="../keywords/mechanic-total-dmg.html">total DMG</a> this turn.</strong> <em>(S: 2/1/20)</em></td>
+</tr>
+<tr>
+<td>TF10404</td>
+<td><strong>Holy Shock</strong></td>
+<td>AS</td>
+<td><strong>Nearest enemy loses 4 HP after the unit performs a basic heal, plus an additional 1 per 2 HP restored.</strong> <em>(A: 2/4/1 · S: 4/2/1)</em></td>
+</tr>
+<tr>
+<td>TF10405</td>
+<td><strong>Pure Barrier</strong></td>
+<td>CBAS</td>
+<td><strong>All allies take -4 <a href="../keywords/mechanic-stacks.html">stacks</a> of debuffs.</strong> <em>(C: 1 · B: 2 · A: 3 · S: 4)</em></td>
+</tr>
+<tr>
+<td>TF10406</td>
+<td><strong>Selfless</strong></td>
+<td>AS</td>
+<td><strong>Lose 20% of current HP when using basic heals, increasing total HP restored to targets by the same amount.</strong> <em>(A: 10 · S: 20)</em></td>
+</tr>
+<tr>
+<td>TF10407</td>
+<td><strong>Share Pain</strong></td>
+<td>AS</td>
+<td><strong>All allies take -4 <a href="../keywords/mechanic-total-dmg.html">total DMG</a>, but the unit with the talent loses 2 HP when other allies take DMG.</strong> <em>(A: 2/2 · S: 4/2)</em></td>
+</tr>
+<tr>
+<td>TF10408</td>
+<td><strong>Uplifting Song</strong></td>
+<td>CBAS</td>
+<td><strong>All allies deal +4 <a href="../keywords/mechanic-total-dmg.html">total DMG</a>.</strong> <em>(C: 1 · B: 2 · A: 3 · S: 4)</em></td>
+</tr>
+<tr>
+<td>TF10409</td>
+<td><strong>Emblem Master</strong></td>
+<td>AS</td>
+<td><strong>Gain +4 <a href="../keywords/stat-all-stats.html">all stats</a> from Badge gear. Badge gear's Basic Bond level +2.</strong> <em>(A: 2/1 · S: 4/2)</em></td>
+</tr>
+<tr>
+<td>TF10410</td>
+<td><strong>Holy Nova</strong></td>
+<td>AS</td>
+<td><strong>All allies gain 2 HP after casting skill. Effect increases by 1 per 50 SPI.</strong> <em>(A: 1/100/1 · S: 2/50/1)</em></td>
+</tr>
+</tbody>
+</table>
+<h3>Element-restricted: Water (10 talents across 6 base IDs)</h3>
+<table>
+<thead>
+<tr>
+<th>Base ID</th>
+<th>Name</th>
+<th>Tiers</th>
+<th>Effect (highest-tier filled) &amp; per-tier values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TF11201</td>
+<td><strong>Humid Breath</strong></td>
+<td>AS</td>
+<td><strong>Gain +2 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/buff-soothe.html">Soothe</a>. Gain 4 <a href="../keywords/mechanic-stacks.html">stacks</a> at action end.</strong> <em>(A: 1/2 · S: 2/4)</em></td>
+</tr>
+<tr>
+<td>TF11202</td>
+<td><strong>Deep Freeze</strong></td>
+<td>AS</td>
+<td><strong>Apply +2 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/debuff-chill.html">Chill</a>. Enemies lose 1 HP per 10 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/debuff-chill.html">Chill</a> applied.</strong> <em>(A: 1/20/1 · S: 2/10/1)</em></td>
+</tr>
+<tr>
+<td>TF11203</td>
+<td><strong>Spotless</strong></td>
+<td>AS</td>
+<td><strong>Gain +2 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/instant-cleanse.html">Cleanse</a>. Gain +4 <a href="../keywords/mechanic-action-mana.html">Action Mana</a> when having no debuffs.</strong> <em>(A: 1/2 · S: 2/4)</em></td>
+</tr>
+<tr>
+<td>TF11204</td>
+<td><strong>Life Rain</strong></td>
+<td>AS</td>
+<td><strong>All allies gain 2 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/buff-soothe.html">Soothe</a> at turn start. Targets gain 1 HP per 25 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/buff-soothe.html">Soothe</a>.</strong> <em>(A: 1/50/1 · S: 2/25/1)</em></td>
+</tr>
+<tr>
+<td>TF11205</td>
+<td><strong>Water Mirror</strong></td>
+<td>S</td>
+<td><strong>Retaliate against the attacker by reducing their HP equal to 50% of skill DMG they dealt.</strong> <em>(S: 50)</em></td>
+</tr>
+<tr>
+<td>TF11206</td>
+<td><strong>Water Absorb</strong></td>
+<td>S</td>
+<td><strong>Remove 50 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/buff-soothe.html">Soothe</a> and gain equal <a href="../keywords/buff-regen.html">Regen</a> <a href="../keywords/mechanic-stacks.html">stacks</a> at action start.</strong> <em>(S: 50)</em></td>
+</tr>
+</tbody>
+</table>
+<h3>Generic (no restriction) (58 talents across 19 base IDs)</h3>
+<table>
+<thead>
+<tr>
+<th>Base ID</th>
+<th>Name</th>
+<th>Tiers</th>
+<th>Effect (highest-tier filled) &amp; per-tier values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TF10001</td>
+<td><strong>Strong</strong></td>
+<td>CBAS</td>
+<td><strong>+16 STR. Effect doubles if STR is at least 100.</strong> <em>(C: 4/100 · B: 8/100 · A: 12/100 · S: 16/100)</em></td>
+</tr>
+<tr>
+<td>TF10002</td>
+<td><strong>Clear Mind</strong></td>
+<td>CBAS</td>
+<td><strong>+16 SPI. Effect doubles if SPI is at least 100.</strong> <em>(C: 4/100 · B: 8/100 · A: 12/100 · S: 16/100)</em></td>
+</tr>
+<tr>
+<td>TF10003</td>
+<td><strong>Quick Reflexes</strong></td>
+<td>CBAS</td>
+<td><strong>+16 AGI. Effect doubles if AGI is at least 100.</strong> <em>(C: 4/100 · B: 8/100 · A: 12/100 · S: 16/100)</em></td>
+</tr>
+<tr>
+<td>TF10004</td>
+<td><strong>Fit Body</strong></td>
+<td>CBAS</td>
+<td><strong>+16 HP. Effect doubles if HP is at least 100.</strong> <em>(C: 4/100 · B: 8/100 · A: 12/100 · S: 16/100)</em></td>
+</tr>
+<tr>
+<td>TF10005</td>
+<td><strong>Strong Will</strong></td>
+<td>CBAS</td>
+<td><strong>+16 <a href="../keywords/stat-toughness.html">Toughness</a>. Effect doubles if <a href="../keywords/stat-toughness.html">Toughness</a> is at least 100.</strong> <em>(C: 4/100 · B: 8/100 · A: 12/100 · S: 16/100)</em></td>
+</tr>
+<tr>
+<td>TF10006</td>
+<td><strong>Nimble Limbs</strong></td>
+<td>CBAS</td>
+<td><strong>+16 <a href="../keywords/stat-spd.html">SPD</a>. Effect doubles if <a href="../keywords/stat-spd.html">SPD</a> is at least 100.</strong> <em>(C: 4/100 · B: 8/100 · A: 12/100 · S: 16/100)</em></td>
+</tr>
+<tr>
+<td>TF10007</td>
+<td><strong>Battle Ready</strong></td>
+<td>CBAS</td>
+<td><strong>Take -12 <a href="../keywords/mechanic-total-dmg.html">total DMG</a> when in front position.</strong> <em>(C: 3 · B: 6 · A: 9 · S: 12)</em></td>
+</tr>
+<tr>
+<td>TF10008</td>
+<td><strong>Lucky Streak</strong></td>
+<td>CBAS</td>
+<td><strong>+8 <a href="../keywords/stat-luck.html">Luck</a>. Effect doubles if <a href="../keywords/stat-luck.html">Luck</a> is at least 50.</strong> <em>(C: 2/50 · B: 4/50 · A: 6/50 · S: 8/50)</em></td>
+</tr>
+<tr>
+<td>TF10009</td>
+<td><strong>Core Position</strong></td>
+<td>CBAS</td>
+<td><strong>Deal +8 <a href="../keywords/mechanic-total-dmg.html">total DMG</a> when in mid position.</strong> <em>(C: 2 · B: 4 · A: 6 · S: 8)</em></td>
+</tr>
+<tr>
+<td>TF10010</td>
+<td><strong>Glass Cannon</strong></td>
+<td>CBAS</td>
+<td><strong>Deal +12 <a href="../keywords/mechanic-total-dmg.html">total DMG</a> but take +5 <a href="../keywords/mechanic-total-dmg.html">total DMG</a> when in back position.</strong> <em>(C: 3/5 · B: 6/5 · A: 9/5 · S: 12/5)</em></td>
+</tr>
+<tr>
+<td>TF10011</td>
+<td><strong>Mana Surge</strong></td>
+<td>CB</td>
+<td><strong>Gain 30 Mana at turn 2 start.</strong> <em>(C: 4/30 · B: 2/30)</em></td>
+</tr>
+<tr>
+<td>TF10012</td>
+<td><strong>Life Rebuild</strong></td>
+<td>CB</td>
+<td><strong>Gain 100 HP at turn 2 start.</strong> <em>(C: 4/100 · B: 2/100)</em></td>
+</tr>
+<tr>
+<td>TF10013</td>
+<td><strong>Mind Reshape</strong></td>
+<td>CB</td>
+<td><strong>Gain 100 <a href="../keywords/stat-toughness.html">Toughness</a> at turn 2 start.</strong> <em>(C: 4/100 · B: 2/100)</em></td>
+</tr>
+<tr>
+<td>TF10014</td>
+<td><strong>Think First</strong></td>
+<td>AS</td>
+<td><strong>Cannot act on turn 1 but gain +8 <a href="../keywords/mechanic-action-mana.html">Action Mana</a> on subsequent turns.</strong> <em>(A: 4 · S: 8)</em></td>
+</tr>
+<tr>
+<td>TF10015</td>
+<td><strong>Mood Control</strong></td>
+<td>AS</td>
+<td><strong>Cannot act on turn 1 but gain +4 <a href="../keywords/mechanic-hit-mana.html">Hit Mana</a> on subsequent turns.</strong> <em>(A: 2 · S: 4)</em></td>
+</tr>
+<tr>
+<td>TF10016</td>
+<td><strong>Scrap Use</strong></td>
+<td>AS</td>
+<td><strong>Gain +2 <a href="../keywords/stat-all-stats.html">all stats</a> per Bronze Bond.</strong> <em>(A: 1 · S: 2)</em></td>
+</tr>
+<tr>
+<td>TF10017</td>
+<td><strong>Patchwork</strong></td>
+<td>AS</td>
+<td><strong>Gain +2 <a href="../keywords/stat-all-stats.html">all stats</a> per Silver Bond.</strong> <em>(A: 1 · S: 2)</em></td>
+</tr>
+<tr>
+<td>TF10018</td>
+<td><strong>Bond Master</strong></td>
+<td>AS</td>
+<td><strong>Gain +2 <a href="../keywords/stat-all-stats.html">all stats</a> per Gold Bond.</strong> <em>(A: 1 · S: 2)</em></td>
+</tr>
+<tr>
+<td>TF10019</td>
+<td><strong>Gear Expert</strong></td>
+<td>AS</td>
+<td><strong>Gain +2 <a href="../keywords/stat-all-stats.html">all stats</a> from each Orange+ gear.</strong> <em>(A: 1 · S: 2)</em></td>
+</tr>
+</tbody>
+</table>
+<h2>Cross-references</h2>
+<ul>
+<li><strong>Active skill localization:</strong> <code>Activeskills_Name_M14212</code> / <code>Activeskills_Des_M14212</code></li>
+<li><strong>In recruit pool:</strong> <code>SummonDataTable.M14212</code></li>
+<li><strong>Other relics targeting this unit:</strong> <code>XD13001_079</code></li>
+</ul>
+<!-- SYNERGY-START -->
+
+<h2>Synergistic Talents · 175 talent(s) (kit-based, auto-generated)</h2>
+<h3>Status chain · 17</h3>
+<ul>
+<li><span class="broken-link" title="missing: TF00032-talent-scout">TF00032 · Talent Scout</span> — Shared status: Inspire</li>
+<li><span class="broken-link" title="missing: TF01003-hypothermia">TF01003 · Hypothermia</span> — Shared status: Weakness Exposed; Shared stat: Toughness; Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF01017-chill-formula">TF01017 · Chill Formula</span> — Shared status: Weakness Exposed; Shared stat: Toughness; Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF01029-natural-leader">TF01029 · Natural Leader</span> — Shared status: Inspire</li>
+<li><span class="broken-link" title="missing: TF01038-dance-rhythm">TF01038 · Dance Rhythm</span> — Shared status: Inspire; Shared trigger: action start</li>
+<li><span class="broken-link" title="missing: TF01061-deadly-trap">TF01061 · Deadly Trap</span> — Shared status: Weakness Exposed; Shared stat: Toughness; Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF01070-rally">TF01070 · Rally</span> — Shared status: Weakness Exposed; Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF11402-inspire-light">TF11402 · Inspire Light</span> — Shared status: Inspire</li>
+<li><span class="broken-link" title="missing: TF11502-terror-aura">TF11502 · Terror Aura</span> — Shared status: Weakness Exposed; Shared stat: Toughness; Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF13704-high-morale">TF13704 · High Morale</span> — Shared status: Inspire</li>
+<li><span class="broken-link" title="missing: TF14203-unspeakable">TF14203 · Unspeakable</span> — Shared status: Weakness Exposed; Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF14304-evil-decay">TF14304 · Evil Decay</span> — Shared status: Weakness Exposed; Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF16604-nectar-offering">TF16604 · Nectar Offering</span> — Shared status: Inspire; Shared action type: heal</li>
+<li><span class="broken-link" title="missing: TF17201-tail-shedding">TF17201 · Tail Shedding</span> — Shared status: Weakness Exposed; Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF17303-absorbent-skin">TF17303 · Absorbent Skin</span> — Shared status: Weakness Exposed; Shared trigger: weakness expose; Same race lock: Frogkin</li>
+<li><span class="broken-link" title="missing: TF17304-crisp-croak">TF17304 · Crisp Croak</span> — Shared status: Inspire; Shared stat: Toughness; Shared trigger: action start; Same race lock: Frogkin</li>
+<li><span class="broken-link" title="missing: TF17402-thick-scales">TF17402 · Thick Scales</span> — Shared status: Weakness Exposed; Shared trigger: weakness expose</li>
+</ul>
+<h3>Trigger chain · 11</h3>
+<ul>
+<li><span class="broken-link" title="missing: TF00005-food-coma">TF00005 · Food Coma</span> — Shared trigger: action start</li>
+<li><span class="broken-link" title="missing: TF00023-thorn-vines">TF00023 · Thorn Vines</span> — Shared trigger: action start</li>
+<li><span class="broken-link" title="missing: TF00043-chain-taunt">TF00043 · Chain Taunt</span> — Shared trigger: action start</li>
+<li><span class="broken-link" title="missing: TF00044-rage-threshold">TF00044 · Rage Threshold</span> — Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF00049-energy-drain">TF00049 · Energy Drain</span> — Shared trigger: action start</li>
+<li><span class="broken-link" title="missing: TF00052-desperate-surge">TF00052 · Desperate Surge</span> — Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF01027-crystal-disguise">TF01027 · Crystal Disguise</span> — Shared trigger: action start</li>
+<li><span class="broken-link" title="missing: TF11206-water-absorb">TF11206 · Water Absorb</span> — Shared trigger: action start; Same element lock: Water</li>
+<li><span class="broken-link" title="missing: TF13603-seamless">TF13603 · Seamless</span> — Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF13803-sanity-loss">TF13803 · Sanity Loss</span> — Shared trigger: weakness expose</li>
+<li><span class="broken-link" title="missing: TF15804-flame-of-hope">TF15804 · Flame of Hope</span> — Shared trigger: action start</li>
+</ul>
+<h3>Action-type chain · 7</h3>
+<ul>
+<li><span class="broken-link" title="missing: TF00015-double-fortune">TF00015 · Double Fortune</span> — Shared action type: heal</li>
+<li><span class="broken-link" title="missing: TF00035-fixed-cannon">TF00035 · Fixed Cannon</span> — Shared action type: heal</li>
+<li><span class="broken-link" title="missing: TF00053-bloodlust-trigger">TF00053 · Bloodlust Trigger</span> — Shared action type: heal</li>
+<li><span class="broken-link" title="missing: TF01001-astral-light">TF01001 · Astral Light</span> — Shared action type: heal</li>
+<li><span class="broken-link" title="missing: TF01008-dual-arms">TF01008 · Dual Arms</span> — Shared action type: heal</li>
+<li><span class="broken-link" title="missing: TF11005-immovable">TF11005 · Immovable</span> — Shared action type: heal</li>
+<li><span class="broken-link" title="missing: TF15802-dazzling-light">TF15802 · Dazzling Light</span> — Shared action type: heal</li>
+</ul>
+<h3>Stat chain · 133</h3>
+<ul>
+<li><span class="broken-link" title="missing: TF00003-execute">TF00003 · Execute</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00004-nightmare-eve">TF00004 · Nightmare Eve</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF00011-critical-moment">TF00011 · Critical Moment</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00014-fear-siphon">TF00014 · Fear Siphon</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00016-absorb-aura">TF00016 · Absorb Aura</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00020-chain-lightning">TF00020 · Chain Lightning</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00021-colossus">TF00021 · Colossus</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00034-flame-burst">TF00034 · Flame Burst</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00045-careful-nurture">TF00045 · Careful Nurture</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00047-blast-threshold">TF00047 · Blast Threshold</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00064-scorpion-venom">TF00064 · Scorpion Venom</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF00065-regen-thorns">TF00065 · Regen Thorns</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF01007-nightmare-realm">TF01007 · Nightmare Realm</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF01011-blade-echo">TF01011 · Blade Echo</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF01013-create-life">TF01013 · Create Life</span> — Shared stat: HP; Shared action type: heal</li>
+<li><span class="broken-link" title="missing: TF01019-dazzling">TF01019 · Dazzling</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF01020-tough-magma">TF01020 · Tough Magma</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF01021-life-water">TF01021 · Life Water</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF01022-reaper-blade">TF01022 · Reaper Blade</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF01037-nightmare-eater">TF01037 · Nightmare Eater</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF01041-titanic-form">TF01041 · Titanic Form</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF01051-life-burn">TF01051 · Life Burn</span> — Shared stat: HP; Shared action type: heal</li>
+<li><span class="broken-link" title="missing: TF01053-jade-essence">TF01053 · Jade Essence</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF01056-fireproof-scales">TF01056 · Fireproof Scales</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF01057-ruin-descends">TF01057 · Ruin Descends</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF01064-thorns-abound">TF01064 · Thorns Abound</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF01071-wild-growth">TF01071 · Wild Growth</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF10004-fit-body">TF10004 · Fit Body</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF10005-strong-will">TF10005 · Strong Will</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF10012-life-rebuild">TF10012 · Life Rebuild</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF10013-mind-reshape">TF10013 · Mind Reshape</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF10104-war-trample">TF10104 · War Trample</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF10110-stand-firm">TF10110 · Stand Firm</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF10401-inspiration">TF10401 · Inspiration</span> — Shared stat: HP; Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF10402-life-abundant">TF10402 · Life Abundant</span> — Shared stat: HP; Shared action type: heal; Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF10403-deny-death">TF10403 · Deny Death</span> — Shared stat: HP; Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF10404-holy-shock">TF10404 · Holy Shock</span> — Shared stat: HP; Shared action type: heal; Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF10406-selfless">TF10406 · Selfless</span> — Shared stat: HP; Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF10407-share-pain">TF10407 · Share Pain</span> — Shared stat: HP; Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF10410-holy-nova">TF10410 · Holy Nova</span> — Shared stat: HP; Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF11004-sharp-thorns">TF11004 · Sharp Thorns</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF11102-blood-drain">TF11102 · Blood Drain</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF11106-storm-eye">TF11106 · Storm Eye</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF11202-deep-freeze">TF11202 · Deep Freeze</span> — Shared stat: HP; Same element lock: Water</li>
+<li><span class="broken-link" title="missing: TF11204-life-rain">TF11204 · Life Rain</span> — Shared stat: HP; Same element lock: Water</li>
+<li><span class="broken-link" title="missing: TF11205-water-mirror">TF11205 · Water Mirror</span> — Shared stat: HP; Same element lock: Water</li>
+<li><span class="broken-link" title="missing: TF11303-fierce-fire">TF11303 · Fierce Fire</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF11304-high-spirit">TF11304 · High Spirit</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF11403-indomitable">TF11403 · Indomitable</span> — Shared stat: HP, Toughness</li>
+<li><span class="broken-link" title="missing: TF11504-potion-craft">TF11504 · Potion Craft</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12102-life-merge">TF12102 · Life Merge</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12202-mutant-growth">TF12202 · Mutant Growth</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12205-dark-ambush">TF12205 · Dark Ambush</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12303-fungal-carpet">TF12303 · Fungal Carpet</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12304-explode-spore">TF12304 · Explode Spore</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12305-energy-absorb">TF12305 · Energy Absorb</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12401-mana-collapse">TF12401 · Mana Collapse</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12402-energy-chaos">TF12402 · Energy Chaos</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12504-nine-lives">TF12504 · Nine Lives</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12701-livings-bane">TF12701 · Living's Bane</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12702-soul-curse">TF12702 · Soul Curse</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12703-soul-drain">TF12703 · Soul Drain</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12704-desperate-frenzy">TF12704 · Desperate Frenzy</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12705-terror-ritual">TF12705 · Terror Ritual</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12801-wild-growth">TF12801 · Wild Growth</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12802-tough-regen">TF12802 · Tough Regen</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF12803-giant-tree">TF12803 · Giant Tree</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12804-endless-life">TF12804 · Endless Life</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF12805-sweet-scent">TF12805 · Sweet Scent</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13001-hive-mind">TF13001 · Hive Mind</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13002-swarm-control">TF13002 · Swarm Control</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13003-venom-fang">TF13003 · Venom Fang</span> — Shared stat: HP, Toughness</li>
+<li><span class="broken-link" title="missing: TF13004-molt-escape">TF13004 · Molt Escape</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13101-rebels-wrath">TF13101 · Rebel's Wrath</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF13103-dragon-awe">TF13103 · Dragon Awe</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF13104-legend-creature">TF13104 · Legend Creature</span> — Shared stat: HP, Toughness</li>
+<li><span class="broken-link" title="missing: TF13201-deep-sea-beast">TF13201 · Deep Sea Beast</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13301-limb-regrow">TF13301 · Limb Regrow</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13302-numb-pain">TF13302 · Numb Pain</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF13303-primal-body">TF13303 · Primal Body</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13304-rapid-regen">TF13304 · Rapid Regen</span> — Shared stat: HP; Shared trigger: action start</li>
+<li><span class="broken-link" title="missing: TF13305-totem-worship">TF13305 · Totem Worship</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13401-eternal-will">TF13401 · Eternal Will</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF13402-gear-mastery">TF13402 · Gear Mastery</span> — Shared stat: HP, Toughness</li>
+<li><span class="broken-link" title="missing: TF13403-bloodless">TF13403 · Bloodless</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13505-delayed-start">TF13505 · Delayed Start</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13601-metal-body">TF13601 · Metal Body</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF13602-energy-reflect">TF13602 · Energy Reflect</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13604-indestructible">TF13604 · Indestructible</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF13605-metal-shell">TF13605 · Metal Shell</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF13801-strong-frame">TF13801 · Strong Frame</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF13802-berserk-rage">TF13802 · Berserk Rage</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF14201-eternal-life">TF14201 · Eternal Life</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF14202-emotion-drain">TF14202 · Emotion Drain</span> — Shared stat: HP, Toughness</li>
+<li><span class="broken-link" title="missing: TF14301-life-siphon">TF14301 · Life Siphon</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF14303-nameless">TF14303 · Nameless</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF14305-abyss-call">TF14305 · Abyss Call</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF14401-ground-slam">TF14401 · Ground Slam</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF14403-size-scare">TF14403 · Size Scare</span> — Shared stat: HP, Toughness</li>
+<li><span class="broken-link" title="missing: TF14404-earth-tap">TF14404 · Earth Tap</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF14405-thunder-body">TF14405 · Thunder Body</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF15801-tranquil-glow">TF15801 · Tranquil Glow</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF15903-tremor-body">TF15903 · Tremor Body</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16005-dark-shatter">TF16005 · Dark Shatter</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16104-flawless-hide">TF16104 · Flawless Hide</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF16201-infernal-being">TF16201 · Infernal Being</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16203-searing-purgatory">TF16203 · Searing Purgatory</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF16205-dread-roar">TF16205 · Dread Roar</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16301-undying">TF16301 · Undying</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16302-soul-release">TF16302 · Soul Release</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16303-supremacy">TF16303 · Supremacy</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16305-ascension">TF16305 · Ascension</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16401-blood-siphon">TF16401 · Blood Siphon</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16403-blood-frenzy">TF16403 · Blood Frenzy</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16404-hemomancy">TF16404 · Hemomancy</span> — Shared stat: HP; Shared trigger: action start</li>
+<li><span class="broken-link" title="missing: TF16405-child-of-night">TF16405 · Child of Night</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16501-hardened-spines">TF16501 · Hardened Spines</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16503-spine-wound">TF16503 · Spine Wound</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16504-needle-sweep">TF16504 · Needle Sweep</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16701-ancient-blood">TF16701 · Ancient Blood</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16702-hyper-regen">TF16702 · Hyper Regen</span> — Shared stat: HP; Shared trigger: action start</li>
+<li><span class="broken-link" title="missing: TF16704-mana-surge">TF16704 · Mana Surge</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF16705-elders-gift">TF16705 · Elder's Gift</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16804-oceans-blessing">TF16804 · Ocean's Blessing</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF16904-sea-conjure">TF16904 · Sea Conjure</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF17001-fearless-mind">TF17001 · Fearless Mind</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF17002-valor-song">TF17002 · Valor Song</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF17005-holy-descent">TF17005 · Holy Descent</span> — Shared stat: Toughness</li>
+<li><span class="broken-link" title="missing: TF17101-damp-scales">TF17101 · Damp Scales</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF17102-tidal-sovereign">TF17102 · Tidal Sovereign</span> — Shared stat: HP</li>
+<li><span class="broken-link" title="missing: TF17305-hibernation">TF17305 · Hibernation</span> — Shared stat: HP, Toughness; Same race lock: Frogkin</li>
+<li><span class="broken-link" title="missing: TF17502-self-diagnostics">TF17502 · Self-Diagnostics</span> — Shared stat: HP</li>
+</ul>
+<h3>Same restriction pool (weak) · 7</h3>
+<ul>
+<li><span class="broken-link" title="missing: TF10405-pure-barrier">TF10405 · Pure Barrier</span> — Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF10408-uplifting-song">TF10408 · Uplifting Song</span> — Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF10409-emblem-master">TF10409 · Emblem Master</span> — Same class lock: Priest</li>
+<li><span class="broken-link" title="missing: TF11201-humid-breath">TF11201 · Humid Breath</span> — Same element lock: Water</li>
+<li><span class="broken-link" title="missing: TF11203-spotless">TF11203 · Spotless</span> — Same element lock: Water</li>
+<li><span class="broken-link" title="missing: TF17301-powerful-hind-legs">TF17301 · Powerful Hind Legs</span> — Same race lock: Frogkin</li>
+<li><span class="broken-link" title="missing: TF17302-motion-vision">TF17302 · Motion Vision</span> — Same race lock: Frogkin</li>
+</ul>
+<!-- SYNERGY-END -->
+</main>
+<footer>
+  <p>Static export from Obsidian vault · datamine version 1.1.1.0 · standard-a-marshes-traveler.md</p>
+</footer>
+</div>
+<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
+<div class="bmc-host">
+<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
+</div>
+</body>
+</html>

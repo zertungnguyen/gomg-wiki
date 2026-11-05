@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skill Index — Active Skills (214 units) — Guild of Monster Girls Wiki</title>
+<title>Skill Index — Active Skills (224 units) — Guild of Monster Girls Wiki</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -49,7 +49,7 @@
 <script src="../assets/js/nes-switcher.js"></script>
 <div class="page">
 <main class="content">
-<h1>Skill Index — Active Skills (214 units)</h1>
+<h1>Skill Index — Active Skills (224 units)</h1>
 <p><em>Auto-generated from <code>RoleDataTable</code> + <code>mgg_loc.csv</code>. Re-run with <code>py visualise-session/tools/generate_skill_index.py</code> after a datamine pull.</em></p>
 <blockquote>
 <p><strong>Note on placeholders:</strong> Active skill descriptions are stored as loc strings with <code>{0}/{1}/{2}/…</code> placeholder tokens. Unlike <code>UniqueDataTable</code> actives, per-unit loc actives have no companion <code>Value0..N</code> columns to substitute from. All <code>{N}</code> tokens are kept verbatim in this index. Tags are derived from the effect vocabulary, so unfilled placeholders do not affect tagging accuracy.</p>
@@ -329,6 +329,22 @@
 <td>Shapes flames into a blazing sun. Deals {1} hits of {2} DMG and applies {3} stacks of Burn per hit to all enemies. For each skill target, increases Burn stacks applied by {4}%.</td>
 </tr>
 <tr>
+<td>Fang Warrior</td>
+<td><code>M11305</code></td>
+<td>S</td>
+<td>Fangrend</td>
+<td><code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code>, <code>Conditional</code></td>
+<td>Unleashes a flurry of greatsword slashes. Targets the enemy with the least Expose first. Deals {1} hits of {2} DMG. Each hit applies {3} stacks of Expose. For every {4} stacks of Expose on the target, each hit also applies {5} stacks of Stun.</td>
+</tr>
+<tr>
+<td>Fang Warrior</td>
+<td><code>M11305_000</code></td>
+<td>S</td>
+<td>Prism Burst</td>
+<td><code>Mana-Gen</code>, <code>Debuff</code></td>
+<td>Fang Warrior throws a spray can to mark the target. Prioritizes the enemy with the least Hinder, dealing {2} DMG. Each hit applies {3} stacks of Hinder to the target and increases the target's received Hinder stacks this turn by {4}%, but causes the target to immediately perform {5} extra actions against herself.</td>
+</tr>
+<tr>
 <td>Flawless Sage</td>
 <td><code>M14301</code></td>
 <td>S</td>
@@ -375,6 +391,14 @@
 <td>Frozen Cocoon</td>
 <td><code>ST</code>, <code>Multi-Hit</code>, <code>DoT</code></td>
 <td>Wraps enemies in layers of webs. Targets the enemy with highest ATK first. Deals {1} hits of {2} DMG. Each hit causes the target to lose {4} HP and applies Chill equal to HP lost.</td>
+</tr>
+<tr>
+<td>Frost Spider Queen</td>
+<td><code>M22301_000</code></td>
+<td>S</td>
+<td>Predator's Ambush</td>
+<td>—</td>
+<td>Ice Spider Queen pounces on her prey, prioritizing the enemy with the most Hinder stacks, dealing {2} DMG. Each action the target takes this turn increases damage dealt to it by {4}%. This skill cannot gain extra targets, but each excess skill target instead adds {5} hits to this skill.</td>
 </tr>
 <tr>
 <td>Ghost Captain</td>
@@ -593,6 +617,22 @@
 <td>Commands bones to invade the battlefield. Deals {2} DMG to all enemies, but loses {4}% of max HP and gains Shield equal to HP lost. Triggers all allies' defeat effects.</td>
 </tr>
 <tr>
+<td>Silent Hunter</td>
+<td><code>M12209</code></td>
+<td>S</td>
+<td>Venom Sting</td>
+<td><code>Conditional</code></td>
+<td>Fires a deadly venom needle. Targets the enemy with the most Hinder first. Deals {2} DMG. For every {4} stacks of Hinder on the target, reduces the target's max HP by {5}. If the target is at max Hinder stacks, increases this max HP reduction by {6}%.</td>
+</tr>
+<tr>
+<td>Silent Hunter</td>
+<td><code>M12209_000</code></td>
+<td>S</td>
+<td>Hunter's Mark</td>
+<td><code>Multi-Hit</code></td>
+<td>Fires custom demon-hunting rounds. Targets the enemy with the most Mana first. Deals {1} hits of {2} DMG. Each hit applies {3} stacks of Decay. For each point of Distance between self and target, deals +{4}% DMG. If Distance exceeds {5}, the target takes +{6}% Decay stacks this turn.</td>
+</tr>
+<tr>
 <td>Slime Queen</td>
 <td><code>M23301</code></td>
 <td>S</td>
@@ -710,7 +750,7 @@
 <td>S</td>
 <td>Wasp Swarm</td>
 <td><code>AoE</code>, <code>Debuff</code>, <code>DoT</code>, <code>Conditional</code></td>
-<td>Summons a swarm of wasps to break enemy resistance, dealing {2} DMG to all enemies, applying {3} stacks of Hinder per hit. Hinder stacks applied +{4}. For every {5} stacks of Hinder applied by this skill, the target loses {6} HP.</td>
+<td>Summons wasps to break enemy resistance. Deals {2} DMG to all enemies and applies {3} stacks of Hinder. For every {4} stacks of Hinder applied, the target loses {5} HP.</td>
 </tr>
 <tr>
 <td>Wasp Witch</td>
@@ -718,7 +758,7 @@
 <td>S</td>
 <td>Frostbee Swarm</td>
 <td><code>AoE</code>, <code>Debuff</code>, <code>DoT</code>, <code>Conditional</code></td>
-<td>Summons a swarm of frostbees to sap the heat from her enemies, dealing {2} DMG to all enemies, applying {3} stacks of Chill per hit. Chill stacks applied +{4}. For every {5} stacks of Chill applied by this skill, the target loses {6} HP.</td>
+<td>Summons frostbees to freeze enemies. Deals {2} DMG to all enemies and applies {3} stacks of Chill. For every {4} stacks of Chill applied, the target loses {5} HP.</td>
 </tr>
 <tr>
 <td>Windstrider</td>
@@ -1041,6 +1081,14 @@
 <td>Charges at the enemy. Targets the front enemy first. Deals {2} DMG. Deals +{4} DMG to targets with lower SPD.</td>
 </tr>
 <tr>
+<td>Lizard Archer</td>
+<td><code>M12107</code></td>
+<td>A</td>
+<td>Focused Shot</td>
+<td><code>Self</code>, <code>Heal</code>, <code>Mana-Gen</code>, <code>Follow-Up</code>, <code>Conditional</code></td>
+<td>Focuses her aim. Restores {2} HP and immediately takes {4} Extra Actions. For every {5} stacks of Hinder on the target, these Extra Actions deal +{6} Total DMG. If the target has Hinder, always performs a Follow-Up.</td>
+</tr>
+<tr>
 <td>Lost Aegis</td>
 <td><code>M31202</code></td>
 <td>A</td>
@@ -1087,6 +1135,22 @@
 <td>Splash Volley</td>
 <td><code>AoE</code>, <code>Buff</code></td>
 <td>Hurls a barrage of water balloons. Deals {2} DMG to all enemies and applies {3} stacks of Soothe to self and targets.</td>
+</tr>
+<tr>
+<td>Marshes Nymph</td>
+<td><code>M11211</code></td>
+<td>A</td>
+<td>Rapid Bloom</td>
+<td><code>No-Damage</code>, <code>Buff</code>, <code>Counter</code></td>
+<td>Wraps herself in petals. Restores {1} hits of {2} HP. Each hit grants {3} stacks of Growth. At max Growth stacks, gains +{4} Counter Attacks this turn.</td>
+</tr>
+<tr>
+<td>Marshes Traveler</td>
+<td><code>M14212</code></td>
+<td>A</td>
+<td>Clearwater Song</td>
+<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td>Sings a clear, pleasant song. Restores {2} HP to all allies. Allies with Weakness Exposed gain {3} stacks of Fortitude. Allies without Weakness Exposed gain {4} stacks of Inspire.</td>
 </tr>
 <tr>
 <td>Mercenary Gunner</td>
@@ -1175,6 +1239,14 @@
 <td>Fortune's Grace</td>
 <td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code></td>
 <td>Bestows a blessing in the name of fortune. Restores {2} HP to all allies and grants them +{4} Luck. Each ally gains {6} Mana per {5} Luck.</td>
+</tr>
+<tr>
+<td>Silent Shaman</td>
+<td><code>M13208</code></td>
+<td>A</td>
+<td>Silencing Hex</td>
+<td><code>Multi-Hit</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td>Casts a silencing curse. Targets the enemy with the most Hinder first. Deals {1} hits of {2} DMG. Each hit applies {3} stacks of Hinder. If the target is at max Hinder stacks, each hit also applies {4} stacks of Decay.</td>
 </tr>
 <tr>
 <td>Silver Fox Oracle</td>
@@ -1503,6 +1575,14 @@
 <td>Split Shot</td>
 <td><code>AoE</code>, <code>Buff</code>, <code>Self-Buff</code></td>
 <td>Shoots splitting arrows. Deals {2} DMG to all enemies and gains {3} stacks of Haste.</td>
+</tr>
+<tr>
+<td>Lizard Warrior</td>
+<td><code>M11116</code></td>
+<td>B</td>
+<td>Venom Spray</td>
+<td><code>Debuff</code>, <code>DoT</code>, <code>Conditional</code></td>
+<td>Spits a glob of venom. Targets the most injured enemy first. Deals {2} DMG and applies {3} stacks of Hinder. For every {4} stacks of Hinder applied, the target loses {5} HP.</td>
 </tr>
 <tr>
 <td>Lost Soul</td>
@@ -1891,7 +1971,7 @@
 </tbody>
 </table>
 <hr>
-<p><em>Total: 214 units · No loc entry (skill name shown as —): 0 · Descriptions with unfilled placeholders: 214</em></p>
+<p><em>Total: 224 units · No loc entry (skill name shown as —): 0 · Descriptions with unfilled placeholders: 224</em></p>
 </main>
 <footer>
   <p>Static export from Obsidian vault · datamine version 1.1.1.0 · skill-index.md</p>

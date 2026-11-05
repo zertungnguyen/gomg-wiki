@@ -65,6 +65,14 @@
       "element": "Earth"
     },
     {
+      "id": "M11305",
+      "name": "Fang Warrior",
+      "step": "S",
+      "cls": "Warrior",
+      "race": "Crocodilian",
+      "element": "Earth"
+    },
+    {
       "id": "M14301",
       "name": "Flawless Sage",
       "step": "S",
@@ -193,6 +201,14 @@
       "element": "Dark"
     },
     {
+      "id": "M12209",
+      "name": "Silent Hunter",
+      "step": "S",
+      "cls": "Archer",
+      "race": "Lizardkin",
+      "element": "Dark"
+    },
+    {
       "id": "M23301",
       "name": "Slime Queen",
       "step": "S",
@@ -273,6 +289,14 @@
       "element": "Wind"
     },
     {
+      "id": "M11305_000",
+      "name": "[Alchemy] Fang Warrior",
+      "step": "S",
+      "cls": "Mage",
+      "race": "High Troll",
+      "element": "Dark"
+    },
+    {
       "id": "M12303_000",
       "name": "[Alchemy] Troll Sorceress",
       "step": "S",
@@ -334,6 +358,14 @@
       "step": "S",
       "cls": "Mage",
       "race": "Dark Shroom",
+      "element": "Dark"
+    },
+    {
+      "id": "M12209_000",
+      "name": "[Demon Hunt] Silent Hunter",
+      "step": "S",
+      "cls": "Archer",
+      "race": "Lizardkin",
       "element": "Dark"
     },
     {
@@ -455,6 +487,14 @@
       "cls": "Archer",
       "race": "Construct",
       "element": "Wind"
+    },
+    {
+      "id": "M22301_000",
+      "name": "[Mecha] Frost Spider Queen",
+      "step": "S",
+      "cls": "Warrior",
+      "race": "Machine Spirit",
+      "element": "Dark"
     },
     {
       "id": "M13307_000",
@@ -785,6 +825,14 @@
       "element": "Fire"
     },
     {
+      "id": "M12107",
+      "name": "Lizard Archer",
+      "step": "A",
+      "cls": "Archer",
+      "race": "Lizardkin",
+      "element": "Earth"
+    },
+    {
       "id": "M31202",
       "name": "Lost Aegis",
       "step": "A",
@@ -815,6 +863,22 @@
       "cls": "Archer",
       "race": "Leporine",
       "element": "Dark"
+    },
+    {
+      "id": "M11211",
+      "name": "Marshes Nymph",
+      "step": "A",
+      "cls": "Warrior",
+      "race": "Florakin",
+      "element": "Earth"
+    },
+    {
+      "id": "M14212",
+      "name": "Marshes Traveler",
+      "step": "A",
+      "cls": "Priest",
+      "race": "Frogkin",
+      "element": "Water"
     },
     {
       "id": "M12210",
@@ -879,6 +943,14 @@
       "cls": "Priest",
       "race": "Vulpine",
       "element": "Earth"
+    },
+    {
+      "id": "M13208",
+      "name": "Silent Shaman",
+      "step": "A",
+      "cls": "Mage",
+      "race": "Lizardkin",
+      "element": "Dark"
     },
     {
       "id": "M14210",
@@ -1311,6 +1383,14 @@
       "cls": "Archer",
       "race": "Centauran",
       "element": "Wind"
+    },
+    {
+      "id": "M11116",
+      "name": "Lizard Warrior",
+      "step": "B",
+      "cls": "Warrior",
+      "race": "Lizardkin",
+      "element": "Dark"
     },
     {
       "id": "M43101",
@@ -7806,6 +7886,41 @@
       }
     },
     {
+      "id": "Z08001_324",
+      "name": "Blossom Sword",
+      "step": "S",
+      "type": "Main Hand",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Heroine",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Floral Accent",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 4,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10001_231",
       "name": "Boulder Crossbow",
       "step": "S",
@@ -8891,6 +9006,41 @@
       }
     },
     {
+      "id": "Z08001_351",
+      "name": "Jade Sawblade",
+      "step": "S",
+      "type": "Main Hand",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Rampage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Rend",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Sanguine Drain",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
+      }
+    },
+    {
       "id": "Z00201_451",
       "name": "Judgment Strike Greatsword",
       "step": "S",
@@ -8958,6 +9108,41 @@
         "Luck": 1,
         "Tough": 0,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_244",
+      "name": "Lunar Rite Staff",
+      "step": "S",
+      "type": "Main Hand",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Moon",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Darkness",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Silent Moonlight",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
       }
     },
     {
@@ -10003,6 +10188,41 @@
         "STR": 2,
         "SPI": 2,
         "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_221",
+      "name": "Apothecary Staff",
+      "step": "A",
+      "type": "Main Hand",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Toxic Fog",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Potioncraft",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
@@ -12741,6 +12961,41 @@
       }
     },
     {
+      "id": "Z08001_251",
+      "name": "Venom Blowdart",
+      "step": "A",
+      "type": "Main Hand",
+      "area": "Silent Marshes",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Mystic",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Attach",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Withering Potion",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00101_251",
       "name": "Victory Greatsword",
       "step": "A",
@@ -13958,6 +14213,41 @@
         "STR": 1,
         "SPI": 1,
         "AGI": 0,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_131",
+      "name": "Poisoned Bow",
+      "step": "B",
+      "type": "Main Hand",
+      "area": "Silent Marshes",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Poison Coat",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Swift",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Lethal Dose",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 1,
         "HP": 0,
         "SPD": 1,
         "Luck": 0,
@@ -15296,6 +15586,76 @@
       }
     },
     {
+      "id": "Z08001_341",
+      "name": "Adaptive Curio",
+      "step": "S",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Ward",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Miracle",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Shifting Form",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 4,
+        "SPD": 4,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_283",
+      "name": "Ancient Witch Talisman",
+      "step": "S",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Chaos",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Valor",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Lingering Grudge",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z60004_332",
       "name": "Astral Orb",
       "step": "S",
@@ -15396,6 +15756,41 @@
         "HP": 2,
         "SPD": 0,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_321",
+      "name": "Blossom Shield",
+      "step": "S",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Heroine",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Flower Goddess's Blessing",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 4,
         "Tough": 0,
         "Mana": 0
       }
@@ -15572,6 +15967,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_301",
+      "name": "Cursed Doll",
+      "step": "S",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Swarm",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Companion Curse",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
         "Mana": 0
       }
     },
@@ -15923,6 +16353,41 @@
         "Luck": 1,
         "Tough": 0,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_245",
+      "name": "Lunar Rite Orb",
+      "step": "S",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Moon",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Darkness",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Silent Moonlight",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
       }
     },
     {
@@ -16758,6 +17223,41 @@
         "STR": 2,
         "SPI": 2,
         "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_222",
+      "name": "Apothecary Orb",
+      "step": "A",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Toxic Fog",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Potioncraft",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
@@ -17816,6 +18316,41 @@
       }
     },
     {
+      "id": "Z08001_271",
+      "name": "Petal Shield",
+      "step": "A",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Bait",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Develop",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Enticing Aroma",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z05001_275",
       "name": "Petrify Quiver",
       "step": "A",
@@ -17950,6 +18485,41 @@
         "AGI": 0,
         "HP": 1,
         "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_311",
+      "name": "Sacrificial Dagger",
+      "step": "A",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Savage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Tenacity",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Devout Blood Rite",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 1,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -18474,6 +19044,41 @@
         "SPI": 2,
         "AGI": 0,
         "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_252",
+      "name": "Venom Dart",
+      "step": "A",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Mystic",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Attach",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Withering Potion",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
@@ -19348,6 +19953,41 @@
         "STR": 1,
         "SPI": 1,
         "AGI": 0,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_132",
+      "name": "Poisoned Arrows",
+      "step": "B",
+      "type": "Off Hand",
+      "area": "Silent Marshes",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Poison Coat",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Swift",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Lethal Dose",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 1,
         "HP": 0,
         "SPD": 1,
         "Luck": 0,
@@ -20686,6 +21326,41 @@
       }
     },
     {
+      "id": "Z08001_401",
+      "name": "Malice Hood",
+      "step": "SS",
+      "type": "Head",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Chaos",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Void",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Harsh Words",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 8,
+        "AGI": 0,
+        "HP": 6,
+        "SPD": 6,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00012_521",
       "name": "Straw Hat",
       "step": "SS",
@@ -20740,6 +21415,41 @@
         },
         {
           "name": "Experiment Stack",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_284",
+      "name": "Ancient Witch Crown",
+      "step": "S",
+      "type": "Head",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Chaos",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Valor",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Deathbound Curse",
           "count": 1,
           "source": "Enhance"
         }
@@ -21068,6 +21778,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 2
+      }
+    },
+    {
+      "id": "Z08001_302",
+      "name": "Cursed Mask",
+      "step": "S",
+      "type": "Head",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Swarm",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Companion Curse",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
       }
     },
     {
@@ -21628,6 +22373,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_353",
+      "name": "Jade Helm",
+      "step": "S",
+      "type": "Head",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Rampage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Rend",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Sanguine Drain",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
       }
     },
     {
@@ -23206,6 +23986,41 @@
       }
     },
     {
+      "id": "Z08001_211",
+      "name": "Damp Hood",
+      "step": "A",
+      "type": "Head",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Damp",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Absorb",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Damp Skin",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z20003_521",
       "name": "Deadwood Crown",
       "step": "A",
@@ -23976,6 +24791,41 @@
       }
     },
     {
+      "id": "Z08001_261",
+      "name": "Lotus Leaf Hat",
+      "step": "A",
+      "type": "Head",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Companionship",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z05001_263",
       "name": "Lunar Hood",
       "step": "A",
@@ -24291,6 +25141,41 @@
       }
     },
     {
+      "id": "Z08001_274",
+      "name": "Petal Hat",
+      "step": "A",
+      "type": "Head",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Bait",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Develop",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Potent Aroma",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z05001_271",
       "name": "Petrify Helm",
       "step": "A",
@@ -24564,6 +25449,41 @@
         "SPI": 2,
         "AGI": 0,
         "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_314",
+      "name": "Sacrificial Crown",
+      "step": "A",
+      "type": "Head",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Savage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Tenacity",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Hardened Blood",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 2,
         "SPD": 1,
         "Luck": 0,
         "Tough": 0,
@@ -25442,6 +26362,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_101",
+      "name": "Camouflage Hat",
+      "step": "B",
+      "type": "Head",
+      "area": "Silent Marshes",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Hunt",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Rush",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Jump Scare",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 1,
         "Mana": 0
       }
     },
@@ -26951,6 +27906,41 @@
       }
     },
     {
+      "id": "Z08001_285",
+      "name": "Ancient Witch Cape",
+      "step": "S",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Chaos",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Valor",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Deathbound Curse",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00201_473",
       "name": "Angel Wings",
       "step": "S",
@@ -27193,6 +28183,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 2
+      }
+    },
+    {
+      "id": "Z08001_322",
+      "name": "Blossom Armor",
+      "step": "S",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Heroine",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Flower Goddess's Blessing",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 4,
+        "Tough": 0,
+        "Mana": 0
       }
     },
     {
@@ -28071,6 +29096,41 @@
       }
     },
     {
+      "id": "Z08001_352",
+      "name": "Jade Armor",
+      "step": "S",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Rampage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Rend",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Sanguine Drain",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
+      }
+    },
+    {
       "id": "Z03001_352",
       "name": "Life Support Armor",
       "step": "S",
@@ -28138,6 +29198,41 @@
         "Luck": 1,
         "Tough": 0,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_241",
+      "name": "Lunar Rite Robe",
+      "step": "S",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Moon",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Darkness",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Silent Moonlight",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
       }
     },
     {
@@ -29541,6 +30636,41 @@
       }
     },
     {
+      "id": "Z08001_212",
+      "name": "Damp Cape",
+      "step": "A",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Damp",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Absorb",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Damp Skin",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00103_263",
       "name": "Dewy Coat",
       "step": "A",
@@ -30171,6 +31301,41 @@
       }
     },
     {
+      "id": "Z08001_262",
+      "name": "Lotus Leaf Cape",
+      "step": "A",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Companionship",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z05001_262",
       "name": "Lunar Robe",
       "step": "A",
@@ -30556,6 +31721,41 @@
       }
     },
     {
+      "id": "Z08001_273",
+      "name": "Petal Mantle",
+      "step": "A",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Bait",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Develop",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Enticing Aroma",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z05001_272",
       "name": "Petrify Mail",
       "step": "A",
@@ -30829,6 +32029,41 @@
         "SPI": 2,
         "AGI": 0,
         "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_315",
+      "name": "Sacrificial Haori",
+      "step": "A",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Savage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Tenacity",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Hardened Blood",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 2,
         "SPD": 1,
         "Luck": 0,
         "Tough": 0,
@@ -31672,6 +32907,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_102",
+      "name": "Camouflage Cape",
+      "step": "B",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Hunt",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Rush",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Jump Scare",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 1,
         "Mana": 0
       }
     },
@@ -33356,6 +34626,41 @@
       }
     },
     {
+      "id": "Z08001_001",
+      "name": "Serpentscale Leather",
+      "step": "C",
+      "type": "Body",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sturdy",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Hardened Scales",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z02001_012",
       "name": "Silent Cloak",
       "step": "C",
@@ -33636,6 +34941,41 @@
       }
     },
     {
+      "id": "Z08001_344",
+      "name": "Adaptive Bracers",
+      "step": "S",
+      "type": "Gloves",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Ward",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Miracle",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Primal Adaptation",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 4,
+        "SPD": 4,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z01003_533",
       "name": "Alchemy Gloves",
       "step": "S",
@@ -33655,6 +34995,41 @@
         },
         {
           "name": "Corrosive Gas",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_281",
+      "name": "Ancient Witch Gloves",
+      "step": "S",
+      "type": "Gloves",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Chaos",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Valor",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Deathbound Curse",
           "count": 1,
           "source": "Enhance"
         }
@@ -33908,6 +35283,41 @@
         "STR": 4,
         "SPI": 4,
         "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_303",
+      "name": "Cursed Hand",
+      "step": "S",
+      "type": "Gloves",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Swarm",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Companion Curse",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
         "HP": 2,
         "SPD": 0,
         "Luck": 0,
@@ -34613,6 +36023,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_246",
+      "name": "Lunar Rite Gloves",
+      "step": "S",
+      "type": "Gloves",
+      "area": "Silent Marshes",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Moon",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Darkness",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Silent Blight",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
       }
     },
     {
@@ -35666,6 +37111,41 @@
       }
     },
     {
+      "id": "Z08001_201",
+      "name": "Apothecary Gloves",
+      "step": "A",
+      "type": "Gloves",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Toxic Fog",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Potion Leak",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00003_723",
       "name": "Archmage Gloves",
       "step": "A",
@@ -36183,6 +37663,41 @@
         "STR": 0,
         "SPI": 2,
         "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_213",
+      "name": "Damp Gloves",
+      "step": "A",
+      "type": "Gloves",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Damp",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Absorb",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Dampness Coil",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
@@ -37171,6 +38686,41 @@
       }
     },
     {
+      "id": "Z08001_275",
+      "name": "Petal Bracers",
+      "step": "A",
+      "type": "Gloves",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Bait",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Develop",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Potent Aroma",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z05001_276",
       "name": "Petrify Bracers",
       "step": "A",
@@ -37342,6 +38892,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 1,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_316",
+      "name": "Sacrificial Bracers",
+      "step": "A",
+      "type": "Gloves",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Savage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Tenacity",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Hardened Blood",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
         "Mana": 0
       }
     },
@@ -37620,6 +39205,41 @@
         "AGI": 2,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_254",
+      "name": "Venom Gloves",
+      "step": "A",
+      "type": "Gloves",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Mystic",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Attach",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Venom Detonation",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -39586,6 +41206,41 @@
       }
     },
     {
+      "id": "Z08001_343",
+      "name": "Adaptive Belt",
+      "step": "S",
+      "type": "Belt",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Ward",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Miracle",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Shifting Form",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 4,
+        "SPD": 4,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z01003_532",
       "name": "Alchemy Belt",
       "step": "S",
@@ -39756,6 +41411,41 @@
         "HP": 2,
         "SPD": 0,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_325",
+      "name": "Blossom Sash",
+      "step": "S",
+      "type": "Belt",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Heroine",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Floral Accent",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 4,
         "Tough": 0,
         "Mana": 0
       }
@@ -40391,6 +42081,41 @@
       }
     },
     {
+      "id": "Z08001_354",
+      "name": "Jade Belt",
+      "step": "S",
+      "type": "Belt",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Rampage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Rend",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Jade Power",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
+      }
+    },
+    {
       "id": "Z00003_232",
       "name": "Lost Sash",
       "step": "S",
@@ -40423,6 +42148,41 @@
         "Luck": 1,
         "Tough": 0,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_243",
+      "name": "Lunar Rite Sash",
+      "step": "S",
+      "type": "Belt",
+      "area": "Silent Marshes",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Moon",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Darkness",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Silent Blight",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
       }
     },
     {
@@ -40978,6 +42738,41 @@
         "STR": 2,
         "SPI": 2,
         "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_202",
+      "name": "Apothecary Belt",
+      "step": "A",
+      "type": "Belt",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Toxic Fog",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Potion Leak",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
@@ -42176,6 +43971,41 @@
       }
     },
     {
+      "id": "Z08001_272",
+      "name": "Petal Sash",
+      "step": "A",
+      "type": "Belt",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Bait",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Develop",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Enticing Aroma",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z07001_253",
       "name": "Pure Sash",
       "step": "A",
@@ -42312,6 +44142,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 1,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_312",
+      "name": "Sacrificial Sash",
+      "step": "A",
+      "type": "Belt",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Savage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Tenacity",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Devout Blood Rite",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
         "Mana": 0
       }
     },
@@ -42592,6 +44457,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 1,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_253",
+      "name": "Venom Belt",
+      "step": "A",
+      "type": "Belt",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Mystic",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Attach",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Venom Detonation",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
         "Mana": 0
       }
     },
@@ -44381,6 +46281,41 @@
       }
     },
     {
+      "id": "Z08001_002",
+      "name": "Serpentscale Belt",
+      "step": "C",
+      "type": "Belt",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sturdy",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Hardened Scales",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10028_711",
       "name": "Simple Belt",
       "step": "C",
@@ -44551,6 +46486,41 @@
         "HP": 2,
         "SPD": 0,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_326",
+      "name": "Blossom Boots",
+      "step": "S",
+      "type": "Boots",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Heroine",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Floral Accent",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 4,
         "Tough": 0,
         "Mana": 0
       }
@@ -45606,6 +47576,41 @@
       }
     },
     {
+      "id": "Z08001_203",
+      "name": "Apothecary Boots",
+      "step": "A",
+      "type": "Boots",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Toxic Fog",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Potion Leak",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00003_722",
       "name": "Archmage Boots",
       "step": "A",
@@ -45948,6 +47953,41 @@
         "STR": 0,
         "SPI": 2,
         "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_214",
+      "name": "Damp Boots",
+      "step": "A",
+      "type": "Boots",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Damp",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Absorb",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Damp Skin",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
@@ -46301,6 +48341,41 @@
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_263",
+      "name": "Lotus Leaf Boots",
+      "step": "A",
+      "type": "Boots",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Companionship",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 2,
         "Tough": 0,
         "Mana": 0
       }
@@ -47212,6 +49287,41 @@
         "SPD": 1,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_103",
+      "name": "Camouflage Boots",
+      "step": "B",
+      "type": "Boots",
+      "area": "Silent Marshes",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Hunt",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Rush",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Jump Scare",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 1,
         "Mana": 0
       }
     },
@@ -48511,6 +50621,41 @@
       }
     },
     {
+      "id": "Z08001_003",
+      "name": "Serpentscale Boots",
+      "step": "C",
+      "type": "Boots",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sturdy",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Hardened Scales",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00015_702",
       "name": "Simple Shoes",
       "step": "C",
@@ -48791,6 +50936,41 @@
       }
     },
     {
+      "id": "Z08001_345",
+      "name": "Adaptive Necklace",
+      "step": "S",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Ward",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Miracle",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Primal Adaptation",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 4,
+        "SPD": 4,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z01003_536",
       "name": "Alchemy Necklace",
       "step": "S",
@@ -48963,6 +51143,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 2
+      }
+    },
+    {
+      "id": "Z08001_305",
+      "name": "Cursed Wreath",
+      "step": "S",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Swarm",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Deepening Curse",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
       }
     },
     {
@@ -49631,6 +51846,41 @@
       }
     },
     {
+      "id": "Z08001_355",
+      "name": "Jade Necklace",
+      "step": "S",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Rampage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Rend",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Jade Power",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
+      }
+    },
+    {
       "id": "Z00201_453",
       "name": "Judgment Strike Necklace",
       "step": "S",
@@ -49977,6 +52227,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_331",
+      "name": "Ruin Heart",
+      "step": "S",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Core",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Strength",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Ruin Burst",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 6,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -50996,6 +53281,41 @@
       }
     },
     {
+      "id": "Z08001_232",
+      "name": "Damp Necklace",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Damp",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Absorb",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Dampness Coil",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z20003_821",
       "name": "Deadwood Necklace",
       "step": "A",
@@ -51696,6 +54016,41 @@
       }
     },
     {
+      "id": "Z08001_265",
+      "name": "Lotus Necklace",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Strength in Numbers",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z50000_811",
       "name": "Love Necklace",
       "step": "A",
@@ -52326,6 +54681,41 @@
       }
     },
     {
+      "id": "Z08001_313",
+      "name": "Sacrificial Necklace",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Savage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Tenacity",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Devout Blood Rite",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00102_214",
       "name": "Scorching Necklace",
       "step": "A",
@@ -52705,6 +55095,76 @@
         "AGI": 2,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_292",
+      "name": "Venom Bug Necklace",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Swarm",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Venomfang",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Toxic Remedy",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_255",
+      "name": "Venom Necklace",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Mystic",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Attach",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Venom Detonation",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -53481,6 +55941,41 @@
       }
     },
     {
+      "id": "Z08001_012",
+      "name": "Mark Necklace",
+      "step": "B",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Attach",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Lock On",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Special Attention",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z01003_118",
       "name": "Minotaur Necklace",
       "step": "B",
@@ -53901,6 +56396,41 @@
       }
     },
     {
+      "id": "Z08001_121",
+      "name": "Toxic Fog Necklace",
+      "step": "B",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Venomfang",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Toxic Fog",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Corrosive Burst",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z07001_133",
       "name": "Warded Necklace",
       "step": "B",
@@ -54003,6 +56533,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_111",
+      "name": "Witch Rite Necklace",
+      "step": "B",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "Mage,Priest",
+      "bonds": [
+        {
+          "name": "Wellspring",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Vapor",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Spring Rite",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
       }
     },
     {
@@ -54461,6 +57026,41 @@
       }
     },
     {
+      "id": "Z08001_022",
+      "name": "Witchcraft Wreath",
+      "step": "C",
+      "type": "Amulet",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Dissipate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Diffuse",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Soul Possession",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
+      }
+    },
+    {
       "id": "Z02001_002",
       "name": "Wooden Necklace",
       "step": "C",
@@ -54566,6 +57166,76 @@
       }
     },
     {
+      "id": "Z08001_346",
+      "name": "Adaptive Ring",
+      "step": "S",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Ward",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Miracle",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Primal Adaptation",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 4,
+        "SPD": 4,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_282",
+      "name": "Ancient Witch Ring",
+      "step": "S",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Chaos",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Valor",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Lingering Grudge",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00000_132",
       "name": "Blazing Ring",
       "step": "S",
@@ -54632,6 +57302,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_306",
+      "name": "Cursed Ring",
+      "step": "S",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Swarm",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Deepening Curse",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
         "Mana": 0
       }
     },
@@ -54986,6 +57691,41 @@
       }
     },
     {
+      "id": "Z08001_356",
+      "name": "Jade Ring",
+      "step": "S",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Rampage",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Rend",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Jade Power",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
+      }
+    },
+    {
       "id": "Z03001_403",
       "name": "Magic Eye Ring",
       "step": "S",
@@ -55157,6 +57897,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_333",
+      "name": "Ruin Eye",
+      "step": "S",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Core",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Strength",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Ruin Burst",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 6,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -56211,6 +58986,41 @@
       }
     },
     {
+      "id": "Z08001_231",
+      "name": "Damp Ring",
+      "step": "A",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Damp",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Absorb",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Dampness Coil",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z20003_911",
       "name": "Deadwood Ring",
       "step": "A",
@@ -56941,6 +59751,41 @@
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_266",
+      "name": "Lotus Ring",
+      "step": "A",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Strength in Numbers",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 2,
         "Tough": 0,
         "Mana": 0
       }
@@ -58031,6 +60876,76 @@
       }
     },
     {
+      "id": "Z08001_293",
+      "name": "Venom Bug Ring",
+      "step": "A",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Swarm",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Venomfang",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Toxic Remedy",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_256",
+      "name": "Venom Ring",
+      "step": "A",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Mystic",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Attach",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Withering Potion",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00101_921",
       "name": "Warm Ring",
       "step": "A",
@@ -58941,6 +61856,41 @@
       }
     },
     {
+      "id": "Z08001_011",
+      "name": "Mark Ring",
+      "step": "B",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Attach",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Lock On",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Special Attention",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z07001_123",
       "name": "Mutant Ring",
       "step": "B",
@@ -59038,6 +61988,41 @@
         "STR": 1,
         "SPI": 1,
         "AGI": 0,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_133",
+      "name": "Poisoned Ring",
+      "step": "B",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Poison Coat",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Swift",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Lethal Dose",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 1,
         "HP": 0,
         "SPD": 1,
         "Luck": 0,
@@ -59326,6 +62311,41 @@
       }
     },
     {
+      "id": "Z08001_122",
+      "name": "Toxic Fog Ring",
+      "step": "B",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Venomfang",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Toxic Fog",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Corrosive Burst",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z05001_163",
       "name": "Wasteland Ring",
       "step": "B",
@@ -59428,6 +62448,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_112",
+      "name": "Witch Rite Ring",
+      "step": "B",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Mage,Priest",
+      "bonds": [
+        {
+          "name": "Wellspring",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Vapor",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Spring Rite",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
       }
     },
     {
@@ -59886,6 +62941,41 @@
       }
     },
     {
+      "id": "Z08001_023",
+      "name": "Witchcraft Ring",
+      "step": "C",
+      "type": "Ring",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Dissipate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Diffuse",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Soul Possession",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
+      }
+    },
+    {
       "id": "Z02001_003",
       "name": "Wooden Ring",
       "step": "C",
@@ -59991,6 +63081,76 @@
       }
     },
     {
+      "id": "Z08001_342",
+      "name": "Adaptive Badge",
+      "step": "S",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Ward",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Miracle",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Shifting Form",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 4,
+        "SPD": 4,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_286",
+      "name": "Ancient Witch Badge",
+      "step": "S",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Chaos",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Valor",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Lingering Grudge",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00000_133",
       "name": "Blazing Badge",
       "step": "S",
@@ -60021,6 +63181,41 @@
         "HP": 2,
         "SPD": 2,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_323",
+      "name": "Blossom Badge",
+      "step": "S",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Heroine",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Flower Goddess's Blessing",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 4,
         "Tough": 0,
         "Mana": 0
       }
@@ -60125,6 +63320,41 @@
         "AGI": 0,
         "HP": 0,
         "SPD": 2,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_304",
+      "name": "Cursed Emblem",
+      "step": "S",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Swarm",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Deepening Curse",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 2,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -60586,6 +63816,41 @@
       }
     },
     {
+      "id": "Z08001_242",
+      "name": "Lunar Rite Charm",
+      "step": "S",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Moon",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Darkness",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Silent Blight",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 2
+      }
+    },
+    {
       "id": "Z00000_144",
       "name": "Malice Emblem",
       "step": "S",
@@ -60827,6 +64092,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_332",
+      "name": "Ruin Badge",
+      "step": "S",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Core",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Strength",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Ruin Burst",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 6,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -61245,6 +64545,41 @@
         "AGI": 6,
         "HP": 0,
         "SPD": 2,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_223",
+      "name": "Apothecary Badge",
+      "step": "A",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Deadly Poison",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Toxic Fog",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Potioncraft",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -62336,6 +65671,41 @@
       }
     },
     {
+      "id": "Z08001_264",
+      "name": "Lotus Badge",
+      "step": "A",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Expectation",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Strength in Numbers",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z50000_021",
       "name": "Love Badge",
       "step": "A",
@@ -62643,6 +66013,41 @@
         "STR": 0,
         "SPI": 2,
         "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_276",
+      "name": "Petal Badge",
+      "step": "A",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Bait",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Develop",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Potent Aroma",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
@@ -63100,6 +66505,41 @@
         "AGI": 2,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_291",
+      "name": "Venom Bug Badge",
+      "step": "A",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Swarm",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Venomfang",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Toxic Remedy",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -63911,6 +67351,41 @@
       }
     },
     {
+      "id": "Z08001_013",
+      "name": "Mark Badge",
+      "step": "B",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Attach",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Lock On",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Special Attention",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z07001_122",
       "name": "Mutant Badge",
       "step": "B",
@@ -64191,6 +67666,41 @@
       }
     },
     {
+      "id": "Z08001_123",
+      "name": "Toxic Fog Badge",
+      "step": "B",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Venomfang",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Toxic Fog",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Corrosive Burst",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10011_113",
       "name": "Warg Spirit Badge",
       "step": "B",
@@ -64258,6 +67768,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z08001_113",
+      "name": "Witch Rite Badge",
+      "step": "B",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Mage,Priest",
+      "bonds": [
+        {
+          "name": "Wellspring",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Vapor",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Spring Rite",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
       }
     },
     {
@@ -64576,6 +68121,41 @@
       }
     },
     {
+      "id": "Z08001_021",
+      "name": "Witchcraft Badge",
+      "step": "C",
+      "type": "Badge",
+      "area": "Silent Marshes",
+      "cls": "Mage",
+      "bonds": [
+        {
+          "name": "Dissipate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Diffuse",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Soul Possession",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
+      }
+    },
+    {
       "id": "Z02001_001",
       "name": "Wooden Badge",
       "step": "C",
@@ -64727,6 +68307,12 @@
       "material": "Festival"
     },
     {
+      "id": "F40002_017",
+      "name": "Eternal Rune",
+      "step": "S",
+      "material": "Stone Slab"
+    },
+    {
       "id": "F30003_011",
       "name": "Heroic Rune",
       "step": "S",
@@ -64829,6 +68415,12 @@
       "material": "Festival"
     },
     {
+      "id": "F20003_017",
+      "name": "Luck Rune",
+      "step": "S",
+      "material": "Stone Slab"
+    },
+    {
       "id": "F40003_001",
       "name": "Nature Rune",
       "step": "S",
@@ -64923,6 +68515,12 @@
       "name": "Nature Rune",
       "step": "S",
       "material": "Festival"
+    },
+    {
+      "id": "F40003_017",
+      "name": "Nature Rune",
+      "step": "S",
+      "material": "Stone Slab"
     },
     {
       "id": "F40001_001",
@@ -65021,6 +68619,12 @@
       "material": "Festival"
     },
     {
+      "id": "F40001_017",
+      "name": "Ruin Rune",
+      "step": "S",
+      "material": "Stone Slab"
+    },
+    {
       "id": "F30001_001",
       "name": "Mana Rune",
       "step": "A",
@@ -65115,6 +68719,12 @@
       "name": "Mana Rune",
       "step": "A",
       "material": "Festival"
+    },
+    {
+      "id": "F30001_017",
+      "name": "Mana Rune",
+      "step": "A",
+      "material": "Stone Slab"
     },
     {
       "id": "F30002_001",
@@ -65213,6 +68823,12 @@
       "material": "Festival"
     },
     {
+      "id": "F30002_017",
+      "name": "Resilience Rune",
+      "step": "A",
+      "material": "Stone Slab"
+    },
+    {
       "id": "F20002_001",
       "name": "HP Rune",
       "step": "B",
@@ -65307,6 +68923,12 @@
       "name": "HP Rune",
       "step": "B",
       "material": "Festival"
+    },
+    {
+      "id": "F20002_017",
+      "name": "HP Rune",
+      "step": "B",
+      "material": "Stone Slab"
     },
     {
       "id": "F20001_001",
@@ -65405,6 +69027,12 @@
       "material": "Festival"
     },
     {
+      "id": "F20001_017",
+      "name": "SPD Rune",
+      "step": "B",
+      "material": "Stone Slab"
+    },
+    {
       "id": "F10001_001",
       "name": "ATK Rune",
       "step": "C",
@@ -65501,6 +69129,12 @@
       "material": "Festival"
     },
     {
+      "id": "F10001_017",
+      "name": "ATK Rune",
+      "step": "C",
+      "material": "Stone Slab"
+    },
+    {
       "id": "F10002_001",
       "name": "DEF Rune",
       "step": "C",
@@ -65595,6 +69229,12 @@
       "name": "DEF Rune",
       "step": "C",
       "material": "Festival"
+    },
+    {
+      "id": "F10002_017",
+      "name": "DEF Rune",
+      "step": "C",
+      "material": "Stone Slab"
     }
   ],
   "godStoneAffixes": [
@@ -70081,6 +73721,366 @@
         }
       ],
       "tags": "Turn Start, Thorns, Retaliation-Related"
+    },
+    "Unmaking": {
+      "basicDesc": "Apply Cleanse to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 1 stacks of Cleanse to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 2 stacks of Cleanse to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 3 stacks of Cleanse to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 4 stacks of Cleanse to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 5 stacks of Cleanse to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 6 stacks of Cleanse to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Cleanse, Cleanse Enemy"
+    },
+    "Decrepitude": {
+      "basicDesc": "Apply Reversal to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Reversal to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Reversal to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Reversal to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Reversal to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Reversal to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Reversal to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Reversal, Reversal-Related"
+    },
+    "Quietus": {
+      "basicDesc": "Apply Decay to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 1 stacks of Decay to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 2 stacks of Decay to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 3 stacks of Decay to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 4 stacks of Decay to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 5 stacks of Decay to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 6 stacks of Decay to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Decay, Decay-Related"
+    },
+    "Intimidation": {
+      "basicDesc": "Apply Fear to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Fear to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Fear to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Fear to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Fear to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Fear to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Fear to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Fear, Fear-Related"
+    },
+    "Allure": {
+      "basicDesc": "Apply Taunt to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Taunt to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Taunt to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Taunt to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Taunt to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Taunt to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Taunt to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Taunt, Taunt-Related"
+    },
+    "Frostfall": {
+      "basicDesc": "Apply Chill to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Chill to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Chill to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Chill to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Chill to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Chill to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Chill to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Chill, Chill-Related"
+    },
+    "Fracture": {
+      "basicDesc": "Apply Vulnerable to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Vulnerable to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Vulnerable to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Vulnerable to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Vulnerable to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Vulnerable to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Vulnerable to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Vulnerable, Vulnerable-Related"
+    },
+    "Delay": {
+      "basicDesc": "Apply Slow to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Slow to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Slow to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Slow to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Slow to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Slow to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Slow to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Slow, Slow-Related"
+    },
+    "Bladebreak": {
+      "basicDesc": "Apply Expose to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Expose to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Expose to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Expose to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Expose to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Expose to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Expose to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Expose, Strip-Related"
+    },
+    "Conflagration": {
+      "basicDesc": "Apply Burn to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Burn to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Burn to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Burn to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Burn to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Burn to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Burn to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Burn, Burn-Related"
+    },
+    "Voltlock": {
+      "basicDesc": "Apply Shock to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Shock to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Shock to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Shock to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Shock to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Shock to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Shock to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Shock, Shock-Related"
+    },
+    "Venefice": {
+      "basicDesc": "Apply Hinder to all enemies at turn start.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Apply 2 stacks of Hinder to all enemies at turn start."
+        },
+        {
+          "pieces": 4,
+          "effect": "Apply 4 stacks of Hinder to all enemies at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 6 stacks of Hinder to all enemies at turn start."
+        },
+        {
+          "pieces": 8,
+          "effect": "Apply 8 stacks of Hinder to all enemies at turn start."
+        },
+        {
+          "pieces": 10,
+          "effect": "Apply 10 stacks of Hinder to all enemies at turn start."
+        },
+        {
+          "pieces": 12,
+          "effect": "Apply 12 stacks of Hinder to all enemies at turn start."
+        }
+      ],
+      "tags": "Turn Start, Hinder, Hinder-Related"
     },
     "Angel": {
       "basicDesc": "Gain Cleanse at action start.",
@@ -74701,6 +78701,36 @@
         }
       ],
       "tags": "Debuffs, Increase Stacks, Generic Effect"
+    },
+    "Ward": {
+      "basicDesc": "Take fewer Debuff Stacks.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "Take -1 debuff stacks."
+        },
+        {
+          "pieces": 4,
+          "effect": "Take -2 debuff stacks."
+        },
+        {
+          "pieces": 6,
+          "effect": "Take -3 debuff stacks."
+        },
+        {
+          "pieces": 8,
+          "effect": "Take -4 debuff stacks."
+        },
+        {
+          "pieces": 10,
+          "effect": "Take -5 debuff stacks."
+        },
+        {
+          "pieces": 12,
+          "effect": "Take -6 debuff stacks."
+        }
+      ],
+      "tags": "Debuffs, Reduce Stacks, Generic Effect"
     },
     "Stars": {
       "basicDesc": "Apply +Cleanse and +Fear stacks.",
@@ -80365,18 +84395,18 @@
       "tags": "Cast Skill, Fortitude, Resilience-Related"
     },
     "Harsh Words": {
-      "basicDesc": "[CN: 根据造成负面状态层数是自身造成失去生命增加。]",
+      "basicDesc": "When casting a single-hit attack skill, the percentage of all status stacks and HP Loss dealt to enemy targets is increased.",
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Deal +8 HP Loss. For every 40 stacks of debuff applied, self's HP Loss dealt additionally +1."
+          "effect": "When casting a single-hit attack skill, apply +100% stacks of all statuses to enemy targets and deal +100% HP Loss, but cannot apply statuses to ally targets."
         },
         {
           "pieces": 3,
-          "effect": "Deal +16 HP Loss. For every 20 stacks of debuff applied, self's HP Loss dealt additionally +1."
+          "effect": "When casting a single-hit attack skill, apply +200% stacks of all statuses to enemy targets and deal +200% HP Loss, but cannot apply statuses to ally targets."
         }
       ],
-      "tags": "Cast Skill, Debuffs, Generic Effect"
+      "tags": "Cast Skill, All Status, Increase Stacks, HP Loss, HP Loss Bonus, Multi-Hit Skill[100]"
     },
     "Chill Surge": {
       "basicDesc": "Enemies with Chill lose Toughness after casting skill.",
@@ -86351,15 +90381,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Apply 1 stacks of Burn and 1 stacks of Vulnerable to the nearest enemy when defeated."
+          "effect": "Rot"
         },
         {
           "pieces": 3,
-          "effect": "Apply 2 stacks of Burn and 2 stacks of Vulnerable to the nearest enemy when defeated."
+          "effect": "Rot"
         },
         {
           "pieces": 6,
-          "effect": "Apply 3 stacks of Burn and 3 stacks of Vulnerable to the nearest enemy when defeated."
+          "effect": "Rot"
         }
       ],
       "tags": "Defeated, Burn, Vulnerable, Defeated, Burn-Related, Vulnerable-Related"
@@ -87114,7 +91144,7 @@
           "effect": "Nearest enemy loses 3 Toughness after applying Soothe."
         }
       ],
-      "tags": "Enemy Defeated, Soothe, Toughness Loss, Soothe-Related, Toughness Loss Effect"
+      "tags": "Soothe, Toughness Loss, Soothe-Related, Toughness Loss Effect"
     },
     "Splash Time": {
       "basicDesc": "Allies with Soothe receive HP Gain when an enemy is defeated.",
@@ -87132,7 +91162,7 @@
           "effect": "Allies with Soothe receive 6 HP Gain when an enemy is defeated."
         }
       ],
-      "tags": "HP Gain, Soothe, HP Restore Effect, Soothe-Related"
+      "tags": "Enemy Defeated, HP Gain, Soothe, HP Restore Effect, Soothe-Related"
     },
     "Aqua Summon": {
       "basicDesc": "Gain ally count based on Soothe stacks applied.",
@@ -87524,7 +91554,601 @@
           "effect": "After applying Soothe to an ally target, apply Cleanse stacks equal to 50% of the Soothe stacks applied."
         }
       ],
-      "tags": "Cleanse, Soothe, Soothe-Related, Cleanse Self, Cleanse Ally, Cleanse Enemy"
+      "tags": "Cleanse, Soothe, Soothe-Related, Cleanse Self, Cleanse Ally"
+    },
+    "Hardened Scales": {
+      "basicDesc": "Gain Toughness after taking Hinder while being Weakness Exposed.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Gain 1 Toughness after taking Hinder while being Weakness Exposed."
+        },
+        {
+          "pieces": 3,
+          "effect": "Gain 2 Toughness after taking Hinder while being Weakness Exposed."
+        },
+        {
+          "pieces": 6,
+          "effect": "Gain 3 Toughness after taking Hinder while being Weakness Exposed."
+        }
+      ],
+      "tags": "Weakness Exposed, Hinder, Toughness Gain, Hinder-Related, Toughness Restore Effect"
+    },
+    "Soul Possession": {
+      "basicDesc": "After an ally is defeated, the attack target takes more Hinder stacks.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After an ally is defeated, the attack target takes +2 Hinder stacks."
+        },
+        {
+          "pieces": 3,
+          "effect": "After an ally is defeated, the attack target takes +4 Hinder stacks."
+        },
+        {
+          "pieces": 6,
+          "effect": "After an ally is defeated, the attack target takes +6 Hinder stacks."
+        }
+      ],
+      "tags": "Ally Defeated, Hinder, Increase Stacks, Ally Defeated, Hinder-Related"
+    },
+    "Special Attention": {
+      "basicDesc": "Apply more Hinder stacks to back targets.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Apply +1 Hinder stacks to back targets."
+        },
+        {
+          "pieces": 3,
+          "effect": "Apply +2 Hinder stacks to back targets."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply +3 Hinder stacks to back targets."
+        }
+      ],
+      "tags": "Hinder, Increase Stacks, Hinder-Related"
+    },
+    "Jump Scare": {
+      "basicDesc": "Apply Fear to the target after the first attack.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Apply 10 stacks of Fear to target after the first attack."
+        },
+        {
+          "pieces": 3,
+          "effect": "Apply 20 stacks of Fear to target after the first attack."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 30 stacks of Fear to target after the first attack."
+        }
+      ],
+      "tags": "Attacking, Fear, Fear-Related"
+    },
+    "Spring Rite": {
+      "basicDesc": "Apply more Soothe stacks after taking a specified number of actions.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Apply +2 Soothe stacks after taking 3 actions."
+        },
+        {
+          "pieces": 3,
+          "effect": "Apply +4 Soothe stacks after taking 3 actions."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply +6 Soothe stacks after taking 3 actions."
+        }
+      ],
+      "tags": "Soothe, Increase Stacks, Soothe-Related"
+    },
+    "Corrosive Burst": {
+      "basicDesc": "Apply HP Loss to Hindered enemies upon your defeat.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Hindered enemies lose 1 HP upon your defeat."
+        },
+        {
+          "pieces": 3,
+          "effect": "Hindered enemies lose 2 HP upon your defeat."
+        },
+        {
+          "pieces": 6,
+          "effect": "Hindered enemies lose 3 HP upon your defeat."
+        }
+      ],
+      "tags": "Defeated, Hinder, HP Loss, Defeated, Hinder-Related, HP Loss Effect"
+    },
+    "Lethal Dose": {
+      "basicDesc": "Deal more total DMG to Hindered targets.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Deal +1 total DMG to Hindered targets."
+        },
+        {
+          "pieces": 3,
+          "effect": "Deal +2 total DMG to Hindered targets."
+        },
+        {
+          "pieces": 6,
+          "effect": "Deal +3 total DMG to Hindered targets."
+        }
+      ],
+      "tags": "Hinder, Attacking, Increase DMG, Hinder-Related"
+    },
+    "Enticing Aroma": {
+      "basicDesc": "Apply Taunt to the nearest enemy targets at action start.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Apply 1 stacks of Taunt to the nearest 1 enemy targets at action start."
+        },
+        {
+          "pieces": 3,
+          "effect": "Apply 2 stacks of Taunt to the nearest 2 enemy targets at action start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 3 stacks of Taunt to the nearest 3 enemy targets at action start."
+        }
+      ],
+      "tags": "Action Start, Taunt, Taunt-Related"
+    },
+    "Potent Aroma": {
+      "basicDesc": "Apply more Taunt stacks based on Growth stacks.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Apply +1 Taunt stacks per 200 stacks of Growth."
+        },
+        {
+          "pieces": 3,
+          "effect": "Apply +2 Taunt stacks per 200 stacks of Growth."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply +3 Taunt stacks per 200 stacks of Growth."
+        }
+      ],
+      "tags": "Growth, Taunt, Increase Stacks, Growth-Related, Taunt-Related"
+    },
+    "Potioncraft": {
+      "basicDesc": "Apply more Hinder stacks this turn after casting a skill.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Apply +1 Hinder stacks this turn after casting a skill."
+        },
+        {
+          "pieces": 3,
+          "effect": "Apply +2 Hinder stacks this turn after casting a skill."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply +3 Hinder stacks this turn after casting a skill."
+        }
+      ],
+      "tags": "Cast Skill, Hinder, Increase Stacks, Hinder-Related"
+    },
+    "Potion Leak": {
+      "basicDesc": "Apply Hinder to the nearest enemy targets at action start.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Apply 1 stacks of Hinder to the nearest 1 enemy targets at action start."
+        },
+        {
+          "pieces": 3,
+          "effect": "Apply 2 stacks of Hinder to the nearest 2 enemy targets at action start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply 3 stacks of Hinder to the nearest 3 enemy targets at action start."
+        }
+      ],
+      "tags": "Action Start, Hinder, Hinder-Related"
+    },
+    "Toxic Remedy": {
+      "basicDesc": "Receive HP Gain when attacked based on the attacker's Hinder stacks.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Gain 1 HP per 60 stacks of Hinder on the attacker when attacked."
+        },
+        {
+          "pieces": 3,
+          "effect": "Gain 2 HP per 60 stacks of Hinder on the attacker when attacked."
+        },
+        {
+          "pieces": 6,
+          "effect": "Gain 3 HP per 60 stacks of Hinder on the attacker when attacked."
+        }
+      ],
+      "tags": "Take Hit, Hinder, HP Gain, Hinder-Related, HP Restore Effect"
+    },
+    "Venom Detonation": {
+      "basicDesc": "Deal more single-hit Skill DMG to targets at max Hinder stacks.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Deal +25% single-hit Skill DMG to targets at max Hinder stacks."
+        },
+        {
+          "pieces": 3,
+          "effect": "Deal +50% single-hit Skill DMG to targets at max Hinder stacks."
+        },
+        {
+          "pieces": 6,
+          "effect": "Deal +75% single-hit Skill DMG to targets at max Hinder stacks."
+        }
+      ],
+      "tags": "Cast Skill, Hinder, Increase DMG, Hinder-Related, Skill DMG, Multi-Hit Skill"
+    },
+    "Withering Potion": {
+      "basicDesc": "Reduce the target's Max HP after applying Hinder.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After applying Hinder, if the target has at least 250 stacks of Hinder, reduce the target's Max HP by 5."
+        },
+        {
+          "pieces": 3,
+          "effect": "After applying Hinder, if the target has at least 250 stacks of Hinder, reduce the target's Max HP by 10."
+        },
+        {
+          "pieces": 6,
+          "effect": "After applying Hinder, if the target has at least 250 stacks of Hinder, reduce the target's Max HP by 15."
+        }
+      ],
+      "tags": "Hinder, HP, Hinder-Related"
+    },
+    "Damp Skin": {
+      "basicDesc": "Take less Burn stacks while having Soothe.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Take -6 Burn stacks while having Soothe."
+        },
+        {
+          "pieces": 3,
+          "effect": "Take -12 Burn stacks while having Soothe."
+        },
+        {
+          "pieces": 6,
+          "effect": "Take -18 Burn stacks while having Soothe."
+        }
+      ],
+      "tags": "Soothe, Burn, Reduce Stacks, Soothe-Related"
+    },
+    "Dampness Coil": {
+      "basicDesc": "Gain Soothe but take Vulnerable at action end.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Gain 4 stacks of Soothe but take 2 stacks of Vulnerable at action end."
+        },
+        {
+          "pieces": 3,
+          "effect": "Gain 8 stacks of Soothe but take 4 stacks of Vulnerable at action end."
+        },
+        {
+          "pieces": 6,
+          "effect": "Gain 12 stacks of Soothe but take 6 stacks of Vulnerable at action end."
+        }
+      ],
+      "tags": "Action End, Soothe, Vulnerable, Soothe-Related"
+    },
+    "Companionship": {
+      "basicDesc": "Gain Fortitude at turn start based on Ally Count.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Gain 1 stacks of Fortitude for every 9 Ally Count at turn start."
+        },
+        {
+          "pieces": 3,
+          "effect": "Gain 1 stacks of Fortitude for every 6 Ally Count at turn start."
+        },
+        {
+          "pieces": 6,
+          "effect": "Gain 1 stacks of Fortitude for every 3 Ally Count at turn start."
+        }
+      ],
+      "tags": "Turn Start, Ally Count, Fortitude, Ally Count, Resilience-Related"
+    },
+    "Strength in Numbers": {
+      "basicDesc": "Apply more Inspire stacks when Ally Count reaches the requirement.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Apply +1 Inspire stacks when Ally Count is at least 50."
+        },
+        {
+          "pieces": 3,
+          "effect": "Apply +2 Inspire stacks when Ally Count is at least 50."
+        },
+        {
+          "pieces": 6,
+          "effect": "Apply +3 Inspire stacks when Ally Count is at least 50."
+        }
+      ],
+      "tags": "Ally Count, Inspire, Increase Stacks, Ally Count, Inspire-Related"
+    },
+    "Devout Blood Rite": {
+      "basicDesc": "Lose some HP at action end to deal more total DMG.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Lose HP equal to 10% of own Max HP at action end and deal +1 total DMG."
+        },
+        {
+          "pieces": 3,
+          "effect": "Lose HP equal to 10% of own Max HP at action end and deal +2 total DMG."
+        },
+        {
+          "pieces": 6,
+          "effect": "Lose HP equal to 10% of own Max HP at action end and deal +3 total DMG."
+        }
+      ],
+      "tags": "Action End, Increase DMG, HP Loss, At High HP"
+    },
+    "Hardened Blood": {
+      "basicDesc": "Take less HP Loss at low HP.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Take -5 HP Loss at low HP. Effect doubles below 20 HP."
+        },
+        {
+          "pieces": 3,
+          "effect": "Take -10 HP Loss at low HP. Effect doubles below 20 HP."
+        },
+        {
+          "pieces": 6,
+          "effect": "Take -15 HP Loss at low HP. Effect doubles below 20 HP."
+        }
+      ],
+      "tags": "At Low HP, HP Loss Resist"
+    },
+    "Silent Moonlight": {
+      "basicDesc": "Upon applying Decay, all allies gain Toughness.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "All allies gain 1 Toughness after applying Decay."
+        },
+        {
+          "pieces": 3,
+          "effect": "All allies gain 2 Toughness after applying Decay."
+        },
+        {
+          "pieces": 6,
+          "effect": "All allies gain 3 Toughness after applying Decay."
+        }
+      ],
+      "tags": "Decay, Toughness Gain, Toughness Restore Effect, Decay-Related"
+    },
+    "Silent Blight": {
+      "basicDesc": "When casting a skill, reduces the target's Action Mana based on the stacks of Decay applied.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "When casting a skill, reduce the target's Action Mana by 1 for every 150 stacks of Decay applied."
+        },
+        {
+          "pieces": 3,
+          "effect": "When casting a skill, reduce the target's Action Mana by 1 for every 100 stacks of Decay applied."
+        },
+        {
+          "pieces": 6,
+          "effect": "When casting a skill, reduce the target's Action Mana by 1 for every 50 stacks of Decay applied."
+        }
+      ],
+      "tags": "Turn Start, Decay, Increase Stacks, Decay-Related"
+    },
+    "Sanguine Drain": {
+      "basicDesc": "Gain HP equal to some Expose stacks after applying Expose.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After applying Expose, gain HP equal to 10% of Expose stacks applied."
+        },
+        {
+          "pieces": 3,
+          "effect": "After applying Expose, gain HP equal to 20% of Expose stacks applied."
+        },
+        {
+          "pieces": 6,
+          "effect": "After applying Expose, gain HP equal to 30% of Expose stacks applied."
+        }
+      ],
+      "tags": "Expose, HP Gain, Strip-Related, HP Restore Effect"
+    },
+    "Jade Power": {
+      "basicDesc": "Gain Combat Stats after applying Expose.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Gain +1 Combat Stats after applying Expose."
+        },
+        {
+          "pieces": 3,
+          "effect": "Gain +2 Combat Stats after applying Expose."
+        },
+        {
+          "pieces": 6,
+          "effect": "Gain +3 Combat Stats after applying Expose."
+        }
+      ],
+      "tags": "Expose, ATK, DEF, Strip-Related"
+    },
+    "Companion Curse": {
+      "basicDesc": "When taking HP Loss, the enemy in the same position takes HP Loss.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "When taking HP Loss, the enemy target in the same position loses 5 HP, up to 10 times per turn."
+        },
+        {
+          "pieces": 3,
+          "effect": "When taking HP Loss, the enemy target in the same position loses 10 HP, up to 10 times per turn."
+        },
+        {
+          "pieces": 6,
+          "effect": "When taking HP Loss, the enemy target in the same position loses 15 HP, up to 10 times per turn."
+        }
+      ],
+      "tags": "HP Loss"
+    },
+    "Deepening Curse": {
+      "basicDesc": "After applying Hinder, the enemy in the same position takes more HP Loss.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After applying Hinder, the enemy in the same position takes +1 HP Loss, and you lose 1 HP."
+        },
+        {
+          "pieces": 3,
+          "effect": "After applying Hinder, the enemy in the same position takes +2 HP Loss, and you lose 1 HP."
+        },
+        {
+          "pieces": 6,
+          "effect": "After applying Hinder, the enemy in the same position takes +3 HP Loss, and you lose 1 HP."
+        }
+      ],
+      "tags": "Hinder, HP Loss Bonus, Hinder-Related, HP Loss Bonus"
+    },
+    "Shifting Form": {
+      "basicDesc": "Increases status effect stacks applied by self based on position.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "[CN: 位于前排],Mid,[CN: 后排时分别使自身造成即时],Buff,[CN: 负面状态层数+2。]"
+        },
+        {
+          "pieces": 3,
+          "effect": "[CN: 位于前排],Mid,[CN: 后排时分别使自身造成即时],Buff,[CN: 负面状态层数+4。]"
+        },
+        {
+          "pieces": 6,
+          "effect": "[CN: 位于前排],Mid,[CN: 后排时分别使自身造成即时],Buff,[CN: 负面状态层数+6。]"
+        }
+      ],
+      "tags": "Increase Stacks"
+    },
+    "Primal Adaptation": {
+      "basicDesc": "Take less total DMG and HP Loss depending on different conditions.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Takes -5 Total DMG and -5 HP Loss for each condition met: under Weakness Exposed, at low HP, or afflicted with debuffs."
+        },
+        {
+          "pieces": 3,
+          "effect": "Takes -10 Total DMG and -10 HP Loss for each condition met: under Weakness Exposed, at low HP, or afflicted with debuffs."
+        },
+        {
+          "pieces": 6,
+          "effect": "Takes -15 Total DMG and -15 HP Loss for each condition met: under Weakness Exposed, at low HP, or afflicted with debuffs."
+        }
+      ],
+      "tags": "Reduce DMG Taken, HP Loss Resist, Exposed, At Low HP, Global DMG Reduction"
+    },
+    "Lingering Grudge": {
+      "basicDesc": "Increases hits of the next Multi-hit Skill for the ally with the highest ATK, based on times own defeat effect is triggered.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "For every 15 times own defeat effect is triggered, the other ally with highest ATK gains +1 multi-hit skill count on her next skill."
+        },
+        {
+          "pieces": 3,
+          "effect": "For every 10 times own defeat effect is triggered, the other ally with highest ATK gains +1 multi-hit skill count on her next skill."
+        },
+        {
+          "pieces": 6,
+          "effect": "For every 5 times own defeat effect is triggered, the other ally with highest ATK gains +1 multi-hit skill count on her next skill."
+        }
+      ],
+      "tags": "Defeated, Skill Uses, Defeated"
+    },
+    "Deathbound Curse": {
+      "basicDesc": "[CN: 自身战败后消耗自身全部防护使敌方全体目标下次受到多段技能伤害增加。]",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "[CN: 自身战败后消耗自身全部防护],[CN: 每消耗9层防护使敌方全体目标下次受到多段技能伤害+1。]"
+        },
+        {
+          "pieces": 3,
+          "effect": "[CN: 自身战败后消耗自身全部防护],[CN: 每消耗6层防护使敌方全体目标下次受到多段技能伤害+1。]"
+        },
+        {
+          "pieces": 6,
+          "effect": "[CN: 自身战败后消耗自身全部防护],[CN: 每消耗3层防护使敌方全体目标下次受到多段技能伤害+1。]"
+        }
+      ],
+      "tags": "Defeated, Shield, Skill Uses, Defeated, Protection-Related"
+    },
+    "Ruin Burst": {
+      "basicDesc": "Deal more DMG based on the target's Hinder stacks when casting an attack skill.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "When casting an attack skill, deal +1 DMG per 9 stacks of Hinder on the target. If this attack does not defeat the target, this effect is disabled for the rest of the turn."
+        },
+        {
+          "pieces": 3,
+          "effect": "When casting an attack skill, deal +1 DMG per 6 stacks of Hinder on the target. If this attack does not defeat the target, this effect is disabled for the rest of the turn."
+        },
+        {
+          "pieces": 6,
+          "effect": "When casting an attack skill, deal +1 DMG per 3 stacks of Hinder on the target. If this attack does not defeat the target, this effect is disabled for the rest of the turn."
+        }
+      ],
+      "tags": "Cast Skill, Increase DMG, Hinder, Hinder-Related"
+    },
+    "Floral Accent": {
+      "basicDesc": "Gain more Luck based on Growth stacks.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "+1 Luck per 20 stacks of Growth."
+        },
+        {
+          "pieces": 3,
+          "effect": "+1 Luck per 15 stacks of Growth."
+        },
+        {
+          "pieces": 6,
+          "effect": "+1 Luck per 10 stacks of Growth."
+        }
+      ],
+      "tags": "Growth, Luck, Growth-Related, Stack LUK"
+    },
+    "Flower Goddess's Blessing": {
+      "basicDesc": "Take less debuff stacks based on Luck.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Take -1 debuff stacks received per 40 Luck."
+        },
+        {
+          "pieces": 3,
+          "effect": "Take -1 debuff stacks received per 30 Luck."
+        },
+        {
+          "pieces": 6,
+          "effect": "Take -1 debuff stacks received per 20 Luck."
+        }
+      ],
+      "tags": "Luck, Debuffs, Reduce Stacks, Stack LUK"
     }
   },
   "slotTypes": [
