@@ -2663,7 +2663,7 @@
     {
       "id": "TF16001_004",
       "name": "Dying Stars",
-      "effect": "造成泯灭层数+4],[CN: 每名敌方目标目标使效果额外+1。",
+      "effect": "Apply +4 Decay stacks. Effect +1 for each enemy.",
       "step": "S",
       "type": "Talent"
     },
@@ -3433,7 +3433,7 @@
     {
       "id": "TF16402_004",
       "name": "Innate Bloodthirst",
-      "effect": "释放技能时每获得10点生命使自身造成失去生命额外+1。",
+      "effect": "Deal +1 HP Loss per 10 HP gained when casting skills.",
       "step": "S",
       "type": "Talent"
     },
@@ -4784,7 +4784,7 @@
     {
       "id": "TF15904_004",
       "name": "Status Reset",
-      "effect": "回合开始前使自身获得当前损伤50%的生命。",
+      "effect": "Restore 50% of current HP lost at turn start.",
       "step": "S",
       "type": "Talent"
     },
@@ -5771,7 +5771,7 @@
     {
       "id": "TF16001_003",
       "name": "Dying Stars",
-      "effect": "造成泯灭层数+3],[CN: 每名敌方目标目标使效果额外+1。",
+      "effect": "Apply +3 Decay stacks. Effect +1 for each enemy.",
       "step": "A",
       "type": "Talent"
     },
@@ -6093,7 +6093,7 @@
     {
       "id": "TF16402_003",
       "name": "Innate Bloodthirst",
-      "effect": "释放技能时每获得20点生命使自身造成失去生命额外+1。",
+      "effect": "Deal +1 HP Loss per 20 HP gained when casting skills.",
       "step": "A",
       "type": "Talent"
     },
@@ -7150,7 +7150,7 @@
     {
       "id": "TF16001_002",
       "name": "Dying Stars",
-      "effect": "造成泯灭层数+2],[CN: 每名敌方目标目标使效果额外+1。",
+      "effect": "Apply +2 Decay stacks. Effect +1 for each enemy.",
       "step": "B",
       "type": "Talent"
     },
@@ -7654,7 +7654,7 @@
     {
       "id": "TF16001_001",
       "name": "Dying Stars",
-      "effect": "造成泯灭层数+1],[CN: 每名敌方目标目标使效果额外+1。",
+      "effect": "Apply +1 Decay stacks. Effect +1 for each enemy.",
       "step": "C",
       "type": "Talent"
     },
@@ -87443,15 +87443,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "[CN: 行动结束后每拥有60层反伤使自身获得1点生命],[CN: 至少1点。]"
+          "effect": "Gain 1 HP per 60 stacks of Thorns at action end, at least 1."
         },
         {
           "pieces": 3,
-          "effect": "[CN: 行动结束后每拥有40层反伤使自身获得1点生命],[CN: 至少2点。]"
+          "effect": "Gain 1 HP per 40 stacks of Thorns at action end, at least 2."
         },
         {
           "pieces": 6,
-          "effect": "[CN: 行动结束后每拥有20层反伤使自身获得1点生命],[CN: 至少3点。]"
+          "effect": "Gain 1 HP per 20 stacks of Thorns at action end, at least 3."
         }
       ],
       "tags": "Action End, Thorns, HP Gain, Retaliation-Related, HP Restore Effect"
@@ -93253,15 +93253,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "[CN: 回合开始前使自身获得10%初始魔力的魔力],[CN: 最少1点],[CN: 但战斗开始前魔力清零。]"
+          "effect": "Gain Mana equal to 10% of Starting Mana at turn start (minimum 1). Mana is set to 0 at battle start."
         },
         {
           "pieces": 3,
-          "effect": "[CN: 回合开始前使自身获得15%初始魔力的魔力],[CN: 最少2点],[CN: 但战斗开始前魔力清零。]"
+          "effect": "Gain Mana equal to 15% of Starting Mana at turn start (minimum 2). Mana is set to 0 at battle start."
         },
         {
           "pieces": 6,
-          "effect": "[CN: 回合开始前使自身获得20%初始魔力的魔力],[CN: 最少3点],[CN: 但战斗开始前魔力清零。]"
+          "effect": "Gain Mana equal to 20% of Starting Mana at turn start (minimum 3). Mana is set to 0 at battle start."
         }
       ],
       "tags": "Turn Start, Mana Gain, Starting Mana, Mana Restore Effect"
@@ -95041,7 +95041,7 @@
       "tags": "Cast Skill, Shock, Shock-Related"
     },
     "Counter Spiral": {
-      "basicDesc": "[CN: 反击目标增加。]",
+      "basicDesc": "Gain more Counter targets.",
       "tiers": [
         {
           "pieces": 2,

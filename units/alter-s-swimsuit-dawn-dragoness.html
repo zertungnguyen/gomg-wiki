@@ -328,9 +328,54 @@
 </blockquote>
 <h2>Activities</h2>
 <p><strong>Tidal Surge</strong> (<code>UniqueDataTable.M51302_001</code>)</p>
-<p><em>(Effect parser found no atomic effects in this skill — see filled description below.)</em></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Trigger Timing</th>
+<th>Trigger</th>
+<th>Target</th>
+<th>Target Condition</th>
+<th>Effect #</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>#1</strong></td>
+<td>Cast Skill</td>
+<td>Skill — Tidal Surge</td>
+<td>All Enemies</td>
+<td>—</td>
+<td>1.1</td>
+<td><strong>7 DMG</strong></td>
+</tr>
+<tr>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>1.2</td>
+<td><strong>+7</strong> <a href="../keywords/instant-cleanse.html">Cleanse</a></td>
+</tr>
+<tr>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>1.3</td>
+<td><strong>+1</strong> <a href="../keywords/buff-regen.html">Regen</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
+<ul>
+<li>For every 15 stacks of Cleanse applied, deals +1 skill DMG.</li>
+</ul>
 <blockquote>
-<p><strong>Filled description:</strong> [CN: 辰龙唤起滔天巨浪汹涌而来],[CN: 对敌方全体目标造成{2}点伤害],[CN: 并对目标造成{3}层净化],[CN: 本次每造成{4}层净化使自身造成技能伤害+1],[CN: 每移除{5}层正面状态使自身获得1层再生。]</p>
+<p><strong>Filled description:</strong> Summons a massive tidal wave. Deals 7 DMG to all enemies and applies 7 stacks of Cleanse. For every 15 stacks of Cleanse applied, deals +1 skill DMG. For every 3 buffs removed, gains 1 stack of Regen.</p>
 </blockquote>
 <h2>Attack (Normal Attack)</h2>
 <p><strong>Normal Attack</strong> (<code>BD30001</code>) — UnlockStar 1</p>
@@ -341,7 +386,7 @@
 <h2>Race</h2>
 <p><strong>Aquatic</strong> (<code>BD20007</code>) — UnlockStar 2</p>
 <blockquote>
-<p>[CN: 全属性+<strong>8</strong>],[CN: 位于海洋地图中效果翻倍。]</p>
+<p>+<strong>8</strong> <a href="../keywords/stat-all-stats.html">all stats</a>. Effect doubles on Ocean maps.</p>
 <p><em>(Value0=8.)</em></p>
 </blockquote>
 <h2>Trait</h2>

@@ -183,7 +183,7 @@ body.nes-theme .btn-calc-run:hover{background:#f7d51d !important;color:#000 !imp
 
 <main class="wrap">
   <h1>Gear Drop Rates &amp; Farm Calculator</h1>
-  <div class="sub">Find where SS Red and S Gold gear drop across all 15 adventure maps, with exact encounter opportunities and farm difficulty ratings.</div>
+  <div class="sub">Find where SS Red and S Gold gear drop across <span id="mapCount">the</span> adventure maps, with exact encounter opportunities and farm difficulty ratings.</div>
 
   <div class="notice-box">
     <strong>Farm Mechanics:</strong> SS-tier Legacy Gear exclusively drops during <strong>Tier 5 Battles</strong> (the highest difficulty encounters on each map). When a Tier 5 battle triggers, SS gear has a rare conditional replacement chance onto enemies whose Class matches the gear slot. S-tier Golden gear drops from enemy equipment slots in high-tier battles.
@@ -355,8 +355,8 @@ var selectedConfidence = 0.95;
 var selectedStamina = 8;
 
 var STEPS = ['SS', 'S'];
-var CLASSES = ['All', 'Warrior', 'Mage', 'Archer', 'Priest'];
-var SLOTS = ['Main Hand', 'Off Hand', 'Head', 'Body', 'Accessory'];
+var CLASSES = ['All-Class', 'Warrior', 'Mage', 'Archer', 'Priest'];
+var SLOTS = ['Main Hand', 'Off Hand', 'Head', 'Body', 'Gloves', 'Belt', 'Boots', 'Amulet', 'Ring', 'Badge'];
 var DIFFS = [
   {id: 'very_easy', label: 'Easy (≥0.20%)', cls: 'diff-easy'},
   {id: 'normal', label: 'Normal (0.05%-0.20%)', cls: 'diff-normal'},
@@ -367,6 +367,7 @@ var DIFFS = [
 function init() {
   if (!window.GEAR_DROP_DATA || !window.GEAR_DROP_DATA.maps) return;
   var maps = window.GEAR_DROP_DATA.maps;
+  document.getElementById('mapCount').textContent = maps.length;
   var sel = document.getElementById('mapSelect');
   sel.innerHTML = maps.map(function(m, idx) {
     return '<option value="' + idx + '">' + m.map_en + ' (' + m.map_cn + ') — ' + m.item_count + ' items</option>';
@@ -619,7 +620,7 @@ function render() {
 
   var filtered = curMap.items.filter(function(it){
     if (selStep && it.step !== selStep) return false;
-    if (selClass && it.cls !== selClass) return false;
+    if (selClass && it.cls.split(', ').indexOf(selClass) === -1) return false;
     if (selSlot && it.slot !== selSlot) return false;
     if (selDiff && it.diff_key !== selDiff) return false;
     if (query) {
