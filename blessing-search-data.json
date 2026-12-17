@@ -879,7 +879,7 @@
       "name": "Mutated",
       "step": "S",
       "pc": 1,
-      "weight": 1250,
+      "weight": 5000,
       "effect": "After losing HP, apply 2 stacks of Hinder to the nearest enemy target.<br>After taking DMG, apply 2 stacks of Hinder to the nearest enemy target.<br>After losing HP, received Total DMG this turn -10.<br>After taking DMG, received HP Loss this turn -10.",
       "effectTpl": "After losing HP, apply {0} stacks of Hinder to the nearest enemy target.<br>After taking DMG, apply {1} stacks of Hinder to the nearest enemy target.<br>After losing HP, received Total DMG this turn -{2}.<br>After taking DMG, received HP Loss this turn -{3}.",
       "valueDivisors": [
@@ -890,8 +890,27 @@
         0
       ],
       "areaLimit": "Swamp,Forest,Mounts,Desert",
-      "classLimit": "All",
+      "classLimit": "All-Class",
       "element": "Earth"
+    },
+    {
+      "id": "JH40056",
+      "name": "Soothing",
+      "step": "S",
+      "pc": 1,
+      "weight": 3000,
+      "effect": "All enemies' Toughness Loss -5.<br>After the nearest enemy target casts a healing skill, its Extra Actions this turn -1.<br>After the farthest enemy target casts an attack skill, its Extra Actions this turn -1.<br>Battle turn count -1.",
+      "effectTpl": "All enemies' Toughness Loss -{0}.<br>After the nearest enemy target casts a healing skill, its Extra Actions this turn -{1}.<br>After the farthest enemy target casts an attack skill, its Extra Actions this turn -{2}.<br>Battle turn count -1.",
+      "valueDivisors": [
+        20,
+        250,
+        250,
+        0,
+        0
+      ],
+      "areaLimit": "All",
+      "classLimit": "All-Class",
+      "element": "Light"
     },
     {
       "id": "JH40013",
@@ -1791,7 +1810,7 @@
       "name": "Mutated",
       "step": "A",
       "pc": 1,
-      "weight": 1250,
+      "weight": 5000,
       "effect": "After losing HP, apply 2 stacks of Hinder to the nearest enemy target.<br>After taking DMG, apply 2 stacks of Hinder to the nearest enemy target.<br>After losing HP, received Total DMG this turn -10.",
       "effectTpl": "After losing HP, apply {0} stacks of Hinder to the nearest enemy target.<br>After taking DMG, apply {1} stacks of Hinder to the nearest enemy target.<br>After losing HP, received Total DMG this turn -{2}.",
       "valueDivisors": [
@@ -1802,8 +1821,27 @@
         0
       ],
       "areaLimit": "Swamp,Forest,Mounts,Desert",
-      "classLimit": "All",
+      "classLimit": "All-Class",
       "element": "Earth"
+    },
+    {
+      "id": "JH30056",
+      "name": "Soothing",
+      "step": "A",
+      "pc": 1,
+      "weight": 3000,
+      "effect": "All enemies' Toughness Loss -5.<br>After the nearest enemy target casts a healing skill, its Extra Actions this turn -1.<br>After the farthest enemy target casts an attack skill, its Extra Actions this turn -1.",
+      "effectTpl": "All enemies' Toughness Loss -{0}.<br>After the nearest enemy target casts a healing skill, its Extra Actions this turn -{1}.<br>After the farthest enemy target casts an attack skill, its Extra Actions this turn -{2}.",
+      "valueDivisors": [
+        20,
+        250,
+        250,
+        0,
+        0
+      ],
+      "areaLimit": "All",
+      "classLimit": "All-Class",
+      "element": "Light"
     },
     {
       "id": "JH30011",
@@ -2760,7 +2798,7 @@
       "name": "Mutated",
       "step": "B",
       "pc": 1,
-      "weight": 1250,
+      "weight": 5000,
       "effect": "After losing HP, apply 2 stacks of Hinder to the nearest enemy target.<br>After taking DMG, apply 2 stacks of Hinder to the nearest enemy target.",
       "effectTpl": "After losing HP, apply {0} stacks of Hinder to the nearest enemy target.<br>After taking DMG, apply {1} stacks of Hinder to the nearest enemy target.",
       "valueDivisors": [
@@ -2771,8 +2809,27 @@
         0
       ],
       "areaLimit": "Swamp,Forest,Mounts,Desert",
-      "classLimit": "All",
+      "classLimit": "All-Class",
       "element": "Earth"
+    },
+    {
+      "id": "JH20056",
+      "name": "Soothing",
+      "step": "B",
+      "pc": 1,
+      "weight": 3000,
+      "effect": "All enemies' Toughness Loss -5.<br>After the nearest enemy target casts a healing skill, its Extra Actions this turn -1.",
+      "effectTpl": "All enemies' Toughness Loss -{0}.<br>After the nearest enemy target casts a healing skill, its Extra Actions this turn -{1}.",
+      "valueDivisors": [
+        20,
+        250,
+        0,
+        0,
+        0
+      ],
+      "areaLimit": "All",
+      "classLimit": "All-Class",
+      "element": "Light"
     },
     {
       "id": "JH20013",
@@ -3691,7 +3748,7 @@
       "name": "Mutated",
       "step": "C",
       "pc": 1,
-      "weight": 1250,
+      "weight": 5000,
       "effect": "After losing HP, apply 2 stacks of Hinder to the nearest enemy target.",
       "effectTpl": "After losing HP, apply {0} stacks of Hinder to the nearest enemy target.",
       "valueDivisors": [
@@ -3702,8 +3759,27 @@
         0
       ],
       "areaLimit": "Swamp,Forest,Mounts,Desert",
-      "classLimit": "All",
+      "classLimit": "All-Class",
       "element": "Earth"
+    },
+    {
+      "id": "JH10056",
+      "name": "Soothing",
+      "step": "C",
+      "pc": 1,
+      "weight": 3000,
+      "effect": "All enemies' Toughness Loss -5.",
+      "effectTpl": "All enemies' Toughness Loss -{0}.",
+      "valueDivisors": [
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "areaLimit": "All",
+      "classLimit": "All-Class",
+      "element": "Light"
     },
     {
       "id": "JH10015",

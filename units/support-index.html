@@ -60,8 +60,8 @@ the source unit isn't already fielded.</p>
 <p><strong>Constraints repeated:</strong> each support unit serves only ONE main per team; a
 main borrows only ONE slot per support. Trio = 3 mains + 3 supports = 6 unique
 units total.</p>
-<p><strong>Step distribution:</strong> S = 78 · A = 81 · B = 41 · C = 24 · total 224.</p>
-<h2>Step S (78)</h2>
+<p><strong>Step distribution:</strong> S = 82 · A = 83 · B = 41 · C = 24 · total 230.</p>
+<h2>Step S (82)</h2>
 <table>
 <thead>
 <tr>
@@ -177,6 +177,14 @@ units total.</p>
 <td><strong>Upbeat</strong> — [Debuff] Apply <strong>3</strong> stacks of Decay to all enemies at turn start.</td>
 <td><strong>Eraser</strong> — [Debuff] Apply <strong>3</strong> stacks of Decay after casting a skill.</td>
 <td><strong>Mana Taint</strong> — [Debuff] All enemies take +<strong>3</strong> stacks of Decay.</td>
+</tr>
+<tr>
+<td><code>M12211_001</code> Desert Dancer</td>
+<td>Archer · Spirit · Light</td>
+<td>Phantom Sound Cat</td>
+<td><strong>Upbeat</strong> — [Follow-Up] After casting a healing skill, this turn Basic Attack targets +<strong>1</strong> and Follow-Ups are guaranteed, but can cast at most <strong>1</strong> skill(s) per turn.</td>
+<td><strong>Diligent One</strong> — [Buff] After attacking, grant yourself <strong>6</strong> stack(s) of Fortitude.</td>
+<td><strong>Active performance</strong> — [Action] Every cumulative <strong>100</strong> stacks of Fortitude inflicted on self causes self to immediately take <strong>1</strong> Extra Action(s) that cannot gain Fortitude.</td>
 </tr>
 <tr>
 <td><code>M00000</code> Dummy</td>
@@ -334,7 +342,7 @@ units total.</p>
 <td><code>M13305</code> Grand Magician</td>
 <td>Mage · Spirit · Dark</td>
 <td>Leporine</td>
-<td><strong>Meticulous</strong> — [Skill] Deal +<strong>1</strong> skill DMG at action start if not attacked this turn.</td>
+<td><strong>Meticulous</strong> — [CN: 【增伤】行动开始前如果本回合没受到攻击则使自身造成技能伤害+<strong>1</strong>。]</td>
 <td><strong>Caster</strong> — [Skill] Deal +<strong>6</strong> skill DMG.</td>
 <td><strong>Mastermind</strong> — [Gain] Gain <strong>3</strong> Mana at action start if not attacked this turn.</td>
 </tr>
@@ -345,6 +353,14 @@ units total.</p>
 <td><strong>Meticulous</strong> — [Stat] Gain +<strong>2</strong> Luck at action start if not attacked this turn.</td>
 <td><strong>Lucky</strong> — [Stat] Luck +<strong>5</strong> at turn start.</td>
 <td><strong>Party Heart</strong> — [Gain] Gain +<strong>1</strong> Action Mana at action start if not attacked this turn.</td>
+</tr>
+<tr>
+<td><code>M13305_001</code> Grand Magician</td>
+<td>Mage · Spirit · Light</td>
+<td>Dancing Rabbit</td>
+<td><strong>Meticulous</strong> — [Increased Damage] Before the action begins, each allied target with high Toughness increases this unit's Skill damage by <strong>1</strong>.</td>
+<td><strong>Mobilizer</strong> — [Buff] Before the turn begins, all allied targets gain <strong>8</strong> stack(s) of Fortitude.</td>
+<td><strong>Face it with sincerity</strong> — [Skill] Deals single-hit Skill attacks +<strong>2</strong> times to the only remaining enemy target.</td>
 </tr>
 <tr>
 <td><code>M12301</code> Harpy Princess</td>
@@ -361,6 +377,14 @@ units total.</p>
 <td><strong>Clingy</strong> — [Follow-Up] Always follow up against targets with Chill and perform +<strong>1</strong> Follow-Up attacks.</td>
 <td><strong>Freezer</strong> — [Debuff] Apply <strong>3</strong> stacks of Chill after attacking.</td>
 <td><strong>Endless Frost</strong> — [Follow-Up] Deal +<strong>1</strong> Follow-Up attacks.</td>
+</tr>
+<tr>
+<td><code>M52302</code> Heartstring Messenger</td>
+<td>Archer · Divine · Light</td>
+<td>Angelic</td>
+<td><strong>Insecure</strong> — [Increased Damage] Every <strong>1</strong> Follow-Up count increases own Normal damage by <strong>20</strong>, but cannot perform Follow-Up.</td>
+<td><strong>Diligent One</strong> — [Buff] After attacking, grant yourself <strong>6</strong> stack(s) of Fortitude.</td>
+<td><strong>Wholeheartedly</strong> — [Debuff] Deals Normal damage +<strong>100</strong>%, and deals an additional +<strong>100</strong>% Normal damage to the only remaining target.</td>
 </tr>
 <tr>
 <td><code>M31301</code> Holy Blade</td>
@@ -515,6 +539,14 @@ units total.</p>
 <td><strong>Pale Mirror</strong> — [Last Words] Front allies gain +<strong>3</strong> stacks of Shield when defeated.</td>
 </tr>
 <tr>
+<td><code>M11302_001</code> Shadow Dragoness</td>
+<td>Warrior · Spirit · Light</td>
+<td>Starlight Dragon</td>
+<td><strong>Majestic</strong> — [Attribute] After inflicting Fortitude, reduces the enemy target's SPD by <strong>2</strong>.</td>
+<td><strong>Brave</strong> — [Buff] After being attacked, gain <strong>4</strong> stack(s) of Fortitude.</td>
+<td><strong>Starlight shines</strong> — [CN: 【行动】对敌方目标每造成<strong>10</strong>次坚韧使友方其他目标本回合额外行动次数+<strong>1</strong>],[CN: 每回合对多生效<strong>1</strong>次。]</td>
+</tr>
+<tr>
 <td><code>M12209</code> Silent Hunter</td>
 <td>Archer · Spirit · Dark</td>
 <td>Lizardkin</td>
@@ -526,7 +558,7 @@ units total.</p>
 <td><code>M12209_000</code> Silent Hunter</td>
 <td>Archer · Spirit · Dark</td>
 <td>Lizardkin</td>
-<td><strong>Timid</strong> — [Special] Gain +<strong>1</strong> Attack Range at turn start.</td>
+<td><strong>Timid</strong> — [Special] Gain +<strong>2</strong> Attack Range at turn start.</td>
 <td><strong>Demon Hunter</strong> — [Debuff] Apply <strong>2</strong> stacks of Decay to the target after dealing DMG.</td>
 <td><strong>Elusive</strong> — [Debuff] When casting a skill, apply +<strong>3</strong> Decay stacks to the target per <strong>1</strong> Attack Range.</td>
 </tr>
@@ -700,7 +732,7 @@ units total.</p>
 </tr>
 </tbody>
 </table>
-<h2>Step A (81)</h2>
+<h2>Step A (83)</h2>
 <table>
 <thead>
 <tr>
@@ -768,6 +800,14 @@ units total.</p>
 <td><strong>Placid</strong> — [Gain] Gain <strong>4</strong> HP after restoring HP.</td>
 <td><strong>Blessed</strong> — [Heal] Skill healing to targets +<strong>5</strong>.</td>
 <td><strong>Fruit Grow</strong> — [Buff] Gain <strong>2</strong> Mana when getting HP Gain effects.</td>
+</tr>
+<tr>
+<td><code>M14207_000</code> Botanist</td>
+<td>Priest · Spirit · Light</td>
+<td>Phantom Sound Cat</td>
+<td><strong>Placid</strong> — [Gain] After applying Fortitude, the target gains <strong>4</strong> HP.</td>
+<td><strong>Mobilizer</strong> — [Buff] Before the turn begins, all allied targets gain <strong>8</strong> stack(s) of Fortitude.</td>
+<td><strong>Soul comfort</strong> — [CN: 【增益】造成坚韧时目标每<strong>10</strong>点韧性损伤使其受到坚韧层数+<strong>1</strong>。]</td>
 </tr>
 <tr>
 <td><code>M22201</code> Boulder Gunner</td>
@@ -984,6 +1024,14 @@ units total.</p>
 <td><strong>Hasty</strong> — [DMG+] Deal +<strong>6</strong> total DMG when Weakness is exposed.</td>
 <td><strong>Hunter</strong> — [DMG+] Deal +<strong>6</strong> total DMG to targets with Weakness exposed.</td>
 <td><strong>Rage Build</strong> — [Gain] Gain <strong>1</strong> Mana per <strong>10</strong> Toughness lost.</td>
+</tr>
+<tr>
+<td><code>M13205_000</code> Jungle Hunter</td>
+<td>Warrior · Spirit · Light</td>
+<td>Phantom Sound Cat</td>
+<td><strong>Hasty</strong> — [DMG Boost] When at max Toughness, increases Total DMG dealt by <strong>6</strong>.</td>
+<td><strong>Brave</strong> — [Buff] After being attacked, gain <strong>4</strong> stack(s) of Fortitude.</td>
+<td><strong>It gets better and better</strong> — [Obtain] When gaining Toughness, gain <strong>1</strong> Mana for every <strong>10</strong> points.</td>
 </tr>
 <tr>
 <td><code>M11204</code> Legion Cavalry</td>

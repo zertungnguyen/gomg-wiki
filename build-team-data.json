@@ -129,6 +129,14 @@
       "element": "Wind"
     },
     {
+      "id": "M52302",
+      "name": "Heartstring Messenger",
+      "step": "S",
+      "cls": "Archer",
+      "race": "Angelic",
+      "element": "Light"
+    },
+    {
       "id": "M31301",
       "name": "Holy Blade",
       "step": "S",
@@ -414,6 +422,30 @@
       "step": "S",
       "cls": "Warrior",
       "race": "Metallic",
+      "element": "Light"
+    },
+    {
+      "id": "M12211_001",
+      "name": "[Idol] Desert Dancer",
+      "step": "S",
+      "cls": "Archer",
+      "race": "Phantom Sound Cat",
+      "element": "Light"
+    },
+    {
+      "id": "M13305_001",
+      "name": "[Idol] Grand Magician",
+      "step": "S",
+      "cls": "Mage",
+      "race": "Dancing Rabbit",
+      "element": "Light"
+    },
+    {
+      "id": "M11302_001",
+      "name": "[Idol] Shadow Dragoness",
+      "step": "S",
+      "cls": "Warrior",
+      "race": "Starlight Dragon",
       "element": "Light"
     },
     {
@@ -1145,6 +1177,22 @@
       "element": "Wind"
     },
     {
+      "id": "M14207_000",
+      "name": "[Idol] Botanist",
+      "step": "A",
+      "cls": "Priest",
+      "race": "Phantom Sound Cat",
+      "element": "Light"
+    },
+    {
+      "id": "M13205_000",
+      "name": "[Idol] Jungle Hunter",
+      "step": "A",
+      "cls": "Warrior",
+      "race": "Phantom Sound Cat",
+      "element": "Light"
+    },
+    {
       "id": "M11203_000",
       "name": "[Knightess] Pepper",
       "step": "A",
@@ -1850,6 +1898,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF01035_000",
+      "name": "All Together",
+      "effect": "满友方数量时使自身造成单体单段技能次数+1。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF00059",
       "name": "Ammo Reload",
       "effect": "Gain 10 Mana at turn start.",
@@ -2263,6 +2318,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF01038_001",
+      "name": "Consistent",
+      "effect": "During consecutive Basic Attacks, for every 1 Follow-Up attacks dealt last time, self's Follow-Up damage +2.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF00037",
       "name": "Control Combo",
       "effect": "Take 1 extra actions immediately against non-stunned enemies after they're stunned.",
@@ -2515,6 +2577,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17604_004",
+      "name": "Desperate Endurance",
+      "effect": "On the first turn, when taking lethal damage, retain 1 HP, but in subsequent turns Total DMG dealt and HP Loss -50%.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF12704_004",
       "name": "Desperate Frenzy",
       "effect": "Deal +2 Follow-Up attacks at 1 HP.",
@@ -2567,6 +2636,13 @@
       "id": "TF16205_004",
       "name": "Dread Roar",
       "effect": "Before battle starts, all enemies lose HP equal to 50% of the caster's own Max HP.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF01024_001",
+      "name": "Dreamy Starlight",
+      "effect": "Multi-hit skill attack count +4, but self cannot deal Skill DMG.",
       "step": "S",
       "type": "Talent"
     },
@@ -2672,6 +2748,13 @@
       "id": "TF14202_004",
       "name": "Emotion Drain",
       "effect": "Gain 1 HP per 4 Toughness lost by enemies.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF00044_000",
+      "name": "Emotional Outburst",
+      "effect": "When at max Toughness, self's Total DMG +50%.",
       "step": "S",
       "type": "Talent"
     },
@@ -2812,6 +2895,13 @@
       "id": "TF15803_004",
       "name": "Fading Spark",
       "effect": "All allies take -50 Decay stacks. This effect decreases by 25 before each turn starts.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17801_004",
+      "name": "Far-Reaching Fame",
+      "effect": "After reaching level 100, self's applied Fortitude stacks +4 and applied Inspire stacks +2.",
       "step": "S",
       "type": "Talent"
     },
@@ -3047,6 +3137,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17703_004",
+      "name": "Full of Confidence",
+      "effect": "For every 10 points of Toughness cap, self's Total DMG +1.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF00006",
       "name": "Fully Armed",
       "effect": "Gain 1 stacks of Shield per 1 levels at battle start.",
@@ -3099,6 +3196,13 @@
       "id": "TF01049_000",
       "name": "Golden Forge",
       "effect": "After an enemy target finishes acting, self deals +5 skill DMG, but SPD -5.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17704_004",
+      "name": "Graceful Footwork",
+      "effect": "At high Toughness, self's received Counter count -5.",
       "step": "S",
       "type": "Talent"
     },
@@ -3572,6 +3676,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17701_004",
+      "name": "Malicious Cuteness",
+      "effect": "At max Toughness, all enemies' received Total DMG +8.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF16004_004",
       "name": "Mana Absorption",
       "effect": "Absorb 1 Mana from the attacker after taking DMG.",
@@ -3670,6 +3781,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17605_004",
+      "name": "Melodious Clear Tone",
+      "effect": "When having Precision, self's Attack Range +2.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF13601_004",
       "name": "Metal Body",
       "effect": "Take -1 total DMG per 6 current Toughness.",
@@ -3687,6 +3805,13 @@
       "id": "TF00056",
       "name": "Midline Killer",
       "effect": "Deal +2 multi-hit skill hits to mid targets.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF00045_000",
+      "name": "Mind Healing",
+      "effect": "After applying healing, target's Toughness cap +2; against non-self targets, the effect is additionally +2.",
       "step": "S",
       "type": "Talent"
     },
@@ -3740,6 +3865,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17601_004",
+      "name": "Moving Song",
+      "effect": "Before turn start, self's Toughness cap +16, and after action, self gains 4 stacks of Fortitude.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF17104_004",
       "name": "Multi-Arm Sync",
       "effect": "Cannot be countered after casting skill.",
@@ -3749,7 +3881,7 @@
     {
       "id": "TF10205_004",
       "name": "Multicast",
-      "effect": "+2 Multi-hit skill hits but deal -50% skill DMG.",
+      "effect": "+2 Multi-hit attack skill hits but deal -50% skill DMG.",
       "step": "S",
       "type": "Talent"
     },
@@ -3880,6 +4012,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17702_004",
+      "name": "Optimism",
+      "effect": "Received Total DMG -20; after being attacked, received Total DMG this turn +1.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF01005_001",
       "name": "Overcharge",
       "effect": "Gain Soothe equal to 50% of own Soothe stack cap before the first turn, but lose all Soothe at action end.",
@@ -3971,6 +4110,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF01074",
+      "name": "Persevering",
+      "effect": "For every 5 Toughness lost, self's Toughness cap +1.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF14104_004",
       "name": "Pitiful",
       "effect": "Apply +2 stacks of Taunt. Take -1 total DMG per 50 stacks of Taunt on target.",
@@ -4002,6 +4148,13 @@
       "id": "TF11103_004",
       "name": "Power Decay",
       "effect": "Apply +2 stacks of Shock. Enemies lose 1 Mana per 50 stacks of Shock applied.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17803_004",
+      "name": "Powerful Aura",
+      "effect": "All targets on both sides gain +4 Fortitude stacks.",
       "step": "S",
       "type": "Talent"
     },
@@ -4058,6 +4211,13 @@
       "id": "TF17503_004",
       "name": "Programmed Routine",
       "effect": "Take 1 extra actions immediately for every 5 actions taken by other allies.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17603_004",
+      "name": "Psychedelic Voice",
+      "effect": "Allied targets with high Toughness receive -2 Follow-Up attacks.",
       "step": "S",
       "type": "Talent"
     },
@@ -4198,6 +4358,13 @@
       "id": "TF13404_004",
       "name": "Ring Master",
       "effect": "Gain +4 all stats from Ring gear. Ring gear's Basic Bond level +2.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17602_004",
+      "name": "Rising Excitement",
+      "effect": "When all enemies have high Toughness, self's Follow-Up count +2.",
       "step": "S",
       "type": "Talent"
     },
@@ -4405,6 +4572,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17802_004",
+      "name": "Shining Dragon Scales",
+      "effect": "Gain +4 Toughness and +4 non-debuff status stacks.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF01069",
       "name": "Silent Dive",
       "effect": "For every 10 stacks of Decay applied to the target, its received Skill DMG +1.",
@@ -4492,6 +4666,13 @@
       "id": "TF16302_004",
       "name": "Soul Release",
       "effect": "When defeated, all enemies lose HP equal to 4% of their own Max HP.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17804_004",
+      "name": "Soul-Stirring",
+      "effect": "When casting a multi-hit skill, if no damage is dealt, each hit of this skill applies +1 to all status stacks.",
       "step": "S",
       "type": "Talent"
     },
@@ -4660,6 +4841,13 @@
       "id": "TF00060",
       "name": "Sunshine",
       "effect": "All enemies take +3 stacks of Burn and +1 stacks of Cleanse.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17805_004",
+      "name": "Superstar Entrance",
+      "effect": "Before turn start, all targets on both sides gain Fortitude stacks equal to 25% of their Toughness cap.",
       "step": "S",
       "type": "Talent"
     },
@@ -4939,7 +5127,7 @@
     {
       "id": "TF01039",
       "name": "Twin Moons",
-      "effect": "+1 single-target skill targets.",
+      "effect": "+1 single-target attack skill targets.",
       "step": "S",
       "type": "Talent"
     },
@@ -4975,6 +5163,13 @@
       "id": "TF14102_004",
       "name": "Unified Mind",
       "effect": "+10 SPI. 10% of SPI affects DEF.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF01025_001",
+      "name": "Unique",
+      "effect": "Deal +15 Total DMG to the last remaining target; on the first turn, all enemies are treated as the last remaining target.",
       "step": "S",
       "type": "Talent"
     },
@@ -5084,6 +5279,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17705_004",
+      "name": "Wholehearted Devotion",
+      "effect": "On the first turn, self's single-hit skill damage +25; if the target is the last remaining one, single-hit skill damage additionally +25.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF12905_004",
       "name": "Wide Vision",
       "effect": "进行攻击时自身每拥有200层精准使自身攻击距离+1。",
@@ -5136,6 +5338,146 @@
       "id": "TF01036_000",
       "name": "Youthful Vigor",
       "effect": "Gain +10 Starting Mana. Gain +2 multi-hit Skill Healings in the first turn.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18103_004",
+      "name": "以多欺少",
+      "effect": "造成负面状态层数+2],[CN: 对友方数量未满目标效果额外+2。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18005_004",
+      "name": "千金散尽",
+      "effect": "自身战败后使敌方全体目标幸运-8。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17902_004",
+      "name": "厄运退避",
+      "effect": "友方数量+4],[CN: 受到负面状态层数-4。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18104_004",
+      "name": "大声哭闹",
+      "effect": "回合开始前使自身失去50%的当前韧性],[CN: 本次每失去10点韧性使友方数量+1。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17904_004",
+      "name": "天命反噬",
+      "effect": "满友方数量时使自身造成反击次数+2。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18002_004",
+      "name": "宝气冲霄",
+      "effect": "幸运每高于目标10点使自身对其造成全部伤害+1。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF01075",
+      "name": "岁岁团圆",
+      "effect": "每10点友方数量使友方全体目标受到全部伤害-1。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF01036_001",
+      "name": "恍恍惚惚",
+      "effect": "敌方每触发2次灼烧使自身造成技能伤害+1。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18102_004",
+      "name": "损人利己",
+      "effect": "回合开始前使敌方友方数量-6],[CN: 自身获得4点魔力。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18001_004",
+      "name": "散财消灾",
+      "effect": "释放技能后使敌方全体目标幸运-4。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18101_004",
+      "name": "狐假虎威",
+      "effect": "满友方数量时使自身造成全部伤害+20。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17903_004",
+      "name": "瑞气盈门",
+      "effect": "双方友方数量+16。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17905_004",
+      "name": "祥云绕身",
+      "effect": "每5点友方数量使自身造成全部伤害+1。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF00015_000",
+      "name": "福泽绵延",
+      "effect": "行动结束后如果满友方数量则使友方其他目标幸运+4。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17901_004",
+      "name": "福运天成",
+      "effect": "达到100级后使友方数量+8],[CN: 幸运+16。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF00022_000",
+      "name": "积累人脉",
+      "effect": "每15点友方数量使友方全体目标获得生命+1。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18003_004",
+      "name": "聚宝纳财",
+      "effect": "每4点友方数量使自身幸运+1。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18105_004",
+      "name": "脸皮超厚",
+      "effect": "每4点友方数量使自身失去生命-1。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF01048_001",
+      "name": "财源广进",
+      "effect": "战斗开始前获得友方数量上限20%的友方数量。",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18004_004",
+      "name": "金玉满堂",
+      "effect": "行动结束后如果满友方数量则使友方全体目标获得2点魔力。",
       "step": "S",
       "type": "Talent"
     },
@@ -5511,6 +5853,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17801_003",
+      "name": "Far-Reaching Fame",
+      "effect": "After reaching level 100, self's applied Fortitude stacks +3 and applied Inspire stacks +1.",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
       "id": "TF17001_003",
       "name": "Fearless Mind",
       "effect": "Gain 3 Toughness and max Toughness after applying Cleanse.",
@@ -5598,6 +5947,13 @@
       "id": "TF16603_003",
       "name": "Full Bloom",
       "effect": "Take -25 total DMG from targets with Taunt.",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17703_003",
+      "name": "Full of Confidence",
+      "effect": "For every 20 points of Toughness cap, self's Total DMG +1.",
       "step": "A",
       "type": "Talent"
     },
@@ -5840,6 +6196,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17701_003",
+      "name": "Malicious Cuteness",
+      "effect": "At max Toughness, all enemies' received Total DMG +6.",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
       "id": "TF12404_003",
       "name": "Mana Affinity",
       "effect": "+2 Action Mana.",
@@ -5910,9 +6273,16 @@
       "type": "Talent"
     },
     {
+      "id": "TF17601_003",
+      "name": "Moving Song",
+      "effect": "Before turn start, self's Toughness cap +12, and after action, self gains 3 stacks of Fortitude.",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
       "id": "TF10205_003",
       "name": "Multicast",
-      "effect": "+1 Multi-hit skill hits but deal -50% skill DMG.",
+      "effect": "+1 Multi-hit attack skill hits but deal -50% skill DMG.",
       "step": "A",
       "type": "Talent"
     },
@@ -5969,6 +6339,13 @@
       "id": "TF10303_003",
       "name": "Opportunist",
       "effect": "Deal +6 total DMG during extra actions.",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17702_003",
+      "name": "Optimism",
+      "effect": "Received Total DMG -10; after being attacked, received Total DMG this turn +1.",
       "step": "A",
       "type": "Talent"
     },
@@ -6036,6 +6413,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17803_003",
+      "name": "Powerful Aura",
+      "effect": "All targets on both sides gain +2 Fortitude stacks.",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
       "id": "TF17301_003",
       "name": "Powerful Hind Legs",
       "effect": "Gain +3 Action Mana. Gain extra +1 Action Mana per 300 STR.",
@@ -6053,6 +6437,13 @@
       "id": "TF13303_003",
       "name": "Primal Body",
       "effect": "+12 HP and -6 HP Loss.",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17603_003",
+      "name": "Psychedelic Voice",
+      "effect": "Allied targets with high Toughness receive -1 Follow-Up attacks.",
       "step": "A",
       "type": "Talent"
     },
@@ -6141,6 +6532,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17602_003",
+      "name": "Rising Excitement",
+      "effect": "When all enemies have high Toughness, self's Follow-Up count +1.",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
       "id": "TF16703_003",
       "name": "Rune Insight",
       "effect": "Deal +2 total DMG per 1 equipped Runes of Purple tier or above.",
@@ -6221,6 +6619,13 @@
       "id": "TF10105_003",
       "name": "Shield Taunt",
       "effect": "Prioritize becoming enemy target. Take -2 total DMG.",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17802_003",
+      "name": "Shining Dragon Scales",
+      "effect": "Gain +2 Toughness and +2 non-debuff status stacks.",
       "step": "A",
       "type": "Talent"
     },
@@ -6575,6 +6980,69 @@
       "type": "Talent"
     },
     {
+      "id": "TF18103_003",
+      "name": "以多欺少",
+      "effect": "造成负面状态层数+1],[CN: 对友方数量未满目标效果额外+1。",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17902_003",
+      "name": "厄运退避",
+      "effect": "友方数量+2],[CN: 受到负面状态层数-2。",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18002_003",
+      "name": "宝气冲霄",
+      "effect": "幸运每高于目标20点使自身对其造成全部伤害+1。",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18102_003",
+      "name": "损人利己",
+      "effect": "回合开始前使敌方友方数量-3],[CN: 自身获得2点魔力。",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18001_003",
+      "name": "散财消灾",
+      "effect": "释放技能后使敌方全体目标幸运-3。",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18101_003",
+      "name": "狐假虎威",
+      "effect": "满友方数量时使自身造成全部伤害+15。",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17903_003",
+      "name": "瑞气盈门",
+      "effect": "双方友方数量+8。",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17901_003",
+      "name": "福运天成",
+      "effect": "达到100级后使友方数量+6],[CN: 幸运+12。",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18003_003",
+      "name": "聚宝纳财",
+      "effect": "每8点友方数量使自身幸运+1。",
+      "step": "A",
+      "type": "Talent"
+    },
+    {
       "id": "TF16701_002",
       "name": "Ancient Blood",
       "effect": "Gain +50 HP. Take -2 debuff stacks.",
@@ -6708,6 +7176,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17801_002",
+      "name": "Far-Reaching Fame",
+      "effect": "After reaching level 100, self's applied Fortitude stacks +2 and applied Inspire stacks +1.",
+      "step": "B",
+      "type": "Talent"
+    },
+    {
       "id": "TF17001_002",
       "name": "Fearless Mind",
       "effect": "Gain 2 Toughness and max Toughness after applying Cleanse.",
@@ -6820,6 +7295,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17701_002",
+      "name": "Malicious Cuteness",
+      "effect": "At max Toughness, all enemies' received Total DMG +4.",
+      "step": "B",
+      "type": "Talent"
+    },
+    {
       "id": "TF14103_002",
       "name": "Mana Drain",
       "effect": "Drain 2 Mana from the target after a basic attack.",
@@ -6837,6 +7319,13 @@
       "id": "TF10013_002",
       "name": "Mind Reshape",
       "effect": "Gain 100 Toughness at turn 2 start.",
+      "step": "B",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17601_002",
+      "name": "Moving Song",
+      "effect": "Before turn start, self's Toughness cap +8, and after action, self gains 2 stacks of Fortitude.",
       "step": "B",
       "type": "Talent"
     },
@@ -7037,6 +7526,27 @@
       "type": "Talent"
     },
     {
+      "id": "TF18001_002",
+      "name": "散财消灾",
+      "effect": "释放技能后使敌方全体目标幸运-2。",
+      "step": "B",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18101_002",
+      "name": "狐假虎威",
+      "effect": "满友方数量时使自身造成全部伤害+10。",
+      "step": "B",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17901_002",
+      "name": "福运天成",
+      "effect": "达到100级后使友方数量+4],[CN: 幸运+8。",
+      "step": "B",
+      "type": "Talent"
+    },
+    {
       "id": "TF16701_001",
       "name": "Ancient Blood",
       "effect": "Gain +25 HP. Take -1 debuff stacks.",
@@ -7170,6 +7680,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17801_001",
+      "name": "Far-Reaching Fame",
+      "effect": "After reaching level 100, self's applied Fortitude stacks +1 and applied Inspire stacks +1.",
+      "step": "C",
+      "type": "Talent"
+    },
+    {
       "id": "TF17001_001",
       "name": "Fearless Mind",
       "effect": "Gain 1 Toughness and max Toughness after applying Cleanse.",
@@ -7282,6 +7799,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF17701_001",
+      "name": "Malicious Cuteness",
+      "effect": "At max Toughness, all enemies' received Total DMG +2.",
+      "step": "C",
+      "type": "Talent"
+    },
+    {
       "id": "TF14103_001",
       "name": "Mana Drain",
       "effect": "Drain 1 Mana from the target after a basic attack.",
@@ -7299,6 +7823,13 @@
       "id": "TF10013_001",
       "name": "Mind Reshape",
       "effect": "Gain 100 Toughness at turn 4 start.",
+      "step": "C",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17601_001",
+      "name": "Moving Song",
+      "effect": "Before turn start, self's Toughness cap +4, and after action, self gains 1 stacks of Fortitude.",
       "step": "C",
       "type": "Talent"
     },
@@ -7495,6 +8026,27 @@
       "id": "TF15401_001",
       "name": "Weathering Erosion",
       "effect": "All enemies lose 2 DEF at turn start.",
+      "step": "C",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18001_001",
+      "name": "散财消灾",
+      "effect": "释放技能后使敌方全体目标幸运-1。",
+      "step": "C",
+      "type": "Talent"
+    },
+    {
+      "id": "TF18101_001",
+      "name": "狐假虎威",
+      "effect": "满友方数量时使自身造成全部伤害+5。",
+      "step": "C",
+      "type": "Talent"
+    },
+    {
+      "id": "TF17901_001",
+      "name": "福运天成",
+      "effect": "达到100级后使友方数量+2],[CN: 幸运+4。",
       "step": "C",
       "type": "Talent"
     }
@@ -8761,6 +9313,41 @@
       }
     },
     {
+      "id": "Z00104_341",
+      "name": "Golden Dragon Longbow",
+      "step": "S",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Soul of the Golden Dragon",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z50006_131",
       "name": "Hero Sword",
       "step": "S",
@@ -8861,6 +9448,41 @@
         "HP": 2,
         "SPD": 2,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_321",
+      "name": "Idol Scepter",
+      "step": "S",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Shock",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Core",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Opening Statement",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 2,
         "Tough": 0,
         "Mana": 0
       }
@@ -9286,6 +9908,41 @@
       }
     },
     {
+      "id": "Z00104_211",
+      "name": "Microphone",
+      "step": "S",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Arcane",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Convert through gentle words",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10001_131",
       "name": "Mountain Greatsword",
       "step": "S",
@@ -9388,6 +10045,41 @@
         "Luck": 0,
         "Tough": 4,
         "Mana": 2
+      }
+    },
+    {
+      "id": "Z00104_331",
+      "name": "Radiant Scepter",
+      "step": "S",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Leader",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Authority",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Light Converges",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
       }
     },
     {
@@ -11071,6 +11763,41 @@
       }
     },
     {
+      "id": "Z00104_231",
+      "name": "Electric guitar",
+      "step": "A",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "Priest",
+      "bonds": [
+        {
+          "name": "Repair",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Support",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Emergency fill-in",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
+      }
+    },
+    {
       "id": "Z06001_231",
       "name": "Ember Bow",
       "step": "A",
@@ -12331,6 +13058,41 @@
       }
     },
     {
+      "id": "Z00104_241",
+      "name": "Rhythm Stick",
+      "step": "A",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Iron Body",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Overexert stamina",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10002_321",
       "name": "Ritual Staff",
       "step": "A",
@@ -13066,6 +13828,41 @@
       }
     },
     {
+      "id": "Z00104_261",
+      "name": "Wand Rest",
+      "step": "A",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Priest",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Cleanse",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Halftime",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z06001_224",
       "name": "Weighted Greatsword",
       "step": "A",
@@ -13556,6 +14353,41 @@
       }
     },
     {
+      "id": "Z00104_141",
+      "name": "Camera equipment",
+      "step": "B",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Concentrate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Lock On",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Telephoto lens",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00102_131",
       "name": "Cinder Hammer",
       "step": "B",
@@ -14011,6 +14843,41 @@
       }
     },
     {
+      "id": "Z00104_111",
+      "name": "Light stick",
+      "step": "B",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Glow stick dance",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z60010_321",
       "name": "Lost Staff",
       "step": "B",
@@ -14250,6 +15117,41 @@
         "AGI": 1,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_101",
+      "name": "Practice microphone",
+      "step": "B",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Rehearsal",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -14913,6 +15815,41 @@
         "STR": 0,
         "SPI": 0,
         "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_011",
+      "name": "Cheap glow sticks",
+      "step": "C",
+      "type": "Main Hand",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Safeguard",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Last Will",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Silent support",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 0,
         "HP": 0,
         "SPD": 0,
         "Luck": 0,
@@ -16247,6 +17184,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_301",
+      "name": "Hope Shield",
+      "step": "S",
+      "type": "Off Hand",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "The Light of Humanity",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -17651,6 +18623,41 @@
       }
     },
     {
+      "id": "Z00104_224",
+      "name": "Dancer microphone",
+      "step": "A",
+      "type": "Off Hand",
+      "area": "Sparkling Stage",
+      "cls": "Priest,Archer",
+      "bonds": [
+        {
+          "name": "Agile Body",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Wander",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Vibrant Dance Steps",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z30000_321",
       "name": "Deep Sea Orb",
       "step": "A",
@@ -18485,6 +19492,41 @@
         "AGI": 0,
         "HP": 1,
         "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_242",
+      "name": "Rhythm mallet",
+      "step": "A",
+      "type": "Off Hand",
+      "area": "Sparkling Stage",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Iron Body",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Overexert stamina",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -19394,6 +20436,41 @@
         "SPI": 1,
         "AGI": 0,
         "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_104",
+      "name": "Crystal Practice",
+      "step": "B",
+      "type": "Off Hand",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Team SPI",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
@@ -20766,6 +21843,41 @@
       }
     },
     {
+      "id": "Z00104_021",
+      "name": "Gloomy Keyboard",
+      "step": "C",
+      "type": "Off Hand",
+      "area": "Sparkling Stage",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Overpowered",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sturdy",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Dark Struggle",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10028_203",
       "name": "Insect Fang Arrows",
       "step": "C",
@@ -21431,6 +22543,41 @@
       }
     },
     {
+      "id": "Z00104_212",
+      "name": "Amplifier headpiece",
+      "step": "S",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Arcane",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Convert through gentle words",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z08001_284",
       "name": "Ancient Witch Crown",
       "step": "S",
@@ -21707,6 +22854,41 @@
         "SPD": 2,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_311",
+      "name": "Courage War Helm",
+      "step": "S",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Leader",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Courage",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Courage Incarnate",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -22236,6 +23418,76 @@
       }
     },
     {
+      "id": "Z00104_344",
+      "name": "Golden Dragon War Helm",
+      "step": "S",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Golden Dragon Roar",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_351",
+      "name": "Hidden Hood",
+      "step": "S",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Loyal",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Huntress",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Covert Sniper",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 6,
+        "HP": 0,
+        "SPD": 2,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00201_442",
       "name": "Holy Helm",
       "step": "S",
@@ -22266,6 +23518,41 @@
         "HP": 2,
         "SPD": 0,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_322",
+      "name": "Idol Top Hat",
+      "step": "S",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Shock",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Core",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Opening Statement",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 2,
         "Tough": 0,
         "Mana": 0
       }
@@ -24021,6 +25308,41 @@
       }
     },
     {
+      "id": "Z00104_225",
+      "name": "Dancer's headdress",
+      "step": "A",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Priest,Archer",
+      "bonds": [
+        {
+          "name": "Agile Body",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Wander",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Vibrant Dance Steps",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z20003_521",
       "name": "Deadwood Crown",
       "step": "A",
@@ -24231,6 +25553,41 @@
       }
     },
     {
+      "id": "Z00104_232",
+      "name": "Electronic headpiece",
+      "step": "A",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Priest",
+      "bonds": [
+        {
+          "name": "Repair",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Support",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Emergency fill-in",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
+      }
+    },
+    {
       "id": "Z00103_251",
       "name": "Festive Crown",
       "step": "A",
@@ -24401,6 +25758,41 @@
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_271",
+      "name": "Good Luck Hood",
+      "step": "A",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Good Luck",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Fortune",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Good things come in pairs.",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 1,
         "Tough": 0,
         "Mana": 0
       }
@@ -24612,6 +26004,41 @@
         "SPD": 1,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_201",
+      "name": "Interactive Hood",
+      "step": "A",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Confidence",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Immersive experience",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 2,
+        "Luck": 0,
+        "Tough": 1,
         "Mana": 0
       }
     },
@@ -24995,6 +26422,41 @@
         "AGI": 2,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_251",
+      "name": "Mind Ornament",
+      "step": "A",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Priest",
+      "bonds": [
+        {
+          "name": "Clarity",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Capacity",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Pillar of support",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -26261,6 +27723,41 @@
       }
     },
     {
+      "id": "Z00104_131",
+      "name": "Adorable sleeping cap",
+      "step": "B",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Ward",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sturdy",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Restful sleep",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00010_511",
       "name": "Ancestral Crown",
       "step": "B",
@@ -26397,6 +27894,76 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 1,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_121",
+      "name": "Camouflage cap",
+      "step": "B",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Last Will",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Disguise",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 1,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_114",
+      "name": "Cheering cap",
+      "step": "B",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Support",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
         "Mana": 0
       }
     },
@@ -26849,6 +28416,41 @@
         "SPI": 1,
         "AGI": 0,
         "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_102",
+      "name": "Practice headdress",
+      "step": "B",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Rehearsal",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
@@ -27381,6 +28983,41 @@
       }
     },
     {
+      "id": "Z00104_012",
+      "name": "Cheap ball cap",
+      "step": "C",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Safeguard",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Last Will",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Silent support",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10008_501",
       "name": "Crude Helm",
       "step": "C",
@@ -27410,6 +29047,41 @@
         "AGI": 0,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_022",
+      "name": "Gloomy Headgear",
+      "step": "C",
+      "type": "Head",
+      "area": "Sparkling Stage",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Overpowered",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sturdy",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Dark Struggle",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -27902,6 +29574,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_213",
+      "name": "Amplified mini skirt",
+      "step": "S",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Arcane",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Convert through gentle words",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -28921,6 +30628,41 @@
       }
     },
     {
+      "id": "Z00104_352",
+      "name": "Hidden Cloak",
+      "step": "S",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Loyal",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Huntress",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Covert Sniper",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 6,
+        "HP": 0,
+        "SPD": 2,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00201_443",
       "name": "Holy Armor",
       "step": "S",
@@ -29513,6 +31255,41 @@
         "Luck": 0,
         "Tough": 4,
         "Mana": 2
+      }
+    },
+    {
+      "id": "Z00104_361",
+      "name": "Resplendent Robe",
+      "step": "S",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Leader",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Courage",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Inner strength",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
       }
     },
     {
@@ -30671,6 +32448,41 @@
       }
     },
     {
+      "id": "Z00104_226",
+      "name": "Dancer's short skirt",
+      "step": "A",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Priest,Archer",
+      "bonds": [
+        {
+          "name": "Agile Body",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Wander",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Vibrant Dance Steps",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00103_263",
       "name": "Dewy Coat",
       "step": "A",
@@ -30808,6 +32620,41 @@
         "Luck": 0,
         "Tough": 1,
         "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_233",
+      "name": "Electric short skirt",
+      "step": "A",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Priest",
+      "bonds": [
+        {
+          "name": "Repair",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Support",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Emergency fill-in",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
       }
     },
     {
@@ -31021,6 +32868,41 @@
       }
     },
     {
+      "id": "Z00104_272",
+      "name": "Good Luck Cloak",
+      "step": "A",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Good Luck",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Fortune",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Good things come in pairs.",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 1,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10015_621",
       "name": "Haste Cape",
       "step": "A",
@@ -31123,6 +33005,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 1
+      }
+    },
+    {
+      "id": "Z00104_202",
+      "name": "Interactive Cloak",
+      "step": "A",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Confidence",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Immersive experience",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 2,
+        "Luck": 0,
+        "Tough": 1,
+        "Mana": 0
       }
     },
     {
@@ -32001,6 +33918,41 @@
       }
     },
     {
+      "id": "Z00104_243",
+      "name": "Rhythm skirt",
+      "step": "A",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Iron Body",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Overexert stamina",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10005_022",
       "name": "Ritual Robe",
       "step": "A",
@@ -32806,6 +34758,41 @@
       }
     },
     {
+      "id": "Z00104_132",
+      "name": "Adorable Pajama",
+      "step": "B",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Ward",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sturdy",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Restful sleep",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00010_512",
       "name": "Ancestral Robe",
       "step": "B",
@@ -32946,6 +34933,41 @@
       }
     },
     {
+      "id": "Z00104_122",
+      "name": "Camouflage cloak",
+      "step": "B",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Last Will",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Disguise",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 1,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z01003_152",
       "name": "Charge Armor",
       "step": "B",
@@ -32975,6 +34997,41 @@
         "AGI": 0,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_115",
+      "name": "Cheer support tank top",
+      "step": "B",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Support",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -33569,6 +35626,41 @@
         "SPI": 1,
         "AGI": 0,
         "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_103",
+      "name": "Practice skirt",
+      "step": "B",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Rehearsal",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
@@ -34311,6 +36403,41 @@
       }
     },
     {
+      "id": "Z00104_013",
+      "name": "Cheap coat",
+      "step": "C",
+      "type": "Body",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Safeguard",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Last Will",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Silent support",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10008_601",
       "name": "Crude Leather",
       "step": "C",
@@ -35011,6 +37138,41 @@
       }
     },
     {
+      "id": "Z00104_214",
+      "name": "Amplifying Glove",
+      "step": "S",
+      "type": "Gloves",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Arcane",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Powerful Penetration",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z08001_281",
       "name": "Ancient Witch Gloves",
       "step": "S",
@@ -35287,6 +37449,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_313",
+      "name": "Courage Bracers",
+      "step": "S",
+      "type": "Gloves",
+      "area": "Sparkling Stage",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Leader",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Courage",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Courage Incarnate",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -35711,6 +37908,41 @@
       }
     },
     {
+      "id": "Z00104_345",
+      "name": "Golden Dragon Armguards",
+      "step": "S",
+      "type": "Gloves",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Golden Dragon Roar",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10021_731",
       "name": "Golden Hand",
       "step": "S",
@@ -35781,6 +38013,41 @@
       }
     },
     {
+      "id": "Z00104_353",
+      "name": "Hidden Bracers",
+      "step": "S",
+      "type": "Gloves",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Loyal",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Huntress",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Covert Sniper",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 6,
+        "HP": 0,
+        "SPD": 2,
+        "Luck": 2,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z05001_312",
       "name": "Honor Gauntlets",
       "step": "S",
@@ -35812,6 +38079,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_302",
+      "name": "Hope Bracers",
+      "step": "S",
+      "type": "Gloves",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "The Light of Humanity",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -37706,6 +40008,41 @@
       }
     },
     {
+      "id": "Z00104_221",
+      "name": "Dancer gloves",
+      "step": "A",
+      "type": "Gloves",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Agile Body",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Wander",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Graceful dance moves",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z03001_383",
       "name": "Decay Gloves",
       "step": "A",
@@ -39561,6 +41898,41 @@
       }
     },
     {
+      "id": "Z00104_116",
+      "name": "Cheering arm sleeve",
+      "step": "B",
+      "type": "Gloves",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Support",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00102_132",
       "name": "Cinder Gauntlets",
       "step": "B",
@@ -39662,6 +42034,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_123",
+      "name": "Disguise Gloves",
+      "step": "B",
+      "type": "Gloves",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Last Will",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Disguise",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 1,
         "Mana": 0
       }
     },
@@ -41276,6 +43683,41 @@
       }
     },
     {
+      "id": "Z00104_215",
+      "name": "Amplifying Belt",
+      "step": "S",
+      "type": "Belt",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Arcane",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Powerful Penetration",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10021_724",
       "name": "Authority Sash",
       "step": "S",
@@ -41587,6 +44029,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_312",
+      "name": "Courage Belt",
+      "step": "S",
+      "type": "Belt",
+      "area": "Sparkling Stage",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Leader",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Courage",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Courage Incarnate",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -42042,6 +44519,76 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_342",
+      "name": "Golden Dragon Belt",
+      "step": "S",
+      "type": "Belt",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Soul of the Golden Dragon",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_303",
+      "name": "Hope Corset",
+      "step": "S",
+      "type": "Belt",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "The Light of Humanity",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -43201,6 +45748,41 @@
       }
     },
     {
+      "id": "Z00104_222",
+      "name": "Dancer Belt",
+      "step": "A",
+      "type": "Belt",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Agile Body",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Wander",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Graceful dance moves",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z30001_703",
       "name": "Digest Belt",
       "step": "A",
@@ -43583,6 +46165,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 1
+      }
+    },
+    {
+      "id": "Z00104_203",
+      "name": "Interactive Belt",
+      "step": "A",
+      "type": "Belt",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Confidence",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Immersive experience",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 2,
+        "Luck": 0,
+        "Tough": 1,
+        "Mana": 0
       }
     },
     {
@@ -44146,6 +46763,41 @@
       }
     },
     {
+      "id": "Z00104_244",
+      "name": "Rhythm Belt",
+      "step": "A",
+      "type": "Belt",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Iron Body",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Haste",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z08001_312",
       "name": "Sacrificial Sash",
       "step": "A",
@@ -44700,6 +47352,41 @@
         "AGI": 2,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_133",
+      "name": "Adorable strap",
+      "step": "B",
+      "type": "Belt",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Ward",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sturdy",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Restful sleep",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -45365,6 +48052,41 @@
         "AGI": 1,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_105",
+      "name": "Practice Belt",
+      "step": "B",
+      "type": "Belt",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Team SPI",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -46421,6 +49143,41 @@
       }
     },
     {
+      "id": "Z00104_216",
+      "name": "Amplifying boots",
+      "step": "S",
+      "type": "Boots",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Arcane",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Powerful Penetration",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z10021_728",
       "name": "Authority Boots",
       "step": "S",
@@ -47226,6 +49983,41 @@
       }
     },
     {
+      "id": "Z00104_332",
+      "name": "Radiant Leather Boots",
+      "step": "S",
+      "type": "Boots",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Leader",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Authority",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Light Converges",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z06001_322",
       "name": "Scorpion Boots",
       "step": "S",
@@ -47990,6 +50782,41 @@
         "AGI": 0,
         "HP": 1,
         "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_223",
+      "name": "Dancer Boots",
+      "step": "A",
+      "type": "Boots",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Agile Body",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Wander",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Graceful dance moves",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -49283,6 +52110,41 @@
         "STR": 1,
         "SPI": 1,
         "AGI": 0,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_142",
+      "name": "Camera leather shoes",
+      "step": "B",
+      "type": "Boots",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Concentrate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Lock On",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Telephoto lens",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 1,
         "HP": 0,
         "SPD": 1,
         "Luck": 0,
@@ -51741,6 +54603,76 @@
       }
     },
     {
+      "id": "Z00104_363",
+      "name": "Gorgeous Amulet",
+      "step": "S",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Leader",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Courage",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Inner strength",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_346",
+      "name": "Heart of the Golden Dragon",
+      "step": "S",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Golden Dragon Roar",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z50006_831",
       "name": "Hero's Heart",
       "step": "S",
@@ -51807,6 +54739,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_305",
+      "name": "Hope Necklace",
+      "step": "S",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Hope Bursts Forth",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -52189,6 +55156,41 @@
         "SPI": 6,
         "AGI": 0,
         "HP": 2,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_333",
+      "name": "Radiant Necklace",
+      "step": "S",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Mage",
+      "bonds": [
+        {
+          "name": "Leader",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Authority",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Light Converges",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
         "SPD": 0,
         "Luck": 0,
         "Tough": 2,
@@ -52750,6 +55752,76 @@
         "AGI": 6,
         "HP": 0,
         "SPD": 2,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_262",
+      "name": "Amulet of Recuperation",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Priest",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Cleanse",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Halftime",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_252",
+      "name": "Amulet of the Mind",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Priest",
+      "bonds": [
+        {
+          "name": "Clarity",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Capacity",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Pillar of support",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -53456,6 +56528,41 @@
       }
     },
     {
+      "id": "Z00104_234",
+      "name": "Electronic Amulet",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Priest",
+      "bonds": [
+        {
+          "name": "Repair",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Support",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Set the crowd on fire",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
+      }
+    },
+    {
       "id": "Z20025_821",
       "name": "Elven Necklace",
       "step": "A",
@@ -54012,6 +57119,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_204",
+      "name": "Interactive Amulet",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Confidence",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Strikes right at the heart",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 2,
+        "Luck": 0,
+        "Tough": 1,
         "Mana": 0
       }
     },
@@ -54681,6 +57823,41 @@
       }
     },
     {
+      "id": "Z00104_245",
+      "name": "Rhythm Amulet",
+      "step": "A",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Iron Body",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Haste",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z08001_313",
       "name": "Sacrificial Necklace",
       "step": "A",
@@ -55342,6 +58519,41 @@
         "SPD": 1,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_124",
+      "name": "Amulet of Disguise",
+      "step": "B",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Last Will",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "A brief respite",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 1,
         "Mana": 0
       }
     },
@@ -56116,6 +59328,41 @@
       }
     },
     {
+      "id": "Z00104_106",
+      "name": "Practice Amulet",
+      "step": "B",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "All-Class",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Team SPI",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z50004_811",
       "name": "Protect Necklace",
       "step": "B",
@@ -56431,6 +59678,41 @@
       }
     },
     {
+      "id": "Z00104_143",
+      "name": "Video badge",
+      "step": "B",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Concentrate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Lock On",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Telephoto lens",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 0,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z07001_133",
       "name": "Warded Necklace",
       "step": "B",
@@ -56606,6 +59888,41 @@
       }
     },
     {
+      "id": "Z00104_001",
+      "name": "Fervent Amulet",
+      "step": "C",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Archer,Mage",
+      "bonds": [
+        {
+          "name": "Swift",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sharp",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Lively and bustling",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00201_114",
       "name": "Fishbone Necklace",
       "step": "C",
@@ -56635,6 +59952,41 @@
         "AGI": 0,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_023",
+      "name": "Gloomy Necklace",
+      "step": "C",
+      "type": "Amulet",
+      "area": "Sparkling Stage",
+      "cls": "Warrior",
+      "bonds": [
+        {
+          "name": "Overpowered",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sturdy",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Dark Struggle",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -57376,6 +60728,41 @@
       }
     },
     {
+      "id": "Z00104_343",
+      "name": "Dragon's Fang",
+      "step": "S",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Soul of the Golden Dragon",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z60010_931",
       "name": "Earth Ring",
       "step": "S",
@@ -57862,6 +61249,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_306",
+      "name": "Ring of Hope",
+      "step": "S",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Hope Bursts Forth",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
         "Mana": 0
       }
     },
@@ -59231,6 +62653,41 @@
       }
     },
     {
+      "id": "Z00104_235",
+      "name": "Electronic music ring",
+      "step": "A",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Priest",
+      "bonds": [
+        {
+          "name": "Repair",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Support",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Set the crowd on fire",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
+      }
+    },
+    {
       "id": "Z20025_921",
       "name": "Elven Ring",
       "step": "A",
@@ -59752,6 +63209,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_205",
+      "name": "Interactive Ring",
+      "step": "A",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Confidence",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Strikes right at the heart",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 2,
+        "Luck": 0,
+        "Tough": 1,
         "Mana": 0
       }
     },
@@ -60343,6 +63835,111 @@
         "STR": 2,
         "SPI": 2,
         "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_246",
+      "name": "Rhythm Ring",
+      "step": "A",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Archer",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Iron Body",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Haste",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_253",
+      "name": "Ring of Mind",
+      "step": "A",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Priest",
+      "bonds": [
+        {
+          "name": "Clarity",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Capacity",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Pillar of support",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_263",
+      "name": "Ring of Rest",
+      "step": "A",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Priest",
+      "bonds": [
+        {
+          "name": "Fearless",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Cleanse",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Halftime",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
         "HP": 1,
         "SPD": 0,
         "Luck": 0,
@@ -62101,6 +65698,41 @@
       }
     },
     {
+      "id": "Z00104_126",
+      "name": "Ring of Disguise",
+      "step": "B",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Last Will",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "A brief respite",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 1,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00102_162",
       "name": "Ruby Ring",
       "step": "B",
@@ -62270,6 +65902,41 @@
         "AGI": 1,
         "HP": 0,
         "SPD": 1,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_113",
+      "name": "Support Ring",
+      "step": "B",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Glow stick dance",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
         "Luck": 0,
         "Tough": 0,
         "Mana": 0
@@ -62588,6 +66255,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 1
+      }
+    },
+    {
+      "id": "Z00104_003",
+      "name": "Fervent Ring",
+      "step": "C",
+      "type": "Ring",
+      "area": "Sparkling Stage",
+      "cls": "Archer,Mage",
+      "bonds": [
+        {
+          "name": "Swift",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sharp",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Lively and bustling",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
       }
     },
     {
@@ -63046,6 +66748,41 @@
       }
     },
     {
+      "id": "Z00104_401",
+      "name": "Emblem of the Eagle",
+      "step": "SS",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Loyal",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Huntress",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Eye of the Divine Eagle",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 10,
+        "HP": 0,
+        "SPD": 5,
+        "Luck": 0,
+        "Tough": 5,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00000_173",
       "name": "Ace Badge",
       "step": "S",
@@ -63288,6 +67025,41 @@
         "Luck": 0,
         "Tough": 0,
         "Mana": 2
+      }
+    },
+    {
+      "id": "Z00104_362",
+      "name": "Colorful Badge",
+      "step": "S",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Leader",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Courage",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Inner strength",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 4,
+        "SPI": 4,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
       }
     },
     {
@@ -63741,6 +67513,76 @@
         "HP": 2,
         "SPD": 0,
         "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_304",
+      "name": "Hope Emblem",
+      "step": "S",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Ruler",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Hope Bursts Forth",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 2,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_323",
+      "name": "Idol Badge",
+      "step": "S",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Shock",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Core",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Opening Statement",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 4,
+        "AGI": 4,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 2,
         "Tough": 0,
         "Mana": 0
       }
@@ -65181,6 +69023,41 @@
       }
     },
     {
+      "id": "Z00104_236",
+      "name": "Electronic Badge",
+      "step": "A",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Priest",
+      "bonds": [
+        {
+          "name": "Repair",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Support",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Set the crowd on fire",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 2,
+        "SPI": 2,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 1
+      }
+    },
+    {
       "id": "Z20025_021",
       "name": "Elven Badge",
       "step": "A",
@@ -65461,6 +69338,41 @@
       }
     },
     {
+      "id": "Z00104_273",
+      "name": "Good Luck Badge",
+      "step": "A",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Archer",
+      "bonds": [
+        {
+          "name": "Good Luck",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Fortune",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Good things come in pairs.",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 2,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 1,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00101_022",
       "name": "Hoarfrost Badge",
       "step": "A",
@@ -65667,6 +69579,41 @@
         "SPD": 0,
         "Luck": 0,
         "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_206",
+      "name": "Interactive Badge",
+      "step": "A",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Golden",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Confidence",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Strikes right at the heart",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 0,
+        "AGI": 2,
+        "HP": 0,
+        "SPD": 2,
+        "Luck": 0,
+        "Tough": 1,
         "Mana": 0
       }
     },
@@ -66826,6 +70773,41 @@
       }
     },
     {
+      "id": "Z00104_112",
+      "name": "Cheering Badge",
+      "step": "B",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Warrior,Priest",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Resilient",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Glow stick dance",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 1,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 1,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00102_136",
       "name": "Cinder Badge",
       "step": "B",
@@ -67020,6 +71002,41 @@
         },
         {
           "name": "Defense Protocol",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 1,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 1,
+        "Mana": 0
+      }
+    },
+    {
+      "id": "Z00104_125",
+      "name": "Disguise Badge",
+      "step": "B",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Mage,Archer",
+      "bonds": [
+        {
+          "name": "Reinvigorate",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Last Will",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "A brief respite",
           "count": 1,
           "source": "Enhance"
         }
@@ -67876,6 +71893,41 @@
       }
     },
     {
+      "id": "Z00104_002",
+      "name": "Fervent Badge",
+      "step": "C",
+      "type": "Badge",
+      "area": "Sparkling Stage",
+      "cls": "Archer,Mage",
+      "bonds": [
+        {
+          "name": "Swift",
+          "count": 1,
+          "source": "Title"
+        },
+        {
+          "name": "Sharp",
+          "count": 1,
+          "source": "Pure"
+        },
+        {
+          "name": "Lively and bustling",
+          "count": 1,
+          "source": "Enhance"
+        }
+      ],
+      "stats": {
+        "STR": 0,
+        "SPI": 1,
+        "AGI": 0,
+        "HP": 0,
+        "SPD": 0,
+        "Luck": 0,
+        "Tough": 0,
+        "Mana": 0
+      }
+    },
+    {
       "id": "Z00201_113",
       "name": "Fishbone Badge",
       "step": "C",
@@ -68313,6 +72365,12 @@
       "material": "Stone Slab"
     },
     {
+      "id": "F40002_018",
+      "name": "Eternal Rune",
+      "step": "S",
+      "material": "Cheer"
+    },
+    {
       "id": "F30003_011",
       "name": "Heroic Rune",
       "step": "S",
@@ -68421,6 +72479,12 @@
       "material": "Stone Slab"
     },
     {
+      "id": "F20003_018",
+      "name": "Luck Rune",
+      "step": "S",
+      "material": "Cheer"
+    },
+    {
       "id": "F40003_001",
       "name": "Nature Rune",
       "step": "S",
@@ -68521,6 +72585,18 @@
       "name": "Nature Rune",
       "step": "S",
       "material": "Stone Slab"
+    },
+    {
+      "id": "F40003_018",
+      "name": "Nature Rune",
+      "step": "S",
+      "material": "Cheer"
+    },
+    {
+      "id": "F40006_018",
+      "name": "Resilience Rune",
+      "step": "S",
+      "material": "Cheer"
     },
     {
       "id": "F40001_001",
@@ -68625,6 +72701,12 @@
       "material": "Stone Slab"
     },
     {
+      "id": "F40001_018",
+      "name": "Ruin Rune",
+      "step": "S",
+      "material": "Cheer"
+    },
+    {
       "id": "F30001_001",
       "name": "Mana Rune",
       "step": "A",
@@ -68725,6 +72807,12 @@
       "name": "Mana Rune",
       "step": "A",
       "material": "Stone Slab"
+    },
+    {
+      "id": "F30001_018",
+      "name": "Mana Rune",
+      "step": "A",
+      "material": "Cheer"
     },
     {
       "id": "F30002_001",
@@ -68829,6 +72917,12 @@
       "material": "Stone Slab"
     },
     {
+      "id": "F30002_018",
+      "name": "Resilience Rune",
+      "step": "A",
+      "material": "Cheer"
+    },
+    {
       "id": "F20002_001",
       "name": "HP Rune",
       "step": "B",
@@ -68929,6 +73023,12 @@
       "name": "HP Rune",
       "step": "B",
       "material": "Stone Slab"
+    },
+    {
+      "id": "F20002_018",
+      "name": "HP Rune",
+      "step": "B",
+      "material": "Cheer"
     },
     {
       "id": "F20001_001",
@@ -69033,6 +73133,12 @@
       "material": "Stone Slab"
     },
     {
+      "id": "F20001_018",
+      "name": "SPD Rune",
+      "step": "B",
+      "material": "Cheer"
+    },
+    {
       "id": "F10001_001",
       "name": "ATK Rune",
       "step": "C",
@@ -69135,6 +73241,12 @@
       "material": "Stone Slab"
     },
     {
+      "id": "F10001_018",
+      "name": "ATK Rune",
+      "step": "C",
+      "material": "Cheer"
+    },
+    {
       "id": "F10002_001",
       "name": "DEF Rune",
       "step": "C",
@@ -69235,6 +73347,12 @@
       "name": "DEF Rune",
       "step": "C",
       "material": "Stone Slab"
+    },
+    {
+      "id": "F10002_018",
+      "name": "DEF Rune",
+      "step": "C",
+      "material": "Cheer"
     }
   ],
   "godStoneAffixes": [
@@ -76183,34 +80301,22 @@
       "tags": "Basic Heal, Inspire, Inspire-Related, Basic ATK DMG"
     },
     "Support": {
-      "basicDesc": "Basic heal grants Fortitude to target.",
+      "basicDesc": "After inflicting Fortitude, grant HP to an allied target.",
       "tiers": [
         {
-          "pieces": 2,
-          "effect": "Target gains 2 stacks of Fortitude after receiving a basic heal."
+          "pieces": 1,
+          "effect": "For every 25 stack(s) of Fortitude inflicted, the allied target gains 1 HP."
         },
         {
-          "pieces": 4,
-          "effect": "Target gains 4 stacks of Fortitude after receiving a basic heal."
+          "pieces": 3,
+          "effect": "For every 20 stack(s) of Fortitude inflicted, the allied target gains 1 HP."
         },
         {
           "pieces": 6,
-          "effect": "Target gains 6 stacks of Fortitude after receiving a basic heal."
-        },
-        {
-          "pieces": 8,
-          "effect": "Target gains 8 stacks of Fortitude after receiving a basic heal."
-        },
-        {
-          "pieces": 10,
-          "effect": "Target gains 10 stacks of Fortitude after receiving a basic heal."
-        },
-        {
-          "pieces": 12,
-          "effect": "Target gains 12 stacks of Fortitude after receiving a basic heal."
+          "effect": "For every 15 stack(s) of Fortitude inflicted, the allied target gains 1 HP."
         }
       ],
-      "tags": "Basic Heal, Fortitude, Resilience-Related, Basic ATK DMG"
+      "tags": "Fortitude, HP Gain, Resilience-Related, HP Restore Effect"
     },
     "Sharp Eyes": {
       "basicDesc": "Basic heal grants Precision to target.",
@@ -81460,7 +85566,7 @@
           "effect": "+3 Action Mana but take +4 Skill DMG."
         }
       ],
-      "tags": "Hit Mana, Generic Effect, Global DMG Reduction"
+      "tags": "Action Mana, Generic Effect, Global DMG Reduction"
     },
     "Arcane Reserve": {
       "basicDesc": "+Max Mana and +Starting Mana.",
@@ -88349,11 +92455,11 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Gain equal Mana when other targets lose Mana from non-skill effects, up to 1 per instance."
+          "effect": "Gain equal Mana when other targets lose Mana from non-skill effects, up to 3 per instance."
         },
         {
           "pieces": 3,
-          "effect": "Gain equal Mana when other targets lose Mana from non-skill effects, up to 2 per instance."
+          "effect": "Gain equal Mana when other targets lose Mana from non-skill effects, up to 6 per instance."
         }
       ],
       "tags": "Mana Loss, Mana Gain, Mana Restore Effect"
@@ -89737,15 +93843,15 @@
       "tags": "Turn Start, Enemy Defeated, Ally Defeated, Reversal, Reversal-Related"
     },
     "Sand Aegis": {
-      "basicDesc": "All allies take -total DMG while at full HP.",
+      "basicDesc": "The percentage of Final DMG received by all allies is reduced.",
       "tiers": [
         {
           "pieces": 2,
-          "effect": "All allies take -20 total DMG. Effect halved for the turn after taking DMG."
+          "effect": "All allied targets take -35% Final DMG, but after self takes damage, the effect expires this turn."
         },
         {
           "pieces": 3,
-          "effect": "All allies take -40 total DMG. Effect halved for the turn after taking DMG."
+          "effect": "All allied targets take -70% Final DMG, but after self takes damage, the effect expires this turn."
         }
       ],
       "tags": "Take Hit, Reduce DMG Taken, Global DMG Reduction"
@@ -92029,15 +96135,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "[CN: 位于前排],Mid,[CN: 后排时分别使自身造成即时],Buff,[CN: 负面状态层数+2。]"
+          "effect": "While in the front, mid, or back row, apply +2 Buff, Instant, or Debuff stacks, respectively."
         },
         {
           "pieces": 3,
-          "effect": "[CN: 位于前排],Mid,[CN: 后排时分别使自身造成即时],Buff,[CN: 负面状态层数+4。]"
+          "effect": "While in the front, mid, or back row, apply +4 Buff, Instant, or Debuff stacks, respectively."
         },
         {
           "pieces": 6,
-          "effect": "[CN: 位于前排],Mid,[CN: 后排时分别使自身造成即时],Buff,[CN: 负面状态层数+6。]"
+          "effect": "While in the front, mid, or back row, apply +6 Buff, Instant, or Debuff stacks, respectively."
         }
       ],
       "tags": "Increase Stacks"
@@ -92065,33 +96171,33 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "For every 15 times own defeat effect is triggered, the other ally with highest ATK gains +1 multi-hit skill count on her next skill."
+          "effect": "For every 9 times own defeat effect is triggered, the other ally with highest ATK gains +1 multi-hit skill count on her next skill."
         },
         {
           "pieces": 3,
-          "effect": "For every 10 times own defeat effect is triggered, the other ally with highest ATK gains +1 multi-hit skill count on her next skill."
+          "effect": "For every 6 times own defeat effect is triggered, the other ally with highest ATK gains +1 multi-hit skill count on her next skill."
         },
         {
           "pieces": 6,
-          "effect": "For every 5 times own defeat effect is triggered, the other ally with highest ATK gains +1 multi-hit skill count on her next skill."
+          "effect": "For every 3 times own defeat effect is triggered, the other ally with highest ATK gains +1 multi-hit skill count on her next skill."
         }
       ],
       "tags": "Defeated, Skill Uses, Defeated"
     },
     "Deathbound Curse": {
-      "basicDesc": "[CN: 自身战败后消耗自身全部防护使敌方全体目标下次受到多段技能伤害增加。]",
+      "basicDesc": "When defeated, consume all Shield to increase the AoE multi-hit Skill DMG taken by all enemies next time.",
       "tiers": [
         {
           "pieces": 1,
-          "effect": "[CN: 自身战败后消耗自身全部防护],[CN: 每消耗9层防护使敌方全体目标下次受到多段技能伤害+1。]"
+          "effect": "When defeated, consume all Shield. For every 9 Shield stacks consumed, all enemies take +1 AoE multi-hit Skill DMG next time."
         },
         {
           "pieces": 3,
-          "effect": "[CN: 自身战败后消耗自身全部防护],[CN: 每消耗6层防护使敌方全体目标下次受到多段技能伤害+1。]"
+          "effect": "When defeated, consume all Shield. For every 6 Shield stacks consumed, all enemies take +1 AoE multi-hit Skill DMG next time."
         },
         {
           "pieces": 6,
-          "effect": "[CN: 自身战败后消耗自身全部防护],[CN: 每消耗3层防护使敌方全体目标下次受到多段技能伤害+1。]"
+          "effect": "When defeated, consume all Shield. For every 3 Shield stacks consumed, all enemies take +1 AoE multi-hit Skill DMG next time."
         }
       ],
       "tags": "Defeated, Shield, Skill Uses, Defeated, Protection-Related"
@@ -92149,6 +96255,596 @@
         }
       ],
       "tags": "Luck, Debuffs, Reduce Stacks, Stack LUK"
+    },
+    "Eye of the Divine Eagle": {
+      "basicDesc": "When in the Back, increases own Attack Distance, and increases the number of own Follow-Up attacks based on Attack Distance.",
+      "tiers": [
+        {
+          "pieces": 2,
+          "effect": "When in the Back, increases own Attack Distance by 2, and every 2 points of Attack Distance increases own Follow-Up count by 1."
+        },
+        {
+          "pieces": 3,
+          "effect": "When in the Back, increases own Attack Distance by 4, and every 1 points of Attack Distance increases own Follow-Up count by 1."
+        }
+      ],
+      "tags": "Attack Range, Following Up, Follow-Ups, Attack Range, Follow-up DMG"
+    },
+    "The Light of Humanity": {
+      "basicDesc": "When any target gains Fortitude, gain a portion of their Stacks as HP for yourself.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Whenever any target gains Fortitude, self gains HP equal to 50% of the stacks gained; this effect can trigger at most 1 time(s) per target per turn."
+        },
+        {
+          "pieces": 3,
+          "effect": "Whenever any target gains Fortitude, self gains HP equal to 75% of the stacks gained; this effect can trigger at most 2 time(s) per target per turn."
+        },
+        {
+          "pieces": 6,
+          "effect": "Whenever any target gains Fortitude, self gains HP equal to 100% of the stacks gained; this effect can trigger at most 3 time(s) per target per turn."
+        }
+      ],
+      "tags": "Fortitude, HP Gain, Resilience-Related, HP Restore Effect"
+    },
+    "Hope Bursts Forth": {
+      "basicDesc": "Increases Fortitude stacks on an allied target, and additionally increases Fortitude stacks on yourself.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Grant Fortitude Stacks +2 to an allied target, and grant yourself an additional Fortitude Stacks +2."
+        },
+        {
+          "pieces": 3,
+          "effect": "Grant Fortitude Stacks +4 to an allied target, and grant yourself an additional Fortitude Stacks +4."
+        },
+        {
+          "pieces": 6,
+          "effect": "Grant Fortitude Stacks +6 to an allied target, and grant yourself an additional Fortitude Stacks +6."
+        }
+      ],
+      "tags": "Fortitude, Increase Stacks, Resilience-Related"
+    },
+    "Light Converges": {
+      "basicDesc": "After inspiring an allied target, their Total DMG is increased.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After casting Inspire on an allied target, their Total DMG is increased by 1."
+        },
+        {
+          "pieces": 3,
+          "effect": "After casting Inspire on an allied target, their Total DMG is increased by 2."
+        },
+        {
+          "pieces": 6,
+          "effect": "After casting Inspire on an allied target, their Total DMG is increased by 3."
+        }
+      ],
+      "tags": "Inspire, Increase DMG, Inspire-Related, Global DMG"
+    },
+    "Inner strength": {
+      "basicDesc": "After HP Loss, grant the target Toughness and grant yourself Inspiration.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After HP Loss, grant the target 1 Toughness and grant yourself 3 stack(s) of Inspiration."
+        },
+        {
+          "pieces": 3,
+          "effect": "After HP Loss, grant the target 1 Toughness and grant yourself 6 stack(s) of Inspiration."
+        },
+        {
+          "pieces": 6,
+          "effect": "After HP Loss, grant the target 1 Toughness and grant yourself 9 stack(s) of Inspiration."
+        }
+      ],
+      "tags": "HP Loss, Toughness Gain, Inspire, Inspire-Related"
+    },
+    "Courage Incarnate": {
+      "basicDesc": "After releasing an attack Skill, grants Inspire to other allied targets.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After casting an attack Skill, grants 2 stacks of Inspire to other allied targets."
+        },
+        {
+          "pieces": 3,
+          "effect": "After casting an attack Skill, grants 4 stacks of Inspire to other allied targets."
+        },
+        {
+          "pieces": 6,
+          "effect": "After casting an attack Skill, grants 6 stacks of Inspire to other allied targets."
+        }
+      ],
+      "tags": "Cast Skill, Inspire, Inspire-Related, Skill Healing"
+    },
+    "Opening Statement": {
+      "basicDesc": "When casting a Skill for the first time, increase the percentage of single-hit Skill damage you deal this time.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "When casting a Skill for the first time, increases the damage of that single-hit Skill by 100%."
+        },
+        {
+          "pieces": 3,
+          "effect": "When casting a Skill for the first time, increases the damage of that single-hit Skill by 150%."
+        },
+        {
+          "pieces": 6,
+          "effect": "When casting a Skill for the first time, increases the damage of that single-hit Skill by 200%."
+        }
+      ],
+      "tags": "Cast Skill, Increase DMG, Skill DMG, Multi-Hit Skill"
+    },
+    "Soul of the Golden Dragon": {
+      "basicDesc": "At high Toughness, all allies' Total DMG dealt increases and Toughness gained increases.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "At high Toughness, all allies' Total DMG dealt +5 and Toughness gained +2."
+        },
+        {
+          "pieces": 3,
+          "effect": "At high Toughness, all allies' Total DMG dealt +10 and Toughness gained +4."
+        },
+        {
+          "pieces": 6,
+          "effect": "At high Toughness, all allies' Total DMG dealt +15 and Toughness gained +6."
+        }
+      ],
+      "tags": "Toughness, Attacking, Increase DMG, Global DMG"
+    },
+    "Golden Dragon Roar": {
+      "basicDesc": "When casting a skill for the first time each turn, if self has high Toughness, the damage percentage dealt this time increases.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "When casting a skill for the first time each turn, if self has high Toughness, damage dealt this time +50%."
+        },
+        {
+          "pieces": 3,
+          "effect": "When casting a skill for the first time each turn, if self has high Toughness, damage dealt this time +100%."
+        },
+        {
+          "pieces": 6,
+          "effect": "When casting a skill for the first time each turn, if self has high Toughness, damage dealt this time +150%."
+        }
+      ],
+      "tags": "Cast Skill, Increase DMG, Skill DMG"
+    },
+    "Covert Sniper": {
+      "basicDesc": "Attacking: If the target is the enemy's farthest target, increase this attack's Distance.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "When attacking, if the target is the enemy's farthest target, increase this attack's Distance by 2."
+        },
+        {
+          "pieces": 3,
+          "effect": "When attacking, if the target is the enemy's farthest target, increase this attack's Distance by 4."
+        },
+        {
+          "pieces": 6,
+          "effect": "When attacking, if the target is the enemy's farthest target, increase this attack's Distance by 6."
+        }
+      ],
+      "tags": "Attacking, Attack Range, Attack Range, Basic Healing"
+    },
+    "Immersive experience": {
+      "basicDesc": "After attacking, increases the Follow-Up damage taken by enemy targets with full Toughness.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After attacking, increases the Follow-Up damage taken by enemy targets with full Toughness by 1."
+        },
+        {
+          "pieces": 3,
+          "effect": "After attacking, increases the Follow-Up damage taken by enemy targets with full Toughness by 2."
+        },
+        {
+          "pieces": 6,
+          "effect": "After attacking, increases the Follow-Up damage taken by enemy targets with full Toughness by 3."
+        }
+      ],
+      "tags": "Attacking, Toughness, Increase DMG"
+    },
+    "Strikes right at the heart": {
+      "basicDesc": "When Attacking, ignores part of the DEF of targets with full Toughness.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "When Attacking, ignore 40 DEF of targets with full Toughness."
+        },
+        {
+          "pieces": 3,
+          "effect": "When Attacking, ignore 80 DEF of targets with full Toughness."
+        },
+        {
+          "pieces": 6,
+          "effect": "When Attacking, ignore 120 DEF of targets with full Toughness."
+        }
+      ],
+      "tags": "Attacking, Toughness, Increase DMG, DEF, Global DMG, Basic Healing"
+    },
+    "Convert through gentle words": {
+      "basicDesc": "After applying Fortitude to an enemy target, if the target has max Toughness, reduce its Total DMG dealt.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After applying Fortitude to an enemy target, if the target has max Toughness, its Total DMG dealt -1."
+        },
+        {
+          "pieces": 3,
+          "effect": "After applying Fortitude to an enemy target, if the target has max Toughness, its Total DMG dealt -2."
+        },
+        {
+          "pieces": 6,
+          "effect": "After applying Fortitude to an enemy target, if the target has max Toughness, its Total DMG dealt -3."
+        }
+      ],
+      "tags": "Fortitude, ATK, Resilience-Related"
+    },
+    "Powerful Penetration": {
+      "basicDesc": "After applying Fortitude to an enemy target, if the target has max Toughness, increase its received Total DMG.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After applying Fortitude to an enemy target, if the target has max Toughness, its received Total DMG +1."
+        },
+        {
+          "pieces": 3,
+          "effect": "After applying Fortitude to an enemy target, if the target has max Toughness, its received Total DMG +2."
+        },
+        {
+          "pieces": 6,
+          "effect": "After applying Fortitude to an enemy target, if the target has max Toughness, its received Total DMG +3."
+        }
+      ],
+      "tags": "Fortitude, DEF, Resilience-Related"
+    },
+    "Graceful dance moves": {
+      "basicDesc": "Before the action begins, all targets on both sides gain Fortitude.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Before the action begins, all targets on both sides gain 1 stack(s) of Fortitude."
+        },
+        {
+          "pieces": 3,
+          "effect": "Before the action begins, all targets on both sides gain 2 stack(s) of Fortitude."
+        },
+        {
+          "pieces": 6,
+          "effect": "Before the action begins, all targets on both sides gain 3 stack(s) of Fortitude."
+        }
+      ],
+      "tags": "Action Start, Fortitude, Resilience-Related"
+    },
+    "Vibrant Dance Steps": {
+      "basicDesc": "Increase own Fortitude Stacks based on SPD.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Every 300 SPD grants +1 Fortitude Stacks to self."
+        },
+        {
+          "pieces": 3,
+          "effect": "Every 200 SPD grants +1 Fortitude Stacks to self."
+        },
+        {
+          "pieces": 6,
+          "effect": "Every 100 SPD grants +1 Fortitude Stacks to self."
+        }
+      ],
+      "tags": "Fortitude, Increase Stacks, SPD, Resilience-Related, SPD Stack"
+    },
+    "Set the crowd on fire": {
+      "basicDesc": "All targets on both sides gain increased Fortitude stacks.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "All targets on both sides take Fortitude Stacks +1."
+        },
+        {
+          "pieces": 3,
+          "effect": "All targets on both sides take Fortitude Stacks +2."
+        },
+        {
+          "pieces": 6,
+          "effect": "All targets on both sides take Fortitude Stacks +3."
+        }
+      ],
+      "tags": "Fortitude, Increase Stacks, Resilience-Related"
+    },
+    "Emergency fill-in": {
+      "basicDesc": "Increases the percentage of Mana restored by single-hit Skills, but also increases Max Mana.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Deals single-hit Skill Recovery +50%, but Max Mana +30."
+        },
+        {
+          "pieces": 3,
+          "effect": "Deals single-hit Skill Recovery +50%, but Max Mana +20."
+        },
+        {
+          "pieces": 6,
+          "effect": "Deals single-hit Skill Recovery +50%, but Max Mana +10."
+        }
+      ],
+      "tags": "Cast Skill, HP Granted, Max Mana, Skill Healing, Skill DMG"
+    },
+    "Haste": {
+      "basicDesc": "After defeating a target with a Follow-Up attack, self's Follow-Up damage percentage this turn increases.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After defeating a target with a Follow-Up attack, self's Follow-Up damage this turn +50%, up to 1 time(s) per turn."
+        },
+        {
+          "pieces": 3,
+          "effect": "After defeating a target with a Follow-Up attack, self's Follow-Up damage this turn +50%, up to 2 time(s) per turn."
+        },
+        {
+          "pieces": 6,
+          "effect": "After defeating a target with a Follow-Up attack, self's Follow-Up damage this turn +50%, up to 3 time(s) per turn."
+        }
+      ],
+      "tags": "Following Up, Increase DMG, Follow-up DMG"
+    },
+    "Overexert stamina": {
+      "basicDesc": "After HP Loss, gain Fortitude.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After HP Loss, gain 2 Fortitude."
+        },
+        {
+          "pieces": 3,
+          "effect": "After HP Loss, gain 4 Fortitude."
+        },
+        {
+          "pieces": 6,
+          "effect": "After HP Loss, gain 6 Fortitude."
+        }
+      ],
+      "tags": "HP Loss, Fortitude, Resilience-Related"
+    },
+    "Pillar of support": {
+      "basicDesc": "After casting a Skill for the first time each turn, restore a portion of Max Mana.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After casting a Skill for the first time each turn, restore Mana equal to 25% of your Max Mana."
+        },
+        {
+          "pieces": 3,
+          "effect": "After casting a Skill for the first time each turn, restore Mana equal to 50% of your Max Mana."
+        },
+        {
+          "pieces": 6,
+          "effect": "After casting a Skill for the first time each turn, restore Mana equal to 75% of your Max Mana."
+        }
+      ],
+      "tags": "Cast Skill, Mana Gain, Max Mana, Cast Skill, Mana Stack"
+    },
+    "Halftime": {
+      "basicDesc": "Before the round begins, grant Fortitude to all targets on both sides.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Before the round begins, all targets on both sides gain 3 stacks of Fortitude."
+        },
+        {
+          "pieces": 3,
+          "effect": "Before the round begins, all targets on both sides gain 6 stacks of Fortitude."
+        },
+        {
+          "pieces": 6,
+          "effect": "Before the round begins, all targets on both sides gain 9 stacks of Fortitude."
+        }
+      ],
+      "tags": "Turn Start, Fortitude, Resilience-Related"
+    },
+    "Good things come in pairs.": {
+      "basicDesc": "Single-target skill targets increase, but Follow-Up count decreases.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Single-target skill targets +1, but Follow-Up count -6."
+        },
+        {
+          "pieces": 3,
+          "effect": "Single-target skill targets +1, but Follow-Up count -4."
+        },
+        {
+          "pieces": 6,
+          "effect": "Single-target skill targets +1, but Follow-Up count -2."
+        }
+      ],
+      "tags": "Cast Skill, Extra Targets, Skill DMG, Follow-up DMG"
+    },
+    "Rehearsal": {
+      "basicDesc": "After casting a Skill in the first round, reduce the loss of own Toughness.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After casting a Skill in the first round, lose 1 Toughness."
+        },
+        {
+          "pieces": 3,
+          "effect": "After casting a Skill in the first round, lose 2 Toughness."
+        },
+        {
+          "pieces": 6,
+          "effect": "After casting a Skill in the first round, lose 3 Toughness."
+        }
+      ],
+      "tags": "Cast Skill, Toughness Loss Resist"
+    },
+    "Team SPI": {
+      "basicDesc": "Each other surviving allied target reduces Toughness loss on self.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "For each other surviving ally, your Skill Damage +1."
+        },
+        {
+          "pieces": 3,
+          "effect": "For each other surviving ally, your Skill Damage +2."
+        },
+        {
+          "pieces": 6,
+          "effect": "For each other surviving ally, your Skill Damage +3."
+        }
+      ],
+      "tags": "Cast Skill, Toughness Loss Resist"
+    },
+    "Glow stick dance": {
+      "basicDesc": "After the first Skill cast, increases the Fortitude Stacks gained by other allied targets.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "After the first Skill cast, other allied targets gain +1 Fortitude Stacks."
+        },
+        {
+          "pieces": 3,
+          "effect": "After the first Skill cast, other allied targets gain +2 Fortitude Stacks."
+        },
+        {
+          "pieces": 6,
+          "effect": "After the first Skill cast, other allied targets gain +3 Fortitude Stacks."
+        }
+      ],
+      "tags": "Cast Skill, Fortitude, Increase Stacks, Resilience-Related"
+    },
+    "Disguise": {
+      "basicDesc": "Will not be prioritized as a target by enemies in the first round, but the number of Extra Actions per round is reduced.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Will not be prioritized as a target by enemies in the first round, but Extra Actions per round -2."
+        },
+        {
+          "pieces": 3,
+          "effect": "Will not be prioritized as a target by enemies in the first round, but Extra Actions per round -1."
+        },
+        {
+          "pieces": 6,
+          "effect": "Will not be prioritized as a target by enemies in the first round, but Extra Actions per round -0."
+        }
+      ],
+      "tags": "Change Target, Dodge Attack, Draw Attacks"
+    },
+    "A brief respite": {
+      "basicDesc": "Before the action begins, if this unit has not been attacked this turn, it gains Fortitude.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Before the action begins, if this unit has not been attacked this turn, it gains 5 stack(s) of Fortitude."
+        },
+        {
+          "pieces": 3,
+          "effect": "Before the action begins, if this unit has not been attacked this turn, it gains 10 stack(s) of Fortitude."
+        },
+        {
+          "pieces": 6,
+          "effect": "Before the action begins, if this unit has not been attacked this turn, it gains 15 stack(s) of Fortitude."
+        }
+      ],
+      "tags": "Action Start, Fortitude, Resilience-Related"
+    },
+    "Restful sleep": {
+      "basicDesc": "At the start of the turn, gain a large amount of Fortitude, but your Hit Mana is reduced.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "At the start of the turn, gain 20 Fortitude, but your Hit Mana -1."
+        },
+        {
+          "pieces": 3,
+          "effect": "At the start of the turn, gain 25 Fortitude, but your Hit Mana -1."
+        },
+        {
+          "pieces": 6,
+          "effect": "At the start of the turn, gain 30 Fortitude, but your Hit Mana -1."
+        }
+      ],
+      "tags": "Turn Start, Fortitude, Resilience-Related"
+    },
+    "Telephoto lens": {
+      "basicDesc": "Attack distance increases, but the number of skill uses per turn is limited.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Attack Distance +1, but can only release up to 1 Skill(s) per turn."
+        },
+        {
+          "pieces": 3,
+          "effect": "Attack Distance +2, but can only release up to 1 Skill(s) per turn."
+        },
+        {
+          "pieces": 6,
+          "effect": "Attack Distance +3, but can only release up to 1 Skill(s) per turn."
+        }
+      ],
+      "tags": "Attack Range, Attack Range, Follow-up DMG, Counter DMG"
+    },
+    "Lively and bustling": {
+      "basicDesc": "Increases Total DMG, but reduces Extra Actions.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Deals Total DMG +3, but Extra Actions -1."
+        },
+        {
+          "pieces": 3,
+          "effect": "Deals Total DMG +6, but Extra Actions -1."
+        },
+        {
+          "pieces": 6,
+          "effect": "Deals Total DMG +9, but Extra Actions -1."
+        }
+      ],
+      "tags": "Attacking, Increase DMG"
+    },
+    "Silent support": {
+      "basicDesc": "Other allied targets gain increased Toughness, but the caster gains reduced Toughness.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Other allied targets gain Toughness +1, but self gains Toughness -2."
+        },
+        {
+          "pieces": 3,
+          "effect": "Other allied targets gain Toughness +2, but self gains Toughness -4."
+        },
+        {
+          "pieces": 6,
+          "effect": "Other allied targets gain Toughness +3, but self gains Toughness -6."
+        }
+      ],
+      "tags": "Toughness Gain"
+    },
+    "Dark Struggle": {
+      "basicDesc": "Increases Counter count against high-Toughness targets, but Counter damage is limited.",
+      "tiers": [
+        {
+          "pieces": 1,
+          "effect": "Counter count +1 against high-Toughness targets, but Counter deals at most 1 damage."
+        },
+        {
+          "pieces": 3,
+          "effect": "Counter count +2 against high-Toughness targets, but Counter deals at most 1 damage."
+        },
+        {
+          "pieces": 6,
+          "effect": "Counter count +3 against high-Toughness targets, but Counter deals at most 1 damage."
+        }
+      ],
+      "tags": "Countering, Counters"
     }
   },
   "slotTypes": [

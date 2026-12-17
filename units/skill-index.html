@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skill Index — Active Skills (224 units) — Guild of Monster Girls Wiki</title>
+<title>Skill Index — Active Skills (230 units) — Guild of Monster Girls Wiki</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -49,7 +49,7 @@
 <script src="../assets/js/nes-switcher.js"></script>
 <div class="page">
 <main class="content">
-<h1>Skill Index — Active Skills (224 units)</h1>
+<h1>Skill Index — Active Skills (230 units)</h1>
 <p><em>Auto-generated from <code>RoleDataTable</code> + <code>mgg_loc.csv</code>. Re-run with <code>py visualise-session/tools/generate_skill_index.py</code> after a datamine pull.</em></p>
 <blockquote>
 <p><strong>Note on placeholders:</strong> Active skill descriptions are stored as loc strings with <code>{0}/{1}/{2}/…</code> placeholder tokens. Unlike <code>UniqueDataTable</code> actives, per-unit loc actives have no companion <code>Value0..N</code> columns to substitute from. All <code>{N}</code> tokens are kept verbatim in this index. Tags are derived from the effect vocabulary, so unfilled placeholders do not affect tagging accuracy.</p>
@@ -281,6 +281,14 @@
 <td>Spins moon blades to cut. Targets the enemy with highest Mana first. Deals {1} hits of {2} DMG, applying {3} stacks of Decay per hit. For every {4} stacks of Decay applied, increases skill DMG by {5}.</td>
 </tr>
 <tr>
+<td>Desert Dancer</td>
+<td><code>M12211_001</code></td>
+<td>S</td>
+<td>Secret Cheer</td>
+<td><code>No-Damage</code>, <code>Heal</code>, <code>Mana-Gen</code>, <code>Follow-Up</code></td>
+<td>Desert Dancer secretly cheers herself on, restoring {2} HP and gaining {3} stacks of Fortitude. She also immediately performs {4} extra actions. The first time this skill is cast each turn, her Follow-Up damage +{5}%.</td>
+</tr>
+<tr>
 <td>Dummy</td>
 <td><code>M00000</code></td>
 <td>S</td>
@@ -414,7 +422,7 @@
 <td>S</td>
 <td>Fatal Performance</td>
 <td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code></td>
-<td>Controls flying blades to pierce confused enemies. Targets the enemy with highest ATK first. Deals {1} hits of {2} DMG, applying {3} stacks of Lure per hit. Gains HP equal to stacks applied.</td>
+<td>Controls flying blades to pierce confused enemies. Targets the enemy with highest ATK first. Deals {1} hits of {2} DMG, applying {3} stacks of Taunt per hit. Gains HP equal to stacks applied.</td>
 </tr>
 <tr>
 <td>Golden Maiden</td>
@@ -449,6 +457,14 @@
 <td>Holds a grand carnival party. Deals {1} hits of {2} DMG to all enemies. For every {4} Luck, deals +{5} hits. Deals double DMG to the sole survivor.</td>
 </tr>
 <tr>
+<td>Grand Magician</td>
+<td><code>M13305_001</code></td>
+<td>S</td>
+<td>Heart Bombardment</td>
+<td><code>AoE</code></td>
+<td>Magician throws a giant heart, dealing {2} DMG to all enemies and granting {3} stacks of Fortitude to all targets on both sides. When all allied or all enemy targets have high Toughness, this attack's damage +{4}% respectively, and attack count against the last remaining target +{5}.</td>
+</tr>
+<tr>
 <td>Harpy Princess</td>
 <td><code>M12301</code></td>
 <td>S</td>
@@ -463,6 +479,14 @@
 <td>Frozen Feather</td>
 <td><code>AoE</code>, <code>Follow-Up</code>, <code>Debuff</code>, <code>Conditional</code></td>
 <td>Shoots sharp ice feathers. Deals {2} DMG to all enemies and applies {3} stacks of Chill. For every {4} stacks of Chill on all enemies, increases next Follow-Up DMG by {5}.</td>
+</tr>
+<tr>
+<td>Heartstring Messenger</td>
+<td><code>M52302</code></td>
+<td>S</td>
+<td>Heartstring Sense</td>
+<td><code>Conditional</code></td>
+<td>Heartstring Messenger fires shining heart arrows, restoring {1} times {2} HP to self and consuming all current Toughness. For every {4} Toughness lost this time, Basic DMG dealt this turn +1. If at least {5} Toughness is lost this time, next Basic Attack targets +{6}.</td>
 </tr>
 <tr>
 <td>Holy Blade</td>
@@ -518,7 +542,7 @@
 <td>S</td>
 <td>Bugfix</td>
 <td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Conditional</code></td>
-<td>Pulls out a massive syringe to repair damage. Targets the most injured ally first. Restores {2} HP. If the target has Weakness exposed / high HP / debuffs, grants {3} stacks of Sturdy / Shield / Cleanse respectively.</td>
+<td>Isekai Traveler pulls out a massive syringe to repair damage, prioritizing the most injured ally and restoring {2} HP. If the target has Weakness exposed, high HP, or debuffs, it gains {3} stacks of Fortitude, Reversal, and Cleanse respectively. For each of the three conditions not met this time, the target gains {4} Mana.</td>
 </tr>
 <tr>
 <td>Legion Commander</td>
@@ -617,6 +641,14 @@
 <td>Commands bones to invade the battlefield. Deals {2} DMG to all enemies, but loses {4}% of max HP and gains Shield equal to HP lost. Triggers all allies' defeat effects.</td>
 </tr>
 <tr>
+<td>Shadow Dragoness</td>
+<td><code>M11302_001</code></td>
+<td>S</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
 <td>Silent Hunter</td>
 <td><code>M12209</code></td>
 <td>S</td>
@@ -677,8 +709,8 @@
 <td><code>M52301</code></td>
 <td>S</td>
 <td>Stellar Blessing</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Mana-Gen</code>, <code>Follow-Up</code>, <code>Self-Buff</code></td>
-<td>Summons countless spectral arms. Restores {2} HP, gains +{4} Follow-Up attacks, and reduces Action Mana by {5}.</td>
+<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Follow-Up</code>, <code>Self-Buff</code></td>
+<td>Summons countless spectral arms. Restores {2} HP, gains +{4} Follow-Up attacks and +{5} Attack Range, but Action Mana -{6}.</td>
 </tr>
 <tr>
 <td>Stellar Archer</td>
@@ -857,6 +889,14 @@
 <td>Shares cultivated fruits with all allies to restore them {2} HP, and grants {4} HP Gain to the target.</td>
 </tr>
 <tr>
+<td>Botanist</td>
+<td><code>M14207_000</code></td>
+<td>A</td>
+<td>Joyful Melody</td>
+<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td>Botanist plays a cheerful tune, restoring {2} HP to all allies and granting them {3} stacks of Fortitude. If targets have high Toughness, they gain {4} Mana.</td>
+</tr>
+<tr>
 <td>Boulder Gunner</td>
 <td><code>M22201</code></td>
 <td>A</td>
@@ -982,7 +1022,7 @@
 <td>A</td>
 <td>Vicious Roar</td>
 <td><code>AoE</code>, <code>Debuff</code>, <code>Control</code></td>
-<td>Roars with magical power. Deals {2} DMG to all enemies and applies {3} stacks of Lure.</td>
+<td>Roars with magical power. Deals {2} DMG to all enemies and applies {3} stacks of Taunt.</td>
 </tr>
 <tr>
 <td>Giant Slime</td>
@@ -1073,6 +1113,14 @@
 <td>Swings her spear wildly. Targets the front enemy first. Deals {2} DMG. For every {4} Toughness lost this battle, deals +{5} DMG.</td>
 </tr>
 <tr>
+<td>Jungle Hunter</td>
+<td><code>M13205_000</code></td>
+<td>A</td>
+<td>Fortitude Shock</td>
+<td><code>Conditional</code></td>
+<td>Jungle Hunter strikes the drum to send shockwaves, prioritizing front-row enemies, dealing {2} DMG, and gaining {3} stacks of Fortitude. For every {4} stacks of Fortitude gained this battle, this attack's damage +{5}.</td>
+</tr>
+<tr>
 <td>Legion Cavalry</td>
 <td><code>M11204</code></td>
 <td>A</td>
@@ -1126,7 +1174,7 @@
 <td>A</td>
 <td>Card Scatter</td>
 <td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code></td>
-<td>Throws cards to mislead. Targets the back enemy first. Deals {1} hits of {2} DMG and applies {3} stacks of Lure.</td>
+<td>Throws cards to mislead. Targets the back enemy first. Deals {1} hits of {2} DMG and applies {3} stacks of Taunt.</td>
 </tr>
 <tr>
 <td>Magic Attendant</td>
@@ -1971,7 +2019,7 @@
 </tbody>
 </table>
 <hr>
-<p><em>Total: 224 units · No loc entry (skill name shown as —): 0 · Descriptions with unfilled placeholders: 224</em></p>
+<p><em>Total: 230 units · No loc entry (skill name shown as —): 1 · Descriptions with unfilled placeholders: 229</em></p>
 </main>
 <footer>
   <p>Static export from Obsidian vault · datamine version 1.1.1.0 · skill-index.md</p>
