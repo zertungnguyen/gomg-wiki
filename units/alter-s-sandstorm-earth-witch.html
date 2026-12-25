@@ -3,79 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Earth Witch — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="../style.css">
+<title>Earth Witch - GMG Wiki</title>
+<meta name="description" content="Earth Witch: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:title" content="Earth Witch - GMG Wiki">
+<meta property="og:description" content="Earth Witch: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="../assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site/site.css?v=6ccb4b04">
+<script src="../assets/site/site.js?v=6ccb4b04"></script>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="../index.html">GMG Wiki</a>
-  <nav>
-    <a href="../units/index.html">Units</a>
-    <a href="../keywords/index.html">Keywords</a>
-    <a href="../gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="../talent-simulator.html">Talent Simulator</a>
-    <a href="../talent-manage.html">My Talents</a>
-    <a href="../build-team.html">Build Team</a>
-    <a href="../search-unit.html">Search &middot; Units</a>
-    <a href="../search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="../search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="../search-gear.html">Search &middot; Gear</a>
-    <a href="../gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="../search-runes.html">Search &middot; Runes</a>
-    <a href="../search-godstone.html">Search &middot; Jewels</a>
-    <a href="../search-blessing.html">Search &middot; Blessings</a>
-    <a href="../search-limes.html">Ryms (Limes)</a>
-    <a href="../search-vault.html">Shops &amp; Vaults</a>
-    <a href="../search-foretell.html">Prophecies</a>
-    <a href="../news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
-<script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
-  }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="../assets/js/nes-switcher.js"></script>
-<div class="page">
-<main class="content">
-<h1>Earth Witch</h1>
-<p><strong>ID:</strong> <code>M13303_001</code> · <strong>Standard counterpart:</strong> <a href="../units/standard-s-earth-witch.html">M13303</a> · <strong>Alter Theme:</strong> Sandstorm · <strong>Source:</strong> Events · <strong>Step:</strong> S · <strong>Weight:</strong> 10 · <strong>CharacterRole:</strong> DPS</p>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="../gacha-optimizer.html">Recruit optimizer</a></li><li><a href="../units/index.html" aria-current="page">Unit list</a></li><li><a href="../search-unit.html">Unit search</a></li><li><a href="../build-team.html">Team builder</a></li><li><a href="../keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="../search-talent.html">Talent search</a></li><li><a href="../search-talent-new.html">Talent text search</a></li><li><a href="../talent-simulator.html">Reroll simulator</a></li><li><a href="../talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="../search-gear.html">Gear search</a></li><li><a href="../gear-drop-rates.html">Drop rates</a></li><li><a href="../search-runes.html">Runes</a></li><li><a href="../search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="../search-blessing.html">Blessings</a></li><li><a href="../search-limes.html">Ryms</a></li><li><a href="../search-vault.html">Shops and vaults</a></li><li><a href="../search-foretell.html">Prophecies</a></li><li><a href="../mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="../news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--prose" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Units</a><span aria-hidden="true">/</span><span aria-current="page">Earth Witch</span></nav>
+<div class="prose">
+<h1 id="earth-witch">Earth Witch</h1>
+<dl class="kv kv--flow"><div><dt>ID</dt><dd><code>M13303_001</code></dd></div><div><dt>Standard counterpart</dt><dd><a href="../units/standard-s-earth-witch.html">M13303</a></dd></div><div><dt>Alter Theme</dt><dd>Sandstorm</dd></div><div><dt>Source</dt><dd>Events</dd></div><div><dt>Step</dt><dd>S</dd></div><div><dt>Weight</dt><dd>10</dd></div><div><dt>CharacterRole</dt><dd>DPS</dd></div></dl>
 <!-- imagery:start -->
 
-<h2>Animated</h2>
-<div class="anim-grid">
-<figure><div class="thumb"><img src="../assets/icons/animated/idle/M13303_001.gif" alt="M13303_001 idle"></div><figcaption>Idle</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/animated/walk/M13303_001.gif" alt="M13303_001 walk"></div><figcaption>Walk</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/animated/celebrate/M13303_001.gif" alt="M13303_001 celebrate"></div><figcaption>Celebrate</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/animated/special/M13303_001.gif" alt="M13303_001 special"></div><figcaption>Special (Ult)</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/animated/death/M13303_001.gif" alt="M13303_001 death"></div><figcaption>Death</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/animated/abnormal/M13303_001.gif" alt="M13303_001 abnormal"></div><figcaption>Abnormal</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/animated/_single/M13303_001.gif" alt="M13303_001 _single"></div><figcaption>Alt idle</figcaption></figure>
+<h2 id="animated">Animated</h2>
+<div class="sprite-strip">
+<figure><img src="../assets/icons/animated/idle/M13303_001.gif" alt="M13303_001 idle" width="117" height="96" loading="lazy"><figcaption>Idle</figcaption></figure>
+<figure><img src="../assets/icons/animated/walk/M13303_001.gif" alt="M13303_001 walk" width="117" height="93" loading="lazy"><figcaption>Walk</figcaption></figure>
+<figure><img src="../assets/icons/animated/celebrate/M13303_001.gif" alt="M13303_001 celebrate" width="96" height="96" loading="lazy"><figcaption>Celebrate</figcaption></figure>
+<figure><img src="../assets/icons/animated/special/M13303_001.gif" alt="M13303_001 special" width="138" height="80" loading="lazy"><figcaption>Special (Ult)</figcaption></figure>
+<figure><img src="../assets/icons/animated/death/M13303_001.gif" alt="M13303_001 death" width="117" height="96" loading="lazy"><figcaption>Death</figcaption></figure>
+<figure><img src="../assets/icons/animated/abnormal/M13303_001.gif" alt="M13303_001 abnormal" width="96" height="93" loading="lazy"><figcaption>Abnormal</figcaption></figure>
+<figure><img src="../assets/icons/animated/_single/M13303_001.gif" alt="M13303_001 _single" width="184" height="208" loading="lazy"><figcaption>Alt idle</figcaption></figure>
 </div>
-<h2>Still</h2>
-<div class="still-grid">
-<figure><div class="thumb"><img src="../assets/icons/Header/M13303_001.png" alt="M13303_001 Avatar (Header)"></div><figcaption>Avatar (Header)</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/ActorAnim/Role/M13303_001.png" alt="M13303_001 Battle sprite"></div><figcaption>Battle sprite</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/ActorAnim/RoleDraw/M13303_001.png" alt="M13303_001 Illustration (RoleDraw)"></div><figcaption>Illustration (RoleDraw)</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/RoleCard/MD13303_001.png" alt="M13303_001 Card art (RoleCard)"></div><figcaption>Card art (RoleCard)</figcaption></figure>
-<figure><div class="thumb"><img src="../assets/icons/SkillHeader/MD13303_001.png" alt="M13303_001 Skill banner (SkillHeader)"></div><figcaption>Skill banner (SkillHeader)</figcaption></figure>
+<h2 id="still">Still</h2>
+<div class="sprite-strip">
+<figure><img src="../assets/icons/Header/M13303_001.png" alt="M13303_001 Avatar (Header)" width="90" height="90" loading="lazy"><figcaption>Avatar (Header)</figcaption></figure>
+<figure><img src="../assets/icons/ActorAnim/Role/M13303_001.png" alt="M13303_001 Battle sprite" width="118" height="68" loading="lazy"><figcaption>Battle sprite</figcaption></figure>
+<figure><img src="../assets/icons/ActorAnim/RoleDraw/M13303_001.png" alt="M13303_001 Illustration (RoleDraw)" width="196" height="208" loading="lazy"><figcaption>Illustration (RoleDraw)</figcaption></figure>
+<figure><img src="../assets/icons/RoleCard/MD13303_001.png" alt="M13303_001 Card art (RoleCard)" width="104" height="138" loading="lazy"><figcaption>Card art (RoleCard)</figcaption></figure>
+<figure><img src="../assets/icons/SkillHeader/MD13303_001.png" alt="M13303_001 Skill banner (SkillHeader)" width="248" height="44" loading="lazy"><figcaption>Skill banner (SkillHeader)</figcaption></figure>
 </div>
 <!-- imagery:end -->
 
 <p><strong>Archetypes:</strong> Skill DMG, <a href="../keywords/debuff-slow.html">Slow</a></p>
-<h2>Attributes (Class · Type · Element · Terrain)</h2>
-<table>
+<h2 id="attributes-class-type-element-terrain">Attributes (Class · Type · Element · Terrain)</h2>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Class</th>
@@ -92,15 +76,15 @@
 <td><strong><a href="../keywords/terrain-desert.html">Desert</a></strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p><strong>Race name</strong> (used for talent filter): <code>Rodent</code> (race name ≠ Type race-family <code>Spirit</code>).</p>
 </blockquote>
-<h2>Codex (Insight)</h2>
+<h2 id="codex-insight">Codex (Insight)</h2>
 <p><em>(No Insight found in <code>RelicsDataTable</code> for this unit.)</em></p>
-<h2>Stats</h2>
-<h3>Base Stats (L1, no modifiers)</h3>
-<table>
+<h2 id="stats">Stats</h2>
+<h3 id="base-stats-l1-no-modifiers">Base Stats (L1, no modifiers)</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Stat</th>
@@ -195,12 +179,12 @@
 <td><strong>30</strong> <em>(game default)</em></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
 <p><strong>Combat-stat mapping (<a href="../keywords/class-mage.html">Mage</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← SPI · <a href="../keywords/stat-def.html">DEF</a> pool ← AGI · <a href="../keywords/stat-weakness.html">Weakness</a> ← STR. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Pool</th>
@@ -245,15 +229,15 @@
 <td><strong>STR</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):
 - HP 9 · STR 2 · <strong>SPI 4 + 25 = 29</strong> · <strong>AGI 4 + 4 = 8</strong> · SPD 14 · Toughness 22 · LUK 0 · Mana 10/30</p>
 <blockquote>
 <p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
 </blockquote>
-<h2>Activities</h2>
+<h2 id="activities">Activities</h2>
 <p><strong>Sand Tempest</strong> (<code>UniqueDataTable.M13303_001</code>)</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -285,7 +269,7 @@
 <td><strong>+2</strong> <a href="../keywords/debuff-slow.html">Slow</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
 <ul>
 <li>For each skill target, deals +1 hits.</li>
@@ -294,38 +278,38 @@
 <blockquote>
 <p><strong>Filled description:</strong> Commands endless sand to crush her foes. Deals 2 hits of 2 DMG and applies 2 stacks of Slow per hit to all enemies. For each skill target, deals +1 hits. Deals +1 DMG per 10 stacks of Slow on the target.</p>
 </blockquote>
-<h2>Attack (Normal Attack)</h2>
+<h2 id="attack-normal-attack">Attack (Normal Attack)</h2>
 <p><strong>Normal Attack</strong> (<code>BD30001</code>) — UnlockStar 1</p>
 <blockquote>
 <p>Targets the front enemy first. Deals <strong>1</strong> DMG.</p>
 <p><em>(Value0=1.)</em></p>
 </blockquote>
-<h2>Race</h2>
+<h2 id="race">Race</h2>
 <p><strong>Rodent</strong> (<code>BD20106</code>) — UnlockStar 2</p>
 <blockquote>
 <p>+<strong>2</strong> Counter range when afflicted with Weakness Exposed.</p>
 <p><em>(Value0=2.)</em></p>
 </blockquote>
-<h2>Trait</h2>
+<h2 id="trait">Trait</h2>
 <p><strong>Forceful</strong> (<code>BD10422_001</code>) — UnlockStar 3</p>
 <blockquote>
 <p>[Debuff] For every <strong>4</strong> <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/debuff-slow.html">Slow</a> applied, remove <strong>1</strong> <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/buff-soothe.html">Soothe</a> from target.</p>
 <p><em>(Value0=4, Value1=1.)</em></p>
 </blockquote>
-<h2>Title</h2>
+<h2 id="title">Title</h2>
 <p><strong>Binder</strong> (<code>BD51015</code>) — UnlockStar 4</p>
 <blockquote>
 <p>[Debuff] Apply <strong>3</strong> <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/debuff-slow.html">Slow</a> after attacking.</p>
 <p><em>(Value0=3.)</em></p>
 </blockquote>
-<h2>Perk</h2>
+<h2 id="perk">Perk</h2>
 <p><strong>Parched Earth</strong> (<code>BD40932_001</code>) — UnlockStar 5</p>
 <blockquote>
 <p>[Debuff] All enemies take +<strong>1</strong> <a href="../keywords/debuff-slow.html">Slow</a> <a href="../keywords/mechanic-stacks.html">stacks</a> after casting skill.</p>
 <p><em>(Value0=1.)</em></p>
 </blockquote>
-<h2>Level-up Materials</h2>
-<table>
+<h2 id="level-up-materials">Level-up Materials</h2>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Slot</th>
@@ -350,20 +334,20 @@
 <td>Moonlight Essence</td>
 </tr>
 </tbody>
-</table>
-<h2>Talents</h2>
+</table></div>
+<h2 id="talents">Talents</h2>
 <p>Talents unlock at <strong>5★</strong>, rolled / rerolled with <strong>Talent Fruit</strong>. Eligible pool for this unit = <strong>100</strong> total = 1 exclusive + 10 race + 21 class + 10 element + 58 generic.</p>
 <blockquote>
 <p><strong>Format:</strong> Effect column = canonical <code>TalentDataTable.Effect_EN</code> with <strong>highest-tier values filled</strong> (bold). <code>Tiers</code> column lists which tiers the talent has (e.g. <code>CBAS</code>, <code>AS</code>, <code>S</code>). Per-tier values in italic at end as <code>Value0[/Value1[/Value2]]</code>. Talent names are canonical from <code>Name_EN</code> — do NOT paraphrase.</p>
 </blockquote>
-<h3>Exclusive (1)</h3>
+<h3 id="exclusive-1">Exclusive (1)</h3>
 <p><strong>TF01058 — Extended Cast</strong> (tiers: S)
 - <em>AoE multi-hit count +1.</em></p>
 <blockquote>
 <p><em>(per-tier values: S: 1)</em></p>
 </blockquote>
-<h3>Race-restricted: Rodent (10 talents across 5 base IDs)</h3>
-<table>
+<h3 id="race-restricted-rodent-10-talents-across-5-base-ids">Race-restricted: Rodent (10 talents across 5 base IDs)</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Base ID</th>
@@ -404,9 +388,9 @@
 <td><strong>Gain 3 Mana at action end but cannot take extra actions except after casting skill.</strong> <em>(S: 3)</em></td>
 </tr>
 </tbody>
-</table>
-<h3>Class-restricted: Mage (21 talents across 10 base IDs)</h3>
-<table>
+</table></div>
+<h3 id="class-restricted-mage-21-talents-across-10-base-ids">Class-restricted: Mage (21 talents across 10 base IDs)</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Base ID</th>
@@ -477,9 +461,9 @@
 <td><strong>All enemies lose 4 <a href="../keywords/mechanic-action-mana.html">Action Mana</a>.</strong> <em>(A: 2 · S: 4)</em></td>
 </tr>
 </tbody>
-</table>
-<h3>Element-restricted: Earth (10 talents across 6 base IDs)</h3>
-<table>
+</table></div>
+<h3 id="element-restricted-earth-10-talents-across-6-base-ids">Element-restricted: Earth (10 talents across 6 base IDs)</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Base ID</th>
@@ -526,9 +510,9 @@
 <td><strong>Apply 10 <a href="../keywords/mechanic-stacks.html">stacks</a> of <a href="../keywords/debuff-stun.html">Stun</a> after casting a skill on an enemy target. After each cast, <a href="../keywords/debuff-stun.html">Stun</a> <a href="../keywords/mechanic-stacks.html">stacks</a> inflicted are reduce by 2.</strong> <em>(S: 10/2)</em></td>
 </tr>
 </tbody>
-</table>
-<h3>Generic (no restriction) (58 talents across 19 base IDs)</h3>
-<table>
+</table></div>
+<h3 id="generic-no-restriction-58-talents-across-19-base-ids">Generic (no restriction) (58 talents across 19 base IDs)</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Base ID</th>
@@ -653,8 +637,8 @@
 <td><strong>Gain +2 <a href="../keywords/stat-all-stats.html">all stats</a> from each Orange+ gear.</strong> <em>(A: 1 · S: 2)</em></td>
 </tr>
 </tbody>
-</table>
-<h2>Cross-references</h2>
+</table></div>
+<h2 id="cross-references">Cross-references</h2>
 <ul>
 <li><strong>Active skill localization:</strong> <code>Activeskills_Name_M13303_001</code> / <code>Activeskills_Des_M13303_001</code></li>
 <li><strong>In recruit pool:</strong> <code>SkinSummonDataTable.M13303_001</code></li>
@@ -662,125 +646,124 @@
 </ul>
 <!-- SYNERGY-START -->
 
-<h2>Synergistic Talents · 97 talent(s) (kit-based, auto-generated)</h2>
-<h3>Status chain · 32</h3>
+<h2 id="synergistic-talents-97-talents-kit-based-auto-generated">Synergistic Talents · 97 talent(s) (kit-based, auto-generated)</h2>
+<h3 id="status-chain-32">Status chain · 32</h3>
 <ul>
-<li><span class="broken-link" title="missing: TF00023-thorn-vines">TF00023 · Thorn Vines</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="missing: TF00062-quicksand-trap">TF00062 · Quicksand Trap</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="missing: TF01021-life-water">TF01021 · Life Water</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF01035-storm-call">TF01035 · Storm Call</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF01049-endless-sands">TF01049 · Endless Sands</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="missing: TF01054-water-infuse">TF01054 · Water Infuse</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF01059-cool-splash">TF01059 · Cool Splash</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF11003-tangle-bind">TF11003 · Tangle Bind</span> — Shared status: Slow; Same element lock: Earth</li>
-<li><span class="broken-link" title="missing: TF11201-humid-breath">TF11201 · Humid Breath</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF11204-life-rain">TF11204 · Life Rain</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF11206-water-absorb">TF11206 · Water Absorb</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF12104-slime-prey">TF12104 · Slime Prey</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="missing: TF13202-moist-skin">TF13202 · Moist Skin</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF13203-school-control">TF13203 · School Control</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared status: Slow; Shared trigger: after attack</li>
-<li><span class="broken-link" title="missing: TF15403-sand-prison">TF15403 · Sand Prison</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="missing: TF15404-guardian-sands">TF15404 · Guardian Sands</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="missing: TF15405-sandstorm-domain">TF15405 · Sandstorm Domain</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="missing: TF16801-deep-command">TF16801 · Deep Command</span> — Shared status: Soothe; Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF16802-foam-shield">TF16802 · Foam Shield</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF16803-tidal-bond">TF16803 · Tidal Bond</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF16804-oceans-blessing">TF16804 · Ocean's Blessing</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF16805-abyssal-blessing">TF16805 · Abyssal Blessing</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF16901-eternal-tide">TF16901 · Eternal Tide</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF16902-flow-mastery">TF16902 · Flow Mastery</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF16903-ocean-force">TF16903 · Ocean Force</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF16904-sea-conjure">TF16904 · Sea Conjure</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF16905-seagod-decree">TF16905 · Seagod Decree</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF17101-damp-scales">TF17101 · Damp Scales</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF17102-tidal-sovereign">TF17102 · Tidal Sovereign</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF17105-tidal-foresight">TF17105 · Tidal Foresight</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="missing: TF17303-absorbent-skin">TF17303 · Absorbent Skin</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF00023-thorn-vines">TF00023 · Thorn Vines</span> — Shared status: Slow</li>
+<li><span class="broken-link" title="No page for TF00062-quicksand-trap">TF00062 · Quicksand Trap</span> — Shared status: Slow</li>
+<li><span class="broken-link" title="No page for TF01021-life-water">TF01021 · Life Water</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF01035-storm-call">TF01035 · Storm Call</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF01049-endless-sands">TF01049 · Endless Sands</span> — Shared status: Slow</li>
+<li><span class="broken-link" title="No page for TF01054-water-infuse">TF01054 · Water Infuse</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF01059-cool-splash">TF01059 · Cool Splash</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF11003-tangle-bind">TF11003 · Tangle Bind</span> — Shared status: Slow; Same element lock: Earth</li>
+<li><span class="broken-link" title="No page for TF11201-humid-breath">TF11201 · Humid Breath</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF11204-life-rain">TF11204 · Life Rain</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF11206-water-absorb">TF11206 · Water Absorb</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF12104-slime-prey">TF12104 · Slime Prey</span> — Shared status: Slow</li>
+<li><span class="broken-link" title="No page for TF13202-moist-skin">TF13202 · Moist Skin</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF13203-school-control">TF13203 · School Control</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared status: Slow; Shared trigger: after attack</li>
+<li><span class="broken-link" title="No page for TF15403-sand-prison">TF15403 · Sand Prison</span> — Shared status: Slow</li>
+<li><span class="broken-link" title="No page for TF15404-guardian-sands">TF15404 · Guardian Sands</span> — Shared status: Slow</li>
+<li><span class="broken-link" title="No page for TF15405-sandstorm-domain">TF15405 · Sandstorm Domain</span> — Shared status: Slow</li>
+<li><span class="broken-link" title="No page for TF16801-deep-command">TF16801 · Deep Command</span> — Shared status: Soothe; Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF16802-foam-shield">TF16802 · Foam Shield</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF16803-tidal-bond">TF16803 · Tidal Bond</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF16804-oceans-blessing">TF16804 · Ocean's Blessing</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF16805-abyssal-blessing">TF16805 · Abyssal Blessing</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF16901-eternal-tide">TF16901 · Eternal Tide</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF16902-flow-mastery">TF16902 · Flow Mastery</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF16903-ocean-force">TF16903 · Ocean Force</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF16904-sea-conjure">TF16904 · Sea Conjure</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF16905-seagod-decree">TF16905 · Seagod Decree</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF17101-damp-scales">TF17101 · Damp Scales</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF17102-tidal-sovereign">TF17102 · Tidal Sovereign</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF17105-tidal-foresight">TF17105 · Tidal Foresight</span> — Shared status: Soothe</li>
+<li><span class="broken-link" title="No page for TF17303-absorbent-skin">TF17303 · Absorbent Skin</span> — Shared status: Soothe</li>
 </ul>
-<h3>Trigger chain · 23</h3>
+<h3 id="trigger-chain-23">Trigger chain · 23</h3>
 <ul>
-<li><span class="broken-link" title="missing: TF00012-elemental-reaction">TF00012 · Elemental Reaction</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="missing: TF00013-spell-boost">TF00013 · Spell Boost</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00014-fear-siphon">TF00014 · Fear Siphon</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00032-talent-scout">TF00032 · Talent Scout</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00034-flame-burst">TF00034 · Flame Burst</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00042-flame-core">TF00042 · Flame Core</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00058-blood-surge">TF00058 · Blood Surge</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01002-spirit-drain">TF01002 · Spirit Drain</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01006-defense-void">TF01006 · Defense Void</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01036-energized">TF01036 · Energized</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF10204-spell-pierce">TF10204 · Spell Pierce</span> — Shared trigger: after skill; Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF10301-fixed-turret">TF10301 · Fixed Turret</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF10310-bullet-screen">TF10310 · Bullet Screen</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF10410-holy-nova">TF10410 · Holy Nova</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="missing: TF12904-rapid-ascent">TF12904 · Rapid Ascent</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF13204-siren-voice">TF13204 · Siren Voice</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF13503-complex-code">TF13503 · Complex Code</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF14005-hoarder">TF14005 · Hoarder</span> — Shared trigger: after skill; Shared action type: skill; Same race lock: Rodent</li>
-<li><span class="broken-link" title="missing: TF14504-charge-crystal">TF14504 · Charge Crystal</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF16401-blood-siphon">TF16401 · Blood Siphon</span> — Shared trigger: after skill; Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF17103-cycle-strike">TF17103 · Cycle Strike</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="missing: TF17104-multi-arm-sync">TF17104 · Multi-Arm Sync</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00012-elemental-reaction">TF00012 · Elemental Reaction</span> — Shared trigger: after attack</li>
+<li><span class="broken-link" title="No page for TF00013-spell-boost">TF00013 · Spell Boost</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00014-fear-siphon">TF00014 · Fear Siphon</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00032-talent-scout">TF00032 · Talent Scout</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00034-flame-burst">TF00034 · Flame Burst</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00042-flame-core">TF00042 · Flame Core</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00058-blood-surge">TF00058 · Blood Surge</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01002-spirit-drain">TF01002 · Spirit Drain</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01006-defense-void">TF01006 · Defense Void</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01036-energized">TF01036 · Energized</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF10204-spell-pierce">TF10204 · Spell Pierce</span> — Shared trigger: after skill; Shared action type: skill; Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF10301-fixed-turret">TF10301 · Fixed Turret</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF10310-bullet-screen">TF10310 · Bullet Screen</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF10410-holy-nova">TF10410 · Holy Nova</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Shared trigger: after attack</li>
+<li><span class="broken-link" title="No page for TF12904-rapid-ascent">TF12904 · Rapid Ascent</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF13204-siren-voice">TF13204 · Siren Voice</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF13503-complex-code">TF13503 · Complex Code</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF14005-hoarder">TF14005 · Hoarder</span> — Shared trigger: after skill; Shared action type: skill; Same race lock: Rodent</li>
+<li><span class="broken-link" title="No page for TF14504-charge-crystal">TF14504 · Charge Crystal</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF16401-blood-siphon">TF16401 · Blood Siphon</span> — Shared trigger: after skill; Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF17103-cycle-strike">TF17103 · Cycle Strike</span> — Shared trigger: after attack</li>
+<li><span class="broken-link" title="No page for TF17104-multi-arm-sync">TF17104 · Multi-Arm Sync</span> — Shared trigger: after skill; Shared action type: skill</li>
 </ul>
-<h3>Action-type chain · 29</h3>
+<h3 id="action-type-chain-29">Action-type chain · 29</h3>
 <ul>
-<li><span class="broken-link" title="missing: TF00009-charged-strike">TF00009 · Charged Strike</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00015-double-fortune">TF00015 · Double Fortune</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00019-hurricane-split">TF00019 · Hurricane Split</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00026-unending">TF00026 · Unending</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00036-backline-killer">TF00036 · Backline Killer</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00052-desperate-surge">TF00052 · Desperate Surge</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00053-bloodlust-trigger">TF00053 · Bloodlust Trigger</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00055-lance-charge">TF00055 · Lance Charge</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00056-midline-killer">TF00056 · Midline Killer</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF00057-school-summon">TF00057 · School Summon</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01001-astral-light">TF01001 · Astral Light</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01008-dual-arms">TF01008 · Dual Arms</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01018-oversized">TF01018 · Oversized</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01023-perfect-show">TF01023 · Perfect Show</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01039-twin-moons">TF01039 · Twin Moons</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01072-trick-blowpipe">TF01072 · Trick Blowpipe</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF01073-sadistic-strike">TF01073 · Sadistic Strike</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF10202-spell-demo">TF10202 · Spell Demo</span> — Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF10205-multicast">TF10205 · Multicast</span> — Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF10208-mana-resonate">TF10208 · Mana Resonate</span> — Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF10209-ruin-storm">TF10209 · Ruin Storm</span> — Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF10401-inspiration">TF10401 · Inspiration</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF11006-aftershock">TF11006 · Aftershock</span> — Shared action type: skill; Same element lock: Earth</li>
-<li><span class="broken-link" title="missing: TF14101-charm-illusion">TF14101 · Charm Illusion</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF14205-divine-law">TF14205 · Divine Law</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF14502-mana-capture">TF14502 · Mana Capture</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF15802-dazzling-light">TF15802 · Dazzling Light</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF17405-death-roll">TF17405 · Death Roll</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="missing: TF17505-overdrive">TF17505 · Overdrive</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00009-charged-strike">TF00009 · Charged Strike</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00015-double-fortune">TF00015 · Double Fortune</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00019-hurricane-split">TF00019 · Hurricane Split</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00026-unending">TF00026 · Unending</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00036-backline-killer">TF00036 · Backline Killer</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00052-desperate-surge">TF00052 · Desperate Surge</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00053-bloodlust-trigger">TF00053 · Bloodlust Trigger</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00055-lance-charge">TF00055 · Lance Charge</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00056-midline-killer">TF00056 · Midline Killer</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF00057-school-summon">TF00057 · School Summon</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01001-astral-light">TF01001 · Astral Light</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01008-dual-arms">TF01008 · Dual Arms</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01018-oversized">TF01018 · Oversized</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01023-perfect-show">TF01023 · Perfect Show</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01039-twin-moons">TF01039 · Twin Moons</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01072-trick-blowpipe">TF01072 · Trick Blowpipe</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF01073-sadistic-strike">TF01073 · Sadistic Strike</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF10202-spell-demo">TF10202 · Spell Demo</span> — Shared action type: skill; Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF10205-multicast">TF10205 · Multicast</span> — Shared action type: skill; Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF10208-mana-resonate">TF10208 · Mana Resonate</span> — Shared action type: skill; Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF10209-ruin-storm">TF10209 · Ruin Storm</span> — Shared action type: skill; Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF10401-inspiration">TF10401 · Inspiration</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF11006-aftershock">TF11006 · Aftershock</span> — Shared action type: skill; Same element lock: Earth</li>
+<li><span class="broken-link" title="No page for TF14101-charm-illusion">TF14101 · Charm Illusion</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF14205-divine-law">TF14205 · Divine Law</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF14502-mana-capture">TF14502 · Mana Capture</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF15802-dazzling-light">TF15802 · Dazzling Light</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF17405-death-roll">TF17405 · Death Roll</span> — Shared action type: skill</li>
+<li><span class="broken-link" title="No page for TF17505-overdrive">TF17505 · Overdrive</span> — Shared action type: skill</li>
 </ul>
-<h3>Same restriction pool (weak) · 13</h3>
+<h3 id="same-restriction-pool-weak-13">Same restriction pool (weak) · 13</h3>
 <ul>
-<li><span class="broken-link" title="missing: TF10201-gifted">TF10201 · Gifted</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF10203-mage-guild">TF10203 · Mage Guild</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF10206-curse-focus">TF10206 · Curse Focus</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF10207-tool-master">TF10207 · Tool Master</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF10210-mana-lock">TF10210 · Mana Lock</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="missing: TF11001-land-herald">TF11001 · Land Herald</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="missing: TF11002-defense-break">TF11002 · Defense Break</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="missing: TF11004-sharp-thorns">TF11004 · Sharp Thorns</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="missing: TF11005-immovable">TF11005 · Immovable</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="missing: TF14001-wreck-master">TF14001 · Wreck Master</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="missing: TF14002-toxin-resist">TF14002 · Toxin Resist</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="missing: TF14003-dig-expert">TF14003 · Dig Expert</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="missing: TF14004-swarm-wreck">TF14004 · Swarm Wreck</span> — Same race lock: Rodent</li>
+<li><span class="broken-link" title="No page for TF10201-gifted">TF10201 · Gifted</span> — Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF10203-mage-guild">TF10203 · Mage Guild</span> — Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF10206-curse-focus">TF10206 · Curse Focus</span> — Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF10207-tool-master">TF10207 · Tool Master</span> — Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF10210-mana-lock">TF10210 · Mana Lock</span> — Same class lock: Mage</li>
+<li><span class="broken-link" title="No page for TF11001-land-herald">TF11001 · Land Herald</span> — Same element lock: Earth</li>
+<li><span class="broken-link" title="No page for TF11002-defense-break">TF11002 · Defense Break</span> — Same element lock: Earth</li>
+<li><span class="broken-link" title="No page for TF11004-sharp-thorns">TF11004 · Sharp Thorns</span> — Same element lock: Earth</li>
+<li><span class="broken-link" title="No page for TF11005-immovable">TF11005 · Immovable</span> — Same element lock: Earth</li>
+<li><span class="broken-link" title="No page for TF14001-wreck-master">TF14001 · Wreck Master</span> — Same race lock: Rodent</li>
+<li><span class="broken-link" title="No page for TF14002-toxin-resist">TF14002 · Toxin Resist</span> — Same race lock: Rodent</li>
+<li><span class="broken-link" title="No page for TF14003-dig-expert">TF14003 · Dig Expert</span> — Same race lock: Rodent</li>
+<li><span class="broken-link" title="No page for TF14004-swarm-wreck">TF14004 · Swarm Wreck</span> — Same race lock: Rodent</li>
 </ul>
 <!-- SYNERGY-END -->
+</div>
 </main>
-<footer>
-  <p>Static export from Obsidian vault · datamine version 1.1.1.0 · alter-s-sandstorm-earth-witch.md</p>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="../news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
 </footer>
 </div>
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
 </div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

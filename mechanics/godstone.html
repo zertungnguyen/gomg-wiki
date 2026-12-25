@@ -3,62 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jewel (神石) & GoldenVault (黄金宝库) — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="../style.css">
+<title>Jewel (神石) &amp; GoldenVault (黄金宝库) - GMG Wiki</title>
+<meta name="description" content="Jewel (神石) &amp; GoldenVault (黄金宝库): Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:title" content="Jewel (神石) &amp; GoldenVault (黄金宝库) - GMG Wiki">
+<meta property="og:description" content="Jewel (神石) &amp; GoldenVault (黄金宝库): Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="../assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site/site.css?v=6ccb4b04">
+<script src="../assets/site/site.js?v=6ccb4b04"></script>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="../index.html">GMG Wiki</a>
-  <nav>
-    <a href="../units/index.html">Units</a>
-    <a href="../keywords/index.html">Keywords</a>
-    <a href="../gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="../talent-simulator.html">Talent Simulator</a>
-    <a href="../talent-manage.html">My Talents</a>
-    <a href="../build-team.html">Build Team</a>
-    <a href="../search-unit.html">Search &middot; Units</a>
-    <a href="../search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="../search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="../search-gear.html">Search &middot; Gear</a>
-    <a href="../gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="../search-runes.html">Search &middot; Runes</a>
-    <a href="../search-godstone.html">Search &middot; Jewels</a>
-    <a href="../search-blessing.html">Search &middot; Blessings</a>
-    <a href="../search-limes.html">Ryms (Limes)</a>
-    <a href="../search-vault.html">Shops &amp; Vaults</a>
-    <a href="../search-foretell.html">Prophecies</a>
-    <a href="../news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
-<script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
-  }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="../assets/js/nes-switcher.js"></script>
-<div class="page">
-<main class="content">
-<h1>Jewel (神石) &amp; GoldenVault (黄金宝库)</h1>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="../gacha-optimizer.html">Recruit optimizer</a></li><li><a href="../units/index.html">Unit list</a></li><li><a href="../search-unit.html">Unit search</a></li><li><a href="../build-team.html">Team builder</a></li><li><a href="../keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="../search-talent.html">Talent search</a></li><li><a href="../search-talent-new.html">Talent text search</a></li><li><a href="../talent-simulator.html">Reroll simulator</a></li><li><a href="../talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="../search-gear.html">Gear search</a></li><li><a href="../gear-drop-rates.html">Drop rates</a></li><li><a href="../search-runes.html">Runes</a></li><li><a href="../search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="../search-blessing.html">Blessings</a></li><li><a href="../search-limes.html">Ryms</a></li><li><a href="../search-vault.html">Shops and vaults</a></li><li><a href="../search-foretell.html">Prophecies</a></li><li><a href="../mechanics/index.html" aria-current="page">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="../news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--prose" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Jewel (神石) &amp; GoldenVault (黄金宝库)</span></nav>
+<div class="prose">
+<h1 id="jewel-goldenvault">Jewel (神石) &amp; GoldenVault (黄金宝库)</h1>
 <blockquote>
 <p><strong>Source tables:</strong> <code>data-session/mgg_datamine/GodstoneDataTable.md</code> (8 Jewels), <code>data-session/mgg_datamine/GodstoneEffectDataTable.md</code> (88 effects), <code>data-session/mgg_datamine/GoldenVaultDataTable.md</code> (25 vault entries). Shipped in manifest <code>Main_2026-05-27-1013</code>. <code>MainScripts.dll</code> byte-identical to prior pull — no new gameplay-logic classes. New content runs via DataTable additions only (existing infra).</p>
 </blockquote>
-<h2>TL;DR</h2>
+<h2 id="tldr">TL;DR</h2>
 <p><strong>Jewels</strong> (神石, in-game EN: "Jewel") are crafting currencies used to roll affixes onto gear — a Path-of-Exile-style orb system where each Jewel type biases results toward a specific effect category (stat buffs, offensive modifiers, debuff-application, etc.). <strong>GoldenVault</strong> (黄金宝库) is a weighted loot box that drops Jewels (among gear, runes, and consumables), with higher Vault Levels unlocking higher-rarity Jewels and loot. Together they extend gear progression beyond the base <a href="../mechanics/starup.html">star-up</a> system: star-up amplifies fixed base stats, while Jewels add rolled free-form affixes layered on top.</p>
 <hr>
-<h2>Jewel catalog</h2>
+<h2 id="jewel-catalog">Jewel catalog</h2>
 <p>All 8 Jewels from <code>GodstoneDataTable</code>. <code>Weight</code> is the drop weight inside GoldenVault (lower = rarer). <code>Pool size</code> = count of effects in <code>GodstoneEffectDataTable</code> that share the same <code>Type</code> as the Jewel's <code>Tag</code>.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>IDs</th>
@@ -144,15 +128,15 @@
 <td>11</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Clear Jewel</strong> is the universal option — its Tag is <code>通用/All</code> meaning it can land on any of the 88 effects regardless of category. All other Jewels restrict the roll to effects matching their Tag bucket, which shrinks the pool but biases toward a specific archetype.</p>
 <blockquote>
-<p><strong>Translation note:</strong> 7 of 8 Jewels share description <code>更容易出现{0}相关的词缀。</code> which renders as <code>[CN: ...]</code> in the current bilingual MDs. Placeholder pending fix — see <span class="broken-link" title="missing: #Open questions">#Open questions</span>.</p>
+<p><strong>Translation note:</strong> 7 of 8 Jewels share description <code>更容易出现{0}相关的词缀。</code> which renders as <code>[CN: ...]</code> in the current bilingual MDs. Placeholder pending fix — see <a href="#open-questions">Open questions</a>.</p>
 </blockquote>
 <hr>
-<h2>Affix pool structure</h2>
+<h2 id="affix-pool-structure">Affix pool structure</h2>
 <p><code>GodstoneEffectDataTable</code> holds the 88 rollable affixes. Each row:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Column</th>
@@ -201,12 +185,12 @@
 <td><code>1</code> on all 88 entries — duplicate rolls are permitted</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Effect entries reference existing bond IDs via <code>EffectI2</code> keys in the <code>Equipbond/Name_Skilldetaildes_JN*</code> and <code>Items/Divine_Stone_Effect*</code> namespaces. This confirms the system <strong>reuses the GambleShop affix pool</strong> (previously dormant — GambleShop had 0 client entries at launch, was fully populated server-side in the 1.1.1.0 breakthrough). The studio recycled existing infra rather than building a separate effect library.</p>
 <hr>
-<h2>Effect pool by Type</h2>
+<h2 id="effect-pool-by-type">Effect pool by Type</h2>
 <p>Full breakdown of the 88 effects by category (matching each Jewel's Tag):</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Type (CN)</th>
@@ -265,14 +249,14 @@
 <td>(Clear Jewel covers all)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Notable depth differences: <strong>Buff has the largest pool (26 effects)</strong> covering all 9 persistent buffs (Shield, Soothe, Bloodlust, Regen, Faith, Thorns, Growth, Haste, Precision) each with two variants ("self gains +N stacks" vs "applies +N stacks to targets"), plus 4 instant-state buffs (Inspire, Fortitude, Cleanse, Reversal) in both self-gain and outgoing-apply forms. <strong>Tank and Attack each have the smallest focused pools (7 effects)</strong> — direct DMG reduction / DMG bonus per attack type (basic / skill / follow-up / counter), plus a universal all-DMG entry at higher rarity.</p>
 <p>The Value bucket merits attention: it covers single-stat flat bonuses (STR / SPI / AGI / HP / SPD / Toughness at C-rarity), dual-stat combos (all 6 pairings of the 3 combat stats + secondary stats at B-rarity), and the mana-family stats (Starting Mana, Max Mana, Action Mana, Hit Mana, Luck) at A/S-rarity. <strong>Mana stats are only reachable via White Jewel or Clear Jewel</strong> — no other targeted Jewel covers the Value bucket.</p>
 <hr>
-<h2>GoldenVault</h2>
+<h2 id="goldenvault">GoldenVault</h2>
 <p><code>GoldenVaultDataTable</code> defines the weighted-random loot pool for the GoldenVault (黄金宝库) loot box. It has <strong>25 entries</strong> across <strong>5 rarity sets</strong>, each set containing 6 drop categories (Jewels / Gear-normal / Runes / Gear-Legacy / Clover / Items):</p>
 <p>The <code>Level</code> field on each row lists which Vault Level(s) can produce that entry. Think of it as "rarity gate": lower-rarity sets appear in more Vault Levels, higher-rarity sets are gated to higher Levels.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Rarity set</th>
@@ -337,11 +321,11 @@
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The SS-tier set has only 1 entry (<code>BK00001_041</code>): a random SS Legacy gear, Weight=1. No SS Jewel entry exists — the highest Jewel rarity is S (Violet Jewel).</p>
-<p><strong>Vault Level</strong> appears to control which rarity sets the player can draw from on a single pull. Vault Level 1 can land on C/B/A rows; Level 2 adds S rows; Level 3 adds the SS row. How the player advances Vault Level (spending currency, completing stages, etc.) is not encoded in the DataTable — see <span class="broken-link" title="missing: #Open questions">#Open questions</span>.</p>
+<p><strong>Vault Level</strong> appears to control which rarity sets the player can draw from on a single pull. Vault Level 1 can land on C/B/A rows; Level 2 adds S rows; Level 3 adds the SS row. How the player advances Vault Level (spending currency, completing stages, etc.) is not encoded in the DataTable — see <a href="#open-questions">Open questions</a>.</p>
 <p><strong>Weight structure per category within each set</strong> (from <code>Weight</code> column):</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Category</th>
@@ -395,10 +379,10 @@
 <td>5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Jewels are the <strong>most common drop</strong> within every rarity set (weight 5000 at C/B, 2500 at A, 500 at S). Normal Gear and Runes are equally weighted at half the Jewel rate. Legacy Gear is 1/10 of Jewels. Clover and Talent Fruit items share equal lower weight.</p>
 <hr>
-<h2>Open questions</h2>
+<h2 id="open-questions">Open questions</h2>
 <p>These gaps are documented for follow-up — they do not block use of the mechanic, but in-game verification is needed before the wiki can be considered complete on these points.</p>
 <p><strong>1. Where is the in-game UI?</strong>
 No new C# class shipped in <code>MainScripts.dll</code> (bytewise-identical to prior pull). The affix-roll screen either reuses the existing GambleShop UI, is served from a new server-side screen, or shares logic with another existing system. Has not been verified in-game yet — check the Smithy / Crafting / Item Use menus on next play session.</p>
@@ -414,7 +398,7 @@ How many Jewel-rolled affixes can a single gear piece carry simultaneously? Data
 <p><strong>5. GoldenVault Level advancement</strong>
 The mechanic by which the player advances from Vault Level 1 → 2 → 3 is not in any DataTable. Not yet verified in-game.</p>
 <hr>
-<h2>Source references</h2>
+<h2 id="source-references">Source references</h2>
 <ul>
 <li><code>data-session/mgg_datamine/GodstoneDataTable.md</code> — 8 Jewels</li>
 <li><code>data-session/mgg_datamine/GodstoneEffectDataTable.md</code> — 88 affix effects</li>
@@ -422,14 +406,13 @@ The mechanic by which the player advances from Vault Level 1 → 2 → 3 is not 
 <li><code>data-session/CHANGELOG.md</code> — 2026-05-28 entry (manifest -1013 patch notes, NEW SYSTEM sections)</li>
 <li><code>data-session/intermediate/decompiled_full_mainscripts.cs</code> — bytewise-unchanged; no new classes for Godstone/GoldenVault logic; system runs via existing infra</li>
 </ul>
+</div>
 </main>
-<footer>
-  <p>Static export from Obsidian vault · datamine version 1.1.1.0 · godstone.md</p>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="../news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
 </footer>
 </div>
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
 </div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

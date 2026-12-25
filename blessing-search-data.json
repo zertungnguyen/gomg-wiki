@@ -63,8 +63,8 @@
       "step": "S",
       "pc": 2,
       "weight": 0,
-      "effect": "HP Loss effects cannot cause defeat.<br>[CN: 回合开始前使自身获得自身生命损伤4%层数的坚韧。]<br>[CN: 回合开始前使自身获得自身生命损伤5%层数的防护。]<br>[CN: 回合开始前使自身获得自身生命损伤10%层数的再生。]",
-      "effectTpl": "HP Loss effects cannot cause defeat.<br>[CN: 回合开始前使自身获得自身生命损伤{0}%层数的坚韧。]<br>[CN: 回合开始前使自身获得自身生命损伤{1}%层数的防护。]<br>[CN: 回合开始前使自身获得自身生命损伤{2}%层数的再生。]",
+      "effect": "Cannot be defeated by HP Loss effects.<br>Before the turn starts, gain Toughness equal to 4% of HP Loss stacks.<br>Before the turn starts, gain Shield equal to 5% of HP Loss stacks.<br>Before the turn starts, gain Regen equal to 10% of HP Loss stacks.",
+      "effectTpl": "Cannot be defeated by HP Loss effects.<br>Before the turn starts, gain Toughness equal to {0}% of HP Loss stacks.<br>Before the turn starts, gain Shield equal to {1}% of HP Loss stacks.<br>Before the turn starts, gain Regen equal to {2}% of HP Loss stacks.",
       "valueDivisors": [
         25,
         20,
@@ -2001,8 +2001,8 @@
       "step": "A",
       "pc": 0,
       "weight": 0,
-      "effect": "HP Loss effects cannot cause defeat.<br>[CN: 回合开始前使自身获得自身生命损伤4%层数的坚韧。]<br>[CN: 回合开始前使自身获得自身生命损伤5%层数的防护。]",
-      "effectTpl": "HP Loss effects cannot cause defeat.<br>[CN: 回合开始前使自身获得自身生命损伤{0}%层数的坚韧。]<br>[CN: 回合开始前使自身获得自身生命损伤{1}%层数的防护。]",
+      "effect": "Cannot be defeated by HP Loss effects.<br>Before the turn starts, gain Toughness equal to 4% of HP Loss stacks.<br>Before the turn starts, gain Shield equal to 5% of HP Loss stacks.",
+      "effectTpl": "Cannot be defeated by HP Loss effects.<br>Before the turn starts, gain Toughness equal to {0}% of HP Loss stacks.<br>Before the turn starts, gain Shield equal to {1}% of HP Loss stacks.",
       "valueDivisors": [
         25,
         20,
@@ -2951,8 +2951,8 @@
       "step": "B",
       "pc": 0,
       "weight": 0,
-      "effect": "HP Loss effects cannot cause defeat.<br>[CN: 回合开始前使自身获得自身生命损伤4%层数的坚韧。]",
-      "effectTpl": "HP Loss effects cannot cause defeat.<br>[CN: 回合开始前使自身获得自身生命损伤{0}%层数的坚韧。]",
+      "effect": "Cannot be defeated by HP Loss effects.<br>Before the turn starts, gain Toughness equal to 4% of HP Loss stacks.",
+      "effectTpl": "Cannot be defeated by HP Loss effects.<br>Before the turn starts, gain Toughness equal to {0}% of HP Loss stacks.",
       "valueDivisors": [
         25,
         0,

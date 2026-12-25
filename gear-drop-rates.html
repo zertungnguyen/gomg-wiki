@@ -3,687 +3,364 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gear Drop Rates & Farm Calculator — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="style.css">
+<title>Drop rates - GMG Wiki</title>
+<meta name="description" content="Which SS and S gear each Guild of Monster Girls adventure map drops, at what rate, and how many runs a farm takes.">
+<meta property="og:title" content="Drop rates - GMG Wiki">
+<meta property="og:description" content="Which SS and S gear each Guild of Monster Girls adventure map drops, at what rate, and how many runs a farm takes.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css?v=6ccb4b04">
+<script src="assets/site/site.js?v=6ccb4b04"></script>
 <style>
-:root{
-  --card:#1d2025; --card2:#0f1114;
-  --text:#e3e3e3; --dim:#a8a8a8;
-  --SS:#ff4757; --S:#f5b342; --A:#c290e8; --B:#4ea1ff; --C:#6cc090;
-  --accent:#f5b342;
-  --easy:#10b981; --normal:#3b82f6; --hard:#f59e0b; --extreme:#ef4444;
-}
-.wrap{max-width:1200px;margin:0 auto;padding:0 0 40px}
-h1{font-family:'Chakra Petch',sans-serif;font-size:26px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
-.sub{color:var(--dim);font-size:13px;margin-bottom:18px;line-height:1.5}
-.notice-box{background:rgba(245,179,66,.08);border-left:3px solid var(--accent);padding:10px 14px;border-radius:4px;font-size:12px;color:var(--text);margin-bottom:20px;line-height:1.6}
-
-.filter-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px;align-items:flex-start}
-.filter-col h4{font-family:'Chakra Petch',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin:0 0 6px 0;font-weight:600}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{padding:5px 12px;border-radius:4px;border:1.5px solid var(--border);background:transparent;color:var(--dim);font-size:12px;cursor:pointer;user-select:none;transition:all .15s;font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.5px}
-.pill:hover{border-color:#555}
-.pill.on{color:#fff;border-color:currentColor}
-.pill.on.step-SS{color:var(--SS);background:rgba(255,71,87,.15);border-color:var(--SS)}
-.pill.on.step-S{color:var(--S);background:rgba(245,179,66,.15);border-color:var(--S)}
-.pill.on.diff-easy{color:var(--easy);background:rgba(16,185,129,.15);border-color:var(--easy)}
-.pill.on.diff-normal{color:var(--normal);background:rgba(59,130,246,.15);border-color:var(--normal)}
-.pill.on.diff-hard{color:var(--hard);background:rgba(245,158,11,.15);border-color:var(--hard)}
-.pill.on.diff-extreme{color:var(--extreme);background:rgba(239,68,68,.15);border-color:var(--extreme)}
-
-.controls-row{display:flex;align-items:center;gap:12px;margin:16px 0 14px 0;flex-wrap:wrap}
-#mapSelect{padding:8px 12px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:4px;font-size:13px;font-family:'Chakra Petch',sans-serif;font-weight:600}
-#mapSelect:focus{outline:none;border-color:var(--accent)}
-#searchInput{padding:8px 14px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:4px;font-size:13px;width:280px;max-width:100%}
-#searchInput:focus{outline:none;border-color:var(--accent)}
-.btn-clear{padding:7px 14px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-size:12px;font-family:'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:1px}
-.btn-clear:hover{border-color:var(--accent)}
-.results-meta{color:var(--dim);font-size:12px;font-family:'Chakra Petch',sans-serif;letter-spacing:.5px;margin-left:auto}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:14px}
-.card{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:transform .15s, border-color .15s}
-.card:hover{border-color:#444;transform:translateY(-2px)}
-.card-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card-top{display:flex;align-items:flex-start;gap:12px;margin-top:2px}
-.gear-icon{width:46px;height:46px;display:block;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:6px;background:var(--card);flex-shrink:0;border:1.5px solid var(--border)}
-.card.step-SS .gear-icon{border-color:rgba(255,71,87,.6);box-shadow:0 0 10px rgba(255,71,87,.2)}
-.card.step-S .gear-icon{border-color:rgba(245,179,66,.6);box-shadow:0 0 10px rgba(245,179,66,.2)}
-.card-info{flex:1;min-width:0}
-.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.3}
-.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.3px;font-family:'Chakra Petch',sans-serif}
-.badge-SS{background:rgba(255,71,87,.2);color:var(--SS)}
-.badge-S{background:rgba(245,179,66,.2);color:var(--S)}
-.badge-diff{font-size:10px;text-transform:uppercase;letter-spacing:.5px}
-
-.card-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);margin-top:3px}
-.card-stats{background:rgba(255,255,255,.02);border:1px dashed var(--border);padding:8px 10px;border-radius:4px;margin-top:4px}
-.stat-line{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
-.stat-line:last-child{margin-bottom:0}
-.stat-label{color:var(--dim)}
-.stat-val{font-weight:600;font-family:'Consolas',monospace}
-
-.bonds-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.bond-tag{font-size:10px;padding:2px 6px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--dim);border:1px solid rgba(255,255,255,.1)}
-.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--dim);font-style:italic}
-
-/* Tactical Stamina & Certainty Calculator Widget */
-.calc-widget{background:var(--card2);border:1.5px solid var(--accent);border-radius:8px;padding:18px 20px;margin-bottom:22px;box-shadow:0 4px 20px rgba(0,0,0,0.35);transition:box-shadow .3s}
-.calc-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px}
-.calc-title{font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:700;color:var(--accent);letter-spacing:1px;display:flex;align-items:center;gap:8px}
-.calc-badge{font-size:11px;padding:3px 8px;border-radius:3px;background:rgba(245,179,66,.15);color:var(--accent);border:1px solid var(--accent);font-weight:600;font-family:'Consolas',monospace}
-.calc-body{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
-@media (max-width:880px){.calc-body{grid-template-columns:1fr}}
-
-.calc-section-label{font-family:'Chakra Petch',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.calc-gear-select{width:100%;padding:8px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:4px;font-size:13px;font-family:'Chakra Petch',sans-serif;font-weight:600;margin-bottom:10px}
-.calc-gear-select:focus{outline:none;border-color:var(--accent)}
-
-.calc-selected-gear{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.02);border:1px solid var(--border);padding:10px 14px;border-radius:6px;margin-bottom:14px}
-.calc-gear-icon{width:50px;height:50px;border-radius:6px;background:var(--card);border:1.5px solid var(--border);image-rendering:pixelated;flex-shrink:0}
-.calc-gear-meta{flex:1;min-width:0}
-.calc-gear-name{font-size:15px;font-weight:700;color:var(--text);line-height:1.3}
-.calc-gear-sub{font-size:12px;color:var(--dim);margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.calc-rate-badge{font-family:'Consolas',monospace;font-weight:700;font-size:15px}
-
-.conf-pills{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
-@media (min-width:520px){.conf-pills{grid-template-columns:repeat(4,1fr)}}
-.conf-btn{padding:8px 10px;border:1.5px solid var(--border);background:var(--card);color:var(--dim);border-radius:4px;font-family:'Chakra Petch',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-align:center;transition:all .15s}
-.conf-btn:hover{border-color:#666;color:var(--text)}
-.conf-btn.active{background:rgba(245,179,66,.2);border-color:var(--accent);color:#fff;box-shadow:0 0 10px rgba(245,179,66,.25)}
-.conf-btn .pct{font-size:14px;font-weight:700;display:block;color:var(--accent)}
-.conf-btn.active .pct{color:#fff}
-
-.stamina-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.stamina-btn{padding:6px 12px;border:1px solid var(--border);background:var(--card);color:var(--dim);border-radius:4px;font-family:'Chakra Petch',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
-.stamina-btn:hover{border-color:#666;color:var(--text)}
-.stamina-btn.active{background:rgba(59,130,246,.2);border-color:#3b82f6;color:#fff}
-.stamina-input{width:64px;padding:5px 8px;background:var(--card);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:'Consolas',monospace;font-size:12px;text-align:center}
-.stamina-input:focus{outline:none;border-color:var(--accent)}
-
-.calc-metrics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.metric-box{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px 12px}
-.metric-box.highlight{border-color:rgba(245,179,66,.45);background:rgba(245,179,66,.05)}
-.metric-lbl{font-size:10px;color:var(--dim);font-family:'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
-.metric-val{font-family:'Consolas',monospace;font-size:20px;font-weight:700;color:var(--text)}
-.metric-box.highlight .metric-val{color:var(--accent)}
-.metric-sub{font-size:11px;color:var(--dim);margin-top:2px}
-
-.certainty-bar-wrap{margin-top:6px}
-.certainty-bar-bg{width:100%;height:18px;background:rgba(0,0,0,.4);border-radius:4px;border:1px solid var(--border);position:relative;overflow:hidden}
-.certainty-bar-fill{height:100%;background:linear-gradient(90deg,#3b82f6 0%,#10b981 60%,#f5b342 90%,#ff4757 100%);border-radius:3px;transition:width .3s ease}
-.certainty-markers{display:flex;justify-content:space-between;font-size:10px;font-family:'Consolas',monospace;color:var(--dim);margin-top:4px}
-.calc-summary-text{font-size:12px;color:var(--text);line-height:1.5;background:rgba(255,255,255,.02);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0;margin-top:10px}
-
-.btn-calc-run{margin-top:8px;padding:6px 12px;background:rgba(245,179,66,.12);color:var(--accent);border:1px solid rgba(245,179,66,.4);border-radius:4px;font-size:11px;font-family:'Chakra Petch',sans-serif;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;letter-spacing:.5px;transition:all .15s}
-.btn-calc-run:hover{background:var(--accent);color:#000;border-color:var(--accent)}
-
-/* NES Retro UI Overrides */
-body.nes-theme .calc-widget{background:#212529 !important;border:3px solid #fff !important;border-radius:0 !important;box-shadow:4px 4px 0 #000 !important}
-body.nes-theme .calc-header{border-bottom:3px solid #fff !important}
-body.nes-theme .calc-title{font-family:'Press Start 2P',monospace !important;font-size:11px !important;color:#f7d51d !important}
-body.nes-theme .calc-badge{font-family:'Press Start 2P',monospace !important;font-size:7px !important;border-radius:0 !important;border:2px solid #fff !important}
-body.nes-theme .calc-selected-gear{background:#1a1c23 !important;border:2px solid #fff !important;border-radius:0 !important}
-body.nes-theme .calc-gear-icon{border:2px solid #fff !important;border-radius:0 !important}
-body.nes-theme .conf-btn{font-family:'Press Start 2P',monospace !important;font-size:8px !important;border-radius:0 !important;border:2px solid #fff !important;background:#212529 !important;color:#fff !important;box-shadow:inset -2px -2px #000, 2px 2px 0 #000 !important}
-body.nes-theme .conf-btn.active{background:#f7d51d !important;color:#000 !important;border-color:#fff !important;box-shadow:inset -2px -2px #e59400, 2px 2px 0 #000 !important}
-body.nes-theme .conf-btn .pct{color:#f7d51d !important}
-body.nes-theme .conf-btn.active .pct{color:#000 !important}
-body.nes-theme .stamina-btn{font-family:'Press Start 2P',monospace !important;font-size:8px !important;border-radius:0 !important;border:2px solid #fff !important;background:#212529 !important;color:#fff !important}
-body.nes-theme .stamina-btn.active{background:#209cee !important;color:#fff !important}
-body.nes-theme .metric-box{background:#1a1c23 !important;border:2px solid #fff !important;border-radius:0 !important}
-body.nes-theme .certainty-bar-bg{border:2px solid #fff !important;border-radius:0 !important;background:#000 !important}
-body.nes-theme .certainty-bar-fill{border-radius:0 !important;background:#92cc41 !important}
-body.nes-theme .calc-summary-text{border-left:4px solid #f7d51d !important;background:#1a1c23 !important;border-radius:0 !important}
-body.nes-theme .btn-calc-run{font-family:'Press Start 2P',monospace !important;font-size:8px !important;border-radius:0 !important;border:2px solid #fff !important;background:#212529 !important;color:#f7d51d !important;box-shadow:2px 2px 0 #000 !important}
-body.nes-theme .btn-calc-run:hover{background:#f7d51d !important;color:#000 !important}
+.gd-about { margin-bottom: var(--sp-3); }
+.gd-about p { max-width: var(--measure); }
+.gd-calc { margin-bottom: var(--sp-4); scroll-margin-top: var(--sp-7); }
+.gd-calc > div { padding-top: var(--sp-2); }
+.gd-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) var(--sp-5); margin-bottom: var(--sp-4); }
+.gd-controls .field { max-width: 100%; }
+.gd-gear { flex: 1 1 18rem; }
+.gd-group { display: grid; gap: var(--sp-1); justify-items: start; }
+.gd-controls .gd-st { width: 6rem; }
+.gd-picked { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.gd-picked .tags { align-items: center; }
+.gd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.gd-summary { max-width: var(--measure); }
+.gd-map { margin-bottom: var(--sp-3); }
+.gd-map select { max-width: 24rem; }
+.gd-name { display: flex; align-items: center; gap: var(--sp-2); }
+table.data .gd-name a.id { display: block; width: fit-content; font-weight: var(--fw-normal); }
+table.data td.gd-bonds { white-space: normal; min-width: 11rem; }
 </style>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="index.html">GMG Wiki</a>
-  <nav>
-    <a href="units/index.html">Units</a>
-    <a href="keywords/index.html">Keywords</a>
-    <a href="gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="talent-simulator.html">Talent Simulator</a>
-    <a href="talent-manage.html">My Talents</a>
-    <a href="build-team.html">Build Team</a>
-    <a href="search-unit.html">Search &middot; Units</a>
-    <a href="search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="search-gear.html">Search &middot; Gear</a>
-    <a href="gear-drop-rates.html" class="current">Gear Drop Rates</a>
-    <a href="search-runes.html">Search &middot; Runes</a>
-    <a href="search-godstone.html">Search &middot; Jewels</a>
-    <a href="search-blessing.html">Search &middot; Blessings</a>
-    <a href="search-limes.html">Ryms (Limes)</a>
-    <a href="search-vault.html">Shops &amp; Vaults</a>
-    <a href="search-foretell.html">Prophecies</a>
-    <a href="news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html" aria-current="page">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--tool" tabindex="-1">
+<h1>Drop rates</h1>
+<p class="lede">Choose an adventure map to see the SS and S gear it drops and how rare each piece is. The farm calculator turns a rate into a number of runs and a stamina cost.</p>
+
+<div id="loadError" class="callout callout--bad" hidden>The drop rate data did not load. Reload the page to try again.</div>
+
+<div id="app" hidden>
+<details class="disc gd-about">
+<summary>How gear drops</summary>
+<p>SS Legacy gear drops only in tier 5 battles, the hardest encounters on each map. In a tier 5 battle there is a small chance that SS gear replaces an item on an enemy whose class matches the gear. S gear drops from enemy equipment slots in high-tier battles.</p>
+</details>
+
+<details class="disc gd-calc" id="calc">
+<summary>Farm calculator</summary>
+<div>
+<div class="gd-controls">
+<div class="field gd-gear">
+<label class="label" for="gearSelect">Gear to farm, on the chosen map</label>
+<select id="gearSelect"></select>
+</div>
+<div class="gd-group">
+<span class="label" id="l-conf">Chance of getting it</span>
+<div class="seg" id="confSeg" role="group" aria-labelledby="l-conf"></div>
+</div>
+<div class="gd-group">
+<span class="label" id="l-preset">Stamina per run</span>
+<div class="row">
+<div class="seg" id="stSeg" role="group" aria-labelledby="l-preset"></div>
+<input class="gd-st" id="stInput" type="number" inputmode="numeric" min="1" max="99" step="1" aria-label="Stamina per run, any value from 1 to 99">
+</div>
+</div>
+</div>
+<div class="gd-picked" id="picked"></div>
+<div class="gd-stats">
+<div class="stat"><b id="sRuns"></b><span id="sRunsLabel"></span></div>
+<div class="stat"><b id="sStamina"></b><span>Stamina for those runs</span></div>
+<div class="stat"><b id="sAvg"></b><span>Average runs for one drop</span></div>
+<div class="stat"><b id="sAvgStamina"></b><span>Average stamina for one drop</span></div>
+</div>
+<p class="gd-summary" id="summary" role="status"></p>
+<p class="note">Runs are rounded up to the first whole number that reaches the chance you chose, treating every run as a separate roll at the drop rate. A drop rate is the chance in one battle that can drop the piece, and the calculator counts one such battle per run. If your run holds more or fewer of them, the stamina figures change in proportion.</p>
+</div>
+</details>
+
+<div class="field gd-map">
+<label class="label" for="mapSelect">Map <span class="muted" id="mapCount"></span></label>
+<select id="mapSelect"></select>
+</div>
+
+<details class="filter-box" open data-narrow-closed>
+<summary>Filters <span class="n" id="filterCount"></span></summary>
+<div class="filters">
+<div class="filter-group">
+<span class="filter-label" id="fl-tier">Tier</span>
+<div class="pills" id="pills-tier" role="group" aria-labelledby="fl-tier"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-class">Class</span>
+<div class="pills" id="pills-class" role="group" aria-labelledby="fl-class"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-slot">Slot</span>
+<div class="pills" id="pills-slot" role="group" aria-labelledby="fl-slot"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-diff">Difficulty</span>
+<div class="pills" id="pills-diff" role="group" aria-labelledby="fl-diff"></div>
+</div>
+<div class="filter-group">
+<label class="filter-label" for="q">Text</label>
+<input id="q" type="search" autocomplete="off" placeholder="Name or ID, such as Hero Sword" style="max-width: 24rem">
+</div>
+</div>
+<p class="note">Values in one row widen the search. Rows narrow it. All-Class gear is its own value: pick it together with a class to see everything that class can wear.</p>
+<p class="note" id="bands"></p>
+</details>
+
+<div class="results-bar">
+<p class="count" id="count"></p>
+<button class="btn btn--quiet btn--sm" type="button" id="clearBtn" hidden>Clear filters</button>
+</div>
+<div class="table-wrap table-wrap--long" id="tableWrap">
+<table class="data data--stack">
+<thead><tr><th>Gear</th><th>Tier</th><th>Class</th><th>Slot</th><th>Difficulty</th><th class="num">Drop rate</th><th class="num">Battles to find</th><th>Set bonds</th><th><span class="visually-hidden">Farm calculator</span></th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<div class="empty" id="empty" hidden><strong>No gear on this map matches.</strong>Remove a filter, shorten the search text or choose another map.<br><button class="btn" type="button" id="emptyClear">Clear filters</button></div>
+</div>
+
+<script src="gear-drop-data.js?v=b98c8b28"></script>
 <script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = GMG.esc;
+  const data = window.GEAR_DROP_DATA;
+  const MAPS = data && Array.isArray(data.maps) ? data.maps.filter((m) => m.items && m.items.length) : [];
+  if (!MAPS.length) { $("loadError").hidden = false; return; }
+
+  const classesOf = (it) => String(it.cls || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const num = (n) => n.toLocaleString("en");
+  const DIFF_BADGE = { very_easy: "good", normal: "info", hard: "warn", very_hard: "bad" };
+  const diffBadge = (it) => `<span class="badge${DIFF_BADGE[it.diff_key] ? " badge--" + DIFF_BADGE[it.diff_key] : ""}">${esc(it.diff_name)}</span>`;
+  const icon = (it, big) => it.icon
+    ? `<img class="avatar${big ? " avatar--2x" : ""}" src="${esc(it.icon)}" alt="" width="${big ? 60 : 30}" height="${big ? 60 : 30}" loading="lazy" data-optional>` : "";
+
+  const ALL = MAPS.flatMap((m) => m.items);
+
+  // ---- filters: [key, value(s) of an item, preferred order]. The values come from the data. ----
+  const FILTERS = [
+    ["tier", (it) => it.step, ["SS", "S"]],
+    ["class", classesOf, ["All-Class", "Warrior", "Mage", "Archer", "Priest"]],
+    ["slot", (it) => it.slot, ["Main Hand", "Off Hand", "Head", "Body", "Gloves", "Belt", "Boots", "Amulet", "Ring", "Badge"]],
+    ["diff", (it) => it.diff_key, ["very_easy", "normal", "hard", "very_hard"]],
+  ];
+  const DIFF_NAME = {};
+  for (const it of ALL) DIFF_NAME[it.diff_key] = it.diff_name;
+  function valuesOf(of, order) {
+    const present = new Set();
+    for (const it of ALL) for (const v of [].concat(of(it))) if (v) present.add(v);
+    return order.filter((v) => present.has(v)).concat([...present].filter((v) => !order.includes(v)).sort());
   }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+  const has = (it, of, v) => [].concat(of(it)).includes(v);
+  const sel = {}, pills = {};
+  for (const [key, of, order] of FILTERS) {
+    const values = valuesOf(of, order);
+    sel[key] = new Set(GMG.params.get(key).filter((v) => values.includes(v)));
+    pills[key] = GMG.pills($("pills-" + key), values, sel[key], render,
+      (v) => `${esc(key === "diff" ? DIFF_NAME[v] : v)} <span class="n"></span>`);
+  }
+  const matches = (it, skip) => FILTERS.every(([key, of]) =>
+    key === skip || sel[key].size === 0 || [...sel[key]].some((v) => has(it, of, v)));
+
+  // What each difficulty covers, read from the rates themselves.
+  const short = (v) => v.toPrecision(2);
+  $("bands").textContent = "Drop rates on all maps by difficulty: " + valuesOf((it) => it.diff_key, FILTERS[3][2]).map((k) => {
+    const r = ALL.filter((it) => it.diff_key === k).map((it) => it.prob_pct);
+    return `${DIFF_NAME[k]} ${short(Math.min(...r))}% to ${short(Math.max(...r))}%`;
+  }).join(", ") + ".";
+
+  // ---- state from the address ----
+  const param = (k) => GMG.params.get(k)[0] || "";
+  const CONFS = [[50, "coin flip"], [80, "likely"], [95, "safe"], [99, "near certain"]];
+  const PRESETS = [8, 10];
+  let conf = CONFS.some(([c]) => String(c) === param("conf")) ? Number(param("conf")) : 95;
+  const clampSt = (n) => Math.min(99, Math.max(1, n));
+  let stamina = Number.isNaN(parseInt(param("stamina"), 10)) ? PRESETS[0] : clampSt(parseInt(param("stamina"), 10));
+  let mapIdx = Math.max(0, MAPS.findIndex((m) => m.map_en === param("map")));
+  let gear = null;
+  const linked = param("gear");
+  if (linked) {
+    const at = MAPS.findIndex((m) => m.items.some((it) => it.id === linked));
+    if (at >= 0) { mapIdx = at; gear = MAPS[at].items.find((it) => it.id === linked); $("calc").open = true; }
+  }
+  if (!gear) gear = MAPS[mapIdx].items[0];
+  $("q").value = param("q");
+
+  $("mapCount").textContent = `(${MAPS.length} to choose from)`;
+  $("mapSelect").innerHTML = MAPS.map((m, i) => `<option value="${i}">${esc(m.map_en)} (${m.items.length} items)</option>`).join("");
+  $("confSeg").innerHTML = CONFS.map(([c]) => `<button type="button" data-v="${c}">${c}%</button>`).join("");
+  $("stSeg").innerHTML = PRESETS.map((s) => `<button type="button" data-v="${s}">${s}</button>`).join("");
+  $("stInput").value = stamina;
+
+  function fillGearSelect() {
+    $("gearSelect").innerHTML = MAPS[mapIdx].items.map((it) =>
+      `<option value="${esc(it.id)}">[${esc(it.step)}] ${esc(it.name)}, ${esc(it.prob_str)}</option>`).join("");
+  }
+
+  function saveState() {
+    const state = {
+      map: mapIdx ? MAPS[mapIdx].map_en : "",
+      q: $("q").value.trim(),
+      gear: gear !== MAPS[mapIdx].items[0] ? gear.id : "",
+      conf: conf !== 95 ? String(conf) : "",
+      stamina: stamina !== PRESETS[0] ? String(stamina) : "",
+    };
+    for (const [key] of FILTERS) state[key] = sel[key];
+    GMG.params.set(state);
+  }
+
+  // ---- farm calculator ----
+  function calculate() {
+    const map = MAPS[mapIdx];
+    $("gearSelect").value = gear.id;
+    for (const b of $("confSeg").children) b.setAttribute("aria-pressed", String(Number(b.dataset.v) === conf));
+    for (const b of $("stSeg").children) b.setAttribute("aria-pressed", String(Number(b.dataset.v) === stamina));
+
+    $("picked").innerHTML = `${icon(gear, true)}<div class="stack-sm"><strong>${esc(gear.name)}</strong>
+<div class="tags">${GMG.badge(gear.step)} ${diffBadge(gear)} <span class="tag">${esc(gear.slot)}</span> <span class="tag">${esc(classesOf(gear).join(", "))}</span></div>
+<span class="muted">${esc(gear.prob_str)} drop rate on ${esc(map.map_en)}</span></div>`;
+
+    // N = ceil(ln(1 - P) / ln(1 - p)); average = 1 / p to the nearest whole run, as in the table's "Battles to find"
+    const p = (gear.prob_pct || 0) / 100;
+    const P = conf / 100;
+    let runs = 0, average = 0;
+    if (p > 0 && p < 1) {
+      runs = Math.ceil(Math.log(1 - P) / Math.log(1 - p));
+      average = Math.max(1, Math.round(1 / p));
+    } else if (p >= 1) {
+      runs = 1;
+      average = 1;
+    }
+    const show = (n) => (runs ? num(n) : "—");
+    $("sRuns").textContent = show(runs);
+    $("sRunsLabel").textContent = `Runs for a ${conf}% chance (${CONFS.find(([c]) => c === conf)[1]})`;
+    $("sStamina").textContent = show(runs * stamina);
+    $("sAvg").textContent = show(average);
+    $("sAvgStamina").textContent = show(average * stamina);
+    $("summary").textContent = runs
+      ? `For a ${conf}% chance of getting ${gear.name} on ${map.map_en}, plan ${num(runs)} runs, which is ${num(runs * stamina)} stamina at ${stamina} per run. There is still a ${100 - conf}% chance of getting none in that many runs.`
+      : `There is no drop rate for ${gear.name}, so runs cannot be worked out.`;
+  }
+
+  // ---- results ----
+  function rowHtml(it) {
+    return `<tr>
+<td class="title"><div class="gd-name">${icon(it)}<div><strong>${esc(it.name)}</strong><a class="id" href="search-gear.html?q=${encodeURIComponent(it.id)}" target="_blank" rel="noopener">${esc(it.id)}</a></div></div></td>
+<td>${GMG.badge(it.step)}</td>
+<td data-label="Class">${esc(classesOf(it).join(", "))}</td>
+<td data-label="Slot">${esc(it.slot)}</td>
+<td>${diffBadge(it)}</td>
+<td class="num" data-label="Drop rate">${esc(it.prob_str)}</td>
+<td class="num" data-label="Battles to find">${it.approx_battles ? num(it.approx_battles) : "—"}</td>
+<td class="wrap gd-bonds" data-label="Set bonds">${esc((it.bonds || []).join(", "))}</td>
+<td><button class="btn btn--sm" type="button" data-id="${esc(it.id)}">Calculate<span class="visually-hidden"> runs for ${esc(it.name)}</span></button></td></tr>`;
+  }
+
+  function render() {
+    const map = MAPS[mapIdx];
+    const q = GMG.fold($("q").value.trim());
+    const byText = map.items.filter((it) => !q || [it.name, it.name_cn, it.id].some((v) => GMG.fold(v || "").includes(q)));
+    const shown = byText.filter((it) => matches(it));
+    for (const [key, of] of FILTERS) {
+      const pool = byText.filter((it) => matches(it, key));
+      pills[key].each((v, button) => {
+        const n = pool.filter((it) => has(it, of, v)).length;
+        button.querySelector(".n").textContent = n;
+        button.classList.toggle("is-empty", n === 0);
+      });
+    }
+    $("mapSelect").value = mapIdx;
+    const picked = FILTERS.reduce((n, [key]) => n + sel[key].size, 0) + (q ? 1 : 0);
+    $("filterCount").textContent = picked ? `${picked} active` : "";
+    $("clearBtn").hidden = picked === 0;
+    GMG.count($("count"), shown.length, map.items.length, "items on " + map.map_en);
+    $("empty").hidden = shown.length > 0;
+    $("tableWrap").hidden = shown.length === 0;
+    $("tbody").innerHTML = shown.map(rowHtml).join("");
+    saveState();
+    GMG.markScrollable();
+  }
+
+  function clearAll() {
+    for (const [key] of FILTERS) { sel[key].clear(); pills[key].sync(); }
+    $("q").value = "";
+    render();
+  }
+  function pick(id) {
+    gear = MAPS[mapIdx].items.find((it) => it.id === id) || gear;
+    calculate();
+    saveState();
+  }
+
+  $("mapSelect").addEventListener("change", () => {
+    mapIdx = Number($("mapSelect").value);
+    gear = MAPS[mapIdx].items[0];
+    fillGearSelect();
+    calculate();
+    render();
+  });
+  $("gearSelect").addEventListener("change", () => pick($("gearSelect").value));
+  $("tbody").addEventListener("click", (e) => {
+    const button = e.target.closest("button[data-id]");
+    if (!button) return;
+    pick(button.dataset.id);
+    $("calc").open = true;
+    $("calc").querySelector("summary").focus({ preventScroll: true });
+    $("calc").scrollIntoView({ block: "start" });
+  });
+  $("confSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) { conf = Number(b.dataset.v); calculate(); saveState(); }
+  });
+  $("stSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) { stamina = Number(b.dataset.v); $("stInput").value = stamina; calculate(); saveState(); }
+  });
+  // While the box is empty or half typed, the last valid value stays in use; leaving the box shows it.
+  $("stInput").addEventListener("input", () => {
+    const n = parseInt($("stInput").value, 10);
+    if (!Number.isNaN(n)) { stamina = clampSt(n); calculate(); saveState(); }
+  });
+  $("stInput").addEventListener("change", () => { $("stInput").value = stamina; });
+  $("q").addEventListener("input", GMG.debounce(render, 150));
+  $("clearBtn").addEventListener("click", clearAll);
+  $("emptyClear").addEventListener("click", clearAll);
+
+  $("app").hidden = false;
+  fillGearSelect();
+  calculate();
+  render();
 })();
 </script>
-<script src="assets/js/nes-switcher.js"></script>
 
-
-<main class="wrap">
-  <h1>Gear Drop Rates &amp; Farm Calculator</h1>
-  <div class="sub">Find where SS Red and S Gold gear drop across <span id="mapCount">the</span> adventure maps, with exact encounter opportunities and farm difficulty ratings.</div>
-
-  <div class="notice-box">
-    <strong>Farm Mechanics:</strong> SS-tier Legacy Gear exclusively drops during <strong>Tier 5 Battles</strong> (the highest difficulty encounters on each map). When a Tier 5 battle triggers, SS gear has a rare conditional replacement chance onto enemies whose Class matches the gear slot. S-tier Golden gear drops from enemy equipment slots in high-tier battles.
-  </div>
-
-  <!-- Tactical Stamina & Certainty Calculator Widget (One Live Thing) -->
-  <div class="calc-widget" id="farmCalcWidget">
-    <div class="calc-header">
-      <div class="calc-title">
-        <span style="font-size:18px">⚡</span>
-        <span>TACTICAL STAMINA &amp; CERTAINTY CALCULATOR</span>
-      </div>
-      <div class="calc-badge">Binomial Model: N = ⌈ln(1 - P) / ln(1 - p)⌉</div>
-    </div>
-
-    <div class="calc-body">
-      <!-- Left Column: Target Gear & Controls -->
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <label for="calcGearSelect" class="calc-section-label" style="margin-bottom:0">Target Gear Item</label>
-          <span style="font-size:11px;color:var(--dim);font-family:'Chakra Petch',sans-serif">Or click "Calc Runs" on cards below</span>
-        </div>
-        <select id="calcGearSelect" class="calc-gear-select" onchange="onCalcGearSelectChange()"></select>
-
-        <div class="calc-selected-gear">
-          <img id="calcGearIcon" class="calc-gear-icon" src="" alt="Gear Icon" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'40\' height=\'40\'><rect fill=\'%231d2025\' width=\'40\' height=\'40\'/></svg>'">
-          <div class="calc-gear-meta">
-            <div id="calcGearName" class="calc-gear-name">Select gear</div>
-            <div id="calcGearMetaTags" class="calc-gear-sub"></div>
-          </div>
-          <div style="text-align:right">
-            <div style="font-size:10px;text-transform:uppercase;color:var(--dim);letter-spacing:1px;font-family:'Chakra Petch',sans-serif">Drop Rate</div>
-            <div id="calcGearRate" class="calc-rate-badge" style="font-size:15px;color:var(--accent)">--%</div>
-          </div>
-        </div>
-
-        <div class="calc-section-label">
-          <span>Target Confidence Level (P)</span>
-          <span id="metricConfLbl" style="color:var(--accent);font-family:'Consolas',monospace">95% Certainty</span>
-        </div>
-        <div class="conf-pills">
-          <button type="button" class="conf-btn" data-conf="0.50" onclick="setConfidence(0.50)">
-            <span class="pct">50%</span>
-            <span>Coin Flip</span>
-          </button>
-          <button type="button" class="conf-btn" data-conf="0.80" onclick="setConfidence(0.80)">
-            <span class="pct">80%</span>
-            <span>Likely</span>
-          </button>
-          <button type="button" class="conf-btn active" data-conf="0.95" onclick="setConfidence(0.95)">
-            <span class="pct">95%</span>
-            <span>Safe Target</span>
-          </button>
-          <button type="button" class="conf-btn" data-conf="0.99" onclick="setConfidence(0.99)">
-            <span class="pct">99%</span>
-            <span>Guaranteed</span>
-          </button>
-        </div>
-
-        <div class="calc-section-label">
-          <span>Map Stamina Cost per Run</span>
-        </div>
-        <div class="stamina-row">
-          <button type="button" class="stamina-btn active" data-stamina="8" onclick="setStamina(8)">8 ST (Standard)</button>
-          <button type="button" class="stamina-btn" data-stamina="10" onclick="setStamina(10)">10 ST (High Tier / Event)</button>
-          <div style="display:flex;align-items:center;gap:6px;margin-left:auto">
-            <span style="font-size:11px;color:var(--dim);font-family:'Chakra Petch',sans-serif">Custom:</span>
-            <input type="number" id="calcStaminaInput" class="stamina-input" min="1" max="99" value="8" oninput="onCustomStaminaInput()">
-            <span style="font-size:11px;color:var(--dim)">ST</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Results & Progress Meter -->
-      <div style="display:flex;flex-direction:column;justify-content:space-between">
-        <div class="calc-metrics-grid">
-          <div class="metric-box highlight">
-            <div class="metric-lbl">Required Encounters / Runs (N)</div>
-            <div class="metric-val" id="metricRuns">--</div>
-            <div class="metric-sub" style="color:var(--accent)">For selected certainty</div>
-          </div>
-          <div class="metric-box highlight">
-            <div class="metric-lbl">Estimated Stamina Cost</div>
-            <div class="metric-val" id="metricStamina">-- ST</div>
-            <div class="metric-sub">Runs &times; Stamina/run</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-lbl">Expected Average Runs</div>
-            <div class="metric-val" id="metricExpRuns" style="font-size:17px">~--</div>
-            <div class="metric-sub" id="metricExpRunsSub">1 / drop rate</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-lbl">Unlucky Miss Risk</div>
-            <div class="metric-val" id="metricRisk" style="font-size:17px">5.0%</div>
-            <div class="metric-sub">1 - Confidence</div>
-          </div>
-        </div>
-
-        <div class="certainty-bar-wrap">
-          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:5px;font-family:'Chakra Petch',sans-serif">
-            <span>Certainty Gauge:</span>
-            <span id="certaintyBarText" style="color:#fff;font-weight:700">95% Cumulative Probability</span>
-          </div>
-          <div class="certainty-bar-bg">
-            <div class="certainty-bar-fill" id="certaintyBarFill" style="width:95%"></div>
-          </div>
-          <div class="certainty-markers">
-            <span>50%</span>
-            <span>80%</span>
-            <span>95%</span>
-            <span>99%</span>
-          </div>
-        </div>
-
-        <div class="calc-summary-text" id="calcSummaryText">
-          Loading farm calculation...
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="controls-row">
-    <div>
-      <label for="mapSelect" style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:600;display:block;margin-bottom:4px">Select Map:</label>
-      <select id="mapSelect" onchange="onMapChange()"></select>
-    </div>
-    <div style="flex:1">
-      <label for="searchInput" style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:600;display:block;margin-bottom:4px">Search Gear Name / ID:</label>
-      <input type="text" id="searchInput" placeholder="e.g. Hero Sword, Straw Hat, Z50006..." oninput="render()">
-    </div>
-    <button class="btn-clear" onclick="clearAll()" style="align-self:flex-end">Reset</button>
-    <div class="results-meta" id="resultsMeta">Loading...</div>
-  </div>
-
-  <div class="filter-row">
-    <div class="filter-col">
-      <h4>Rarity (Tier)</h4>
-      <div class="pills" id="stepPills"></div>
-    </div>
-    <div class="filter-col">
-      <h4>Class</h4>
-      <div class="pills" id="classPills"></div>
-    </div>
-    <div class="filter-col">
-      <h4>Slot</h4>
-      <div class="pills" id="slotPills"></div>
-    </div>
-    <div class="filter-col">
-      <h4>Difficulty</h4>
-      <div class="pills" id="diffPills"></div>
-    </div>
-  </div>
-
-  <div class="grid" id="gearGrid"></div>
 </main>
-
-<script src="gear-drop-data.js"></script>
-<script>
-var activeMapIdx = 0;
-var selStep = null;
-var selClass = null;
-var selSlot = null;
-var selDiff = null;
-
-// Calculator State
-var selectedGear = null;
-var selectedGearMap = null;
-var selectedConfidence = 0.95;
-var selectedStamina = 8;
-
-var STEPS = ['SS', 'S'];
-var CLASSES = ['All-Class', 'Warrior', 'Mage', 'Archer', 'Priest'];
-var SLOTS = ['Main Hand', 'Off Hand', 'Head', 'Body', 'Gloves', 'Belt', 'Boots', 'Amulet', 'Ring', 'Badge'];
-var DIFFS = [
-  {id: 'very_easy', label: 'Easy (≥0.20%)', cls: 'diff-easy'},
-  {id: 'normal', label: 'Normal (0.05%-0.20%)', cls: 'diff-normal'},
-  {id: 'hard', label: 'Hard (0.01%-0.05%)', cls: 'diff-hard'},
-  {id: 'very_hard', label: 'Extreme (<0.01%)', cls: 'diff-extreme'}
-];
-
-function init() {
-  if (!window.GEAR_DROP_DATA || !window.GEAR_DROP_DATA.maps) return;
-  var maps = window.GEAR_DROP_DATA.maps;
-  document.getElementById('mapCount').textContent = maps.length;
-  var sel = document.getElementById('mapSelect');
-  sel.innerHTML = maps.map(function(m, idx) {
-    return '<option value="' + idx + '">' + m.map_en + ' (' + m.map_cn + ') — ' + m.item_count + ' items</option>';
-  }).join('');
-
-  buildPills('stepPills', STEPS, function(s){ return 'step-' + s; }, function(s){ return s; }, selStep, function(s){ selStep = (selStep === s) ? null : s; render(); });
-  buildPills('classPills', CLASSES, function(){ return ''; }, function(c){ return c; }, selClass, function(c){ selClass = (selClass === c) ? null : c; render(); });
-  buildPills('slotPills', SLOTS, function(){ return ''; }, function(sl){ return sl; }, selSlot, function(sl){ selSlot = (selSlot === sl) ? null : sl; render(); });
-  
-  var diffDiv = document.getElementById('diffPills');
-  diffDiv.innerHTML = DIFFS.map(function(d){
-    var on = (selDiff === d.id) ? ' on ' + d.cls : '';
-    return '<button class="pill' + on + '" onclick="toggleDiff(\'' + d.id + '\')">' + d.label + '</button>';
-  }).join('');
-
-  // Default calculator gear
-  if (!selectedGear && maps.length > 0 && maps[0].items.length > 0) {
-    selectedGear = maps[0].items[0];
-    selectedGearMap = maps[0];
-  }
-
-  updateCalculator();
-  render();
-}
-
-function buildPills(containerId, items, clsFunc, labelFunc, selected, onClick) {
-  var el = document.getElementById(containerId);
-  el.innerHTML = items.map(function(it){
-    var on = (selected === it) ? ' on ' + clsFunc(it) : '';
-    return '<button class="pill' + on + '" onclick="(' + onClick.toString() + ')(\'' + it + '\')">' + labelFunc(it) + '</button>';
-  }).join('');
-}
-
-function toggleDiff(dId) {
-  selDiff = (selDiff === dId) ? null : dId;
-  var diffDiv = document.getElementById('diffPills');
-  diffDiv.innerHTML = DIFFS.map(function(d){
-    var on = (selDiff === d.id) ? ' on ' + d.cls : '';
-    return '<button class="pill' + on + '" onclick="toggleDiff(\'' + d.id + '\')">' + d.label + '</button>';
-  }).join('');
-  render();
-}
-
-function onMapChange() {
-  activeMapIdx = parseInt(document.getElementById('mapSelect').value) || 0;
-  var maps = window.GEAR_DROP_DATA.maps;
-  if (maps && maps[activeMapIdx] && maps[activeMapIdx].items.length > 0) {
-    // If current selected gear isn't on the new map, pick the map's first item
-    var curMap = maps[activeMapIdx];
-    var existsOnNewMap = curMap.items.some(function(it){ return selectedGear && it.id === selectedGear.id; });
-    if (!existsOnNewMap) {
-      selectedGear = curMap.items[0];
-      selectedGearMap = curMap;
-    }
-  }
-  updateCalculator();
-  render();
-}
-
-function clearAll() {
-  selStep = null; selClass = null; selSlot = null; selDiff = null;
-  document.getElementById('searchInput').value = '';
-  init();
-}
-
-// --------------------------------------------------------------------------
-// Tactical Stamina & Certainty Calculator
-// --------------------------------------------------------------------------
-function selectGearForCalc(itemId) {
-  var maps = window.GEAR_DROP_DATA.maps;
-  if (!maps) return;
-  var found = null;
-  var foundMap = null;
-
-  // Search active map first
-  var curMap = maps[activeMapIdx];
-  if (curMap) {
-    found = curMap.items.find(function(it){ return it.id === itemId; });
-    if (found) foundMap = curMap;
-  }
-  // Otherwise search across all maps
-  if (!found) {
-    for (var m = 0; m < maps.length; m++) {
-      var item = maps[m].items.find(function(it){ return it.id === itemId; });
-      if (item) {
-        found = item;
-        foundMap = maps[m];
-        activeMapIdx = m;
-        document.getElementById('mapSelect').value = m;
-        render();
-        break;
-      }
-    }
-  }
-
-  if (found) {
-    selectedGear = found;
-    selectedGearMap = foundMap;
-    updateCalculator();
-    var widget = document.getElementById('farmCalcWidget');
-    if (widget) {
-      widget.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      widget.style.boxShadow = '0 0 25px rgba(245,179,66,0.55)';
-      setTimeout(function(){ widget.style.boxShadow = ''; }, 750);
-    }
-  }
-}
-
-function onCalcGearSelectChange() {
-  var sel = document.getElementById('calcGearSelect');
-  if (sel && sel.value) {
-    selectGearForCalc(sel.value);
-  }
-}
-
-function setConfidence(conf) {
-  selectedConfidence = conf;
-  var btns = document.querySelectorAll('.conf-btn');
-  btns.forEach(function(b){
-    var c = parseFloat(b.getAttribute('data-conf'));
-    b.classList.toggle('active', Math.abs(c - conf) < 0.001);
-  });
-  updateCalculator();
-}
-
-function setStamina(cost) {
-  selectedStamina = cost;
-  var btns = document.querySelectorAll('.stamina-btn');
-  btns.forEach(function(b){
-    var s = parseInt(b.getAttribute('data-stamina'));
-    b.classList.toggle('active', s === cost);
-  });
-  var input = document.getElementById('calcStaminaInput');
-  if (input) input.value = cost;
-  updateCalculator();
-}
-
-function onCustomStaminaInput() {
-  var input = document.getElementById('calcStaminaInput');
-  var val = parseInt(input.value) || 8;
-  if (val < 1) val = 1;
-  if (val > 99) val = 99;
-  selectedStamina = val;
-  var btns = document.querySelectorAll('.stamina-btn');
-  btns.forEach(function(b){
-    var s = parseInt(b.getAttribute('data-stamina'));
-    b.classList.toggle('active', s === val);
-  });
-  updateCalculator();
-}
-
-function updateCalculator() {
-  var maps = window.GEAR_DROP_DATA ? window.GEAR_DROP_DATA.maps : null;
-  if (!maps) return;
-
-  if (!selectedGear) {
-    if (maps[activeMapIdx] && maps[activeMapIdx].items.length > 0) {
-      selectedGear = maps[activeMapIdx].items[0];
-      selectedGearMap = maps[activeMapIdx];
-    } else {
-      return;
-    }
-  }
-  if (!selectedGearMap) {
-    selectedGearMap = maps[activeMapIdx];
-  }
-
-  // Populate gear select dropdown
-  var sel = document.getElementById('calcGearSelect');
-  if (sel && selectedGearMap) {
-    sel.innerHTML = selectedGearMap.items.map(function(it){
-      var isCur = (it.id === selectedGear.id) ? ' selected' : '';
-      return '<option value="' + it.id + '"' + isCur + '>[' + it.step + '] ' + it.name + ' (' + (it.name_cn || '') + ') — ' + it.prob_str + '</option>';
-    }).join('');
-  }
-
-  // Gear details display
-  var iconEl = document.getElementById('calcGearIcon');
-  if (iconEl) {
-    iconEl.src = selectedGear.icon || '';
-    iconEl.alt = selectedGear.name;
-  }
-  var nameEl = document.getElementById('calcGearName');
-  if (nameEl) {
-    nameEl.textContent = selectedGear.name + (selectedGear.name_cn ? ' (' + selectedGear.name_cn + ')' : '');
-  }
-
-  var stepBadge = '<span class="badge badge-' + selectedGear.step + '">' + selectedGear.step + '</span>';
-  var diffBadge = '<span class="badge badge-diff" style="background:rgba(255,255,255,.05);color:' + selectedGear.diff_color + ';border:1px solid ' + selectedGear.diff_color + '">' + selectedGear.diff_name + '</span>';
-  var metaEl = document.getElementById('calcGearMetaTags');
-  if (metaEl) {
-    metaEl.innerHTML = stepBadge + ' ' + diffBadge +
-      ' &bull; <span>' + selectedGear.cls + '</span>' +
-      ' &bull; <span>' + selectedGear.slot + '</span>' +
-      ' &bull; <span style="color:var(--accent)">' + (selectedGearMap ? selectedGearMap.map_en : '') + '</span>';
-  }
-
-  var rateEl = document.getElementById('calcGearRate');
-  if (rateEl) {
-    rateEl.textContent = selectedGear.prob_str;
-    rateEl.style.color = selectedGear.diff_color;
-  }
-
-  // Binomial Probability Math
-  // Drop probability per run p = prob_pct / 100
-  var p = (selectedGear.prob_pct || 0) / 100;
-  var P = selectedConfidence; // e.g. 0.50, 0.80, 0.95, 0.99
-
-  var runs = 0;
-  var expRuns = 0;
-  if (p > 0 && p < 1) {
-    // Formula: N = ceil(ln(1 - P) / ln(1 - p))
-    runs = Math.ceil(Math.log(1 - P) / Math.log(1 - p));
-    expRuns = Math.ceil(1 / p);
-  } else if (p >= 1) {
-    runs = 1;
-    expRuns = 1;
-  }
-
-  var totalStamina = runs * selectedStamina;
-  var expStamina = expRuns * selectedStamina;
-  var riskPct = ((1 - P) * 100).toFixed(1);
-
-  document.getElementById('metricRuns').textContent = runs.toLocaleString();
-  document.getElementById('metricStamina').textContent = totalStamina.toLocaleString() + ' ST';
-  document.getElementById('metricExpRuns').textContent = '~' + expRuns.toLocaleString() + ' runs';
-  document.getElementById('metricExpRunsSub').textContent = '(' + expStamina.toLocaleString() + ' Stamina)';
-  document.getElementById('metricRisk').textContent = riskPct + '%';
-  document.getElementById('metricConfLbl').textContent = (P * 100).toFixed(0) + '% Certainty';
-
-  // Certainty Bar Fill
-  var barFill = document.getElementById('certaintyBarFill');
-  if (barFill) barFill.style.width = (P * 100) + '%';
-  var barText = document.getElementById('certaintyBarText');
-  if (barText) barText.textContent = (P * 100) + '% Cumulative Probability (' + (P === 0.95 ? 'Safe Farm Target' : P === 0.99 ? 'Guaranteed' : P === 0.80 ? 'Likely' : 'Coin Flip') + ')';
-
-  // Summary Text
-  var confName = P === 0.5 ? 'Coin Flip (50%)' : P === 0.8 ? 'Likely (80%)' : P === 0.95 ? 'Safe Farm Target (95%)' : 'Guaranteed (99%)';
-  var summaryEl = document.getElementById('calcSummaryText');
-  if (summaryEl) {
-    summaryEl.innerHTML = 'To achieve <strong>' + confName + '</strong> certainty of looting <strong>' + selectedGear.name + '</strong> on <em>' + (selectedGearMap ? selectedGearMap.map_en : '') + '</em> (' + selectedGear.prob_str + ' drop rate), budget <strong>' + runs.toLocaleString() + ' runs</strong> (~<strong>' + totalStamina.toLocaleString() + ' Stamina</strong> at ' + selectedStamina + ' ST/run). The expected mean is <strong>' + expRuns.toLocaleString() + ' runs</strong>.';
-  }
-}
-
-function render() {
-  var maps = window.GEAR_DROP_DATA.maps;
-  if (!maps || !maps[activeMapIdx]) return;
-  var curMap = maps[activeMapIdx];
-  var query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-
-  var filtered = curMap.items.filter(function(it){
-    if (selStep && it.step !== selStep) return false;
-    if (selClass && it.cls.split(', ').indexOf(selClass) === -1) return false;
-    if (selSlot && it.slot !== selSlot) return false;
-    if (selDiff && it.diff_key !== selDiff) return false;
-    if (query) {
-      var matchName = (it.name || '').toLowerCase().indexOf(query) !== -1;
-      var matchCn = (it.name_cn || '').toLowerCase().indexOf(query) !== -1;
-      var matchId = (it.id || '').toLowerCase().indexOf(query) !== -1;
-      if (!matchName && !matchCn && !matchId) return false;
-    }
-    return true;
-  });
-
-  document.getElementById('resultsMeta').textContent = filtered.length + ' of ' + curMap.items.length + ' items in ' + curMap.map_en;
-
-  var grid = document.getElementById('gearGrid');
-  if (filtered.length === 0) {
-    grid.innerHTML = '<div class="empty">No gear matching the selected filters on this map.</div>';
-    return;
-  }
-
-  grid.innerHTML = filtered.map(function(it){
-    var stepBadge = '<span class="badge badge-' + it.step + '">' + it.step + '</span>';
-    var diffBadge = '<span class="badge badge-diff" style="background:rgba(255,255,255,.05);color:' + it.diff_color + ';border:1px solid ' + it.diff_color + '">' + it.diff_name + '</span>';
-    var bondsHtml = (it.bonds && it.bonds.length > 0) 
-      ? '<div class="bonds-row">' + it.bonds.map(function(b){ return '<span class="bond-tag">' + b + '</span>'; }).join('') + '</div>'
-      : '';
-
-    var iconHtml = it.icon 
-      ? '<img class="gear-icon" src="' + it.icon + '" alt="' + it.name + '" loading="lazy" onerror="this.style.display=\'none\'">'
-      : '';
-
-    return '<div class="card step-' + it.step + '">' +
-      '<div class="card-header">' +
-        stepBadge +
-        diffBadge +
-      '</div>' +
-      '<div class="card-top">' +
-        iconHtml +
-        '<div class="card-info">' +
-          '<div class="card-title">' + it.name + '</div>' +
-          '<div class="card-meta">' +
-            '<span>' + it.cls + '</span> &bull; ' +
-            '<span>' + it.slot + '</span> &bull; ' +
-            '<a href="search-gear.html?q=' + it.id + '" target="_blank" style="font-family:monospace;font-size:11px;color:var(--dim);text-decoration:underline">' + it.id + '</a>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="card-stats">' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Encounter Rate</span>' +
-          '<span class="stat-val" style="color:' + it.diff_color + '">' + it.prob_str + '</span>' +
-        '</div>' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Est. Battles to Find</span>' +
-          '<span class="stat-val">~' + it.approx_battles.toLocaleString() + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<button type="button" class="btn-calc-run" onclick="selectGearForCalc(\'' + it.id + '\')">⚡ Calc Runs</button>' +
-      bondsHtml +
-    '</div>';
-  }).join('');
-}
-
-document.addEventListener('DOMContentLoaded', init);
-</script>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
+</footer>
+</div>
+</div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

@@ -3,63 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Counter Damage & the Counter-Stun Condition — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="../style.css">
+<title>Counter Damage &amp; the Counter-Stun Condition - GMG Wiki</title>
+<meta name="description" content="Counter Damage &amp; the Counter-Stun Condition: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:title" content="Counter Damage &amp; the Counter-Stun Condition - GMG Wiki">
+<meta property="og:description" content="Counter Damage &amp; the Counter-Stun Condition: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="../assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site/site.css?v=6ccb4b04">
+<script src="../assets/site/site.js?v=6ccb4b04"></script>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="../index.html">GMG Wiki</a>
-  <nav>
-    <a href="../units/index.html">Units</a>
-    <a href="../keywords/index.html">Keywords</a>
-    <a href="../gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="../talent-simulator.html">Talent Simulator</a>
-    <a href="../talent-manage.html">My Talents</a>
-    <a href="../build-team.html">Build Team</a>
-    <a href="../search-unit.html">Search &middot; Units</a>
-    <a href="../search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="../search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="../search-gear.html">Search &middot; Gear</a>
-    <a href="../gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="../search-runes.html">Search &middot; Runes</a>
-    <a href="../search-godstone.html">Search &middot; Jewels</a>
-    <a href="../search-blessing.html">Search &middot; Blessings</a>
-    <a href="../search-limes.html">Ryms (Limes)</a>
-    <a href="../search-vault.html">Shops &amp; Vaults</a>
-    <a href="../search-foretell.html">Prophecies</a>
-    <a href="../news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
-<script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
-  }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="../assets/js/nes-switcher.js"></script>
-<div class="page">
-<main class="content">
-<h1>Counter Damage &amp; the Counter-Stun Condition</h1>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="../gacha-optimizer.html">Recruit optimizer</a></li><li><a href="../units/index.html">Unit list</a></li><li><a href="../search-unit.html">Unit search</a></li><li><a href="../build-team.html">Team builder</a></li><li><a href="../keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="../search-talent.html">Talent search</a></li><li><a href="../search-talent-new.html">Talent text search</a></li><li><a href="../talent-simulator.html">Reroll simulator</a></li><li><a href="../talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="../search-gear.html">Gear search</a></li><li><a href="../gear-drop-rates.html">Drop rates</a></li><li><a href="../search-runes.html">Runes</a></li><li><a href="../search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="../search-blessing.html">Blessings</a></li><li><a href="../search-limes.html">Ryms</a></li><li><a href="../search-vault.html">Shops and vaults</a></li><li><a href="../search-foretell.html">Prophecies</a></li><li><a href="../mechanics/index.html" aria-current="page">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="../news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--prose" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Counter Damage &amp; the Counter-Stun Condition</span></nav>
+<div class="prose">
+<h1 id="counter-damage-the-counter-stun-condition">Counter Damage &amp; the Counter-Stun Condition</h1>
 <p><strong>How Counter DMG is calculated, how raw Counter DMG from Jewels stacks, and — critically — what actually triggers a counter's on-hit <a href="../keywords/debuff-stun.html">Stun</a> rider (Rogue set / Pommel-Strike style talents).</strong></p>
 <p>Community-tested in-game (training dummy), not decompile-verified. Complements the base keyword page <a href="../keywords/mechanic-counter.html">Counter</a> and the stat pipeline in <a href="../mechanics/stat-calculation.html">stat-calculation</a>.</p>
-<h2>TL;DR</h2>
+<h2 id="tldr">TL;DR</h2>
 <ul>
 <li><strong>Counter = your DEF measured against the enemy's ATK.</strong> When you take a hit while within Counter range, you deal Counter DMG back.</li>
 <li><strong>Every 5 DEF above the enemy's ATK = +1 Counter DMG.</strong> (Only Warriors have a base Counter range of 1 — see <a href="../keywords/mechanic-counter.html">Counter</a>.)</li>
 <li><strong><a href="../mechanics/godstone.html">Jewels</a> add raw Counter DMG on top</strong> — up to <strong>8 Counter DMG per line</strong>, <strong>24 per Jewel</strong>, <strong>144 across 6 Jewels</strong>. That raw bonus is equivalent to ≈ <strong>720 DEF above the enemy's ATK</strong>, but it does <strong>not</strong> bypass the counter calculation — it just adds on top of it.</li>
 <li><strong>⚠️ The counter-stun rider needs <em>actual</em> DEF &gt; enemy ATK — not merely dealing ≥ 1 Counter DMG.</strong> Raw Counter DMG from Jewels can make a counter <em>deal damage</em> while your DEF is still below the enemy's ATK, and in that state <strong>the stun does NOT trigger</strong>. To reliably proc the stun, run <strong>green DEF-affix Jewels</strong>, not Counter-DMG Jewels.</li>
 </ul>
-<h2>Counter DMG formula</h2>
+<h2 id="counter-dmg-formula">Counter DMG formula</h2>
 <pre><code>CounterDMG = floor( (yourDEF − enemyATK) / 5 )   [floored at 0]
            + rawCounterDMG (from Jewels / other sources)
 </code></pre>
@@ -69,9 +53,9 @@
 <li>Raw Counter DMG (Jewels) is added afterward and is unconditional — it lands even when the DEF term is 0, or when DEF is <em>below</em> ATK.</li>
 </ul>
 <p>You can further scale the result with <strong>Counter DMG%</strong> and <strong>Total DMG</strong> modifiers, same as any other damage source.</p>
-<h2>The stun-trigger condition (the important finding)</h2>
+<h2 id="the-stun-trigger-condition-the-important-finding">The stun-trigger condition (the important finding)</h2>
 <p>The counter-stun rider (Rogue set on Archers/Warriors, and Pommel-Strike-style talents) has a <strong>separate, stricter gate</strong> than "did the counter deal damage":</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Scenario</th>
@@ -106,17 +90,17 @@
 <td>✅ Yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Conclusion:</strong> the stun keys off <strong>actual DEF &gt; enemy ATK</strong>, <em>not</em> off the final Counter DMG number. A counter that deals 1 damage purely from a Jewel bonus, while DEF &lt; ATK, still fails to stun. Conversely, once DEF just edges above ATK, the stun fires even if the <code>(DEF−ATK)/5</code> term floors to 0 Counter DMG.</p>
 <p>This mirrors the "successful attack" condition discussed for ATK-side effects: a hit is only "successful" when it overcomes the opposing stat, not merely when it chips the life pool. The two sides may share one underlying mechanism, but the ATK-side equivalent was not confirmed in this test.</p>
-<h2>Practical build implication</h2>
+<h2 id="practical-build-implication">Practical build implication</h2>
 <ul>
 <li><strong>To proc counter-stun reliably:</strong> stack <strong>green DEF-affix Jewels</strong> so your raw DEF genuinely clears the enemy's ATK. Counter-DMG Jewels raise the number you see but do nothing for the stun gate.</li>
 <li><strong>For the Rogue set on Archers / Warriors</strong> (which grants +50% ATK until your ATK naturally exceeds enemy DEF): the intended play is to run <em>low ATK</em> and scale damage from other sources, keeping the trigger live as long as possible.</li>
 </ul>
-<h2>Open question</h2>
+<h2 id="open-question">Open question</h2>
 <p>Whether the ATK side behaves identically — i.e. whether "successful attack" riders require ATK &gt; enemy DEF rather than merely dealing life damage — is untested here (the <a href="../keywords/debuff-stun.html">Stun</a>-immune / high-ATK Isekai portal enemy made this hard to isolate). Flagged for a future dedicated test.</p>
-<h2>References</h2>
+<h2 id="references">References</h2>
 <ul>
 <li>Base keyword: <a href="../keywords/mechanic-counter.html">Counter</a> · <a href="../keywords/debuff-stun.html">Stun</a> · <a href="../keywords/stat-toughness.html">Toughness</a></li>
 <li>Jewel affix system: <a href="../mechanics/godstone.html">godstone</a></li>
@@ -124,17 +108,16 @@
 <li>Referenced page (author's own wiki): <code>gomg-wiki.pages.dev/mechanics/stat-calculation</code></li>
 </ul>
 <blockquote>
-<p>[!info] Source (original)
+<p><strong>Source (original)</strong><br>
 Discord discussion, quoted <strong>ZerGPT</strong> (vault author) and <strong>Changed Name</strong>, 4:08–5:36 PM. Testing done on a training dummy with mirrored DEF/SPI vs the dummy's ATK. Key confirmations: (1) raw Counter DMG from Jewels adds on top of, and does not bypass, the DEF-vs-ATK counter calculation; (2) the counter-stun rider only fires when actual DEF exceeds enemy ATK, even when a Counter-DMG Jewel makes the counter deal ≥ 1 damage at DEF &lt; ATK; (3) DEF 100 vs ATK 99 (Counter DMG floored to 0) still triggers the stun.</p>
 </blockquote>
+</div>
 </main>
-<footer>
-  <p>Static export from Obsidian vault · datamine version 1.1.1.0 · counter-damage.md</p>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="../news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
 </footer>
 </div>
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
 </div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

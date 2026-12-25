@@ -3,601 +3,322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shops &amp; Golden Vault Rates — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="style.css">
+<title>Shops and vaults - GMG Wiki</title>
+<meta name="description" content="The chance of every reward from the Traveling Merchant and the Golden Vault in Guild of Monster Girls, with a simulator.">
+<meta property="og:title" content="Shops and vaults - GMG Wiki">
+<meta property="og:description" content="The chance of every reward from the Traveling Merchant and the Golden Vault in Guild of Monster Girls, with a simulator.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css?v=6ccb4b04">
+<script src="assets/site/site.js?v=6ccb4b04"></script>
 <style>
-:root{
-  --card:#1d2025; --card2:#0f1114;
-  --text:#e3e3e3; --dim:#a8a8a8;
-  --SS:#ff4757; --S:#f5b342; --A:#c290e8; --B:#4ea1ff; --C:#6cc090;
-  --accent:#f5b342;
-}
-.wrap{max-width:1200px;margin:0 auto;padding:0 0 40px}
-h1{font-family:'Chakra Petch',sans-serif;font-size:26px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
-.sub{color:var(--dim);font-size:13px;margin-bottom:18px;line-height:1.5}
-
-.main-tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:12px}
-.main-tab{padding:8px 18px;border-radius:4px;border:1px solid var(--border);background:var(--card2);color:var(--dim);font-size:13px;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.5px;transition:all .15s}
-.main-tab:hover{border-color:#555}
-.main-tab.active{background:rgba(245,179,66,.15);border-color:var(--accent);color:var(--accent)}
-
-.sub-bar{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.sub-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.sub-tab{padding:5px 12px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--dim);font-size:12px;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.5px;transition:all .15s}
-.sub-tab:hover{border-color:#555}
-.sub-tab.active{background:rgba(255,255,255,.1);border-color:#888;color:#fff}
-
-.cost-tag{font-size:13px;font-family:'Consolas',monospace;color:var(--accent);font-weight:600}
-
-.controls-row{display:flex;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}
-#searchInput{padding:8px 14px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:4px;font-size:13px;width:320px;max-width:100%}
-#searchInput:focus{outline:none;border-color:var(--accent)}
-.results-meta{color:var(--dim);font-size:12px;font-family:'Chakra Petch',sans-serif;letter-spacing:.5px;margin-left:auto}
-
-table.results{width:100%;font-size:13px;border-collapse:collapse;background:var(--card2);border:1px solid var(--border);border-radius:6px;overflow:hidden}
-table.results thead th{background:rgba(0,0,0,.3);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;border-bottom:1px solid var(--border);font-family:'Chakra Petch',sans-serif;color:var(--dim)}
-table.results td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
-table.results tbody tr:hover{background:rgba(255,255,255,.02)}
-table.results tbody tr.jackpot{background:rgba(255,71,87,.08);border-left:3px solid var(--SS)}
-
-.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.3px;font-family:'Chakra Petch',sans-serif}
-.badge-type{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.1)}
-.prob-val{font-family:'Consolas',monospace;font-weight:700;color:var(--accent)}
-.empty{padding:40px;text-align:center;color:var(--dim);font-style:italic}
-
-/* Currency Registry & Badges */
-.currency-ledger{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
-.currency-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;font-size:12px;font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.3px;background:var(--card2);border:1px solid var(--border);transition:all .15s}
-.cur-icon{display:inline-block;vertical-align:middle;flex-shrink:0}
-
-.cur-gold{color:#f5b342;border-color:rgba(245,179,66,.4);background:rgba(245,179,66,.08)}
-.cur-gold:hover{background:rgba(245,179,66,.15);box-shadow:0 0 8px rgba(245,179,66,.25)}
-.cur-gem{color:#4ea1ff;border-color:rgba(78,161,255,.4);background:rgba(78,161,255,.08)}
-.cur-gem:hover{background:rgba(78,161,255,.15);box-shadow:0 0 8px rgba(78,161,255,.25)}
-.cur-clover{color:#6cc090;border-color:rgba(108,192,144,.4);background:rgba(108,192,144,.08)}
-.cur-clover:hover{background:rgba(108,192,144,.15);box-shadow:0 0 8px rgba(108,192,144,.25)}
-.cur-relic{color:#b66dff;border-color:rgba(182,109,255,.4);background:rgba(182,109,255,.08)}
-.cur-relic:hover{background:rgba(182,109,255,.15);box-shadow:0 0 8px rgba(182,109,255,.25)}
-
-.currency-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;font-family:'Chakra Petch',sans-serif;letter-spacing:.3px}
-
-/* Roll Simulator Panel */
-.sim-panel{background:var(--card2);border:1.5px solid var(--accent);border-radius:8px;padding:18px 20px;margin-bottom:22px;box-shadow:0 4px 20px rgba(0,0,0,0.35);transition:all .2s}
-.sim-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:14px}
-.sim-title-group{display:flex;flex-direction:column;gap:3px}
-.sim-title{font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:700;color:var(--accent);letter-spacing:1px;display:flex;align-items:center;gap:8px}
-.sim-subtitle{font-size:12px;color:var(--dim)}
-.sim-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-
-.btn-roll{padding:8px 18px;border-radius:4px;font-family:'Chakra Petch',sans-serif;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:all .15s;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
-.btn-roll-10{background:linear-gradient(135deg,#f5b342 0%,#e59400 100%);color:#000;box-shadow:0 2px 12px rgba(245,179,66,.35)}
-.btn-roll-10:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(245,179,66,.5)}
-.btn-roll-1{background:rgba(255,255,255,.08);color:var(--text);border-color:var(--border)}
-.btn-roll-1:hover{background:rgba(255,255,255,.15);border-color:#666}
-.btn-reset-sim{padding:7px 12px;background:transparent;color:var(--dim);border:1px solid var(--border);border-radius:4px;font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
-.btn-reset-sim:hover{color:var(--text);border-color:#777}
-
-/* Simulator Stats Bar */
-.sim-stats-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin-bottom:14px}
-.sim-stat-pill{display:flex;align-items:center;gap:6px;font-size:12px;font-family:'Chakra Petch',sans-serif}
-.sim-stat-pill .lbl{color:var(--dim);font-size:11px;text-transform:uppercase}
-.sim-stat-pill .val{font-family:'Consolas',monospace;font-weight:700;color:var(--text)}
-.sim-stat-pill.tier-SS .val{color:var(--SS)}
-.sim-stat-pill.tier-S .val{color:var(--S)}
-.sim-stat-pill.tier-A .val{color:var(--A)}
-.sim-stat-pill.tier-B .val{color:var(--B)}
-.sim-stat-pill.tier-C .val{color:var(--C)}
-
-/* Simulator Results Grid */
-.sim-results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-@media (min-width:1000px){.sim-results-grid{grid-template-columns:repeat(5,1fr)}}
-
-.sim-empty-callout{grid-column:1/-1;padding:32px;text-align:center;color:var(--dim);border:1px dashed var(--border);border-radius:6px;background:rgba(255,255,255,.01);font-size:13px}
-
-.sim-card{background:var(--card);border-radius:6px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;position:relative;text-align:center;min-height:120px;transition:transform .15s,box-shadow .15s;animation:cardPop .25s ease-out backwards}
-@keyframes cardPop{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
-@keyframes jackpotPulse{0%{box-shadow:0 0 16px rgba(255,71,87,.5),inset 0 0 10px rgba(255,71,87,.2)}100%{box-shadow:0 0 28px rgba(255,71,87,.85),inset 0 0 18px rgba(255,71,87,.4)}}
-
-.sim-card.tier-SS{border:2px solid #ff4757;background:linear-gradient(180deg,rgba(255,71,87,.22) 0%,rgba(15,17,20,.95) 100%);box-shadow:0 0 20px rgba(255,71,87,.55);animation:cardPop .25s ease-out backwards, jackpotPulse 1.8s infinite alternate}
-.sim-card.tier-S{border:2px solid #f5b342;background:linear-gradient(180deg,rgba(245,179,66,.18) 0%,rgba(15,17,20,.95) 100%);box-shadow:0 0 16px rgba(245,179,66,.42)}
-.sim-card.tier-A{border:1.5px solid #c290e8;background:linear-gradient(180deg,rgba(194,144,232,.12) 0%,rgba(15,17,20,.95) 100%);box-shadow:0 0 12px rgba(194,144,232,.32)}
-.sim-card.tier-B{border:1.5px solid #4ea1ff;background:linear-gradient(180deg,rgba(78,161,255,.1) 0%,rgba(15,17,20,.95) 100%);box-shadow:0 0 10px rgba(78,161,255,.24)}
-.sim-card.tier-C{border:1px solid #6cc090;background:linear-gradient(180deg,rgba(108,192,144,.07) 0%,rgba(15,17,20,.95) 100%);box-shadow:0 0 6px rgba(108,192,144,.15)}
-
-.sim-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:6px}
-.sim-tier-badge{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:700;padding:2px 6px;border-radius:3px}
-.sim-card.tier-SS .sim-tier-badge{background:rgba(255,71,87,.3);color:#ff4757}
-.sim-card.tier-S .sim-tier-badge{background:rgba(245,179,66,.3);color:#f5b342}
-.sim-card.tier-A .sim-tier-badge{background:rgba(194,144,232,.3);color:#c290e8}
-.sim-card.tier-B .sim-tier-badge{background:rgba(78,161,255,.3);color:#4ea1ff}
-.sim-card.tier-C .sim-tier-badge{background:rgba(108,192,144,.3);color:#6cc090}
-
-.sim-card-type{font-size:10px;color:var(--dim);font-family:'Chakra Petch',sans-serif;text-transform:uppercase}
-.sim-card-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.3;margin:4px 0}
-.sim-card-cn{font-size:11px;color:var(--dim);margin-bottom:6px}
-.sim-card-bottom{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:6px;border-top:1px dashed rgba(255,255,255,.08);font-size:11px}
-.sim-card-qty{font-family:'Consolas',monospace;font-weight:700;color:var(--accent)}
-.sim-card-prob{font-family:'Consolas',monospace;color:var(--dim);font-size:10px}
-.jackpot-banner{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#ff4757;color:#fff;font-family:'Chakra Petch',sans-serif;font-size:9px;font-weight:900;letter-spacing:1px;padding:2px 8px;border-radius:3px;box-shadow:0 2px 8px rgba(255,71,87,.6)}
-
-/* NES Retro UI Overrides */
-body.nes-theme .currency-pill{border-radius:0 !important;border:2px solid #fff !important;background:#212529 !important;box-shadow:2px 2px 0 #000 !important}
-body.nes-theme .currency-badge{border-radius:0 !important;border:2px solid #fff !important}
-body.nes-theme .sim-panel{background:#212529 !important;border:3px solid #fff !important;border-radius:0 !important;box-shadow:4px 4px 0 #000 !important}
-body.nes-theme .sim-header{border-bottom:3px solid #fff !important}
-body.nes-theme .sim-title{font-family:'Press Start 2P',monospace !important;font-size:11px !important;color:#f7d51d !important}
-body.nes-theme .sim-subtitle{font-family:'Chakra Petch',sans-serif !important;font-size:12px !important}
-body.nes-theme .btn-roll{font-family:'Press Start 2P',monospace !important;font-size:9px !important;border-radius:0 !important;border:3px solid #fff !important;box-shadow:inset -3px -3px #000, 2px 2px 0 #000 !important}
-body.nes-theme .btn-roll-10{background:#f7d51d !important;color:#000 !important;box-shadow:inset -3px -3px #e59400, 2px 2px 0 #000 !important}
-body.nes-theme .btn-reset-sim{font-family:'Press Start 2P',monospace !important;font-size:8px !important;border-radius:0 !important;border:2px solid #fff !important;background:#212529 !important}
-body.nes-theme .sim-stats-bar{background:#1a1c23 !important;border:2px solid #fff !important;border-radius:0 !important}
-body.nes-theme .sim-card{border-radius:0 !important;border:3px solid #fff !important;box-shadow:3px 3px 0 #000 !important;background:#212529 !important}
-body.nes-theme .sim-card.tier-SS{border-color:#e76e55 !important}
-body.nes-theme .sim-card.tier-S{border-color:#f7d51d !important}
-body.nes-theme .sim-card.tier-A{border-color:#b66dff !important}
-body.nes-theme .sim-card.tier-B{border-color:#209cee !important}
-body.nes-theme .sim-card.tier-C{border-color:#92cc41 !important}
-body.nes-theme .jackpot-banner{font-family:'Press Start 2P',monospace !important;font-size:7px !important;border-radius:0 !important;border:2px solid #fff !important}
+.sv-pick { margin-bottom: var(--sp-3); }
+.sv-pick .seg { flex-wrap: wrap; }
+.sv-facts { margin-bottom: var(--sp-2); }
+.sv-rule { margin-bottom: var(--sp-4); max-width: 72ch; }
+#q { max-width: 24rem; }
+.sv-search { margin-bottom: var(--sp-3); }
+.sv-table .badge { margin-right: var(--sp-2); }
+.sv-stats { gap: var(--sp-5); margin: var(--sp-4) 0; }
+.sv-card { display: grid; gap: var(--sp-1); align-content: start; }
+.sv-card .row { gap: var(--sp-2); }
 </style>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="index.html">GMG Wiki</a>
-  <nav>
-    <a href="units/index.html">Units</a>
-    <a href="keywords/index.html">Keywords</a>
-    <a href="gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="talent-simulator.html">Talent Simulator</a>
-    <a href="talent-manage.html">My Talents</a>
-    <a href="build-team.html">Build Team</a>
-    <a href="search-unit.html">Search &middot; Units</a>
-    <a href="search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="search-gear.html">Search &middot; Gear</a>
-    <a href="gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="search-runes.html">Search &middot; Runes</a>
-    <a href="search-godstone.html">Search &middot; Jewels</a>
-    <a href="search-blessing.html">Search &middot; Blessings</a>
-    <a href="search-limes.html">Ryms (Limes)</a>
-    <a href="search-vault.html" class="current">Shops &amp; Vaults</a>
-    <a href="search-foretell.html">Prophecies</a>
-    <a href="news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html" aria-current="page">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--tool" tabindex="-1">
+<h1>Shops and vaults</h1>
+<p class="lede">The chance of each reward from the Traveling Merchant and the Golden Vault. Pick a shop, then a purchase or a layer.</p>
+
+<div id="loadError" class="callout callout--bad" hidden>The shop data did not load. Reload the page to try again.</div>
+
+<div id="app" hidden>
+<div class="toolbar sv-pick">
+<div class="field">
+<span class="label" id="fl-shop">Shop</span>
+<div class="seg" id="shopSeg" role="group" aria-labelledby="fl-shop"></div>
+</div>
+<div class="field">
+<span class="label" id="poolLabel">Purchase</span>
+<div class="seg" id="poolSeg" role="group" aria-labelledby="poolLabel"></div>
+</div>
+</div>
+<dl class="kv kv--flow sv-facts" id="facts"></dl>
+<p class="note sv-rule" id="rule"></p>
+
+<div class="tabs" role="tablist" aria-label="View">
+<button class="tab" role="tab" type="button" id="tab-rates" aria-controls="panel-rates" aria-selected="true">Chances</button>
+<button class="tab" role="tab" type="button" id="tab-sim" aria-controls="panel-sim" aria-selected="false" tabindex="-1">Simulator</button>
+</div>
+
+<section id="panel-rates" role="tabpanel" aria-labelledby="tab-rates">
+<div class="field sv-search">
+<label class="label" for="q">Text</label>
+<input id="q" type="search" autocomplete="off" placeholder="Reward or type, such as Clover">
+</div>
+<div class="results-bar">
+<p class="count" id="count"></p>
+<button class="btn btn--quiet btn--sm" type="button" id="clearBtn" hidden>Clear search</button>
+</div>
+<div class="table-wrap" id="tableWrap">
+<table class="data data--stack sv-table">
+<thead id="thead"></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<p class="note" id="layerNote" hidden></p>
+<div class="empty" id="empty" hidden><strong>No reward here matches.</strong>Shorten the text, or try another purchase or layer.<br><button class="btn" type="button" id="emptyClear">Clear search</button></div>
+</section>
+
+<section id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+<p class="note" id="simNote"></p>
+<div class="row">
+<button class="btn btn--primary" type="button" id="sim10"></button>
+<button class="btn" type="button" id="sim1"></button>
+<button class="btn btn--quiet" type="button" id="resetSim" hidden>Reset results</button>
+</div>
+<div class="row sv-stats" id="stats" role="status"></div>
+<div class="card-grid" id="results"></div>
+<div class="empty" id="simEmpty"><strong>Nothing drawn yet.</strong><span id="simEmptyText"></span></div>
+<p class="note">The game rolls these rewards on its server. This page assumes every draw is made on its own, by weight.</p>
+</section>
+</div>
+
+<script src="vault-data.js?v=318c6f13"></script>
 <script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = GMG.esc;
+  const DATA = window.VAULT_DATA;
+  const SHOPS = [
+    { key: "merchant", name: "Traveling Merchant", pool: "Purchase" },
+    { key: "vault", name: "Golden Vault", pool: "Layer" },
+  ].filter((s) => DATA && DATA[s.key] && Object.keys(DATA[s.key]).length);
+  if (!SHOPS.length) { $("loadError").hidden = false; return; }
+  $("app").hidden = false;
+
+  let shop = SHOPS.find((s) => s.key === GMG.params.get("shop")[0]) || SHOPS[0];
+  const poolNames = () => Object.keys(DATA[shop.key]);
+  let poolName = poolNames().includes(GMG.params.get("pool")[0]) ? GMG.params.get("pool")[0] : poolNames()[0];
+  let view = GMG.params.get("view")[0] === "sim" ? "sim" : "rates";
+  $("q").value = GMG.params.get("q")[0] || "";
+  const pool = () => DATA[shop.key][poolName];
+  const isMerchant = () => shop.key === "merchant";
+  const slots = () => Math.max(1, Number(pool().slots) || 1);
+  const num = (n) => Number(n).toLocaleString("en");
+  const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
+  const poolButton = (name) => (isMerchant() ? ordinal(DATA.merchant[name].level) : name);
+  const poolTitle = () => (isMerchant() ? `${ordinal(pool().level)} purchase` : poolName.toLowerCase());
+  // A chance as text: three significant digits, so 0.0273% and 14.8% are both readable.
+  const pct = (x) => (x >= 99.95 && x < 100 ? "over 99.9" : String(Number(x.toPrecision(3)))) + "%";
+  const chance = (it) => (pool().total_weight ? it.weight / pool().total_weight : 0);
+  // The chance that a reward shows in at least one of a layer's slots.
+  const inLayer = (it) => 1 - Math.pow(1 - chance(it), slots());
+
+  // A reward's tier is the one its own text names. Clover, Talent Fruit and crystals name none.
+  const TIERS = ["SS", "S", "A", "B", "C"];
+  const tierOf = (it) => (TIERS.includes(it.step) ? it.step : "");
+
+  function saveState() {
+    GMG.params.set({
+      shop: shop === SHOPS[0] ? "" : shop.key, pool: poolName === poolNames()[0] ? "" : poolName,
+      view: view === "sim" ? "sim" : "", q: $("q").value.trim(),
+    });
   }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+
+  function segment(box, values, label, onPick) {
+    box.innerHTML = values.map((v, i) => `<button type="button" data-i="${i}">${esc(label(v))}</button>`).join("");
+    box.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => onPick(values[Number(b.dataset.i)])));
+  }
+  const press = (box, values, current) => box.querySelectorAll("button").forEach((b, i) =>
+    b.setAttribute("aria-pressed", String(values[i] === current)));
+  function buildPools() {
+    $("poolLabel").textContent = shop.pool;
+    segment($("poolSeg"), poolNames(), poolButton, (n) => { poolName = n; render(); });
+  }
+
+  function renderFacts() {
+    const p = pool();
+    const fact = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+    if (isMerchant()) {
+      const count = poolNames().length;
+      $("facts").innerHTML = fact("Cost", p.cost_gold ? `${num(p.cost_gold)} Gold` : "Not in the game data")
+        + fact("Rewards", "1 per purchase") + fact("Total weight", num(p.total_weight));
+      $("rule").textContent = `One merchant sells ${count} times at most. Each purchase costs more than the one before and draws from its own list of rewards.`;
+    } else {
+      const layers = poolNames().map((n) => `${DATA.vault[n].slots} in the ${n.toLowerCase()}`);
+      const total = poolNames().reduce((sum, n) => sum + (Number(DATA.vault[n].slots) || 0), 0);
+      $("facts").innerHTML = fact("Treasures in this layer", slots() === 1 ? "1" : `${slots()}, and you take one`)
+        + fact("Unlock price", p.cost_gold ? `${num(p.cost_gold)} Gold` : "Gold, amount not known") + fact("Total weight", num(p.total_weight));
+      $("rule").textContent = `A vault holds ${total} treasures: ${layers.join(", ")}. You unlock a layer with Gold and take one treasure from it.`
+        + (p.cost_gold && p.cost_source === "community" ? " The layer prices come from community data, not from the game files, and have not been confirmed in the game." : "")
+        + (p.cost_gold ? "" : " The price of this layer is not in the game data, so it is not shown here.");
+    }
+  }
+
+  function renderRates() {
+    const p = pool();
+    const many = slots() > 1;
+    const q = GMG.fold($("q").value.trim());
+    const rows = p.items.filter((it) => !q || [it.content, it.type, it.id].some((s) => GMG.fold(s || "").includes(q)));
+    GMG.count($("count"), rows.length, p.items.length, "rewards");
+    $("clearBtn").hidden = !q;
+    $("empty").hidden = rows.length > 0;
+    $("tableWrap").hidden = rows.length === 0;
+    $("layerNote").hidden = !many || rows.length === 0;
+    $("layerNote").textContent = many
+      ? `"In the layer" is the chance that at least one of the ${slots()} treasures is this reward, which is what matters when you take one.` : "";
+    const each = many ? "Chance per treasure" : "Chance";
+    $("thead").innerHTML = `<tr><th>Reward</th><th>Type</th><th class="num">Quantity</th><th class="num">Weight</th><th class="num">${each}</th>${many ? '<th class="num">In the layer</th>' : ""}</tr>`;
+    $("tbody").innerHTML = rows.map((it) => `<tr>
+<td class="title wrap">${tierOf(it) ? GMG.badge(tierOf(it)) : ""}<strong>${esc(it.content)}</strong></td>
+<td data-label="Type">${esc(it.type)}</td>
+<td class="num" data-label="Quantity">${esc(num(it.num))}</td>
+<td class="num" data-label="Weight">${esc(num(it.weight))}</td>
+<td class="num" data-label="${each}">${esc(pct(chance(it) * 100))}</td>${many
+  ? `<td class="num" data-label="In the layer">${esc(pct(inLayer(it) * 100))}</td>` : ""}</tr>`).join("");
+  }
+
+  /* ---- simulator: one record per purchase or layer, kept until the page is left ---- */
+  // go = one purchase (1 reward) or one opened layer (its 16, 8 or 1 treasures).
+  const records = new Map();
+  const recordKey = () => shop.key + "|" + poolName;
+  const blank = () => ({ goes: 0, gold: 0, hits: {}, last: [] });
+  function renderSim() {
+    const rec = records.get(recordKey()) || blank();
+    const p = pool();
+    const many = slots() > 1;
+    $("sim1").textContent = isMerchant() ? "Buy once" : "Open this layer";
+    $("sim10").textContent = isMerchant() ? "Buy 10 times" : "Open 10 times";
+    $("simNote").textContent = isMerchant()
+      ? `Each purchase is one draw from the rewards of the ${poolTitle()}. A merchant sells it once, so 10 purchases stand for 10 merchants.`
+      : many
+        ? `Each opening draws the ${slots()} treasures of the ${poolTitle()}, one by one. In the game you then take one of them. Only the last opening is listed.`
+        : `Each opening draws the single treasure of the ${poolTitle()}. Only the last opening is listed.`;
+    $("simEmptyText").textContent = isMerchant() ? "Buy once or 10 times to see what comes out." : "Open the layer to see what it holds.";
+    $("resetSim").hidden = rec.goes === 0;
+    $("simEmpty").hidden = rec.goes > 0;
+    const present = new Set(p.items.map(tierOf));
+    const stat = (label, value) => `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
+    const share = (n) => `${num(n)} (${(n / rec.goes * 100).toFixed(1)}%)`;
+    $("stats").hidden = rec.goes === 0;
+    $("stats").innerHTML = rec.goes === 0 ? "" : (isMerchant()
+      ? stat("Purchases", num(rec.goes))
+      : stat("Layers opened", num(rec.goes))) + (p.cost_gold ? stat("Gold spent", num(rec.gold)) : "")
+      + [...TIERS, ""].filter((t) => present.has(t)).map((t) =>
+        stat((t ? `${t}-tier` : "Other rewards") + (many ? " in the layer" : ""), share(rec.hits[t] || 0))).join("");
+    $("results").innerHTML = rec.last.map((it) => `<div class="card sv-card">
+<div class="row">${tierOf(it) ? GMG.badge(tierOf(it)) : ""}<span class="muted">${esc(it.type)}</span></div>
+<strong>${esc(it.content)}</strong>
+<span class="note">Quantity ${esc(num(it.num))}, ${esc(pct(chance(it) * 100))} chance</span></div>`).join("");
+  }
+
+  let audio = null;   // one context for the whole visit: browsers allow only a few
+  function tone(type, freq, at, peak, length) {
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, at);
+    gain.gain.setValueAtTime(peak, at);
+    gain.gain.exponentialRampToValueAtTime(0.001, at + length);
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start(at);
+    osc.stop(at + length + 0.01);
+  }
+  function chime(hasSS, hasS) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume();
+      const now = audio.currentTime;
+      if (hasSS) [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone("triangle", f, now + i * 0.08, 0.18, 0.28));
+      else if (hasS) [587.33, 880].forEach((f, i) => tone("sine", f, now + i * 0.09, 0.12, 0.22));
+      else tone("square", 392, now, 0.08, 0.08);
+    } catch (e) { /* no sound */ }
+  }
+
+  function draw(p) {
+    const r = Math.random() * p.total_weight;
+    let acc = 0;
+    for (const it of p.items) {
+      acc += it.weight;
+      if (r < acc) return it;
+    }
+    return p.items[p.items.length - 1];
+  }
+  function run(times) {
+    const p = pool();
+    if (!p.items.length || !p.total_weight) return;
+    const rec = records.get(recordKey()) || blank();
+    for (let t = 0; t < times; t++) {
+      rec.last = Array.from({ length: slots() }, () => draw(p));
+      rec.goes++;
+      for (const tier of new Set(rec.last.map(tierOf))) rec.hits[tier] = (rec.hits[tier] || 0) + 1;
+    }
+    rec.gold += (p.cost_gold || 0) * times;
+    records.set(recordKey(), rec);
+    chime(rec.last.some((it) => tierOf(it) === "SS"), rec.last.some((it) => tierOf(it) === "S"));
+    renderSim();
+  }
+
+  function render() {
+    press($("shopSeg"), SHOPS, shop);
+    press($("poolSeg"), poolNames(), poolName);
+    renderFacts();
+    renderRates();
+    renderSim();
+    saveState();
+    GMG.markScrollable();
+  }
+
+  segment($("shopSeg"), SHOPS, (s) => s.name, (s) => {
+    if (s === shop) return;
+    shop = s;
+    poolName = poolNames()[0];
+    buildPools();
+    render();
+  });
+  buildPools();
+  const tabs = GMG.tabs(document.querySelector('#app [role="tablist"]'), (panelId) => {
+    view = panelId === "panel-sim" ? "sim" : "rates";
+    saveState();
+    GMG.markScrollable();
+  });
+  const clearSearch = () => { $("q").value = ""; render(); };
+  $("q").addEventListener("input", GMG.debounce(render, 150));
+  $("clearBtn").addEventListener("click", clearSearch);
+  $("emptyClear").addEventListener("click", clearSearch);
+  $("sim10").addEventListener("click", () => run(10));
+  $("sim1").addEventListener("click", () => run(1));
+  $("resetSim").addEventListener("click", () => { records.delete(recordKey()); renderSim(); $("sim10").focus(); });
+  const startView = view;
+  render();
+  if (startView === "sim") tabs.select("panel-sim");
 })();
 </script>
-<script src="assets/js/nes-switcher.js"></script>
 
-
-<main class="wrap">
-  <h1>Shops &amp; Golden Vault Drop Rates</h1>
-  <div class="sub">Detailed item pools, crystal costs, and exact roll probabilities for the Traveling Merchant and the 3-Ring Golden Vault.</div>
-
-  <!-- Vault Currency Registry -->
-  <div class="currency-ledger">
-    <div class="currency-pill cur-gold">
-      <svg class="cur-icon" viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="8" r="6.2" fill="#f5b342" fill-opacity="0.25" stroke="#f5b342" stroke-width="1.4"/><text x="8" y="11" font-size="8.5" font-weight="900" text-anchor="middle" fill="#f5b342" font-family="sans-serif">G</text></svg>
-      <span><strong>Gold</strong> (#f5b342 &bull; Merchant Shop)</span>
-    </div>
-    <div class="currency-pill cur-gem">
-      <svg class="cur-icon" viewBox="0 0 16 16" width="14" height="14"><polygon points="4,2 12,2 15,6 8,14 1,6" fill="#4ea1ff" fill-opacity="0.25" stroke="#4ea1ff" stroke-width="1.3" stroke-linejoin="round"/><polyline points="1,6 8,6 15,6" stroke="#4ea1ff" stroke-width="0.9"/><polyline points="4,2 8,6 12,2" stroke="#4ea1ff" stroke-width="0.9"/></svg>
-      <span><strong>Crystal / Gem</strong> (#4ea1ff &bull; Golden Vault Rings)</span>
-    </div>
-    <div class="currency-pill cur-clover">
-      <svg class="cur-icon" viewBox="0 0 16 16" width="14" height="14"><circle cx="6" cy="6" r="2.8" fill="#6cc090" fill-opacity="0.25" stroke="#6cc090" stroke-width="1.1"/><circle cx="10" cy="6" r="2.8" fill="#6cc090" fill-opacity="0.25" stroke="#6cc090" stroke-width="1.1"/><circle cx="6" cy="10" r="2.8" fill="#6cc090" fill-opacity="0.25" stroke="#6cc090" stroke-width="1.1"/><circle cx="10" cy="10" r="2.8" fill="#6cc090" fill-opacity="0.25" stroke="#6cc090" stroke-width="1.1"/><path d="M8 8v5" stroke="#6cc090" stroke-width="1.2" stroke-linecap="round"/></svg>
-      <span><strong>Four-Leaf Clover</strong> (#6cc090 &bull; Lucky Barter)</span>
-    </div>
-    <div class="currency-pill cur-relic">
-      <svg class="cur-icon" viewBox="0 0 16 16" width="14" height="14"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" fill="#b66dff" fill-opacity="0.25" stroke="#b66dff" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="8" r="2.2" fill="#b66dff"/></svg>
-      <span><strong>Relic Token</strong> (#b66dff &bull; Heritage &amp; Wish Stones)</span>
-    </div>
-  </div>
-
-  <div class="main-tabs">
-    <button class="main-tab active" id="tabMerchant" onclick="switchMainTab('merchant')">Traveling Merchant (旅行商人)</button>
-    <button class="main-tab" id="tabVault" onclick="switchMainTab('vault')">Golden Vault (黄金宝库)</button>
-  </div>
-
-  <div class="sub-bar">
-    <div class="sub-tabs" id="subTabs"></div>
-    <div class="cost-tag" id="costTag"></div>
-  </div>
-
-  <!-- Interactive Golden Vault 10x Roll Simulator -->
-  <div class="sim-panel" id="rollSimPanel">
-    <div class="sim-header">
-      <div class="sim-title-group">
-        <div class="sim-title">
-          <span style="font-size:20px">🎲</span>
-          <span>GOLDEN VAULT 10x ROLL SIMULATOR</span>
-        </div>
-        <div class="sim-subtitle">
-          Simulate live draws using authentic drop weights for <span id="simPoolLabel" style="color:var(--accent);font-weight:700">Traveling Merchant (Round 1)</span>
-        </div>
-      </div>
-      <div class="sim-actions">
-        <button type="button" class="btn-roll btn-roll-10" onclick="simulateRoll(10)">🎲 Roll 10x</button>
-        <button type="button" class="btn-roll btn-roll-1" onclick="simulateRoll(1)">🎲 Roll 1x</button>
-        <button type="button" class="btn-reset-sim" onclick="resetSimStats()" title="Clear simulated roll history">Reset Stats</button>
-      </div>
-    </div>
-
-    <!-- Simulator Stats Bar -->
-    <div class="sim-stats-bar">
-      <div class="sim-stat-pill"><span class="lbl">Total Pulls:</span> <span class="val" id="statTotalPulls">0</span></div>
-      <div class="sim-stat-pill tier-SS"><span class="lbl">SS Red:</span> <span class="val" id="statSS">0 (0.0%)</span></div>
-      <div class="sim-stat-pill tier-S"><span class="lbl">S Gold:</span> <span class="val" id="statS">0 (0.0%)</span></div>
-      <div class="sim-stat-pill tier-A"><span class="lbl">A Purple:</span> <span class="val" id="statA">0 (0.0%)</span></div>
-      <div class="sim-stat-pill tier-B"><span class="lbl">B Blue:</span> <span class="val" id="statB">0 (0.0%)</span></div>
-      <div class="sim-stat-pill tier-C"><span class="lbl">C Green:</span> <span class="val" id="statC">0 (0.0%)</span></div>
-      <div class="sim-stat-pill" style="margin-left:auto" id="statCostSpentWrap"><span class="lbl">Cost Spent:</span> <span class="val" id="statCostSpent" style="color:var(--accent)">0</span></div>
-    </div>
-
-    <!-- Results Grid -->
-    <div class="sim-results-grid" id="simResultsGrid">
-      <div class="sim-empty-callout">
-        <div style="font-size:24px;margin-bottom:6px">🎰</div>
-        <div>Click <strong>Roll 10x</strong> or <strong>Roll 1x</strong> to test your luck in the active pool!</div>
-        <div style="font-size:11px;color:var(--dim);margin-top:4px">Rolled items reveal authentic in-game drop weights with rarity glow feedback.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="controls-row">
-    <input type="text" id="searchInput" placeholder="Search item content or type..." oninput="render()">
-    <div class="results-meta" id="resultsMeta">Loading...</div>
-  </div>
-
-  <table class="results">
-    <thead>
-      <tr>
-        <th style="width:110px">Type</th>
-        <th>Reward Content</th>
-        <th style="width:80px">Qty</th>
-        <th style="width:90px;text-align:right">Weight</th>
-        <th style="width:120px;text-align:right">Drop Chance</th>
-      </tr>
-    </thead>
-    <tbody id="resultsBody"></tbody>
-  </table>
 </main>
-
-<script src="vault-data.js"></script>
-<script>
-var currentMain = 'merchant'; // 'merchant' | 'vault'
-var currentSub = 'Round 1';
-
-// Currency SVGs for fast vector badges
-var CURRENCY_SVGS = {
-  gold: '<svg class="cur-icon" viewBox="0 0 16 16" width="13" height="13"><circle cx="8" cy="8" r="6.2" fill="#f5b342" fill-opacity="0.25" stroke="#f5b342" stroke-width="1.4"/><text x="8" y="11" font-size="8.5" font-weight="900" text-anchor="middle" fill="#f5b342" font-family="sans-serif">G</text></svg>',
-  gem: '<svg class="cur-icon" viewBox="0 0 16 16" width="13" height="13"><polygon points="4,2 12,2 15,6 8,14 1,6" fill="#4ea1ff" fill-opacity="0.25" stroke="#4ea1ff" stroke-width="1.3" stroke-linejoin="round"/><polyline points="1,6 8,6 15,6" stroke="#4ea1ff" stroke-width="0.9"/><polyline points="4,2 8,6 12,2" stroke="#4ea1ff" stroke-width="0.9"/></svg>',
-  clover: '<svg class="cur-icon" viewBox="0 0 16 16" width="13" height="13"><circle cx="6" cy="6" r="2.8" fill="#6cc090" fill-opacity="0.25" stroke="#6cc090" stroke-width="1.1"/><circle cx="10" cy="6" r="2.8" fill="#6cc090" fill-opacity="0.25" stroke="#6cc090" stroke-width="1.1"/><circle cx="6" cy="10" r="2.8" fill="#6cc090" fill-opacity="0.25" stroke="#6cc090" stroke-width="1.1"/><circle cx="10" cy="10" r="2.8" fill="#6cc090" fill-opacity="0.25" stroke="#6cc090" stroke-width="1.1"/><path d="M8 8v5" stroke="#6cc090" stroke-width="1.2" stroke-linecap="round"/></svg>',
-  relic: '<svg class="cur-icon" viewBox="0 0 16 16" width="13" height="13"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" fill="#b66dff" fill-opacity="0.25" stroke="#b66dff" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="8" r="2.2" fill="#b66dff"/></svg>'
-};
-
-// Roll Simulator State
-var simStats = {
-  total: 0,
-  SS: 0,
-  S: 0,
-  A: 0,
-  B: 0,
-  C: 0,
-  goldSpent: 0,
-  crystalsSpent: {}
-};
-
-function getItemTier(it) {
-  var str = (it.content || '') + ' ' + (it.content_cn || '');
-  if (str.indexOf('SS-tier') !== -1 || str.indexOf('SS阶') !== -1 || it.weight <= 1) return 'SS';
-  if (str.indexOf('S-tier') !== -1 || str.indexOf('S阶') !== -1 || str.indexOf('Wish Stone') !== -1 || str.indexOf('Divine Crystal') !== -1 || str.indexOf('圣灵结晶') !== -1) return 'S';
-  if (str.indexOf('A-tier') !== -1 || str.indexOf('A阶') !== -1 || str.indexOf('Violet Crystal') !== -1 || str.indexOf('暗紫结晶') !== -1) return 'A';
-  if (str.indexOf('B-tier') !== -1 || str.indexOf('B阶') !== -1 || str.indexOf('Azure Crystal') !== -1 || str.indexOf('海蓝结晶') !== -1) return 'B';
-  if (str.indexOf('C-tier') !== -1 || str.indexOf('C阶') !== -1 || str.indexOf('Verdant Crystal') !== -1 || str.indexOf('翠绿结晶') !== -1) return 'C';
-  if (it.weight <= 2) return 'SS';
-  if (it.weight <= 25) return 'S';
-  if (it.weight <= 100) return 'A';
-  if (it.weight <= 500) return 'B';
-  return 'C';
-}
-
-function playRollChime(hasSS, hasS) {
-  try {
-    var ctx = new (window.AudioContext || window.webkitAudioContext)();
-    var now = ctx.currentTime;
-    if (hasSS) {
-      // Fanfare for SS Jackpot!
-      [523.25, 659.25, 783.99, 1046.50].forEach(function(freq, i) {
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now + i * 0.08);
-        gain.gain.setValueAtTime(0.18, now + i * 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + i * 0.08);
-        osc.stop(now + i * 0.08 + 0.29);
-      });
-    } else if (hasS) {
-      // High Golden Chime
-      [587.33, 880].forEach(function(freq, i) {
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + i * 0.09);
-        gain.gain.setValueAtTime(0.12, now + i * 0.09);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + i * 0.09);
-        osc.stop(now + i * 0.09 + 0.23);
-      });
-    } else {
-      // Snappy roll tick
-      var osc = ctx.createOscillator();
-      var gain = ctx.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(392, now);
-      osc.frequency.exponentialRampToValueAtTime(523.25, now + 0.07);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.linearRampToValueAtTime(0.001, now + 0.08);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.09);
-    }
-  } catch(e) {}
-}
-
-function simulateRoll(times) {
-  if (!window.VAULT_DATA) return;
-  var data = window.VAULT_DATA[currentMain];
-  if (!data || !data[currentSub]) return;
-  var pool = data[currentSub];
-
-  var rolled = [];
-  var hasSS = false;
-  var hasS = false;
-
-  for (var t = 0; t < times; t++) {
-    var r = Math.random() * pool.total_weight;
-    var acc = 0;
-    var picked = pool.items[pool.items.length - 1];
-    for (var i = 0; i < pool.items.length; i++) {
-      acc += pool.items[i].weight;
-      if (r < acc) {
-        picked = pool.items[i];
-        break;
-      }
-    }
-    var tier = getItemTier(picked);
-    if (tier === 'SS') hasSS = true;
-    if (tier === 'S') hasS = true;
-
-    rolled.push({ item: picked, tier: tier });
-    simStats.total++;
-    simStats[tier]++;
-  }
-
-  // Cost tracking
-  if (currentMain === 'merchant') {
-    simStats.goldSpent += (pool.cost_gold || 0) * times;
-  } else {
-    var cName = (pool.cost || 'Crystal').split(' ')[0];
-    simStats.crystalsSpent[cName] = (simStats.crystalsSpent[cName] || 0) + times;
-  }
-
-  playRollChime(hasSS, hasS);
-  renderSimResults(rolled);
-  updateSimStats();
-}
-
-function renderSimResults(rolled) {
-  var grid = document.getElementById('simResultsGrid');
-  grid.innerHTML = rolled.map(function(r){
-    var it = r.item;
-    var tier = r.tier;
-    var jackpotTag = (tier === 'SS') ? '<div class="jackpot-banner">★ JACKPOT ★</div>' : '';
-    
-    // Type currency badge if applicable
-    var typeBadge = '<span class="sim-card-type">' + it.type + '</span>';
-    if (it.type === 'Crystal' || it.content.indexOf('Crystal') !== -1) {
-      typeBadge = '<span class="currency-badge cur-gem" style="font-size:10px;padding:1px 5px">' + CURRENCY_SVGS.gem + ' Crystal</span>';
-    } else if (it.type === 'Clover' || it.content.indexOf('Clover') !== -1) {
-      typeBadge = '<span class="currency-badge cur-clover" style="font-size:10px;padding:1px 5px">' + CURRENCY_SVGS.clover + ' Clover</span>';
-    } else if (it.content.indexOf('Heritage') !== -1 || it.content.indexOf('Wish') !== -1) {
-      typeBadge = '<span class="currency-badge cur-relic" style="font-size:10px;padding:1px 5px">' + CURRENCY_SVGS.relic + ' Relic</span>';
-    }
-
-    return '<div class="sim-card tier-' + tier + '">' +
-      jackpotTag +
-      '<div class="sim-card-top">' +
-        '<span class="sim-tier-badge">' + tier + '</span>' +
-        typeBadge +
-      '</div>' +
-      '<div>' +
-        '<div class="sim-card-name">' + it.content + '</div>' +
-        (it.content_cn ? '<div class="sim-card-cn">' + it.content_cn + '</div>' : '') +
-      '</div>' +
-      '<div class="sim-card-bottom">' +
-        '<span class="sim-card-qty">&times;' + it.num + '</span>' +
-        '<span class="sim-card-prob">' + it.pct + '% drop</span>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-}
-
-function updateSimStats() {
-  document.getElementById('statTotalPulls').textContent = simStats.total.toLocaleString();
-  var total = simStats.total || 1;
-  document.getElementById('statSS').textContent = simStats.SS + ' (' + (simStats.SS / total * 100).toFixed(1) + '%)';
-  document.getElementById('statS').textContent = simStats.S + ' (' + (simStats.S / total * 100).toFixed(1) + '%)';
-  document.getElementById('statA').textContent = simStats.A + ' (' + (simStats.A / total * 100).toFixed(1) + '%)';
-  document.getElementById('statB').textContent = simStats.B + ' (' + (simStats.B / total * 100).toFixed(1) + '%)';
-  document.getElementById('statC').textContent = simStats.C + ' (' + (simStats.C / total * 100).toFixed(1) + '%)';
-
-  var costWrap = document.getElementById('statCostSpent');
-  if (costWrap) {
-    if (currentMain === 'merchant') {
-      costWrap.textContent = simStats.goldSpent.toLocaleString() + ' Gold';
-    } else {
-      var parts = [];
-      for (var k in simStats.crystalsSpent) {
-        parts.push(simStats.crystalsSpent[k] + 'x ' + k);
-      }
-      costWrap.textContent = parts.length > 0 ? parts.join(', ') : '0';
-    }
-  }
-}
-
-function resetSimStats() {
-  simStats = {
-    total: 0,
-    SS: 0,
-    S: 0,
-    A: 0,
-    B: 0,
-    C: 0,
-    goldSpent: 0,
-    crystalsSpent: {}
-  };
-  updateSimStats();
-  document.getElementById('simResultsGrid').innerHTML = '<div class="sim-empty-callout">' +
-    '<div style="font-size:24px;margin-bottom:6px">🎰</div>' +
-    '<div>Click <strong>Roll 10x</strong> or <strong>Roll 1x</strong> to test your luck in the active pool!</div>' +
-    '<div style="font-size:11px;color:var(--dim);margin-top:4px">Rolled items reveal authentic in-game drop weights with rarity glow feedback.</div>' +
-  '</div>';
-}
-
-function switchMainTab(tab) {
-  currentMain = tab;
-  document.getElementById('tabMerchant').className = 'main-tab' + (tab === 'merchant' ? ' active' : '');
-  document.getElementById('tabVault').className = 'main-tab' + (tab === 'vault' ? ' active' : '');
-  
-  if (tab === 'merchant') {
-    currentSub = 'Round 1';
-  } else {
-    currentSub = 'Outer Ring';
-  }
-  setupSubTabs();
-  render();
-}
-
-function setupSubTabs() {
-  var el = document.getElementById('subTabs');
-  if (currentMain === 'merchant') {
-    var rounds = ['Round 1', 'Round 2', 'Round 3', 'Round 4', 'Round 5'];
-    el.innerHTML = rounds.map(function(r){
-      return '<button class="sub-tab' + (currentSub === r ? ' active' : '') + '" onclick="switchSubTab(\'' + r + '\')">' + r + '</button>';
-    }).join('');
-  } else {
-    var rings = ['Outer Ring', 'Middle Ring', 'Center Core'];
-    el.innerHTML = rings.map(function(r){
-      return '<button class="sub-tab' + (currentSub === r ? ' active' : '') + '" onclick="switchSubTab(\'' + r + '\')">' + r + '</button>';
-    }).join('');
-  }
-}
-
-function switchSubTab(sub) {
-  currentSub = sub;
-  setupSubTabs();
-  render();
-}
-
-function render() {
-  if (!window.VAULT_DATA) return;
-  var data = window.VAULT_DATA[currentMain];
-  if (!data || !data[currentSub]) return;
-
-  var currentData = data[currentSub];
-  var query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-
-  // Update simulator pool label
-  var simLabel = document.getElementById('simPoolLabel');
-  if (simLabel) {
-    simLabel.textContent = (currentMain === 'merchant' ? 'Traveling Merchant (' + currentSub + ')' : 'Golden Vault (' + currentSub + ')');
-  }
-
-  // Set cost label with styled currency badges
-  var costEl = document.getElementById('costTag');
-  if (currentMain === 'merchant') {
-    costEl.innerHTML = '<span class="currency-badge cur-gold">' + CURRENCY_SVGS.gold + ' Roll Cost: <strong>' + currentData.cost_gold.toLocaleString() + ' Gold</strong></span>';
-  } else {
-    costEl.innerHTML = '<span class="currency-badge cur-gem">' + CURRENCY_SVGS.gem + ' Required: <strong>' + currentData.cost + '</strong></span>';
-  }
-
-  var filtered = currentData.items.filter(function(it){
-    if (query) {
-      var mContent = (it.content || '').toLowerCase().indexOf(query) !== -1;
-      var mType = (it.type || '').toLowerCase().indexOf(query) !== -1;
-      var mCn = (it.content_cn || '').toLowerCase().indexOf(query) !== -1;
-      if (!mContent && !mType && !mCn) return false;
-    }
-    return true;
-  });
-
-  document.getElementById('resultsMeta').textContent = filtered.length + ' rewards listed (Total weight: ' + currentData.total_weight.toLocaleString() + ')';
-
-  var tbody = document.getElementById('resultsBody');
-  if (filtered.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty">No rewards match your search.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML = filtered.map(function(it){
-    var isJackpot = (it.content && it.content.indexOf('SS-tier') !== -1) || (it.weight <= 2);
-    
-    // Type badge with currency styling
-    var typeBadge = '<span class="badge badge-type">' + it.type + '</span>';
-    if (it.type === 'Crystal' || it.content.indexOf('Crystal') !== -1) {
-      typeBadge = '<span class="currency-badge cur-gem">' + CURRENCY_SVGS.gem + ' ' + it.type + '</span>';
-    } else if (it.type === 'Clover' || it.content.indexOf('Clover') !== -1) {
-      typeBadge = '<span class="currency-badge cur-clover">' + CURRENCY_SVGS.clover + ' ' + it.type + '</span>';
-    } else if (it.content.indexOf('Heritage Stone') !== -1 || it.content.indexOf('Wish Stone') !== -1) {
-      typeBadge = '<span class="currency-badge cur-relic">' + CURRENCY_SVGS.relic + ' Relic</span>';
-    } else if (it.type === 'Jewels') {
-      typeBadge = '<span class="badge" style="background:rgba(182,109,255,.15);color:var(--A);border:1px solid rgba(182,109,255,.3)">Jewels</span>';
-    } else if (it.type === 'Gear') {
-      typeBadge = '<span class="badge" style="background:rgba(245,179,66,.15);color:var(--accent);border:1px solid rgba(245,179,66,.3)">Gear</span>';
-    } else if (it.type === 'Runes') {
-      typeBadge = '<span class="badge" style="background:rgba(78,161,255,.15);color:var(--B);border:1px solid rgba(78,161,255,.3)">Runes</span>';
-    } else if (it.type === 'Chests') {
-      typeBadge = '<span class="badge" style="background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid rgba(245,158,11,.3)">Chests</span>';
-    } else if (it.type === 'Materials') {
-      typeBadge = '<span class="badge" style="background:rgba(16,185,129,.15);color:#10b981;border:1px solid rgba(16,185,129,.3)">Materials</span>';
-    }
-
-    return '<tr' + (isJackpot ? ' class="jackpot"' : '') + '>' +
-      '<td>' + typeBadge + '</td>' +
-      '<td><span style="font-weight:600;color:var(--text)">' + it.content + '</span> ' +
-        (it.content_cn ? '<span style="color:var(--dim);font-size:11px">(' + it.content_cn + ')</span>' : '') +
-      '</td>' +
-      '<td style="font-family:monospace;font-size:12px">' + it.num + '</td>' +
-      '<td style="text-align:right;font-family:monospace;color:var(--dim)">' + it.weight.toLocaleString() + '</td>' +
-      '<td style="text-align:right"><span class="prob-val">' + it.pct + '%</span></td>' +
-    '</tr>';
-  }).join('');
-}
-
-document.addEventListener('DOMContentLoaded', function(){
-  setupSubTabs();
-  render();
-});
-</script>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
+</footer>
+</div>
+</div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

@@ -3,395 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Search Jewels - Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="style.css">
+<title>Jewels - GMG Wiki</title>
+<meta name="description" content="Jewels in Guild of Monster Girls: the gear affixes they roll, the value at each roll rank, and what the Golden Vault holds.">
+<meta property="og:title" content="Jewels - GMG Wiki">
+<meta property="og:description" content="Jewels in Guild of Monster Girls: the gear affixes they roll, the value at each roll rank, and what the Golden Vault holds.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css?v=6ccb4b04">
+<script src="assets/site/site.js?v=6ccb4b04"></script>
 <style>
-.crosslink { color: var(--fg-dim); font-size: 13px; margin: -6px 0 16px 0; }
-.crosslink a { color: var(--link); }
-.search-section { margin-bottom: 14px; }
-.search-section-title {
-  font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
-  margin-bottom: 6px; color: var(--fg-dim);
-  display: flex; align-items: center; gap: 8px;
+.gs-section { margin-bottom: var(--sp-4); }
+#affixQ { max-width: 24rem; }
+table.data.gs-affixes td { vertical-align: top; }
+.gs-favour .tags { min-width: 14rem; }
+@media (max-width: 40rem) {
+  table.data--stack td.gs-favour { flex: 0 0 100%; }
+  .gs-favour .tags { min-width: 0; }
 }
-.search-section-title .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.pill {
-  padding: 5px 12px; border-radius: 4px; border: 1.5px solid var(--border);
-  background: transparent; color: var(--fg-dim); font-size: 13px;
-  cursor: pointer; user-select: none; transition: all .15s;
-}
-.pill:hover { border-color: #555; }
-.pill.on { color: #fff; border-color: currentColor; }
-.cat-Class .dot { background: #f5b342; }
-.cat-Type .dot { background: #2ecc71; }
-.cat-Element .dot { background: #e74c3c; }
-.cat-Terrain .dot { background: #4ea1ff; }
-.cat-Step .dot, .cat-Tier .dot { background: #c290e8; }
-.cat-UnitType .dot, .cat-Restricted .dot, .cat-Exclusive .dot { background: #aaa; }
-.cat-Race .dot { background: #f08c5a; }
-.cat-Class .pill.on { color: #f5b342; background: rgba(245,179,66,.12); border-color: #f5b342; }
-.cat-Type .pill.on { color: #2ecc71; background: rgba(46,204,113,.12); border-color: #2ecc71; }
-.cat-Element .pill.on { color: #e74c3c; background: rgba(231,76,60,.12); border-color: #e74c3c; }
-.cat-Terrain .pill.on { color: #4ea1ff; background: rgba(78,161,255,.12); border-color: #4ea1ff; }
-.cat-Step .pill.on, .cat-Tier .pill.on { color: #c290e8; background: rgba(194,144,232,.12); border-color: #c290e8; }
-.cat-UnitType .pill.on, .cat-Restricted .pill.on, .cat-Exclusive .pill.on { color: #fff; background: rgba(255,255,255,.08); border-color: #ccc; }
-.cat-Race .pill.on { color: #f08c5a; background: rgba(240,140,90,.12); border-color: #f08c5a; }
-.controls-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 10px 0; flex-wrap: wrap; }
-.controls-left { display: flex; align-items: center; gap: 12px; }
-.view-switcher {
-  display: inline-flex; gap: 4px; background: var(--bg-alt);
-  border: 1px solid var(--border); border-radius: 6px; padding: 3px;
-}
-.view-btn {
-  padding: 5px 12px; border-radius: 4px; border: 1px solid transparent;
-  background: transparent; color: var(--fg-dim); font-size: 12px; font-weight: 600;
-  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-  transition: all .15s; user-select: none;
-}
-.view-btn:hover { color: var(--fg); background: rgba(255,255,255,.05); }
-.view-btn.active {
-  background: var(--bg); color: var(--accent); border-color: var(--border);
-  box-shadow: 0 1px 3px rgba(0,0,0,.3);
-}
-.unit-grid-wrap {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 12px; margin-top: 14px;
-}
-.unit-card {
-  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px;
-  padding: 12px; text-decoration: none; color: var(--fg); display: flex;
-  flex-direction: column; justify-content: space-between; position: relative;
-  transition: border-color .15s, transform .15s, box-shadow .15s;
-}
-.unit-card:hover {
-  border-color: var(--accent); transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,.3); text-decoration: none;
-}
-.uc-top { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
-.uc-art-wrap {
-  position: relative; width: 56px; height: 56px; border-radius: 6px;
-  background: var(--bg); border: 1px solid var(--border); display: flex;
-  align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-}
-.uc-avatar {
-  width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated;
-  image-rendering: crisp-edges; transition: opacity .15s ease;
-}
-.uc-idle {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  max-width: 120%; max-height: 120%; object-fit: contain; image-rendering: pixelated;
-  image-rendering: crisp-edges; opacity: 0; transition: opacity .15s ease; pointer-events: none;
-}
-.unit-card:hover .uc-avatar, .unit-card.active-preview .uc-avatar { opacity: 0; }
-.unit-card:hover .uc-idle, .unit-card.active-preview .uc-idle { opacity: 1; }
-.uc-info { flex: 1; min-width: 0; }
-.uc-name {
-  font-weight: 700; font-size: 13.5px; color: var(--fg); white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
-}
-.unit-card:hover .uc-name { color: var(--accent); }
-.uc-id { font-size: 11px; color: var(--fg-dim); margin-top: 1px; }
-.uc-step { margin-top: 4px; }
-.uc-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-.btn-clear {
-  padding: 6px 14px; background: var(--bg-alt); color: var(--fg);
-  border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 13px;
-}
-.btn-clear:hover { border-color: var(--accent); }
-.results-meta { color: var(--fg-dim); font-size: 13px; }
-#resultsWrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table.results { font-size: 13px; min-width: 100%; border-collapse: collapse; }
-table.results thead th {
-  background: var(--bg-alt); position: sticky; top: 0; z-index: 2;
-  text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .5px;
-  padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
-}
-table.results td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-table.results tbody tr:hover { background: var(--bg-alt); }
-.badge {
-  display: inline-block; padding: 2px 9px; border-radius: 3px;
-  font-size: 11px; font-weight: 700; letter-spacing: .3px;
-}
-.b-Orange { background: rgba(245,179,66,.18); color: #f5b342; }
-.b-Purple { background: rgba(194,144,232,.18); color: #c290e8; }
-.b-Blue   { background: rgba(78,161,255,.18); color: #4ea1ff; }
-.b-Green  { background: rgba(108,192,144,.18); color: #6cc090; }
-.tag {
-  display: inline-block; padding: 1px 7px; border-radius: 3px;
-  font-size: 11px; font-weight: 600; margin-right: 4px;
-}
-.t-cls { background: rgba(245,179,66,.15); color: #f5b342; }
-.t-typ { background: rgba(46,204,113,.15); color: #2ecc71; }
-.t-elem { background: rgba(231,76,60,.15); color: #e74c3c; }
-.t-terr { background: rgba(78,161,255,.15); color: #4ea1ff; }
-.t-race { background: rgba(240,140,90,.15); color: #f08c5a; }
-.t-var { background: rgba(255,255,255,.06); color: var(--fg-dim); }
-.empty { padding: 32px 16px; text-align: center; color: var(--fg-dim); font-size: 14px; }
-img.unit-avatar { width: 40px; height: 40px; display: block; image-rendering: pixelated; image-rendering: crisp-edges; border-radius: 4px; background: var(--bg-alt); }
-table.results td.col-img { width: 48px; padding: 4px 8px; }
-
-.tab-bar{display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid var(--border);}
-.tab-btn{padding:10px 22px;background:transparent;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--fg-dim);font-size:14px;font-weight:600;cursor:pointer;transition:color .15s,border-color .15s;letter-spacing:.3px;}
-.tab-btn:hover{color:var(--fg);}
-.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
-.tab-panel{display:none;}
-.tab-panel.active{display:block;}
-.jewel-panel{background:var(--bg-alt);border:1px solid var(--border);border-radius:6px;padding:14px 16px;margin-bottom:20px;}
-.jewel-panel h3{margin:0 0 10px 0;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);}
-.jewel-grid{display:flex;flex-wrap:wrap;gap:8px;}
-.jewel-chip{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:5px 10px;font-size:12px;}
-.jewel-chip .jname{font-weight:700;color:var(--fg);}
-.jewel-chip .jstep{font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;}
-.jewel-chip .jtag{color:var(--fg-dim);font-size:11px;}
-.jewel-chip .jpoolsz{color:var(--fg-dim);font-size:10px;font-style:italic;}
-.gs-filter-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;}
-.gs-filter-col{flex:0 0 auto;}
-.gs-filter-col h4{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--fg-dim);margin:0 0 5px 0;}
-.cat-GsType .pill.on{color:#2ecc71;background:rgba(46,204,113,.12);border-color:#2ecc71;}
-.cat-GsStep .pill.on{color:#c290e8;background:rgba(194,144,232,.12);border-color:#c290e8;}
-.cat-GsLoc .pill.on{color:#4ea1ff;background:rgba(78,161,255,.12);border-color:#4ea1ff;}
-.toggle-repeat{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:4px;border:1.5px solid var(--border);background:transparent;color:var(--fg-dim);font-size:13px;cursor:pointer;user-select:none;transition:all .15s;}
-.toggle-repeat.on{color:#f5b342;background:rgba(245,179,66,.12);border-color:#f5b342;}
-.toggle-repeat:hover{border-color:#555;}
-.gs-text-search{padding:6px 10px;background:var(--bg-alt);color:var(--fg);border:1px solid var(--border);border-radius:4px;font-size:13px;width:360px;max-width:100%;}
-.gs-text-search:focus{outline:none;border-color:var(--accent);}
-table.results td.col-effect{min-width:220px;max-width:380px;line-height:1.45;}
-table.results td.col-jewels{font-size:11px;color:var(--fg-dim);}
-.affix-val-ladder{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;}
-.badge-repeat{display:inline-block;padding:1px 7px;border-radius:3px;font-size:10px;font-weight:700;background:rgba(245,179,66,.18);color:#f5b342;margin-left:4px;vertical-align:middle;}
-.type-pill{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;margin-left:4px;}
-.loc-pill{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;}
-.loc-Prefix{background:rgba(78,161,255,.15);color:#4ea1ff;}
-.loc-Suffix{background:rgba(240,140,90,.15);color:#f08c5a;}
-.type-Value{background:rgba(46,204,113,.15);color:#2ecc71;}
-.type-Tank{background:rgba(78,161,255,.15);color:#4ea1ff;}
-.type-Healer{background:rgba(108,192,144,.15);color:#6cc090;}
-.type-Attack{background:rgba(231,76,60,.15);color:#e74c3c;}
-.type-Resistant{background:rgba(194,144,232,.15);color:#c290e8;}
-.type-Buff{background:rgba(245,179,66,.15);color:#f5b342;}
-.type-Debuff{background:rgba(240,140,90,.15);color:#f08c5a;}
-.jewel-badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:600;background:rgba(255,255,255,.06);color:var(--fg-dim);border:1px solid var(--border);margin-right:3px;white-space:nowrap;}
-.vault-caption{color:var(--fg-dim);font-size:12px;font-style:italic;margin-bottom:10px;}
-.vault-type-row{margin-bottom:10px;}
-.vt-type{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;}
-.vt-Jewels{background:rgba(194,144,232,.15);color:#c290e8;}
-.vt-Gear{background:rgba(46,204,113,.15);color:#2ecc71;}
-.vt-Runes{background:rgba(78,161,255,.15);color:#4ea1ff;}
-.vt-Clover{background:rgba(245,179,66,.15);color:#f5b342;}
-.vt-Items{background:rgba(240,140,90,.15);color:#f08c5a;}
-.vt-LegacyGear{background:rgba(255,99,71,.15);color:#ff7c66;}
-.affix-val-ladder .vtier{padding:1px 6px;border-radius:3px;font-size:10px;font-weight:700;font-family:"SF Mono",Consolas,Menlo,monospace;}
-.vt-C{background:rgba(110,110,110,.15);color:#aaa;}
-.vt-B{background:rgba(78,161,255,.15);color:#4ea1ff;}
-.vt-A{background:rgba(194,144,232,.15);color:#c290e8;}
-.vt-S{background:rgba(245,179,66,.15);color:#f5b342;}
-table.results td.col-wt{color:var(--fg-dim);font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12px;}
 </style>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="index.html">GMG Wiki</a>
-  <nav>
-    <a href="units/index.html">Units</a>
-    <a href="keywords/index.html">Keywords</a>
-    <a href="gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="talent-simulator.html">Talent Simulator</a>
-    <a href="talent-manage.html">My Talents</a>
-    <a href="build-team.html">Build Team</a>
-    <a href="search-unit.html">Search &middot; Units</a>
-    <a href="search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="search-gear.html">Search &middot; Gear</a>
-    <a href="gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="search-runes.html">Search &middot; Runes</a>
-    <a href="search-godstone.html" class="current">Search &middot; Jewels</a>
-    <a href="search-blessing.html">Search &middot; Blessings</a>
-    <a href="search-limes.html">Ryms (Limes)</a>
-    <a href="search-vault.html">Shops &amp; Vaults</a>
-    <a href="search-foretell.html">Prophecies</a>
-    <a href="news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html" aria-current="page">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--tool" tabindex="-1">
+<h1>Jewels</h1>
+<p class="lede">Jewels roll affixes onto gear. Each Jewel has a tag that says which type of affix it favours; the All tag may roll any of them.</p>
+
+<div id="loadError" class="callout callout--bad" hidden>The Jewel data is missing from this page. Reload the page to try again.</div>
+
+<div id="tool">
+<div class="tabs" role="tablist" aria-label="Jewel pages">
+<button class="tab" role="tab" type="button" id="tab-affixes" aria-controls="panel-affixes" aria-selected="true">Affixes <span class="n" id="n-affixes"></span></button>
+<button class="tab" role="tab" type="button" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1">Golden Vault <span class="n" id="n-vault"></span></button>
+</div>
+
+<section id="panel-affixes" role="tabpanel" aria-labelledby="tab-affixes">
+<details class="disc gs-section">
+<summary id="jewelSummary">Jewels</summary>
+<div class="table-wrap">
+<table class="data gs-jewels">
+<thead><tr><th>Jewel</th><th>Tier</th><th>Favours</th><th class="num">Affixes</th></tr></thead>
+<tbody id="jewelBody"></tbody>
+</table>
+</div>
+</details>
+
+<details class="filter-box" open data-narrow-closed>
+<summary>Filters <span class="n" id="filterCount"></span></summary>
+<div class="filters">
+<div class="filter-group">
+<span class="filter-label" id="fl-tier">Tier</span>
+<div class="pills" id="pills-tier" role="group" aria-labelledby="fl-tier"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-type">Type</span>
+<div class="pills" id="pills-type" role="group" aria-labelledby="fl-type"></div>
+</div>
+<div class="filter-group" id="group-loc">
+<span class="filter-label" id="fl-loc">Location</span>
+<div class="pills" id="pills-loc" role="group" aria-labelledby="fl-loc"></div>
+</div>
+<div class="filter-group" id="group-stack">
+<span class="filter-label">Stacking</span>
+<label class="check"><input type="checkbox" id="stackOnly"> Only affixes that stack on the same gear</label>
+</div>
+<div class="filter-group">
+<label class="filter-label" for="affixQ">Effect</label>
+<input id="affixQ" type="search" autocomplete="off" placeholder="Effect text, such as Shield or Chill">
+</div>
+</div>
+<p class="note">Values in one row are alternatives, and rows combine.</p>
+</details>
+
+<div class="results-bar">
+<p class="count" id="affixCount"></p>
+<button class="btn btn--quiet btn--sm" type="button" id="clearAffixes" hidden>Clear filters</button>
+</div>
+<p class="note" id="affixNote"></p>
+<div class="table-wrap table-wrap--long" id="affixWrap">
+<table class="data data--stack gs-affixes">
+<thead><tr id="affixHead"></tr></thead>
+<tbody id="affixBody"></tbody>
+</table>
+</div>
+<div class="empty" id="affixEmpty" hidden><strong>No affix matches every row.</strong>Remove a value or shorten the text, or start over.<br><button class="btn" type="button" id="affixEmptyClear">Clear filters</button></div>
+</section>
+
+<section id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" hidden>
+<p class="note">Vault level 1 is the outer layer, 2 the inner layer and 3 the core. The <a href="search-vault.html?shop=vault">chance of each reward in a layer</a> is on Shops and vaults.</p>
+<div class="filters gs-section">
+<div class="filter-group">
+<span class="filter-label" id="fl-vtype">Type</span>
+<div class="pills" id="pills-vtype" role="group" aria-labelledby="fl-vtype"></div>
+</div>
+</div>
+<div class="results-bar">
+<p class="count" id="vaultCount"></p>
+<button class="btn btn--quiet btn--sm" type="button" id="clearVault" hidden>Clear filters</button>
+</div>
+<div class="table-wrap" id="vaultWrap">
+<table class="data data--stack gs-vault">
+<thead><tr><th>Reward</th><th>Type</th><th>Vault level</th><th class="num">Quantity</th><th class="num">Weight</th></tr></thead>
+<tbody id="vaultBody"></tbody>
+</table>
+</div>
+<div class="empty" id="vaultEmpty" hidden><strong>Nothing in the vault matches.</strong>Remove a type, or start over.<br><button class="btn" type="button" id="vaultEmptyClear">Clear filters</button></div>
+</section>
+</div>
+
 <script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
+(function () {
+  "use strict";
+  const JEWELS = [{"id": "BS60000", "name": "Clear Jewel", "step": "C", "tag": "All", "description": "May produce any effect, with endless possibilities."}, {"id": "BS60001", "name": "White Jewel", "step": "C", "tag": "Value", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS61002", "name": "Cobalt Jewel", "step": "C", "tag": "Tank", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS61003", "name": "Verdant Jewel", "step": "C", "tag": "Healer", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS61001", "name": "Crimson Jewel", "step": "B", "tag": "Attack", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS61004", "name": "Obsidian Jewel", "step": "B", "tag": "Resistant", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS62001", "name": "Golden Jewel", "step": "A", "tag": "Buff", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS62002", "name": "Violet Jewel", "step": "S", "tag": "Debuff", "description": "[CN: 更容易出现{0}相关的词缀。]"}];
+  const AFFIXES = [{"id": "BS00001", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} STR.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS00002", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} SPI.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS00003", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} AGI.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS01001", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} HP.", "value0": "10,20,30,40", "value1": ""}, {"id": "BS01002", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} SPD.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS01003", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Toughness.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS11011", "step": "C", "weight": 10000, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take {0} less basic DMG.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11012", "step": "C", "weight": 10000, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take {0} less Skill DMG.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11013", "step": "C", "weight": 10000, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take {0} less Follow-Up DMG.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11014", "step": "C", "weight": 10000, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take {0} less Counter DMG.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11021", "step": "C", "weight": 10000, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Basic healing received.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11022", "step": "C", "weight": 10000, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Skill healing received.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS10001", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "STR +{0}, SPI +{1}.", "value0": "3,6,9,12", "value1": "3,6,9,12"}, {"id": "BS10002", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "STR +{0}, AGI +{1}.", "value0": "3,6,9,12", "value1": "3,6,9,12"}, {"id": "BS10003", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "AGI +{0}, SPI +{1}.", "value0": "3,6,9,12", "value1": "3,6,9,12"}, {"id": "BS11001", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "HP +{0}, SPD +{1}.", "value0": "4,8,12,16", "value1": "4,8,12,16"}, {"id": "BS11002", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "HP +{0}, Toughness +{1}.", "value0": "4,8,12,16", "value1": "4,8,12,16"}, {"id": "BS11003", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Toughness +{0}, SPD +{1}.", "value0": "4,8,12,16", "value1": "4,8,12,16"}, {"id": "BS10011", "step": "B", "weight": 4600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal {0} more basic DMG.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10012", "step": "B", "weight": 4600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal {0} more Skill DMG.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10013", "step": "B", "weight": 4600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal {0} more Follow-Up DMG.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10014", "step": "B", "weight": 4600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal {0} more Counter DMG.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10021", "step": "B", "weight": 4600, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "Basic healing restores {0} more HP to targets.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10022", "step": "B", "weight": 4600, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Skill healing to targets.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS11034", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Vulnerable.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11037", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Chill.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11039", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Shock.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11040", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Hinder.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11038", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Burn.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS20002", "step": "A", "weight": 600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} ally count.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS20001", "step": "A", "weight": 600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Starting Mana.", "value0": "5,5,10,15", "value1": ""}, {"id": "BS31008", "step": "A", "weight": 600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Max Mana.", "value0": "5,5,10,15", "value1": ""}, {"id": "BS20011", "step": "A", "weight": 600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal +{0} total DMG.", "value0": "2,2,4,6", "value1": ""}, {"id": "BS11015", "step": "A", "weight": 600, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take -{0} total DMG.", "value0": "3,3,6,9", "value1": ""}, {"id": "BS20021", "step": "A", "weight": 600, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Total HP restored to targets.", "value0": "2,2,4,6", "value1": ""}, {"id": "BS11023", "step": "A", "weight": 600, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Total HP restored to self.", "value0": "3,3,6,9", "value1": ""}, {"id": "BS21041", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Shield.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21044", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Soothe.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21047", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Bloodlust.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21048", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Regen.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21049", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Faith.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21042", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Thorns.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21043", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Growth.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21046", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Haste.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21045", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Precision.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS11035", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Slow.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11036", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Expose.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11041", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Taunt.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11031", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Fear.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11032", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Decay.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11033", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Stun.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS30001", "step": "S", "weight": 125, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Luck.", "value0": "4,4,4,8", "value1": ""}, {"id": "BS30002", "step": "S", "weight": 125, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "+{0} Action Mana.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS31009", "step": "S", "weight": 125, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Hit Mana.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS30004", "step": "S", "weight": 125, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "HP Loss inflicted increases by {0} .", "value0": "5,5,5,10", "value1": ""}, {"id": "BS30006", "step": "S", "weight": 125, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Reduce enemies' Toughness by {0}.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS11004", "step": "S", "weight": 125, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "HP Loss taken reduces by {0} .", "value0": "5,5,5,10", "value1": ""}, {"id": "BS11005", "step": "S", "weight": 125, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Toughness Loss received -{0}.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS31002", "step": "S", "weight": 125, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} HP Gain.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS31003", "step": "S", "weight": 125, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "Toughness Gain +{0}.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS20034", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Soothe.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20037", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Bloodlust.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20038", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Regen.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20031", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Shield.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20039", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Faith.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20032", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Thorns.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20033", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Growth.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20036", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Haste.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20035", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Precision.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20040", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Inspire.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20041", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Fortitude.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20042", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply +{0} Cleanse stacks.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20043", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Reversal.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS21050", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Inspire.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS21051", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Fortitude.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS21052", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Cleanse.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS21053", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Reversal.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20053", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Vulnerable.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20058", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Shock.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20059", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Hinder.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20054", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Slow.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20055", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Expose.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20057", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Burn.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20056", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Chill.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20060", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Taunt.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20051", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Fear.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20052", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Decay.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20061", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "+{0} Stun stacks applied.", "value0": "1,1,1,2", "value1": ""}];
+  const VAULT = [{"id": "BK00001_001", "level": "1", "weight": 5000, "type": "Jewels", "content": "Random C-tier Jewel", "num": 1}, {"id": "BK00001_002", "level": "1", "weight": 2500, "type": "Gear", "content": "Random C-tier Gear", "num": 1}, {"id": "BK00001_003", "level": "1", "weight": 2500, "type": "Runes", "content": "Random C-tier Rune", "num": 1}, {"id": "BK00001_004", "level": "1", "weight": 500, "type": "Legacy Gear", "content": "Random C-tier Legacy Gear", "num": 1}, {"id": "BK00001_005", "level": "1", "weight": 250, "type": "Clover", "content": "Clover", "num": 1}, {"id": "BK00001_006", "level": "1", "weight": 250, "type": "Items", "content": "Talent Fruit", "num": 5}, {"id": "BK00001_011", "level": "1,2", "weight": 5000, "type": "Jewels", "content": "Random B-tier Jewel", "num": 1}, {"id": "BK00001_012", "level": "1,2", "weight": 2500, "type": "Gear", "content": "Random B-tier Gear", "num": 1}, {"id": "BK00001_013", "level": "1,2", "weight": 2500, "type": "Runes", "content": "Random B-tier Rune", "num": 1}, {"id": "BK00001_014", "level": "1,2", "weight": 500, "type": "Legacy Gear", "content": "Random B-tier Legacy Gear", "num": 1}, {"id": "BK00001_015", "level": "1,2", "weight": 125, "type": "Clover", "content": "Clover", "num": 2}, {"id": "BK00001_016", "level": "1,2", "weight": 125, "type": "Items", "content": "Talent Fruit", "num": 10}, {"id": "BK00001_021", "level": "1,2,3", "weight": 2500, "type": "Jewels", "content": "Random A-tier Jewel", "num": 1}, {"id": "BK00001_022", "level": "1,2,3", "weight": 250, "type": "Gear", "content": "Random A-tier Gear", "num": 1}, {"id": "BK00001_023", "level": "1,2,3", "weight": 250, "type": "Runes", "content": "Random A-tier Rune", "num": 1}, {"id": "BK00001_024", "level": "1,2,3", "weight": 50, "type": "Legacy Gear", "content": "Random A-tier Legacy Gear", "num": 1}, {"id": "BK00001_025", "level": "1,2,3", "weight": 25, "type": "Clover", "content": "Clover", "num": 4}, {"id": "BK00001_026", "level": "1,2,3", "weight": 25, "type": "Items", "content": "Talent Fruit", "num": 20}, {"id": "BK00001_031", "level": "2,3", "weight": 500, "type": "Jewels", "content": "Random S-tier Jewel", "num": 1}, {"id": "BK00001_032", "level": "2,3", "weight": 25, "type": "Gear", "content": "Random S-tier Gear", "num": 1}, {"id": "BK00001_033", "level": "2,3", "weight": 25, "type": "Runes", "content": "Random S-tier Rune", "num": 1}, {"id": "BK00001_034", "level": "2,3", "weight": 5, "type": "Legacy Gear", "content": "Random S-tier Legacy Gear", "num": 1}, {"id": "BK00001_035", "level": "2,3", "weight": 5, "type": "Clover", "content": "Clover", "num": 8}, {"id": "BK00001_036", "level": "2,3", "weight": 5, "type": "Items", "content": "Talent Fruit", "num": 50}, {"id": "BK00001_041", "level": "3", "weight": 1, "type": "Legacy Gear", "content": "Random SS-tier Legacy Gear", "num": 1}];
+  const $ = (id) => document.getElementById(id);
+  const esc = GMG.esc;
+  if (![JEWELS, AFFIXES, VAULT].every((a) => Array.isArray(a) && a.length)) {
+    $("loadError").hidden = false;
+    $("tool").hidden = true;
+    return;
   }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
+
+  // Preferred order only; every value shown comes from the data.
+  const ordered = (values, order) => {
+    const rank = (v) => { const i = order.indexOf(v); return i < 0 ? order.length : i; };
+    return [...new Set(values)].filter(Boolean).sort((a, b) => rank(a) - rank(b) || String(a).localeCompare(String(b)));
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+  const TIER_ORDER = ["S", "A", "B", "C"];
+  const RANKS = ["C", "B", "A", "S"];   // the four values of an affix, in this order
+  const tiers = ordered(AFFIXES.map((a) => a.step), TIER_ORDER);
+  const types = ordered(AFFIXES.map((a) => a.type), ["Value", "Tank", "Healer", "Attack", "Resistant", "Buff", "Debuff"]);
+  const locations = ordered(AFFIXES.map((a) => a.location), ["Prefix", "Suffix"]);
+  const vaultTypes = ordered(VAULT.map((v) => v.type), []);
+  const stackMixed = AFFIXES.some((a) => a.canRepeat) && AFFIXES.some((a) => !a.canRepeat);
+
+  const favours = (jewel, type) => jewel.tag === "All" || jewel.tag === type;
+  const split = (s) => String(s || "").split(",").map((v) => v.trim()).filter(Boolean);
+
+  const ROWS = AFFIXES.map((a) => {
+    const values = [split(a.value0), split(a.value1)];
+    const text = String(a.effect || "").replace(/\{(\d+)\}/g, (m, i) => (values[i] && values[i].length ? values[i].join("/") : "—"));
+    const ranks = RANKS.map((_, i) => [...new Set(values.filter((v) => v.length).map((v) => v[i] ?? "—"))].join(", "));
+    return { a, text, ranks, search: GMG.fold(a.effect + " " + text) };
+  }).sort((x, y) =>
+    tiers.indexOf(x.a.step) - tiers.indexOf(y.a.step)
+    || types.indexOf(x.a.type) - types.indexOf(y.a.type)
+    || String(x.a.id).localeCompare(String(y.a.id)));
+
+  $("n-affixes").textContent = AFFIXES.length;
+  $("n-vault").textContent = VAULT.length;
+  $("jewelSummary").textContent = `All ${JEWELS.length} Jewels and what each favours`;
+  $("jewelBody").innerHTML = JEWELS.map((j) => `<tr><td><strong>${esc(j.name)}</strong></td><td>${GMG.badge(j.step)}</td>
+<td>${j.tag === "All" ? "Any type" : esc(j.tag)}</td><td class="num">${AFFIXES.filter((a) => favours(j, a.type)).length}</td></tr>`).join("");
+
+  const showLoc = locations.length > 1;
+  $("group-loc").hidden = !showLoc;
+  $("group-stack").hidden = !stackMixed;
+  const notes = ["C, B, A and S are the value at each of the four roll ranks."];
+  if (!showLoc) notes.push(`Every affix is a ${locations[0].toLowerCase()}.`);
+  if (!stackMixed) notes.push(AFFIXES[0].canRepeat ? "Every affix can stack on the same gear." : "No affix stacks on the same gear.");
+  $("affixNote").textContent = notes.join(" ");
+  $("affixHead").innerHTML = "<th>Tier</th><th>Effect</th>" + RANKS.map((r) => `<th class="num">${r}</th>`).join("")
+    + "<th>Type</th>" + (showLoc ? "<th>Location</th>" : "") + (stackMixed ? "<th>Stacks</th>" : "") + "<th>Favoured by</th><th>ID</th>";
+
+  const pick = (key, values) => new Set(GMG.params.get(key).filter((v) => values.includes(v)));
+  const sel = { tier: pick("tier", tiers), type: pick("type", types), loc: pick("loc", showLoc ? locations : []) };
+  const selVault = pick("vtype", vaultTypes);
+  const withCount = (v) => `${esc(v)} <span class="n"></span>`;
+  const pills = {
+    tier: GMG.pills($("pills-tier"), tiers, sel.tier, renderAffixes, withCount),
+    type: GMG.pills($("pills-type"), types, sel.type, renderAffixes, withCount),
+    loc: GMG.pills($("pills-loc"), locations, sel.loc, renderAffixes, withCount),
+  };
+  const vaultPills = GMG.pills($("pills-vtype"), vaultTypes, selVault, renderVault,
+    (v) => `${esc(v)} <span class="n">${VAULT.filter((r) => r.type === v).length}</span>`);
+  $("affixQ").value = GMG.params.get("q")[0] || "";
+  $("stackOnly").checked = stackMixed && GMG.params.get("stack")[0] === "1";
+  let tab = GMG.params.get("tab")[0] === "vault" ? "vault" : "affixes";
+
+  function saveState() {
+    GMG.params.set({
+      tab: tab === "vault" ? "vault" : "", tier: sel.tier, type: sel.type, loc: sel.loc,
+      stack: $("stackOnly").checked ? "1" : "", q: $("affixQ").value.trim(), vtype: selVault,
+    });
+  }
+
+  const FIELD = { tier: "step", type: "type", loc: "location" };
+  function renderAffixes() {
+    const q = GMG.fold($("affixQ").value.trim());
+    const stack = $("stackOnly").checked;
+    const base = ROWS.filter((r) => (!stack || r.a.canRepeat) && (!q || r.search.includes(q)));
+    const ok = (r, skip) => Object.keys(sel).every((k) => k === skip || !sel[k].size || sel[k].has(r.a[FIELD[k]]));
+    const rows = base.filter((r) => ok(r));
+    for (const k of Object.keys(sel)) {
+      const pool = base.filter((r) => ok(r, k));
+      pills[k].each((v, button) => {
+        const n = pool.filter((r) => r.a[FIELD[k]] === v).length;
+        button.querySelector(".n").textContent = n;
+        button.classList.toggle("is-empty", n === 0);
+      });
+    }
+    const active = sel.tier.size + sel.type.size + sel.loc.size + (stack ? 1 : 0) + (q ? 1 : 0);
+    $("filterCount").textContent = active ? `${active} active` : "";
+    $("clearAffixes").hidden = active === 0;
+    GMG.count($("affixCount"), rows.length, ROWS.length, "affixes");
+    $("affixEmpty").hidden = rows.length > 0;
+    $("affixWrap").hidden = rows.length === 0;
+    $("affixNote").hidden = rows.length === 0;
+    $("affixBody").innerHTML = rows.map(({ a, text, ranks }) => {
+      const jewels = JEWELS.filter((j) => favours(j, a.type)).map((j) => `<span class="tag">${esc(j.name)}</span>`).join("");
+      return `<tr><td>${GMG.badge(a.step)}</td><td class="title wrap">${esc(text)}</td>`
+        + ranks.map((v, i) => `<td class="num" data-label="${RANKS[i]}">${esc(v)}</td>`).join("")
+        + `<td data-label="Type">${esc(a.type)}</td>`
+        + (showLoc ? `<td data-label="Location">${esc(a.location)}</td>` : "")
+        + (stackMixed ? `<td data-label="Stacks">${a.canRepeat ? "Yes" : "No"}</td>` : "")
+        + `<td class="wrap gs-favour" data-label="Favoured by"><div class="tags">${jewels}</div></td>`
+        + `<td><span class="id">${esc(a.id)}</span></td></tr>`;
+    }).join("");
+    saveState();
+    GMG.markScrollable();
+  }
+
+  function renderVault() {
+    const rows = VAULT.filter((v) => !selVault.size || selVault.has(v.type));
+    GMG.count($("vaultCount"), rows.length, VAULT.length, "rewards");
+    $("clearVault").hidden = selVault.size === 0;
+    $("vaultEmpty").hidden = rows.length > 0;
+    $("vaultWrap").hidden = rows.length === 0;
+    $("vaultBody").innerHTML = rows.map((v) => `<tr><td class="title wrap">${esc(v.content)}</td>
+<td data-label="Type">${esc(v.type)}</td><td data-label="Vault level">${esc(String(v.level).split(",").join(", "))}</td>
+<td class="num" data-label="Quantity">${esc(v.num)}</td><td class="num" data-label="Weight">${esc(Number(v.weight).toLocaleString("en"))}</td></tr>`).join("");
+    saveState();
+    GMG.markScrollable();
+  }
+
+  function clearAffixes() {
+    for (const k of Object.keys(sel)) { sel[k].clear(); pills[k].sync(); }
+    $("affixQ").value = "";
+    $("stackOnly").checked = false;
+    renderAffixes();
+  }
+  function clearVault() { selVault.clear(); vaultPills.sync(); renderVault(); }
+
+  const tabs = GMG.tabs(document.querySelector('#tool [role="tablist"]'), (panelId) => {
+    tab = panelId === "panel-vault" ? "vault" : "affixes";
+    saveState();
+    GMG.markScrollable();
+  });
+  $("affixQ").addEventListener("input", GMG.debounce(renderAffixes, 150));
+  $("stackOnly").addEventListener("change", renderAffixes);
+  $("clearAffixes").addEventListener("click", clearAffixes);
+  $("affixEmptyClear").addEventListener("click", clearAffixes);
+  $("clearVault").addEventListener("click", clearVault);
+  $("vaultEmptyClear").addEventListener("click", clearVault);
+  const startTab = tab;
+  renderAffixes();
+  renderVault();
+  if (startTab === "vault") tabs.select("panel-vault");
 })();
 </script>
-<script src="assets/js/nes-switcher.js"></script>
-<div class="page">
-<main class="content">
-<h1>Search - Jewels</h1>
-<p>Browse the Jewel (Godstone) crafting system from manifest-1013. <strong>Tab 1</strong>: filter 88 affix entries by tier, type, location, repeat-ability, and effect text. <strong>Tab 2</strong>: 25 Golden Vault loot-box entries.</p>
 
-<div class="jewel-panel">
-  <h3>Jewel Reference (8 total)</h3>
-  <div class="jewel-grid" id="jewelGrid"></div>
-</div>
-
-<div class="tab-bar">
-  <button class="tab-btn active" id="tab-affixes" onclick="switchTab('affixes')">Affixes (88)</button>
-  <button class="tab-btn" id="tab-vault" onclick="switchTab('vault')">Golden Vault (25)</button>
-</div>
-
-<div class="tab-panel active" id="panel-affixes">
-<div class="gs-filter-row">
-  <div class="gs-filter-col cat-GsStep">
-    <h4>Step (affix tier)</h4>
-    <div class="pills" id="pills-Step"></div>
-  </div>
-  <div class="gs-filter-col cat-GsType">
-    <h4>Type</h4>
-    <div class="pills" id="pills-Type"></div>
-  </div>
-  <div class="gs-filter-col cat-GsLoc">
-    <h4>Location</h4>
-    <div class="pills" id="pills-Loc"></div>
-  </div>
-  <div class="gs-filter-col">
-    <h4>Can Stack</h4>
-    <button class="toggle-repeat" id="toggleRepeat" onclick="toggleRepeatFn()">Can stack on same gear</button>
-  </div>
-</div>
-<div class="controls-row">
-  <input class="gs-text-search" id="affixQ" placeholder="Search effect text (e.g. STR, Shield, Chill)..." />
-  <button class="btn-clear" id="clearAffixes">Clear all</button>
-  <span class="results-meta" id="affixMeta"></span>
-</div>
-<div id="affixResultsWrap">
-<table class="results">
-<thead><tr>
-  <th>Step</th><th>ID</th><th>Location</th><th>Type</th><th>Effect</th><th>Values (C B A S)</th><th>Rollable by</th>
-</tr></thead>
-<tbody id="affixTbody"></tbody>
-</table>
-</div>
-<div id="affixEmpty" class="empty" style="display:none">No affixes match the selected filters.</div>
-</div>
-
-<div class="tab-panel" id="panel-vault">
-<p class="vault-caption">25 entries = 5 rarity sets (C/B/A/S/SS) x 6 categories + SS-only Legacy Gear. Level = vault level(s) this row appears in.</p>
-<div class="vault-type-row">
-  <div class="pills cat-GsType" id="pills-VaultType"></div>
-</div>
-<div class="controls-row">
-  <button class="btn-clear" id="clearVault">Clear vault filters</button>
-  <span class="results-meta" id="vaultMeta"></span>
-</div>
-<div id="vaultResultsWrap">
-<table class="results">
-<thead><tr>
-  <th>Level(s)</th><th>Weight</th><th>Type</th><th>Content</th><th>Quantity</th>
-</tr></thead>
-<tbody id="vaultTbody"></tbody>
-</table>
-</div>
-<div id="vaultEmpty" class="empty" style="display:none">No vault entries match.</div>
-</div>
-
-<script>
-var JEWELS=[{"id": "BS60000", "name": "Clear Jewel", "step": "C", "tag": "All", "description": "May produce any effect, with endless possibilities."}, {"id": "BS60001", "name": "White Jewel", "step": "C", "tag": "Value", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS61002", "name": "Cobalt Jewel", "step": "C", "tag": "Tank", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS61003", "name": "Verdant Jewel", "step": "C", "tag": "Healer", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS61001", "name": "Crimson Jewel", "step": "B", "tag": "Attack", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS61004", "name": "Obsidian Jewel", "step": "B", "tag": "Resistant", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS62001", "name": "Golden Jewel", "step": "A", "tag": "Buff", "description": "[CN: 更容易出现{0}相关的词缀。]"}, {"id": "BS62002", "name": "Violet Jewel", "step": "S", "tag": "Debuff", "description": "[CN: 更容易出现{0}相关的词缀。]"}];
-var AFFIXES=[{"id": "BS00001", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} STR.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS00002", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} SPI.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS00003", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} AGI.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS01001", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} HP.", "value0": "10,20,30,40", "value1": ""}, {"id": "BS01002", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} SPD.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS01003", "step": "C", "weight": 10000, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Toughness.", "value0": "5,10,15,20", "value1": ""}, {"id": "BS11011", "step": "C", "weight": 10000, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take {0} less basic DMG.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11012", "step": "C", "weight": 10000, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take {0} less Skill DMG.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11013", "step": "C", "weight": 10000, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take {0} less Follow-Up DMG.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11014", "step": "C", "weight": 10000, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take {0} less Counter DMG.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11021", "step": "C", "weight": 10000, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Basic healing received.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11022", "step": "C", "weight": 10000, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Skill healing received.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS10001", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "STR +{0}, SPI +{1}.", "value0": "3,6,9,12", "value1": "3,6,9,12"}, {"id": "BS10002", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "STR +{0}, AGI +{1}.", "value0": "3,6,9,12", "value1": "3,6,9,12"}, {"id": "BS10003", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "AGI +{0}, SPI +{1}.", "value0": "3,6,9,12", "value1": "3,6,9,12"}, {"id": "BS11001", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "HP +{0}, SPD +{1}.", "value0": "4,8,12,16", "value1": "4,8,12,16"}, {"id": "BS11002", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "HP +{0}, Toughness +{1}.", "value0": "4,8,12,16", "value1": "4,8,12,16"}, {"id": "BS11003", "step": "B", "weight": 4600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Toughness +{0}, SPD +{1}.", "value0": "4,8,12,16", "value1": "4,8,12,16"}, {"id": "BS10011", "step": "B", "weight": 4600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal {0} more basic DMG.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10012", "step": "B", "weight": 4600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal {0} more Skill DMG.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10013", "step": "B", "weight": 4600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal {0} more Follow-Up DMG.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10014", "step": "B", "weight": 4600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal {0} more Counter DMG.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10021", "step": "B", "weight": 4600, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "Basic healing restores {0} more HP to targets.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS10022", "step": "B", "weight": 4600, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Skill healing to targets.", "value0": "2,4,6,8", "value1": ""}, {"id": "BS11034", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Vulnerable.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11037", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Chill.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11039", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Shock.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11040", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Hinder.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS11038", "step": "B", "weight": 4600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Burn.", "value0": "3,6,9,12", "value1": ""}, {"id": "BS20002", "step": "A", "weight": 600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} ally count.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS20001", "step": "A", "weight": 600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Starting Mana.", "value0": "5,5,10,15", "value1": ""}, {"id": "BS31008", "step": "A", "weight": 600, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Max Mana.", "value0": "5,5,10,15", "value1": ""}, {"id": "BS20011", "step": "A", "weight": 600, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Deal +{0} total DMG.", "value0": "2,2,4,6", "value1": ""}, {"id": "BS11015", "step": "A", "weight": 600, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Take -{0} total DMG.", "value0": "3,3,6,9", "value1": ""}, {"id": "BS20021", "step": "A", "weight": 600, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Total HP restored to targets.", "value0": "2,2,4,6", "value1": ""}, {"id": "BS11023", "step": "A", "weight": 600, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} Total HP restored to self.", "value0": "3,3,6,9", "value1": ""}, {"id": "BS21041", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Shield.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21044", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Soothe.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21047", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Bloodlust.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21048", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Regen.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21049", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Faith.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21042", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Thorns.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21043", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Growth.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21046", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Haste.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS21045", "step": "A", "weight": 600, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Precision.", "value0": "1,1,2,3", "value1": ""}, {"id": "BS11035", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Slow.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11036", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Expose.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11041", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Taunt.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11031", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Fear.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11032", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take {0} fewer stacks of Decay.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS11033", "step": "A", "weight": 600, "location": "Prefix", "type": "Resistant", "canRepeat": true, "effect": "Take -{0} stacks of Stun.", "value0": "4,4,8,12", "value1": ""}, {"id": "BS30001", "step": "S", "weight": 125, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Luck.", "value0": "4,4,4,8", "value1": ""}, {"id": "BS30002", "step": "S", "weight": 125, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "+{0} Action Mana.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS31009", "step": "S", "weight": 125, "location": "Prefix", "type": "Value", "canRepeat": true, "effect": "Gain {0} Hit Mana.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS30004", "step": "S", "weight": 125, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "HP Loss inflicted increases by {0} .", "value0": "5,5,5,10", "value1": ""}, {"id": "BS30006", "step": "S", "weight": 125, "location": "Prefix", "type": "Attack", "canRepeat": true, "effect": "Reduce enemies' Toughness by {0}.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS11004", "step": "S", "weight": 125, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "HP Loss taken reduces by {0} .", "value0": "5,5,5,10", "value1": ""}, {"id": "BS11005", "step": "S", "weight": 125, "location": "Prefix", "type": "Tank", "canRepeat": true, "effect": "Toughness Loss received -{0}.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS31002", "step": "S", "weight": 125, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "+{0} HP Gain.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS31003", "step": "S", "weight": 125, "location": "Prefix", "type": "Healer", "canRepeat": true, "effect": "Toughness Gain +{0}.", "value0": "2,2,2,4", "value1": ""}, {"id": "BS20034", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Soothe.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20037", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Bloodlust.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20038", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Regen.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20031", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Shield.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20039", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Faith.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20032", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Thorns.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20033", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Growth.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20036", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Haste.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20035", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Precision.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20040", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Inspire.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20041", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Fortitude.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20042", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply +{0} Cleanse stacks.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20043", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Apply {0} more stacks of Reversal.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS21050", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Inspire.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS21051", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Fortitude.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS21052", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Cleanse.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS21053", "step": "S", "weight": 125, "location": "Prefix", "type": "Buff", "canRepeat": true, "effect": "Gain +{0} stacks of Reversal.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20053", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Vulnerable.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20058", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Shock.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20059", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Hinder.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20054", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Slow.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20055", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Expose.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20057", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Burn.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20056", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Chill.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20060", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Taunt.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20051", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Fear.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20052", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "Apply {0} more stacks of Decay.", "value0": "1,1,1,2", "value1": ""}, {"id": "BS20061", "step": "S", "weight": 125, "location": "Prefix", "type": "Debuff", "canRepeat": true, "effect": "+{0} Stun stacks applied.", "value0": "1,1,1,2", "value1": ""}];
-var VAULT=[{"id": "BK00001_001", "level": "1", "weight": 5000, "type": "Jewels", "content": "Random C-tier Jewel", "num": 1}, {"id": "BK00001_002", "level": "1", "weight": 2500, "type": "Gear", "content": "Random C-tier Gear", "num": 1}, {"id": "BK00001_003", "level": "1", "weight": 2500, "type": "Runes", "content": "Random C-tier Rune", "num": 1}, {"id": "BK00001_004", "level": "1", "weight": 500, "type": "Legacy Gear", "content": "Random C-tier Legacy Gear", "num": 1}, {"id": "BK00001_005", "level": "1", "weight": 250, "type": "Clover", "content": "Clover", "num": 1}, {"id": "BK00001_006", "level": "1", "weight": 250, "type": "Items", "content": "Talent Fruit", "num": 5}, {"id": "BK00001_011", "level": "1,2", "weight": 5000, "type": "Jewels", "content": "Random B-tier Jewel", "num": 1}, {"id": "BK00001_012", "level": "1,2", "weight": 2500, "type": "Gear", "content": "Random B-tier Gear", "num": 1}, {"id": "BK00001_013", "level": "1,2", "weight": 2500, "type": "Runes", "content": "Random B-tier Rune", "num": 1}, {"id": "BK00001_014", "level": "1,2", "weight": 500, "type": "Legacy Gear", "content": "Random B-tier Legacy Gear", "num": 1}, {"id": "BK00001_015", "level": "1,2", "weight": 125, "type": "Clover", "content": "Clover", "num": 2}, {"id": "BK00001_016", "level": "1,2", "weight": 125, "type": "Items", "content": "Talent Fruit", "num": 10}, {"id": "BK00001_021", "level": "1,2,3", "weight": 2500, "type": "Jewels", "content": "Random A-tier Jewel", "num": 1}, {"id": "BK00001_022", "level": "1,2,3", "weight": 250, "type": "Gear", "content": "Random A-tier Gear", "num": 1}, {"id": "BK00001_023", "level": "1,2,3", "weight": 250, "type": "Runes", "content": "Random A-tier Rune", "num": 1}, {"id": "BK00001_024", "level": "1,2,3", "weight": 50, "type": "Legacy Gear", "content": "Random A-tier Legacy Gear", "num": 1}, {"id": "BK00001_025", "level": "1,2,3", "weight": 25, "type": "Clover", "content": "Clover", "num": 4}, {"id": "BK00001_026", "level": "1,2,3", "weight": 25, "type": "Items", "content": "Talent Fruit", "num": 20}, {"id": "BK00001_031", "level": "2,3", "weight": 500, "type": "Jewels", "content": "Random S-tier Jewel", "num": 1}, {"id": "BK00001_032", "level": "2,3", "weight": 25, "type": "Gear", "content": "Random S-tier Gear", "num": 1}, {"id": "BK00001_033", "level": "2,3", "weight": 25, "type": "Runes", "content": "Random S-tier Rune", "num": 1}, {"id": "BK00001_034", "level": "2,3", "weight": 5, "type": "Legacy Gear", "content": "Random S-tier Legacy Gear", "num": 1}, {"id": "BK00001_035", "level": "2,3", "weight": 5, "type": "Clover", "content": "Clover", "num": 8}, {"id": "BK00001_036", "level": "2,3", "weight": 5, "type": "Items", "content": "Talent Fruit", "num": 50}, {"id": "BK00001_041", "level": "3", "weight": 1, "type": "Legacy Gear", "content": "Random SS-tier Legacy Gear", "num": 1}];
-var STEP_ORDER=['S','A','B','C'];
-var STEP_BADGE={S:'b-Orange',A:'b-Purple',B:'b-Blue',C:'b-Green'};
-var TYPE_ORDER=['Value','Tank','Healer','Attack','Resistant','Buff','Debuff'];
-var LOC_ORDER=['Prefix','Suffix'];
-var JEWEL_TAG_TYPES={All:TYPE_ORDER,Value:['Value'],Tank:['Tank'],Healer:['Healer'],Attack:['Attack'],Resistant:['Resistant'],Buff:['Buff'],Debuff:['Debuff']};
-function jewelsForAffix(a){var out=[];for(var i=0;i<JEWELS.length;i++){var j=JEWELS[i];var cv=JEWEL_TAG_TYPES[j.tag]||[];if(cv.indexOf(a.type)>=0)out.push(j.name);}return out;}
-function switchTab(n){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});document.getElementById('panel-'+n).classList.add('active');document.getElementById('tab-'+n).classList.add('active');}
-function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-(function(){var grid=document.getElementById('jewelGrid');grid.innerHTML='';var sc={S:'vt-S',A:'vt-A',B:'vt-B',C:'vt-C'};
-JEWELS.forEach(function(j){var s=sc[j.step]||'vt-C';var cv=JEWEL_TAG_TYPES[j.tag]||[];
-var n=cv.length===TYPE_ORDER.length?AFFIXES.length:AFFIXES.filter(function(a){return cv.indexOf(a.type)>=0;}).length;
-var chip=document.createElement('div');chip.className='jewel-chip';
-chip.innerHTML='<span class=\"jname\">'+escapeHtml(j.name)+'</span>'+'<span class=\"jstep '+s+'\">'+j.step+'</span>'+'<span class=\"jtag\">'+escapeHtml(j.tag)+'</span>'+'<span class=\"jpoolsz\">'+n+' affixes</span>';
-grid.appendChild(chip);});})();
-var selStep=new Set(),selType=new Set(),selLoc=new Set(),repeatOnly=false;
-function buildAffixPills(){
-var sw=document.getElementById('pills-Step'),tw=document.getElementById('pills-Type'),lw=document.getElementById('pills-Loc');
-sw.innerHTML='';tw.innerHTML='';lw.innerHTML='';
-STEP_ORDER.forEach(function(s){var b=document.createElement('button');b.className='pill'+(selStep.has(s)?' on':'');b.textContent=s;
-b.onclick=(function(sv){return function(){selStep.has(sv)?selStep.delete(sv):selStep.add(sv);buildAffixPills();renderAffixes();};})(s);sw.appendChild(b);});
-TYPE_ORDER.forEach(function(t){var b=document.createElement('button');b.className='pill'+(selType.has(t)?' on':'');b.textContent=t;
-b.onclick=(function(tv){return function(){selType.has(tv)?selType.delete(tv):selType.add(tv);buildAffixPills();renderAffixes();};})(t);tw.appendChild(b);});
-LOC_ORDER.forEach(function(l){var b=document.createElement('button');b.className='pill'+(selLoc.has(l)?' on':'');b.textContent=l;
-b.onclick=(function(lv){return function(){selLoc.has(lv)?selLoc.delete(lv):selLoc.add(lv);buildAffixPills();renderAffixes();};})(l);lw.appendChild(b);});
-document.getElementById('toggleRepeat').className='toggle-repeat'+(repeatOnly?' on':'');}
-function toggleRepeatFn(){repeatOnly=!repeatOnly;buildAffixPills();renderAffixes();}
-function renderAffixes(){
-var q=(document.getElementById('affixQ').value||'').trim().toLowerCase();
-var rows=AFFIXES.slice();
-if(selStep.size)rows=rows.filter(function(a){return selStep.has(a.step);});
-if(selType.size)rows=rows.filter(function(a){return selType.has(a.type);});
-if(selLoc.size)rows=rows.filter(function(a){return selLoc.has(a.location);});
-if(repeatOnly)rows=rows.filter(function(a){return a.canRepeat;});
-if(q)rows=rows.filter(function(a){return(a.effect||'').toLowerCase().indexOf(q)>=0;});
-rows.sort(function(a,b){var ds=STEP_ORDER.indexOf(a.step)-STEP_ORDER.indexOf(b.step);if(ds)return ds;
-var dt=TYPE_ORDER.indexOf(a.type)-TYPE_ORDER.indexOf(b.type);if(dt)return dt;return(a.id||'').localeCompare(b.id||'');});
-document.getElementById('affixMeta').textContent=rows.length+' of '+AFFIXES.length+' affixes';
-var tbody=document.getElementById('affixTbody'),empty=document.getElementById('affixEmpty');
-tbody.innerHTML='';
-if(!rows.length){empty.style.display='';document.getElementById('affixResultsWrap').style.display='none';return;}
-empty.style.display='none';document.getElementById('affixResultsWrap').style.display='';
-var tl=['C','B','A','S'];
-rows.forEach(function(a){
-var sc2=STEP_BADGE[a.step]||'b-Green';
-var lc='loc-'+(a.location||'');var tc='type-'+(a.type||'');
-var v0=(a.value0||'').split(',').map(function(v){return v.trim();}).filter(Boolean);
-var lh=v0.map(function(v,i){var t2=tl[i]||i;return '<span class=\"vtier vt-'+t2+'\">'+t2+': '+escapeHtml(v)+'</span>';}).join('');
-var v1=(a.value1||'').split(',').map(function(v){return v.trim();}).filter(Boolean);
-var lh1=v1.map(function(v,i){var t2=tl[i]||i;return '<span class=\"vtier vt-'+t2+'\">'+t2+': '+escapeHtml(v)+'</span>';}).join('');
-var lf=lh1?'<div class=\"affix-val-ladder\">'+lh+'</div><div class=\"affix-val-ladder\" style=\"margin-top:2px\">'+lh1+'</div>':'<div class=\"affix-val-ladder\">'+lh+'</div>';
-var jw=jewelsForAffix(a).map(function(jn){return '<span class=\"jewel-badge\">'+escapeHtml(jn)+'</span>';}).join('');
-var rb=a.canRepeat?' <span class=\"badge-repeat\">Stackable</span>':'';
-var tr=document.createElement('tr');
-tr.innerHTML='<td><span class=\"badge '+sc2+'\">'+a.step+'</span></td>'+'<td style=\"font-size:11px;color:var(--fg-dim)\">'+escapeHtml(a.id)+'</td>'+'<td><span class=\"loc-pill '+lc+'\">'+escapeHtml(a.location)+'</span></td>'+'<td><span class=\"type-pill '+tc+'\">'+escapeHtml(a.type)+'</span></td>'+'<td class=\"col-effect\">'+escapeHtml(a.effect)+rb+'</td><td>'+lf+'</td><td class=\"col-jewels\">'+jw+'</td>';
-tbody.appendChild(tr);});
-}
-var selVaultType=new Set();
-function buildVaultPills(){
-var types=[],seen={};VAULT.forEach(function(v){if(!seen[v.type]){seen[v.type]=1;types.push(v.type);}});types.sort();
-var wrap=document.getElementById('pills-VaultType');wrap.innerHTML='';
-types.forEach(function(t){var ck=t.replace(/\s+/g,'');var b=document.createElement('button');
-b.className='pill vt-type vt-'+ck+(selVaultType.has(t)?' on':'');b.textContent=t;
-b.onclick=(function(tv){return function(){selVaultType.has(tv)?selVaultType.delete(tv):selVaultType.add(tv);buildVaultPills();renderVault();};})(t);wrap.appendChild(b);});
-}
-function renderVault(){
-var rows=selVaultType.size?VAULT.filter(function(v){return selVaultType.has(v.type);}):VAULT.slice();
-document.getElementById('vaultMeta').textContent=rows.length+' of '+VAULT.length+' entries';
-var tbody=document.getElementById('vaultTbody'),empty=document.getElementById('vaultEmpty');
-tbody.innerHTML='';if(!rows.length){empty.style.display='';return;}
-empty.style.display='none';
-rows.forEach(function(v){var ck=(v.type||'').replace(/\s+/g,'');
-var th='<span class=\"vt-type vt-'+ck+'\">'+escapeHtml(v.type)+'</span>';
-var tr=document.createElement('tr');
-tr.innerHTML='<td>'+escapeHtml(v.level)+'</td>'+'<td class=\"col-wt\">'+escapeHtml(String(v.weight))+'</td>'+th+'<td>'+escapeHtml(v.content)+'</td><td>'+escapeHtml(String(v.num))+'</td>';
-tbody.appendChild(tr);});}
-document.getElementById('clearAffixes').onclick=function(){selStep.clear();selType.clear();selLoc.clear();repeatOnly=false;document.getElementById('affixQ').value='';buildAffixPills();renderAffixes();};
-document.getElementById('clearVault').onclick=function(){selVaultType.clear();buildVaultPills();renderVault();};
-document.getElementById('affixQ').addEventListener('input',renderAffixes);
-buildAffixPills();renderAffixes();buildVaultPills();renderVault();
-</script>
 </main>
-<footer>
-  <p>Static export from Obsidian vault - datamine version 1.1.1.0 - search-godstone.html</p>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
 </footer>
 </div>
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
 </div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

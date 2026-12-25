@@ -1,15 +1,14 @@
 {
   "merchant": {
-    "Round 1": {
-      "round": 1,
-      "cost_gold": 5000,
+    "Purchase 1": {
+      "level": 1,
       "total_weight": 6750,
       "items": [
         {
           "id": "SR00001_001",
           "type": "Materials",
           "content": "Random C-tier Material",
-          "content_cn": "随机C阶素材",
+          "step": "C",
           "num": 30,
           "weight": 1000,
           "pct": 14.815
@@ -18,7 +17,7 @@
           "id": "SR00001_003",
           "type": "Chests",
           "content": "Random C-tier Chest",
-          "content_cn": "随机C阶宝箱",
+          "step": "C",
           "num": 1,
           "weight": 1000,
           "pct": 14.815
@@ -27,7 +26,7 @@
           "id": "SR00001_004",
           "type": "Runes",
           "content": "Random C-tier Rune",
-          "content_cn": "随机C阶符文",
+          "step": "C",
           "num": 1,
           "weight": 1000,
           "pct": 14.815
@@ -36,7 +35,7 @@
           "id": "SR00001_005",
           "type": "Materials",
           "content": "Random B-tier Material",
-          "content_cn": "随机B阶素材",
+          "step": "B",
           "num": 10,
           "weight": 1000,
           "pct": 14.815
@@ -44,8 +43,8 @@
         {
           "id": "SR00001_002",
           "type": "Items",
-          "content": "C-tier Hero Heart",
-          "content_cn": "D00009_021,C阶勇者之心",
+          "content": "C-tier Heroine's Heart",
+          "step": "C",
           "num": 1,
           "weight": 500,
           "pct": 7.407
@@ -54,7 +53,7 @@
           "id": "SR00001_006",
           "type": "Crystal",
           "content": "Verdant Crystal",
-          "content_cn": "D00000_001,翠绿结晶",
+          "step": "",
           "num": 5,
           "weight": 500,
           "pct": 7.407
@@ -63,7 +62,7 @@
           "id": "SR00001_007",
           "type": "Gear",
           "content": "Random C-tier Gear",
-          "content_cn": "随机C阶装备",
+          "step": "C",
           "num": 1,
           "weight": 500,
           "pct": 7.407
@@ -72,7 +71,7 @@
           "id": "SR00001_009",
           "type": "Chests",
           "content": "Random B-tier Chest",
-          "content_cn": "随机B阶宝箱",
+          "step": "B",
           "num": 1,
           "weight": 500,
           "pct": 7.407
@@ -80,8 +79,8 @@
         {
           "id": "SR00001_010",
           "type": "Items",
-          "content": "C-tier Heritage Stone",
-          "content_cn": "D00007_001,C阶传承石",
+          "content": "C-tier Legacy Stone",
+          "step": "C",
           "num": 1,
           "weight": 500,
           "pct": 7.407
@@ -89,24 +88,25 @@
         {
           "id": "SR00001_008",
           "type": "Items",
-          "content": "B-tier Hero Heart",
-          "content_cn": "D00009_022,B阶勇者之心",
+          "content": "B-tier Heroine's Heart",
+          "step": "B",
           "num": 1,
           "weight": 250,
           "pct": 3.704
         }
-      ]
+      ],
+      "slots": 1,
+      "cost_gold": 1000
     },
-    "Round 2": {
-      "round": 2,
-      "cost_gold": 10000,
+    "Purchase 2": {
+      "level": 2,
       "total_weight": 3850,
       "items": [
         {
           "id": "SR00001_006",
           "type": "Crystal",
           "content": "Verdant Crystal",
-          "content_cn": "D00000_001,翠绿结晶",
+          "step": "",
           "num": 5,
           "weight": 500,
           "pct": 12.987
@@ -115,7 +115,7 @@
           "id": "SR00001_007",
           "type": "Gear",
           "content": "Random C-tier Gear",
-          "content_cn": "随机C阶装备",
+          "step": "C",
           "num": 1,
           "weight": 500,
           "pct": 12.987
@@ -124,7 +124,7 @@
           "id": "SR00001_009",
           "type": "Chests",
           "content": "Random B-tier Chest",
-          "content_cn": "随机B阶宝箱",
+          "step": "B",
           "num": 1,
           "weight": 500,
           "pct": 12.987
@@ -132,8 +132,8 @@
         {
           "id": "SR00001_010",
           "type": "Items",
-          "content": "C-tier Heritage Stone",
-          "content_cn": "D00007_001,C阶传承石",
+          "content": "C-tier Legacy Stone",
+          "step": "C",
           "num": 1,
           "weight": 500,
           "pct": 12.987
@@ -141,8 +141,8 @@
         {
           "id": "SR00001_008",
           "type": "Items",
-          "content": "B-tier Hero Heart",
-          "content_cn": "D00009_022,B阶勇者之心",
+          "content": "B-tier Heroine's Heart",
+          "step": "B",
           "num": 1,
           "weight": 250,
           "pct": 6.494
@@ -151,7 +151,7 @@
           "id": "SR00001_011",
           "type": "Crystal",
           "content": "Azure Crystal",
-          "content_cn": "D00000_002,海蓝结晶",
+          "step": "",
           "num": 5,
           "weight": 250,
           "pct": 6.494
@@ -160,7 +160,7 @@
           "id": "SR00001_012",
           "type": "Runes",
           "content": "Random B-tier Rune",
-          "content_cn": "随机B阶符文",
+          "step": "B",
           "num": 1,
           "weight": 250,
           "pct": 6.494
@@ -169,7 +169,7 @@
           "id": "SR00001_013",
           "type": "Materials",
           "content": "Random A-tier Material",
-          "content_cn": "随机A阶素材",
+          "step": "A",
           "num": 10,
           "weight": 250,
           "pct": 6.494
@@ -178,7 +178,7 @@
           "id": "SR00001_014",
           "type": "Gear",
           "content": "Random B-tier Gear",
-          "content_cn": "随机B阶装备",
+          "step": "B",
           "num": 1,
           "weight": 250,
           "pct": 6.494
@@ -186,8 +186,8 @@
         {
           "id": "SR00001_015",
           "type": "Items",
-          "content": "A-tier Hero Heart",
-          "content_cn": "D00009_023,A阶勇者之心",
+          "content": "A-tier Heroine's Heart",
+          "step": "A",
           "num": 1,
           "weight": 100,
           "pct": 2.597
@@ -196,16 +196,16 @@
           "id": "SR00001_016",
           "type": "Chests",
           "content": "Random A-tier Chest",
-          "content_cn": "随机A阶宝箱",
+          "step": "A",
           "num": 1,
           "weight": 100,
           "pct": 2.597
         },
         {
           "id": "SR00001_017",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random C-tier Legacy Gear",
-          "content_cn": "随机C阶传承装备",
+          "step": "C",
           "num": 1,
           "weight": 100,
           "pct": 2.597
@@ -213,8 +213,8 @@
         {
           "id": "SR00001_018",
           "type": "Items",
-          "content": "B-tier Heritage Stone",
-          "content_cn": "D00007_011,B阶传承石",
+          "content": "B-tier Legacy Stone",
+          "step": "B",
           "num": 1,
           "weight": 100,
           "pct": 2.597
@@ -223,7 +223,7 @@
           "id": "SR00001_019",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 1,
           "weight": 100,
           "pct": 2.597
@@ -232,23 +232,24 @@
           "id": "SR00001_020",
           "type": "Crystal",
           "content": "Violet Crystal",
-          "content_cn": "D00000_003,暗紫结晶",
+          "step": "",
           "num": 5,
           "weight": 100,
           "pct": 2.597
         }
-      ]
+      ],
+      "slots": 1,
+      "cost_gold": 4000
     },
-    "Round 3": {
-      "round": 3,
-      "cost_gold": 20000,
+    "Purchase 3": {
+      "level": 3,
       "total_weight": 1960,
       "items": [
         {
           "id": "SR00001_011",
           "type": "Crystal",
           "content": "Azure Crystal",
-          "content_cn": "D00000_002,海蓝结晶",
+          "step": "",
           "num": 5,
           "weight": 250,
           "pct": 12.755
@@ -257,7 +258,7 @@
           "id": "SR00001_012",
           "type": "Runes",
           "content": "Random B-tier Rune",
-          "content_cn": "随机B阶符文",
+          "step": "B",
           "num": 1,
           "weight": 250,
           "pct": 12.755
@@ -266,7 +267,7 @@
           "id": "SR00001_013",
           "type": "Materials",
           "content": "Random A-tier Material",
-          "content_cn": "随机A阶素材",
+          "step": "A",
           "num": 10,
           "weight": 250,
           "pct": 12.755
@@ -275,7 +276,7 @@
           "id": "SR00001_014",
           "type": "Gear",
           "content": "Random B-tier Gear",
-          "content_cn": "随机B阶装备",
+          "step": "B",
           "num": 1,
           "weight": 250,
           "pct": 12.755
@@ -283,8 +284,8 @@
         {
           "id": "SR00001_015",
           "type": "Items",
-          "content": "A-tier Hero Heart",
-          "content_cn": "D00009_023,A阶勇者之心",
+          "content": "A-tier Heroine's Heart",
+          "step": "A",
           "num": 1,
           "weight": 100,
           "pct": 5.102
@@ -293,16 +294,16 @@
           "id": "SR00001_016",
           "type": "Chests",
           "content": "Random A-tier Chest",
-          "content_cn": "随机A阶宝箱",
+          "step": "A",
           "num": 1,
           "weight": 100,
           "pct": 5.102
         },
         {
           "id": "SR00001_017",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random C-tier Legacy Gear",
-          "content_cn": "随机C阶传承装备",
+          "step": "C",
           "num": 1,
           "weight": 100,
           "pct": 5.102
@@ -310,8 +311,8 @@
         {
           "id": "SR00001_018",
           "type": "Items",
-          "content": "B-tier Heritage Stone",
-          "content_cn": "D00007_011,B阶传承石",
+          "content": "B-tier Legacy Stone",
+          "step": "B",
           "num": 1,
           "weight": 100,
           "pct": 5.102
@@ -320,7 +321,7 @@
           "id": "SR00001_019",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 1,
           "weight": 100,
           "pct": 5.102
@@ -329,7 +330,7 @@
           "id": "SR00001_020",
           "type": "Crystal",
           "content": "Violet Crystal",
-          "content_cn": "D00000_003,暗紫结晶",
+          "step": "",
           "num": 5,
           "weight": 100,
           "pct": 5.102
@@ -338,7 +339,7 @@
           "id": "SR00001_021",
           "type": "Runes",
           "content": "Random A-tier Rune",
-          "content_cn": "随机A阶符文",
+          "step": "A",
           "num": 1,
           "weight": 50,
           "pct": 2.551
@@ -347,7 +348,7 @@
           "id": "SR00001_022",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 2,
           "weight": 50,
           "pct": 2.551
@@ -356,7 +357,7 @@
           "id": "SR00001_023",
           "type": "Gear",
           "content": "Random A-tier Gear",
-          "content_cn": "随机A阶装备",
+          "step": "A",
           "num": 1,
           "weight": 50,
           "pct": 2.551
@@ -365,16 +366,16 @@
           "id": "SR00001_024",
           "type": "Materials",
           "content": "Random S-tier Material",
-          "content_cn": "随机S阶素材",
+          "step": "S",
           "num": 10,
           "weight": 50,
           "pct": 2.551
         },
         {
           "id": "SR00001_025",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random B-tier Legacy Gear",
-          "content_cn": "随机B阶传承装备",
+          "step": "B",
           "num": 1,
           "weight": 50,
           "pct": 2.551
@@ -383,7 +384,7 @@
           "id": "SR00001_027",
           "type": "Chests",
           "content": "Random S-tier Chest",
-          "content_cn": "随机S阶宝箱",
+          "step": "S",
           "num": 1,
           "weight": 25,
           "pct": 1.276
@@ -392,7 +393,7 @@
           "id": "SR00001_028",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 4,
           "weight": 25,
           "pct": 1.276
@@ -400,8 +401,8 @@
         {
           "id": "SR00001_029",
           "type": "Items",
-          "content": "A-tier Heritage Stone",
-          "content_cn": "D00007_021,A阶传承石",
+          "content": "A-tier Legacy Stone",
+          "step": "A",
           "num": 1,
           "weight": 25,
           "pct": 1.276
@@ -410,7 +411,7 @@
           "id": "SR00001_030",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 20,
           "weight": 25,
           "pct": 1.276
@@ -418,33 +419,34 @@
         {
           "id": "SR00001_026",
           "type": "Items",
-          "content": "S-tier Hero Heart",
-          "content_cn": "D00009_024,S阶勇者之心",
+          "content": "S-tier Heroine's Heart",
+          "step": "S",
           "num": 1,
           "weight": 10,
           "pct": 0.51
         }
-      ]
+      ],
+      "slots": 1,
+      "cost_gold": 16000
     },
-    "Round 4": {
-      "round": 4,
-      "cost_gold": 40000,
+    "Purchase 4": {
+      "level": 4,
       "total_weight": 933,
       "items": [
         {
           "id": "SR00001_016",
           "type": "Chests",
           "content": "Random A-tier Chest",
-          "content_cn": "随机A阶宝箱",
+          "step": "A",
           "num": 1,
           "weight": 100,
           "pct": 10.718
         },
         {
           "id": "SR00001_017",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random C-tier Legacy Gear",
-          "content_cn": "随机C阶传承装备",
+          "step": "C",
           "num": 1,
           "weight": 100,
           "pct": 10.718
@@ -452,8 +454,8 @@
         {
           "id": "SR00001_018",
           "type": "Items",
-          "content": "B-tier Heritage Stone",
-          "content_cn": "D00007_011,B阶传承石",
+          "content": "B-tier Legacy Stone",
+          "step": "B",
           "num": 1,
           "weight": 100,
           "pct": 10.718
@@ -462,7 +464,7 @@
           "id": "SR00001_019",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 1,
           "weight": 100,
           "pct": 10.718
@@ -471,7 +473,7 @@
           "id": "SR00001_020",
           "type": "Crystal",
           "content": "Violet Crystal",
-          "content_cn": "D00000_003,暗紫结晶",
+          "step": "",
           "num": 5,
           "weight": 100,
           "pct": 10.718
@@ -480,7 +482,7 @@
           "id": "SR00001_021",
           "type": "Runes",
           "content": "Random A-tier Rune",
-          "content_cn": "随机A阶符文",
+          "step": "A",
           "num": 1,
           "weight": 50,
           "pct": 5.359
@@ -489,7 +491,7 @@
           "id": "SR00001_022",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 2,
           "weight": 50,
           "pct": 5.359
@@ -498,7 +500,7 @@
           "id": "SR00001_023",
           "type": "Gear",
           "content": "Random A-tier Gear",
-          "content_cn": "随机A阶装备",
+          "step": "A",
           "num": 1,
           "weight": 50,
           "pct": 5.359
@@ -507,16 +509,16 @@
           "id": "SR00001_024",
           "type": "Materials",
           "content": "Random S-tier Material",
-          "content_cn": "随机S阶素材",
+          "step": "S",
           "num": 10,
           "weight": 50,
           "pct": 5.359
         },
         {
           "id": "SR00001_025",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random B-tier Legacy Gear",
-          "content_cn": "随机B阶传承装备",
+          "step": "B",
           "num": 1,
           "weight": 50,
           "pct": 5.359
@@ -525,7 +527,7 @@
           "id": "SR00001_027",
           "type": "Chests",
           "content": "Random S-tier Chest",
-          "content_cn": "随机S阶宝箱",
+          "step": "S",
           "num": 1,
           "weight": 25,
           "pct": 2.68
@@ -534,7 +536,7 @@
           "id": "SR00001_028",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 4,
           "weight": 25,
           "pct": 2.68
@@ -542,8 +544,8 @@
         {
           "id": "SR00001_029",
           "type": "Items",
-          "content": "A-tier Heritage Stone",
-          "content_cn": "D00007_021,A阶传承石",
+          "content": "A-tier Legacy Stone",
+          "step": "A",
           "num": 1,
           "weight": 25,
           "pct": 2.68
@@ -552,7 +554,7 @@
           "id": "SR00001_030",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 20,
           "weight": 25,
           "pct": 2.68
@@ -560,8 +562,8 @@
         {
           "id": "SR00001_026",
           "type": "Items",
-          "content": "S-tier Hero Heart",
-          "content_cn": "D00009_024,S阶勇者之心",
+          "content": "S-tier Heroine's Heart",
+          "step": "S",
           "num": 1,
           "weight": 10,
           "pct": 1.072
@@ -570,16 +572,16 @@
           "id": "SR00001_031",
           "type": "Crystal",
           "content": "Divine Crystal",
-          "content_cn": "D00000_004,圣灵结晶",
+          "step": "",
           "num": 5,
           "weight": 10,
           "pct": 1.072
         },
         {
           "id": "SR00001_032",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random A-tier Legacy Gear",
-          "content_cn": "随机A阶传承装备",
+          "step": "A",
           "num": 1,
           "weight": 10,
           "pct": 1.072
@@ -588,7 +590,7 @@
           "id": "SR00001_033",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 8,
           "weight": 10,
           "pct": 1.072
@@ -597,7 +599,7 @@
           "id": "SR00001_034",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 50,
           "weight": 10,
           "pct": 1.072
@@ -606,7 +608,7 @@
           "id": "SR00001_035",
           "type": "Runes",
           "content": "Random S-tier Rune",
-          "content_cn": "随机S阶符文",
+          "step": "S",
           "num": 1,
           "weight": 10,
           "pct": 1.072
@@ -615,7 +617,7 @@
           "id": "SR00001_036",
           "type": "Gear",
           "content": "Random S-tier Gear",
-          "content_cn": "随机S阶装备",
+          "step": "S",
           "num": 1,
           "weight": 10,
           "pct": 1.072
@@ -623,17 +625,17 @@
         {
           "id": "SR00001_037",
           "type": "Items",
-          "content": "S-tier Heritage Stone",
-          "content_cn": "D00007_031,S阶传承石",
+          "content": "S-tier Legacy Stone",
+          "step": "S",
           "num": 1,
           "weight": 5,
           "pct": 0.536
         },
         {
           "id": "SR00001_038",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random S-tier Legacy Gear",
-          "content_cn": "随机S阶传承装备",
+          "step": "S",
           "num": 1,
           "weight": 5,
           "pct": 0.536
@@ -642,267 +644,35 @@
           "id": "SR00001_039",
           "type": "Items",
           "content": "S-tier Wish Stone",
-          "content_cn": "D00010_031,S阶许愿石",
+          "step": "S",
           "num": 1,
           "weight": 2,
           "pct": 0.214
         },
         {
           "id": "SR00001_040",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random SS-tier Legacy Gear",
-          "content_cn": "随机SS阶传承装备",
+          "step": "SS",
           "num": 1,
           "weight": 1,
           "pct": 0.107
         }
-      ]
-    },
-    "Round 5": {
-      "round": 5,
-      "cost_gold": 80000,
-      "total_weight": 933,
-      "items": [
-        {
-          "id": "SR00001_016",
-          "type": "Chests",
-          "content": "Random A-tier Chest",
-          "content_cn": "随机A阶宝箱",
-          "num": 1,
-          "weight": 100,
-          "pct": 10.718
-        },
-        {
-          "id": "SR00001_017",
-          "type": "Gear",
-          "content": "Random C-tier Legacy Gear",
-          "content_cn": "随机C阶传承装备",
-          "num": 1,
-          "weight": 100,
-          "pct": 10.718
-        },
-        {
-          "id": "SR00001_018",
-          "type": "Items",
-          "content": "B-tier Heritage Stone",
-          "content_cn": "D00007_011,B阶传承石",
-          "num": 1,
-          "weight": 100,
-          "pct": 10.718
-        },
-        {
-          "id": "SR00001_019",
-          "type": "Clover",
-          "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
-          "num": 1,
-          "weight": 100,
-          "pct": 10.718
-        },
-        {
-          "id": "SR00001_020",
-          "type": "Crystal",
-          "content": "Violet Crystal",
-          "content_cn": "D00000_003,暗紫结晶",
-          "num": 5,
-          "weight": 100,
-          "pct": 10.718
-        },
-        {
-          "id": "SR00001_021",
-          "type": "Runes",
-          "content": "Random A-tier Rune",
-          "content_cn": "随机A阶符文",
-          "num": 1,
-          "weight": 50,
-          "pct": 5.359
-        },
-        {
-          "id": "SR00001_022",
-          "type": "Clover",
-          "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
-          "num": 2,
-          "weight": 50,
-          "pct": 5.359
-        },
-        {
-          "id": "SR00001_023",
-          "type": "Gear",
-          "content": "Random A-tier Gear",
-          "content_cn": "随机A阶装备",
-          "num": 1,
-          "weight": 50,
-          "pct": 5.359
-        },
-        {
-          "id": "SR00001_024",
-          "type": "Materials",
-          "content": "Random S-tier Material",
-          "content_cn": "随机S阶素材",
-          "num": 10,
-          "weight": 50,
-          "pct": 5.359
-        },
-        {
-          "id": "SR00001_025",
-          "type": "Gear",
-          "content": "Random B-tier Legacy Gear",
-          "content_cn": "随机B阶传承装备",
-          "num": 1,
-          "weight": 50,
-          "pct": 5.359
-        },
-        {
-          "id": "SR00001_027",
-          "type": "Chests",
-          "content": "Random S-tier Chest",
-          "content_cn": "随机S阶宝箱",
-          "num": 1,
-          "weight": 25,
-          "pct": 2.68
-        },
-        {
-          "id": "SR00001_028",
-          "type": "Clover",
-          "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
-          "num": 4,
-          "weight": 25,
-          "pct": 2.68
-        },
-        {
-          "id": "SR00001_029",
-          "type": "Items",
-          "content": "A-tier Heritage Stone",
-          "content_cn": "D00007_021,A阶传承石",
-          "num": 1,
-          "weight": 25,
-          "pct": 2.68
-        },
-        {
-          "id": "SR00001_030",
-          "type": "Items",
-          "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
-          "num": 20,
-          "weight": 25,
-          "pct": 2.68
-        },
-        {
-          "id": "SR00001_026",
-          "type": "Items",
-          "content": "S-tier Hero Heart",
-          "content_cn": "D00009_024,S阶勇者之心",
-          "num": 1,
-          "weight": 10,
-          "pct": 1.072
-        },
-        {
-          "id": "SR00001_031",
-          "type": "Crystal",
-          "content": "Divine Crystal",
-          "content_cn": "D00000_004,圣灵结晶",
-          "num": 5,
-          "weight": 10,
-          "pct": 1.072
-        },
-        {
-          "id": "SR00001_032",
-          "type": "Gear",
-          "content": "Random A-tier Legacy Gear",
-          "content_cn": "随机A阶传承装备",
-          "num": 1,
-          "weight": 10,
-          "pct": 1.072
-        },
-        {
-          "id": "SR00001_033",
-          "type": "Clover",
-          "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
-          "num": 8,
-          "weight": 10,
-          "pct": 1.072
-        },
-        {
-          "id": "SR00001_034",
-          "type": "Items",
-          "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
-          "num": 50,
-          "weight": 10,
-          "pct": 1.072
-        },
-        {
-          "id": "SR00001_035",
-          "type": "Runes",
-          "content": "Random S-tier Rune",
-          "content_cn": "随机S阶符文",
-          "num": 1,
-          "weight": 10,
-          "pct": 1.072
-        },
-        {
-          "id": "SR00001_036",
-          "type": "Gear",
-          "content": "Random S-tier Gear",
-          "content_cn": "随机S阶装备",
-          "num": 1,
-          "weight": 10,
-          "pct": 1.072
-        },
-        {
-          "id": "SR00001_037",
-          "type": "Items",
-          "content": "S-tier Heritage Stone",
-          "content_cn": "D00007_031,S阶传承石",
-          "num": 1,
-          "weight": 5,
-          "pct": 0.536
-        },
-        {
-          "id": "SR00001_038",
-          "type": "Gear",
-          "content": "Random S-tier Legacy Gear",
-          "content_cn": "随机S阶传承装备",
-          "num": 1,
-          "weight": 5,
-          "pct": 0.536
-        },
-        {
-          "id": "SR00001_039",
-          "type": "Items",
-          "content": "S-tier Wish Stone",
-          "content_cn": "D00010_031,S阶许愿石",
-          "num": 1,
-          "weight": 2,
-          "pct": 0.214
-        },
-        {
-          "id": "SR00001_040",
-          "type": "Gear",
-          "content": "Random SS-tier Legacy Gear",
-          "content_cn": "随机SS阶传承装备",
-          "num": 1,
-          "weight": 1,
-          "pct": 0.107
-        }
-      ]
+      ],
+      "slots": 1,
+      "cost_gold": 64000
     }
   },
   "vault": {
-    "Outer Ring": {
+    "Outer layer": {
       "level": 1,
-      "name": "Outer Ring",
-      "cost": "Verdant Crystal (翠绿结晶)",
       "total_weight": 24850,
       "items": [
         {
           "id": "BK00001_001",
           "type": "Jewels",
           "content": "Random C-tier Jewel",
-          "content_cn": "随机C阶神石",
+          "step": "C",
           "num": 1,
           "weight": 5000,
           "pct": 20.1207
@@ -911,7 +681,7 @@
           "id": "BK00001_011",
           "type": "Jewels",
           "content": "Random B-tier Jewel",
-          "content_cn": "随机B阶神石",
+          "step": "B",
           "num": 1,
           "weight": 5000,
           "pct": 20.1207
@@ -920,7 +690,7 @@
           "id": "BK00001_002",
           "type": "Gear",
           "content": "Random C-tier Gear",
-          "content_cn": "随机C阶装备",
+          "step": "C",
           "num": 1,
           "weight": 2500,
           "pct": 10.0604
@@ -929,7 +699,7 @@
           "id": "BK00001_003",
           "type": "Runes",
           "content": "Random C-tier Rune",
-          "content_cn": "随机C阶符文",
+          "step": "C",
           "num": 1,
           "weight": 2500,
           "pct": 10.0604
@@ -938,7 +708,7 @@
           "id": "BK00001_012",
           "type": "Gear",
           "content": "Random B-tier Gear",
-          "content_cn": "随机B阶装备",
+          "step": "B",
           "num": 1,
           "weight": 2500,
           "pct": 10.0604
@@ -947,7 +717,7 @@
           "id": "BK00001_013",
           "type": "Runes",
           "content": "Random B-tier Rune",
-          "content_cn": "随机B阶符文",
+          "step": "B",
           "num": 1,
           "weight": 2500,
           "pct": 10.0604
@@ -956,25 +726,25 @@
           "id": "BK00001_021",
           "type": "Jewels",
           "content": "Random A-tier Jewel",
-          "content_cn": "随机A阶神石",
+          "step": "A",
           "num": 1,
           "weight": 2500,
           "pct": 10.0604
         },
         {
           "id": "BK00001_004",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random C-tier Legacy Gear",
-          "content_cn": "随机C阶传承装备",
+          "step": "C",
           "num": 1,
           "weight": 500,
           "pct": 2.0121
         },
         {
           "id": "BK00001_014",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random B-tier Legacy Gear",
-          "content_cn": "随机B阶传承装备",
+          "step": "B",
           "num": 1,
           "weight": 500,
           "pct": 2.0121
@@ -983,7 +753,7 @@
           "id": "BK00001_005",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 1,
           "weight": 250,
           "pct": 1.006
@@ -992,7 +762,7 @@
           "id": "BK00001_006",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 5,
           "weight": 250,
           "pct": 1.006
@@ -1001,7 +771,7 @@
           "id": "BK00001_022",
           "type": "Gear",
           "content": "Random A-tier Gear",
-          "content_cn": "随机A阶装备",
+          "step": "A",
           "num": 1,
           "weight": 250,
           "pct": 1.006
@@ -1010,7 +780,7 @@
           "id": "BK00001_023",
           "type": "Runes",
           "content": "Random A-tier Rune",
-          "content_cn": "随机A阶符文",
+          "step": "A",
           "num": 1,
           "weight": 250,
           "pct": 1.006
@@ -1019,7 +789,7 @@
           "id": "BK00001_015",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 2,
           "weight": 125,
           "pct": 0.503
@@ -1028,16 +798,16 @@
           "id": "BK00001_016",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 10,
           "weight": 125,
           "pct": 0.503
         },
         {
           "id": "BK00001_024",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random A-tier Legacy Gear",
-          "content_cn": "随机A阶传承装备",
+          "step": "A",
           "num": 1,
           "weight": 50,
           "pct": 0.2012
@@ -1046,7 +816,7 @@
           "id": "BK00001_025",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 4,
           "weight": 25,
           "pct": 0.1006
@@ -1055,24 +825,25 @@
           "id": "BK00001_026",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 20,
           "weight": 25,
           "pct": 0.1006
         }
-      ]
+      ],
+      "slots": 16,
+      "cost_gold": 10000,
+      "cost_source": "community"
     },
-    "Middle Ring": {
+    "Inner layer": {
       "level": 2,
-      "name": "Middle Ring",
-      "cost": "Azure Crystal (海蓝结晶)",
       "total_weight": 14415,
       "items": [
         {
           "id": "BK00001_011",
           "type": "Jewels",
           "content": "Random B-tier Jewel",
-          "content_cn": "随机B阶神石",
+          "step": "B",
           "num": 1,
           "weight": 5000,
           "pct": 34.6861
@@ -1081,7 +852,7 @@
           "id": "BK00001_012",
           "type": "Gear",
           "content": "Random B-tier Gear",
-          "content_cn": "随机B阶装备",
+          "step": "B",
           "num": 1,
           "weight": 2500,
           "pct": 17.343
@@ -1090,7 +861,7 @@
           "id": "BK00001_013",
           "type": "Runes",
           "content": "Random B-tier Rune",
-          "content_cn": "随机B阶符文",
+          "step": "B",
           "num": 1,
           "weight": 2500,
           "pct": 17.343
@@ -1099,16 +870,16 @@
           "id": "BK00001_021",
           "type": "Jewels",
           "content": "Random A-tier Jewel",
-          "content_cn": "随机A阶神石",
+          "step": "A",
           "num": 1,
           "weight": 2500,
           "pct": 17.343
         },
         {
           "id": "BK00001_014",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random B-tier Legacy Gear",
-          "content_cn": "随机B阶传承装备",
+          "step": "B",
           "num": 1,
           "weight": 500,
           "pct": 3.4686
@@ -1117,7 +888,7 @@
           "id": "BK00001_031",
           "type": "Jewels",
           "content": "Random S-tier Jewel",
-          "content_cn": "随机S阶神石",
+          "step": "S",
           "num": 1,
           "weight": 500,
           "pct": 3.4686
@@ -1126,7 +897,7 @@
           "id": "BK00001_022",
           "type": "Gear",
           "content": "Random A-tier Gear",
-          "content_cn": "随机A阶装备",
+          "step": "A",
           "num": 1,
           "weight": 250,
           "pct": 1.7343
@@ -1135,7 +906,7 @@
           "id": "BK00001_023",
           "type": "Runes",
           "content": "Random A-tier Rune",
-          "content_cn": "随机A阶符文",
+          "step": "A",
           "num": 1,
           "weight": 250,
           "pct": 1.7343
@@ -1144,7 +915,7 @@
           "id": "BK00001_015",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 2,
           "weight": 125,
           "pct": 0.8672
@@ -1153,16 +924,16 @@
           "id": "BK00001_016",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 10,
           "weight": 125,
           "pct": 0.8672
         },
         {
           "id": "BK00001_024",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random A-tier Legacy Gear",
-          "content_cn": "随机A阶传承装备",
+          "step": "A",
           "num": 1,
           "weight": 50,
           "pct": 0.3469
@@ -1171,7 +942,7 @@
           "id": "BK00001_025",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 4,
           "weight": 25,
           "pct": 0.1734
@@ -1180,7 +951,7 @@
           "id": "BK00001_026",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 20,
           "weight": 25,
           "pct": 0.1734
@@ -1189,7 +960,7 @@
           "id": "BK00001_032",
           "type": "Gear",
           "content": "Random S-tier Gear",
-          "content_cn": "随机S阶装备",
+          "step": "S",
           "num": 1,
           "weight": 25,
           "pct": 0.1734
@@ -1198,16 +969,16 @@
           "id": "BK00001_033",
           "type": "Runes",
           "content": "Random S-tier Rune",
-          "content_cn": "随机S阶符文",
+          "step": "S",
           "num": 1,
           "weight": 25,
           "pct": 0.1734
         },
         {
           "id": "BK00001_034",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random S-tier Legacy Gear",
-          "content_cn": "随机S阶传承装备",
+          "step": "S",
           "num": 1,
           "weight": 5,
           "pct": 0.0347
@@ -1216,7 +987,7 @@
           "id": "BK00001_035",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 8,
           "weight": 5,
           "pct": 0.0347
@@ -1225,24 +996,25 @@
           "id": "BK00001_036",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 50,
           "weight": 5,
           "pct": 0.0347
         }
-      ]
+      ],
+      "slots": 8,
+      "cost_gold": 20000,
+      "cost_source": "community"
     },
-    "Center Core": {
+    "Core": {
       "level": 3,
-      "name": "Center Core",
-      "cost": "Violet & Divine Crystal (暗紫/圣灵结晶)",
       "total_weight": 3666,
       "items": [
         {
           "id": "BK00001_021",
           "type": "Jewels",
           "content": "Random A-tier Jewel",
-          "content_cn": "随机A阶神石",
+          "step": "A",
           "num": 1,
           "weight": 2500,
           "pct": 68.1942
@@ -1251,7 +1023,7 @@
           "id": "BK00001_031",
           "type": "Jewels",
           "content": "Random S-tier Jewel",
-          "content_cn": "随机S阶神石",
+          "step": "S",
           "num": 1,
           "weight": 500,
           "pct": 13.6388
@@ -1260,7 +1032,7 @@
           "id": "BK00001_022",
           "type": "Gear",
           "content": "Random A-tier Gear",
-          "content_cn": "随机A阶装备",
+          "step": "A",
           "num": 1,
           "weight": 250,
           "pct": 6.8194
@@ -1269,16 +1041,16 @@
           "id": "BK00001_023",
           "type": "Runes",
           "content": "Random A-tier Rune",
-          "content_cn": "随机A阶符文",
+          "step": "A",
           "num": 1,
           "weight": 250,
           "pct": 6.8194
         },
         {
           "id": "BK00001_024",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random A-tier Legacy Gear",
-          "content_cn": "随机A阶传承装备",
+          "step": "A",
           "num": 1,
           "weight": 50,
           "pct": 1.3639
@@ -1287,7 +1059,7 @@
           "id": "BK00001_025",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 4,
           "weight": 25,
           "pct": 0.6819
@@ -1296,7 +1068,7 @@
           "id": "BK00001_026",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 20,
           "weight": 25,
           "pct": 0.6819
@@ -1305,7 +1077,7 @@
           "id": "BK00001_032",
           "type": "Gear",
           "content": "Random S-tier Gear",
-          "content_cn": "随机S阶装备",
+          "step": "S",
           "num": 1,
           "weight": 25,
           "pct": 0.6819
@@ -1314,16 +1086,16 @@
           "id": "BK00001_033",
           "type": "Runes",
           "content": "Random S-tier Rune",
-          "content_cn": "随机S阶符文",
+          "step": "S",
           "num": 1,
           "weight": 25,
           "pct": 0.6819
         },
         {
           "id": "BK00001_034",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random S-tier Legacy Gear",
-          "content_cn": "随机S阶传承装备",
+          "step": "S",
           "num": 1,
           "weight": 5,
           "pct": 0.1364
@@ -1332,7 +1104,7 @@
           "id": "BK00001_035",
           "type": "Clover",
           "content": "Clover",
-          "content_cn": "D00002_000,四叶草",
+          "step": "",
           "num": 8,
           "weight": 5,
           "pct": 0.1364
@@ -1341,21 +1113,24 @@
           "id": "BK00001_036",
           "type": "Items",
           "content": "Talent Fruit",
-          "content_cn": "D00002_001,天赋果实",
+          "step": "",
           "num": 50,
           "weight": 5,
           "pct": 0.1364
         },
         {
           "id": "BK00001_041",
-          "type": "Gear",
+          "type": "Legacy Gear",
           "content": "Random SS-tier Legacy Gear",
-          "content_cn": "随机SS阶传承装备",
+          "step": "SS",
           "num": 1,
           "weight": 1,
           "pct": 0.0273
         }
-      ]
+      ],
+      "slots": 1,
+      "cost_gold": 40000,
+      "cost_source": "community"
     }
   }
 }

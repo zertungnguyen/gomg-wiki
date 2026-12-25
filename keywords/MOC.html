@@ -3,85 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keywords MOC — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="../style.css">
+<title>Keywords MOC - GMG Wiki</title>
+<meta name="description" content="Keywords MOC: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:title" content="Keywords MOC - GMG Wiki">
+<meta property="og:description" content="Keywords MOC: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="../assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site/site.css?v=6ccb4b04">
+<script src="../assets/site/site.js?v=6ccb4b04"></script>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="../index.html">GMG Wiki</a>
-  <nav>
-    <a href="../units/index.html">Units</a>
-    <a href="../keywords/index.html">Keywords</a>
-    <a href="../gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="../talent-simulator.html">Talent Simulator</a>
-    <a href="../talent-manage.html">My Talents</a>
-    <a href="../build-team.html">Build Team</a>
-    <a href="../search-unit.html">Search &middot; Units</a>
-    <a href="../search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="../search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="../search-gear.html">Search &middot; Gear</a>
-    <a href="../gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="../search-runes.html">Search &middot; Runes</a>
-    <a href="../search-godstone.html">Search &middot; Jewels</a>
-    <a href="../search-blessing.html">Search &middot; Blessings</a>
-    <a href="../search-limes.html">Ryms (Limes)</a>
-    <a href="../search-vault.html">Shops &amp; Vaults</a>
-    <a href="../search-foretell.html">Prophecies</a>
-    <a href="../news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
-<script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
-  }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="../assets/js/nes-switcher.js"></script>
-<div class="page">
-<main class="content">
-<h1>Keywords MOC</h1>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="../gacha-optimizer.html">Recruit optimizer</a></li><li><a href="../units/index.html">Unit list</a></li><li><a href="../search-unit.html">Unit search</a></li><li><a href="../build-team.html">Team builder</a></li><li><a href="../keywords/index.html" aria-current="page">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="../search-talent.html">Talent search</a></li><li><a href="../search-talent-new.html">Talent text search</a></li><li><a href="../talent-simulator.html">Reroll simulator</a></li><li><a href="../talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="../search-gear.html">Gear search</a></li><li><a href="../gear-drop-rates.html">Drop rates</a></li><li><a href="../search-runes.html">Runes</a></li><li><a href="../search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="../search-blessing.html">Blessings</a></li><li><a href="../search-limes.html">Ryms</a></li><li><a href="../search-vault.html">Shops and vaults</a></li><li><a href="../search-foretell.html">Prophecies</a></li><li><a href="../mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="../news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--prose" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Keywords</a><span aria-hidden="true">/</span><span aria-current="page">Keywords MOC</span></nav>
+<div class="prose">
+<h1 id="keywords-moc">Keywords MOC</h1>
 <p>89 keyword reference pages, one per <code>KeywordDataTable</code> entry, grouped by category. Each page documents what a buff/debuff/stat/mechanic term actually does in-game — use these when a unit profile, gear bond, or rune effect references a term you don't recognize.</p>
-<p>Related: <span class="broken-link" title="missing: units/MOC">Units MOC</span> (archetypes/passives link here) · <span class="broken-link" title="missing: bonds/MOC">Bonds MOC</span> (bond effects reference these terms) · <span class="broken-link" title="missing: gear/MOC">Gear MOC</span></p>
-<h2>Buff (9)</h2>
+<p>Related: <span class="broken-link" title="No page for units/MOC">Units MOC</span> (archetypes/passives link here) · <span class="broken-link" title="No page for bonds/MOC">Bonds MOC</span> (bond effects reference these terms) · <span class="broken-link" title="No page for gear/MOC">Gear MOC</span></p>
+<h2 id="buff-9">Buff (9)</h2>
 <p><a href="../keywords/buff-haste.html">Haste</a> · <a href="../keywords/buff-bloodlust.html">Bloodlust</a> · <a href="../keywords/buff-shield.html">Shield</a> · <a href="../keywords/buff-faith.html">Faith</a> · <a href="../keywords/buff-growth.html">Growth</a> · <a href="../keywords/buff-precision.html">Precision</a> · <a href="../keywords/buff-regen.html">Regen</a> · <a href="../keywords/buff-soothe.html">Soothe</a> · <a href="../keywords/buff-thorns.html">Thorns</a></p>
-<h2>Debuff (9)</h2>
+<h2 id="debuff-9">Debuff (9)</h2>
 <p><a href="../keywords/debuff-stun.html">Stun</a> · <a href="../keywords/debuff-taunt.html">Taunt</a> · <a href="../keywords/debuff-slow.html">Slow</a> · <a href="../keywords/debuff-vulnerable.html">Vulnerable</a> · <a href="../keywords/debuff-chill.html">Chill</a> · <a href="../keywords/debuff-expose.html">Expose</a> · <a href="../keywords/debuff-hinder.html">Hinder</a> · <a href="../keywords/debuff-burn.html">Burn</a> · <a href="../keywords/debuff-shock.html">Shock</a></p>
-<h2>Instant (6)</h2>
+<h2 id="instant-6">Instant (6)</h2>
 <p><a href="../keywords/instant-reversal.html">Reversal</a> · <a href="../keywords/instant-cleanse.html">Cleanse</a> · <a href="../keywords/instant-inspire.html">Inspire</a> · <a href="../keywords/instant-decay.html">Decay</a> · <a href="../keywords/instant-fear.html">Fear</a> · <a href="../keywords/instant-fortitude.html">Fortitude</a></p>
-<h2>Class (4)</h2>
+<h2 id="class-4">Class (4)</h2>
 <p><a href="../keywords/class-warrior.html">Warrior</a> · <a href="../keywords/class-archer.html">Archer</a> · <a href="../keywords/class-mage.html">Mage</a> · <a href="../keywords/class-priest.html">Priest</a></p>
-<h2>Element (6)</h2>
+<h2 id="element-6">Element (6)</h2>
 <p><a href="../keywords/element-earth.html">Earth</a> · <a href="../keywords/element-water.html">Water</a> · <a href="../keywords/element-wind.html">Wind</a> · <a href="../keywords/element-dark.html">Dark</a> · <a href="../keywords/element-fire.html">Fire</a> · <a href="../keywords/element-light.html">Light</a></p>
-<h2>Race (9)</h2>
+<h2 id="race-9">Race (9)</h2>
 <p><a href="../keywords/race-demon.html">Demon</a> · <a href="../keywords/race-spirit.html">Spirit</a> · <a href="../keywords/race-construct.html">Construct</a> · <a href="../keywords/race-divine.html">Divine</a> · <a href="../keywords/race-undead.html">Undead</a> · <a href="../keywords/race-dark-star-mushroom.html">Dark Star Mushroom</a> · <a href="../keywords/race-silver-elemental.html">Silver Elemental</a> · <a href="../keywords/race-inferno-dragon.html">Inferno Dragon</a> · <a href="../keywords/race-lava-elemental.html">Lava Elemental</a></p>
-<h2>Terrain (10)</h2>
+<h2 id="terrain-10">Terrain (10)</h2>
 <p><a href="../keywords/terrain-plains.html">Plains</a> · <a href="../keywords/terrain-forest.html">Forest</a> · <a href="../keywords/terrain-mounts.html">Mounts</a> · <a href="../keywords/terrain-ocean.html">Ocean</a> · <a href="../keywords/terrain-beach.html">Beach</a> · <a href="../keywords/terrain-tundra.html">Tundra</a> · <a href="../keywords/terrain-astral.html">Astral</a> · <a href="../keywords/terrain-desert.html">Desert</a> · <a href="../keywords/terrain-swamp.html">Swamp</a> · <a href="../keywords/terrain-volcano.html">Volcano</a></p>
-<h2>Stat (7)</h2>
+<h2 id="stat-7">Stat (7)</h2>
 <p><a href="../keywords/stat-atk.html">ATK</a> · <a href="../keywords/stat-def.html">DEF</a> · <a href="../keywords/stat-weakness.html">Weakness</a> · <a href="../keywords/stat-toughness.html">Toughness</a> · <a href="../keywords/stat-luck.html">Luck</a> · <a href="../keywords/stat-spd.html">SPD</a> · <a href="../keywords/stat-all-stats.html">All Stats</a></p>
-<h2>Mechanic (29)</h2>
+<h2 id="mechanic-29">Mechanic (29)</h2>
 <p><a href="../keywords/mechanic-atk.html">ATK</a> · <a href="../keywords/mechanic-def.html">DEF</a> · <a href="../keywords/mechanic-weakness.html">Weakness</a> · <a href="../keywords/mechanic-weakness-exposed.html">Weakness Exposed</a> · <a href="../keywords/mechanic-counter.html">Counter</a> · <a href="../keywords/mechanic-follow-up.html">Follow-up</a> · <a href="../keywords/mechanic-low-hp.html">Low HP</a> · <a href="../keywords/mechanic-high-hp.html">High HP</a> · <a href="../keywords/mechanic-attacking.html">Attacking</a> · <a href="../keywords/mechanic-healing.html">Healing</a> · <a href="../keywords/mechanic-total-dmg.html">Total DMG</a> · <a href="../keywords/mechanic-total-hp-restored.html">Total HP Restored</a> · <a href="../keywords/mechanic-hp-gain.html">HP Gain</a> · <a href="../keywords/mechanic-hp-loss.html">HP Loss</a> · <a href="../keywords/mechanic-mana-gain.html">Mana Gain</a> · <a href="../keywords/mechanic-mana-loss.html">Mana Loss</a> · <a href="../keywords/mechanic-act-first.html">Act First</a> · <a href="../keywords/mechanic-ally-count.html">Ally Count</a> · <a href="../keywords/mechanic-extra-action.html">Extra Action</a> · <a href="../keywords/mechanic-distance.html">Distance</a> · <a href="../keywords/mechanic-stacks.html">Stacks</a> · <a href="../keywords/mechanic-absorb.html">Absorb</a> · <a href="../keywords/mechanic-fixed.html">Fixed</a> · <a href="../keywords/mechanic-remove.html">Remove</a> · <a href="../keywords/mechanic-action-mana.html">Action Mana</a> · <a href="../keywords/mechanic-hit-mana.html">Hit Mana</a> · <a href="../keywords/mechanic-max-mana.html">Max Mana</a> · <a href="../keywords/mechanic-starting-mana.html">Starting Mana</a> · <a href="../keywords/mechanic-corruption-level.html">Corruption Level</a></p>
-<h2>See also</h2>
+<h2 id="see-also">See also</h2>
 <ul>
-<li><span class="broken-link" title="missing: mechanics/MOC">Mechanics MOC</span> — for mana defaults (<a href="../keywords/mechanic-starting-mana.html">Starting Mana</a> etc.), see the "Mana mechanics" note in CLAUDE.md; the 4 mana stats are NOT interchangeable.</li>
+<li><span class="broken-link" title="No page for mechanics/MOC">Mechanics MOC</span> — for mana defaults (<a href="../keywords/mechanic-starting-mana.html">Starting Mana</a> etc.), see the "Mana mechanics" note in CLAUDE.md; the 4 mana stats are NOT interchangeable.</li>
 </ul>
+</div>
 </main>
-<footer>
-  <p>Static export from Obsidian vault · datamine version 1.1.1.0 · MOC.md</p>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="../news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
 </footer>
 </div>
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
 </div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

@@ -3,476 +3,326 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rym (Lime) Codex &amp; Collection Tracker — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="style.css">
+<title>Ryms - GMG Wiki</title>
+<meta name="description" content="Every Rym in Guild of Monster Girls with its tier, terrain, tile, base rate and reward, and a checklist of the ones you have found.">
+<meta property="og:title" content="Ryms - GMG Wiki">
+<meta property="og:description" content="Every Rym in Guild of Monster Girls with its tier, terrain, tile, base rate and reward, and a checklist of the ones you have found.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css?v=6ccb4b04">
+<script src="assets/site/site.js?v=6ccb4b04"></script>
 <style>
-:root{
-  --card:#1d2025; --card2:#0f1114;
-  --text:#e3e3e3; --dim:#a8a8a8;
-  --SS:#ff4757; --S:#f5b342; --A:#c290e8; --B:#4ea1ff; --C:#6cc090;
-  --accent:#6cc090;
+.ry-progress { margin-bottom: var(--sp-3); }
+.ry-progress .meter { flex: 1 1 8rem; max-width: 18rem; }
+.ry-about { margin-bottom: var(--sp-3); }
+.ry-about dd { max-width: var(--measure); }
+.ry-tick { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--control-h-sm); }
+.ry-tick input { flex: none; width: 1rem; height: 1rem; }
+/* The description lines up under the name: tick box, gap, 30px sprite, gap. */
+.ry-desc { max-width: var(--measure); padding-left: calc(1rem + 30px + 2 * var(--sp-2)); color: var(--text-2); font-size: var(--fs-sm); }
+.ry-desc:empty { display: none; }
+/* A quieter second value in a cell: what "World" means, the scenery a habitat is read from. */
+.ry-sub { margin-left: var(--sp-2); color: var(--text-3); }
+@media (min-width: 40.01rem) {
+  .ry-sub--line { display: block; margin-left: 0; font-size: var(--fs-sm); }
 }
-.wrap{max-width:1200px;margin:0 auto;padding:0 0 40px}
-h1{font-family:'Chakra Petch',sans-serif;font-size:26px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
-.sub{color:var(--dim);font-size:13px;margin-bottom:18px;line-height:1.5}
-
-.tracker-bar{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.tracker-stats{display:flex;align-items:baseline;gap:10px}
-.tracker-num{font-family:'Chakra Petch',sans-serif;font-size:24px;font-weight:700;color:var(--accent)}
-.tracker-label{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
-.progress-bar-wrap{flex:1;min-width:200px;height:8px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
-.progress-bar{height:100%;background:var(--accent);width:0%;transition:width .3s}
-
-.filter-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px;align-items:flex-start}
-.filter-col h4{font-family:'Chakra Petch',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin:0 0 6px 0;font-weight:600}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{padding:5px 12px;border-radius:4px;border:1.5px solid var(--border);background:transparent;color:var(--dim);font-size:12px;cursor:pointer;user-select:none;transition:all .15s;font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.5px}
-.pill:hover{border-color:#555}
-.pill.on{color:#fff;border-color:currentColor}
-.pill.on.step-SS{color:var(--SS);background:rgba(255,71,87,.15);border-color:var(--SS)}
-.pill.on.step-S{color:var(--S);background:rgba(245,179,66,.15);border-color:var(--S)}
-.pill.on.step-A{color:var(--A);background:rgba(194,144,232,.15);border-color:var(--A)}
-.pill.on.step-B{color:var(--B);background:rgba(78,161,255,.15);border-color:var(--B)}
-.pill.on.step-C{color:var(--C);background:rgba(108,192,144,.15);border-color:var(--C)}
-.pill.on.status-caught{color:#10b981;background:rgba(16,185,129,.15);border-color:#10b981}
-.pill.on.status-missing{color:#ef4444;background:rgba(239,68,68,.15);border-color:#ef4444}
-
-.controls-row{display:flex;align-items:center;gap:12px;margin:16px 0 14px 0;flex-wrap:wrap}
-#searchInput{padding:8px 14px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:4px;font-size:13px;width:320px;max-width:100%}
-#searchInput:focus{outline:none;border-color:var(--accent)}
-.btn-clear{padding:7px 14px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-size:12px;font-family:'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:1px}
-.btn-clear:hover{border-color:var(--accent)}
-.results-meta{color:var(--dim);font-size:12px;font-family:'Chakra Petch',sans-serif;letter-spacing:.5px;margin-left:auto}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:14px}
-.card{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative;cursor:pointer;user-select:none;transition:transform .15s, border-color .15s}
-.card:hover{border-color:#444;transform:translateY(-2px)}
-.card.caught{border-color:rgba(108,192,144,.4);background:rgba(108,192,144,.03)}
-.card-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card-top{display:flex;align-items:flex-start;gap:12px;margin-top:2px}
-.lime-icon{width:46px;height:46px;display:block;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:6px;background:var(--card);flex-shrink:0;border:1.5px solid var(--border)}
-.card.step-SS .lime-icon{border-color:rgba(255,71,87,.6);box-shadow:0 0 10px rgba(255,71,87,.2)}
-.card.step-S .lime-icon{border-color:rgba(245,179,66,.6);box-shadow:0 0 10px rgba(245,179,66,.2)}
-.card.step-A .lime-icon{border-color:rgba(194,144,232,.6);box-shadow:0 0 10px rgba(194,144,232,.2)}
-.card.step-B .lime-icon{border-color:rgba(78,161,255,.6);box-shadow:0 0 10px rgba(78,161,255,.2)}
-.card.step-C .lime-icon{border-color:rgba(108,192,144,.6);box-shadow:0 0 10px rgba(108,192,144,.2)}
-.card-info{flex:1;min-width:0}
-.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.3}
-.check-box{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .15s}
-.card.caught .check-box{background:var(--accent);border-color:var(--accent);color:#0f1114}
-
-.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.3px;font-family:'Chakra Petch',sans-serif}
-.badge-SS{background:rgba(255,71,87,.2);color:var(--SS)}
-.badge-S{background:rgba(245,179,66,.2);color:var(--S)}
-.badge-A{background:rgba(194,144,232,.2);color:var(--A)}
-.badge-B{background:rgba(78,161,255,.2);color:var(--B)}
-.badge-C{background:rgba(108,192,144,.2);color:var(--C)}
-
-.card-desc{font-size:12px;color:var(--dim);line-height:1.5;margin-top:2px;font-style:italic}
-.card-stats{background:rgba(255,255,255,.02);border:1px dashed var(--border);padding:8px 10px;border-radius:4px;margin-top:auto}
-.stat-line{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px}
-.stat-line:last-child{margin-bottom:0}
-.stat-label{color:var(--dim)}
-.stat-val{font-weight:600;font-family:'Consolas',monospace;color:var(--text)}
-
-.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--dim);font-style:italic}
-
-/* Biome / Habitat Realm styling */
-.biome-Plains { color: #84cc16; }
-.biome-Forest { color: #22c55e; }
-.biome-Mines  { color: #f59e0b; }
-.biome-Tundra { color: #38bdf8; }
-.biome-Sea    { color: #3b82f6; }
-.biome-Astral { color: #c084fc; }
-
-.pill.on.biome-Plains { color: #84cc16; background: rgba(132,204,22,0.15); border-color: #84cc16; }
-.pill.on.biome-Forest { color: #22c55e; background: rgba(34,197,94,0.15); border-color: #22c55e; }
-.pill.on.biome-Mines  { color: #f59e0b; background: rgba(245,158,11,0.15); border-color: #f59e0b; }
-.pill.on.biome-Tundra { color: #38bdf8; background: rgba(56,189,248,0.15); border-color: #38bdf8; }
-.pill.on.biome-Sea    { color: #3b82f6; background: rgba(59,130,246,0.15); border-color: #3b82f6; }
-.pill.on.biome-Astral { color: #c084fc; background: rgba(192,132,252,0.15); border-color: #c084fc; }
-
-.biome-chip {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 3px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .5px;
-  font-family: 'Chakra Petch', sans-serif;
-  text-transform: uppercase;
-  border: 1px solid currentColor;
-  background: rgba(0,0,0,0.3);
-}
-
-/* NES mode overrides */
-body.nes-theme .biome-chip {
-  border-radius: 0 !important;
-  font-family: 'Press Start 2P', monospace !important;
-  font-size: 8px !important;
-  border: 2px solid #fff !important;
-  box-shadow: 2px 2px 0 #000 !important;
-}
+@media (pointer: coarse) { .ry-tick { min-height: var(--control-h); } }
 </style>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="index.html">GMG Wiki</a>
-  <nav>
-    <a href="units/index.html">Units</a>
-    <a href="keywords/index.html">Keywords</a>
-    <a href="gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="talent-simulator.html">Talent Simulator</a>
-    <a href="talent-manage.html">My Talents</a>
-    <a href="build-team.html">Build Team</a>
-    <a href="search-unit.html">Search &middot; Units</a>
-    <a href="search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="search-gear.html">Search &middot; Gear</a>
-    <a href="gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="search-runes.html">Search &middot; Runes</a>
-    <a href="search-godstone.html">Search &middot; Jewels</a>
-    <a href="search-blessing.html">Search &middot; Blessings</a>
-    <a href="search-limes.html" class="current">Ryms (Limes)</a>
-    <a href="search-vault.html">Shops &amp; Vaults</a>
-    <a href="search-foretell.html">Prophecies</a>
-    <a href="news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html" aria-current="page">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--tool" tabindex="-1">
+<h1>Ryms</h1>
+<p class="lede">Ryms turn up while you explore a map, and each one pays a reward when you find it. Tick the ones you have found to see which are still missing. The ticks are saved in this browser only.</p>
+
+<div id="loadError" class="callout callout--bad" hidden>The Rym data did not load. Reload the page to try again.</div>
+<div id="saveWarn" class="callout callout--warn" role="alert" hidden>Warning: this browser is not saving your ticks, so they will be gone when you close the page. Storage may be blocked or full.</div>
+
+<div id="app" hidden>
+<div class="row spread ry-progress">
+<div class="row grow">
+<p class="count" id="progress"></p>
+<div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+</div>
+<button class="btn btn--quiet btn--sm" type="button" id="resetBtn" hidden>Clear all ticks</button>
+</div>
+
+<details class="disc ry-about">
+<summary>What the columns mean</summary>
+<dl class="kv">
+<dt>Terrain</dt><dd>The kind of map the Rym turns up on. World means any map.</dd>
+<dt>Tile</dt><dd>A tile that gives only certain materials turns up only the Ryms marked with one of them, or with Any.</dd>
+<dt>Base rate</dt><dd>Its share of all Rym finds before the map changes the odds. Only Ryms that fit the map and the tile compete, and map difficulty moves the odds between tiers: S tier Ryms do not turn up below difficulty 21.</dd>
+<dt>Reward</dt><dd>Paid each time you find the Rym.</dd>
+<dt>Habitat</dt><dd>A loose grouping by the scenery the game draws behind the Rym, which is named under it. It does not limit where the Rym turns up.</dd>
+</dl>
+</details>
+
+<details class="filter-box" open data-narrow-closed>
+<summary>Filters <span class="n" id="filterCount"></span></summary>
+<div class="filters">
+<div class="filter-group">
+<span class="filter-label" id="fl-status">Checklist</span>
+<div class="pills" id="pills-status" role="group" aria-labelledby="fl-status"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-tier">Tier</span>
+<div class="pills" id="pills-tier" role="group" aria-labelledby="fl-tier"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-type">Type</span>
+<div class="pills" id="pills-type" role="group" aria-labelledby="fl-type"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-terrain">Terrain</span>
+<div class="pills" id="pills-terrain" role="group" aria-labelledby="fl-terrain"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-habitat">Habitat</span>
+<div class="pills" id="pills-habitat" role="group" aria-labelledby="fl-habitat"></div>
+</div>
+<div class="filter-group">
+<label class="filter-label" for="q">Text</label>
+<input id="q" type="search" autocomplete="off" placeholder="Name, description or reward, such as Clover" style="max-width: 24rem">
+</div>
+</div>
+<p class="note">Values in one row are alternatives, and rows combine. To see everything a Forest map can turn up, pick Forest and World.</p>
+</details>
+
+<div class="results-bar">
+<p class="count" id="count"></p>
+<button class="btn btn--quiet btn--sm" type="button" id="clearBtn" hidden>Clear filters</button>
+</div>
+<div class="table-wrap table-wrap--long" id="tableWrap">
+<table class="data data--stack">
+<thead><tr><th>Rym</th><th>Tier</th><th>Terrain</th><th>Tile</th><th class="num">Base rate</th><th>Reward</th><th>Habitat</th><th>Type</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<div class="empty" id="empty" hidden><strong>No Rym matches.</strong>Remove a filter or shorten the search text.<br><button class="btn" type="button" id="emptyClear">Clear filters</button></div>
+</div>
+
+<dialog class="dialog" id="resetDialog" aria-labelledby="resetTitle">
+<div class="dialog-head"><h2 id="resetTitle">Clear all ticks?</h2></div>
+<div class="dialog-body"><p id="resetText"></p></div>
+<div class="dialog-foot">
+<button class="btn" type="button" id="resetCancel">Keep them</button>
+<button class="btn" type="button" id="resetOk">Clear all ticks</button>
+</div>
+</dialog>
+
+<script src="limes-data.js?v=6cc861d8"></script>
 <script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = GMG.esc;
+  const data = window.LIMES_DATA;
+  if (!data || !Array.isArray(data.limes)) { $("loadError").hidden = false; return; }
+  const ALL = data.limes;
+  const TOTAL_WEIGHT = Number(data.total_weight) > 0 ? Number(data.total_weight) : 0;
+
+  // ---- the checklist: { "<Rym id>": true } under this key, as the page has always stored it ----
+  const STORAGE_KEY = "mgg-limes-collection";
+  let found = readFound();
+  function readFound() {
+    try {
+      const v = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (v && typeof v === "object" && !Array.isArray(v)) return v;
+    } catch (e) { /* blocked or unreadable: start with nothing ticked */ }
+    return {};
   }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+  function saveFound() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(found)); $("saveWarn").hidden = true; }
+    catch (e) { $("saveWarn").hidden = false; }
+  }
+
+  // ---- what each Rym is filed under ----
+  // Habitat is this page's own grouping, read from the scenery name first and the terrain second.
+  // A Rym it cannot place stays "Unknown".
+  function habitatOf(l) {
+    const bg = l.background || "", at = l.area_type || "";
+    if (bg.includes("Astral")) return "Astral";
+    if (bg.includes("Mines") || bg.includes("Hollows") || at.includes("Mounts") || bg.includes("Highlands")) return "Mines";
+    if (bg.includes("Sea") || bg.includes("Shores") || at.includes("Ocean") || at.includes("Beach")) return "Sea";
+    if (bg.includes("Tundra") || at.includes("Tundra")) return "Tundra";
+    if (bg.includes("Woods") || bg.includes("Grove") || at.includes("Forest")) return "Forest";
+    if (bg.includes("Plains") || bg.includes("Steppe") || at.includes("Plains")) return "Plains";
+    return "Unknown";
+  }
+  const ROWS = ALL.map((l) => {
+    const terrain = String(l.area_type || "").split(",").map((s) => s.trim()).filter(Boolean);
+    const habitat = habitatOf(l);
+    return {
+      l, id: String(l.id), tier: l.step, type: l.type, terrain, habitat,
+      text: GMG.fold([l.name, l.description, l.type, terrain.join(" "), l.block, habitat, l.background, l.reward, l.id].join(" ")),
+    };
+  });
+
+  // Filter rows: [key, value(s) of a Rym, preferred order]. The values come from the data, so a new
+  // terrain or type shows up at the end of its row without touching this page.
+  const FILTERS = [
+    ["status", (r) => (found[r.id] ? "found" : "missing"), ["found", "missing"]],
+    ["tier", (r) => r.tier, ["SS", "S", "A", "B", "C"]],
+    ["type", (r) => r.type, ["Color Change", "Transformation", "Elements"]],
+    ["terrain", (r) => r.terrain, ["World", "Plains", "Forest", "Mounts", "Tundra", "Beach", "Ocean"]],
+    ["habitat", (r) => r.habitat, ["Plains", "Forest", "Mines", "Tundra", "Sea", "Astral"]],
+  ];
+  const STATUS_NAME = { found: "Found", missing: "Not found" };
+  function valuesOf(key, of, order) {
+    if (key === "status") return order;
+    const present = new Set();
+    for (const r of ROWS) for (const v of [].concat(of(r))) if (v) present.add(v);
+    const known = order.filter((v) => present.has(v));
+    const rest = [...present].filter((v) => !known.includes(v))
+      .sort((a, b) => (a === "Unknown") - (b === "Unknown") || a.localeCompare(b));
+    return known.concat(rest);
+  }
+  const has = (r, of, v) => [].concat(of(r)).includes(v);
+
+  const sel = {}, pills = {};
+  for (const [key, of, order] of FILTERS) {
+    const values = valuesOf(key, of, order);
+    sel[key] = new Set(GMG.params.get(key).filter((v) => values.includes(v)));   // ignore stale values in an old link
+    pills[key] = GMG.pills($("pills-" + key), values, sel[key], render,
+      (v) => `${esc(key === "status" ? STATUS_NAME[v] : v)} <span class="n"></span>`);
+  }
+  $("q").value = GMG.params.get("q")[0] || "";
+
+  // One row: any picked value matches. All rows: every used row must match.
+  const matches = (r, skip) => FILTERS.every(([key, of]) =>
+    key === skip || sel[key].size === 0 || [...sel[key]].some((v) => has(r, of, v)));
+
+  // ---- cells ----
+  function rate(l) {
+    const pct = TOTAL_WEIGHT && typeof l.weight === "number" ? (l.weight / TOTAL_WEIGHT) * 100 : Number(l.rate_pct);
+    return pct > 0 ? pct.toLocaleString("en", { maximumSignificantDigits: 2 }) + "%" : "";
+  }
+  function reward(l) {
+    const m = /^(\d+)\s+(.+)$/.exec(String(l.reward || ""));
+    return m ? Number(m[1]).toLocaleString("en") + " " + m[2] : String(l.reward || "");
+  }
+  // "World" is the game's word for a Rym that is not tied to one kind of map.
+  const terrainHtml = (r) => r.terrain.map((t) => (t === "World" ? `World<span class="ry-sub">any map</span>` : esc(t))).join(", ");
+  function rowHtml(r) {
+    const l = r.l;
+    const icon = l.icon ? `<img class="avatar" src="${esc(l.icon)}" alt="" width="30" height="30" loading="lazy" data-optional>` : "";
+    const scenery = l.background ? `<span class="ry-sub ry-sub--line">${esc(l.background)}</span>` : "";
+    return `<tr>
+<td class="title wrap"><label class="ry-tick"><input type="checkbox" value="${esc(r.id)}"${found[r.id] ? " checked" : ""}>${icon}<strong>${esc(l.name)}</strong><span class="visually-hidden">, found</span></label>
+<div class="ry-desc">${esc(l.description)}</div></td>
+<td>${GMG.badge(l.step)}</td>
+<td data-label="Terrain">${terrainHtml(r)}</td>
+<td data-label="Tile">${esc(l.block)}</td>
+<td class="num" data-label="Base rate">${esc(rate(l))}</td>
+<td data-label="Reward">${esc(reward(l))}</td>
+<td data-label="Habitat">${esc(r.habitat)}${scenery}</td>
+<td data-label="Type">${esc(l.type)}</td></tr>`;
+  }
+
+  const boxes = () => [...$("tbody").querySelectorAll('input[type="checkbox"]')];
+  function render() {
+    const q = GMG.fold($("q").value.trim());
+    const byText = ROWS.filter((r) => !q || r.text.includes(q));
+    const shown = byText.filter((r) => matches(r));
+    // The number on each value: the result size if that value were added to its row.
+    for (const [key, of] of FILTERS) {
+      const pool = byText.filter((r) => matches(r, key));
+      pills[key].each((v, button) => {
+        const n = pool.filter((r) => has(r, of, v)).length;
+        button.querySelector(".n").textContent = n;
+        button.classList.toggle("is-empty", n === 0);
+      });
+    }
+
+    // Only Ryms in the data count: a stored tick for a Rym that is not listed is kept but not counted.
+    const ticked = ROWS.filter((r) => found[r.id]).length;
+    $("progress").innerHTML = `<strong>${ticked}</strong> of ${ROWS.length} found`;
+    $("meterFill").style.setProperty("--v", ROWS.length ? Math.round((ticked / ROWS.length) * 100) : 0);
+    $("resetBtn").hidden = ticked === 0;
+
+    const picked = FILTERS.reduce((n, [key]) => n + sel[key].size, 0) + (q ? 1 : 0);
+    $("filterCount").textContent = picked ? `${picked} active` : "";
+    $("clearBtn").hidden = picked === 0;
+    GMG.count($("count"), shown.length, ROWS.length, "Ryms");
+    $("empty").hidden = shown.length > 0;
+    $("tableWrap").hidden = shown.length === 0;
+    $("tbody").innerHTML = shown.map(rowHtml).join("");
+    const state = { q: $("q").value.trim() };
+    for (const [key] of FILTERS) state[key] = sel[key];
+    GMG.params.set(state);
+    GMG.markScrollable();
+  }
+  function clearAll() {
+    for (const [key] of FILTERS) { sel[key].clear(); pills[key].sync(); }
+    $("q").value = "";
+    render();
+  }
+
+  // Ticking a box redraws the table (the row may leave a filtered list), so put the focus back:
+  // on the same Rym if it is still listed, otherwise on the row that took its place.
+  $("tbody").addEventListener("change", (e) => {
+    const box = e.target.closest('input[type="checkbox"]');
+    if (!box) return;
+    const id = box.value, at = boxes().indexOf(box);
+    if (box.checked) found[id] = true; else delete found[id];
+    saveFound();
+    render();
+    const now = boxes();
+    (now.find((b) => b.value === id) || now[Math.min(at, now.length - 1)] || $("emptyClear")).focus();
+  });
+
+  const dialog = $("resetDialog");
+  $("resetBtn").addEventListener("click", () => {
+    const n = ROWS.filter((r) => found[r.id]).length;
+    $("resetText").textContent = `This unticks ${n === 1 ? "the 1 Rym" : `all ${n} Ryms`} you have marked as found. It cannot be undone.`;
+    dialog.showModal();
+  });
+  $("resetCancel").addEventListener("click", () => dialog.close());
+  $("resetOk").addEventListener("click", () => {
+    found = {};
+    saveFound();
+    dialog.close();
+    render();
+    (boxes()[0] || $("emptyClear")).focus();   // the button that opened the dialog is hidden now
+  });
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });   // a click on the backdrop
+
+  // Another tab ticked something: show the same list here instead of overwriting it later.
+  window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_KEY || e.key === null) { found = readFound(); render(); }
+  });
+
+  $("q").addEventListener("input", GMG.debounce(render, 150));
+  $("clearBtn").addEventListener("click", clearAll);
+  $("emptyClear").addEventListener("click", clearAll);
+  $("app").hidden = false;
+  render();
 })();
 </script>
-<script src="assets/js/nes-switcher.js"></script>
 
-
-<main class="wrap">
-  <h1>Rym (Lime) Codex &amp; Collection Tracker</h1>
-  <div class="sub">Discover all 50 mysterious Ryms across the continent, view natural spawn rates, and track your personal collection. Click any card to mark as Caught.</div>
-
-  <div class="tracker-bar">
-    <div class="tracker-stats">
-      <span class="tracker-num" id="caughtCount">0 / 50</span>
-      <span class="tracker-label">Collection Progress</span>
-    </div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-    <button class="btn-clear" onclick="resetCollection()" style="font-size:11px">Reset Caught</button>
-  </div>
-
-  <div class="controls-row">
-    <div style="flex:1">
-      <input type="text" id="searchInput" placeholder="Search Rym name, area, or description..." oninput="render()">
-    </div>
-    <button class="btn-clear" onclick="clearFilters()">Reset Filters</button>
-    <div class="results-meta" id="resultsMeta">Loading...</div>
-  </div>
-
-  <div class="filter-row">
-    <div class="filter-col">
-      <h4>Collection Status</h4>
-      <div class="pills">
-        <button class="pill" id="stAll" onclick="setStatus(null)">All (50)</button>
-        <button class="pill" id="stCaught" onclick="setStatus('caught')">Caught (0)</button>
-        <button class="pill" id="stMissing" onclick="setStatus('missing')">Missing (50)</button>
-      </div>
-    </div>
-    <div class="filter-col habitat-col">
-      <h4>Habitat Realm</h4>
-      <div class="pills" id="habitatPills"></div>
-    </div>
-    <div class="filter-col">
-      <h4>Tier</h4>
-      <div class="pills" id="stepPills"></div>
-    </div>
-    <div class="filter-col">
-      <h4>Type</h4>
-      <div class="pills" id="typePills"></div>
-    </div>
-    <div class="filter-col">
-      <h4>Region</h4>
-      <div class="pills" id="areaPills"></div>
-    </div>
-  </div>
-
-  <div class="grid" id="limesGrid"></div>
 </main>
-
-<script src="limes-data.js"></script>
-<script>
-var STORAGE_KEY = 'mgg-limes-collection';
-var caughtSet = {};
-
-var selStatus = null; // null | 'caught' | 'missing'
-var selHabitat = null; // null | 'Plains' | 'Forest' | 'Mines' | 'Tundra' | 'Sea' | 'Astral'
-var selStep = null;
-var selType = null;
-var selArea = null;
-
-var STEPS = ['SS', 'S', 'A', 'B', 'C'];
-var TYPES = ['Color Change', 'Transformation', 'Elements'];
-var HABITATS = ['Plains', 'Forest', 'Mines', 'Tundra', 'Sea', 'Astral'];
-var AREAS = ['World', 'Plains', 'Forest', 'Mounts', 'Tundra', 'Beach', 'Ocean'];
-
-function getHabitat(l) {
-  var bg = l.background || '';
-  var at = l.area_type || '';
-  if (bg.indexOf('Astral') !== -1 || (at === 'World' && bg === 'Astral Realm')) return 'Astral';
-  if (bg.indexOf('Mines') !== -1 || bg.indexOf('Hollows') !== -1 || at.indexOf('Mounts') !== -1 || bg.indexOf('Highlands') !== -1) return 'Mines';
-  if (bg.indexOf('Sea') !== -1 || bg.indexOf('Shores') !== -1 || at.indexOf('Ocean') !== -1 || at.indexOf('Beach') !== -1) return 'Sea';
-  if (bg.indexOf('Tundra') !== -1 || at.indexOf('Tundra') !== -1) return 'Tundra';
-  if (bg.indexOf('Woods') !== -1 || bg.indexOf('Grove') !== -1 || at.indexOf('Forest') !== -1) return 'Forest';
-  if (bg.indexOf('Plains') !== -1 || bg.indexOf('Steppe') !== -1 || at.indexOf('Plains') !== -1) return 'Plains';
-  return 'Astral';
-}
-
-function playCatchChime(caught) {
-  try {
-    var ctx = new (window.AudioContext || window.webkitAudioContext)();
-    var osc = ctx.createOscillator();
-    var gain = ctx.createGain();
-    osc.type = 'triangle';
-    if (caught) {
-      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-      osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.05);
-      osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.10);
-      osc.frequency.setValueAtTime(1046.50, ctx.currentTime + 0.16);
-      gain.gain.setValueAtTime(0.12, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.25);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.26);
-    } else {
-      osc.frequency.setValueAtTime(330, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(165, ctx.currentTime + 0.1);
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.1);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.11);
-    }
-  } catch(e) {}
-}
-
-function loadStorage() {
-  try {
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) caughtSet = JSON.parse(raw) || {};
-  } catch(e) { caughtSet = {}; }
-}
-
-function saveStorage() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(caughtSet));
-  } catch(e) {}
-}
-
-function toggleCaught(id, e) {
-  if (e) e.stopPropagation();
-  var willBeCaught = !caughtSet[id];
-  if (caughtSet[id]) {
-    delete caughtSet[id];
-  } else {
-    caughtSet[id] = true;
-  }
-  saveStorage();
-  updateTracker();
-  playCatchChime(willBeCaught);
-  render();
-}
-
-function resetCollection() {
-  if (!confirm('Reset your caught Rym collection?')) return;
-  caughtSet = {};
-  saveStorage();
-  updateTracker();
-  render();
-}
-
-function updateTracker() {
-  var total = (window.LIMES_DATA && window.LIMES_DATA.limes) ? window.LIMES_DATA.limes.length : 50;
-  var count = Object.keys(caughtSet).length;
-  var pct = Math.round((count / total) * 100);
-  document.getElementById('caughtCount').textContent = count + ' / ' + total + ' (' + pct + '%)';
-  document.getElementById('progressBar').style.width = pct + '%';
-  updateStatusPills();
-}
-
-function updateStatusPills() {
-  var total = (window.LIMES_DATA && window.LIMES_DATA.limes) ? window.LIMES_DATA.limes.length : 50;
-  var count = Object.keys(caughtSet).length;
-  var missing = Math.max(0, total - count);
-
-  var btnAll = document.getElementById('stAll');
-  var btnCaught = document.getElementById('stCaught');
-  var btnMissing = document.getElementById('stMissing');
-
-  if (btnAll) {
-    btnAll.textContent = 'All (' + total + ')';
-    btnAll.className = 'pill' + (selStatus === null ? ' on' : '');
-  }
-  if (btnCaught) {
-    btnCaught.textContent = 'Caught (' + count + ')';
-    btnCaught.className = 'pill' + (selStatus === 'caught' ? ' on status-caught' : '');
-  }
-  if (btnMissing) {
-    btnMissing.textContent = 'Missing (' + missing + ')';
-    btnMissing.className = 'pill' + (selStatus === 'missing' ? ' on status-missing' : '');
-  }
-}
-
-function buildHabitatPills() {
-  var el = document.getElementById('habitatPills');
-  if (!el || !window.LIMES_DATA || !window.LIMES_DATA.limes) return;
-  var counts = {};
-  window.LIMES_DATA.limes.forEach(function(l) {
-    var h = getHabitat(l);
-    counts[h] = (counts[h] || 0) + 1;
-  });
-  el.innerHTML = HABITATS.map(function(h) {
-    var on = (selHabitat === h) ? ' on biome-' + h : '';
-    var cnt = counts[h] || 0;
-    return '<button class="pill' + on + '" onclick="toggleHabitat(\'' + h + '\')">' + h + ' (' + cnt + ')</button>';
-  }).join('');
-}
-
-function toggleHabitat(h) {
-  selHabitat = (selHabitat === h) ? null : h;
-  buildHabitatPills();
-  render();
-}
-
-function init() {
-  loadStorage();
-  updateTracker();
-
-  buildHabitatPills();
-  buildPills('stepPills', STEPS, function(s){ return 'step-' + s; }, function(s){ return s; }, selStep, function(s){ selStep = (selStep === s) ? null : s; render(); });
-  buildPills('typePills', TYPES, function(){ return ''; }, function(t){ return t; }, selType, function(t){ selType = (selType === t) ? null : t; render(); });
-  buildPills('areaPills', AREAS, function(){ return ''; }, function(a){ return a; }, selArea, function(a){ selArea = (selArea === a) ? null : a; render(); });
-
-  updateStatusPills();
-  render();
-}
-
-function buildPills(containerId, items, clsFunc, labelFunc, selected, onClick) {
-  var el = document.getElementById(containerId);
-  el.innerHTML = items.map(function(it){
-    var on = (selected === it) ? ' on ' + clsFunc(it) : '';
-    return '<button class="pill' + on + '" onclick="(' + onClick.toString() + ')(\'' + it + '\')">' + labelFunc(it) + '</button>';
-  }).join('');
-}
-
-function setStatus(st) {
-  selStatus = st;
-  updateStatusPills();
-  render();
-}
-
-function clearFilters() {
-  selStatus = null; selHabitat = null; selStep = null; selType = null; selArea = null;
-  document.getElementById('searchInput').value = '';
-  init();
-}
-
-function render() {
-  if (!window.LIMES_DATA || !window.LIMES_DATA.limes) return;
-  var limes = window.LIMES_DATA.limes;
-  var query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-
-  var filtered = limes.filter(function(l){
-    var isCaught = !!caughtSet[l.id];
-    if (selStatus === 'caught' && !isCaught) return false;
-    if (selStatus === 'missing' && isCaught) return false;
-    if (selHabitat && getHabitat(l) !== selHabitat) return false;
-    if (selStep && l.step !== selStep) return false;
-    if (selType && l.type !== selType) return false;
-    if (selArea && l.area_type.indexOf(selArea) === -1) return false;
-    if (query) {
-      var matchName = (l.name || '').toLowerCase().indexOf(query) !== -1;
-      var matchDesc = (l.description || '').toLowerCase().indexOf(query) !== -1;
-      var matchBg = (l.background || '').toLowerCase().indexOf(query) !== -1;
-      var matchId = (l.id || '').toLowerCase().indexOf(query) !== -1;
-      if (!matchName && !matchDesc && !matchBg && !matchId) return false;
-    }
-    return true;
-  });
-
-  document.getElementById('resultsMeta').textContent = filtered.length + ' of ' + limes.length + ' Ryms shown';
-
-  var grid = document.getElementById('limesGrid');
-  if (filtered.length === 0) {
-    grid.innerHTML = '<div class="empty">No Ryms found matching your search.</div>';
-    return;
-  }
-
-  grid.innerHTML = filtered.map(function(l){
-    var isCaught = !!caughtSet[l.id];
-    var habitat = getHabitat(l);
-    var stepBadge = '<span class="badge badge-' + l.step + '">' + l.step + '</span>';
-    var habitatBadge = '<span class="biome-chip biome-' + habitat + '">' + habitat + '</span>';
-    var checkMark = isCaught ? '&#10003;' : '';
-    var iconHtml = l.icon
-      ? '<img class="lime-icon" src="' + l.icon + '" alt="' + (l.name || '') + '" loading="lazy" onerror="this.style.display=\'none\'">'
-      : '';
-
-    return '<div class="card step-' + l.step + (isCaught ? ' caught' : '') + '" onclick="toggleCaught(\'' + l.id + '\')">' +
-      '<div class="card-header">' +
-        '<div style="display:flex;align-items:center;gap:6px">' +
-          stepBadge +
-          habitatBadge +
-        '</div>' +
-        '<div class="check-box" title="Toggle caught">' + checkMark + '</div>' +
-      '</div>' +
-      '<div class="card-top">' +
-        iconHtml +
-        '<div class="card-info">' +
-          '<div class="card-title">' + l.name + '</div>' +
-          '<div class="card-desc">"' + l.description + '"</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="card-stats">' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Habitat Realm</span>' +
-          '<span class="stat-val biome-' + habitat + '">' + habitat + '</span>' +
-        '</div>' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Spawn Area</span>' +
-          '<span class="stat-val">' + l.background + '</span>' +
-        '</div>' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Terrain Block</span>' +
-          '<span class="stat-val">' + l.block + '</span>' +
-        '</div>' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Natural Rate</span>' +
-          '<span class="stat-val">' + l.rate_pct + '%</span>' +
-        '</div>' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Reward</span>' +
-          '<span class="stat-val" style="color:var(--accent)">' + l.reward + '</span>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-}
-
-document.addEventListener('DOMContentLoaded', init);
-</script>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
+</footer>
+</div>
+</div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

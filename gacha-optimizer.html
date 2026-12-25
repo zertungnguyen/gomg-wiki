@@ -1,424 +1,376 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MGG Gacha Optimizer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruit optimizer - GMG Wiki</title>
+<meta name="description" content="Mark today&#x27;s free-recruit tags and see which combination of up to three gives the best odds of the rarity you want.">
+<meta property="og:title" content="Recruit optimizer - GMG Wiki">
+<meta property="og:description" content="Mark today&#x27;s free-recruit tags and see which combination of up to three gives the best odds of the rarity you want.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css?v=6ccb4b04">
+<script src="assets/site/site.js?v=6ccb4b04"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#15171a;--card:#1d2025;--card2:#0f1114;--border:#2c3038;--text:#e3e3e3;--dim:#a8a8a8;--accent:#f5b342;--accent2:#f7c66a;--green:#2ecc71;--red:#e74c3c;--blue:#3498db;--purple:#9b59b6}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-.wrap{max-width:920px;margin:0 auto;padding:20px 16px}
-h1{font-family:'Chakra Petch',sans-serif;font-size:28px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
-.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
-.section{margin-bottom:20px}
-.section-title{font-family:'Chakra Petch',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.section-title .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.cat-Class .dot{background:#f5b342}.cat-Type .dot{background:#2ecc71}.cat-Element .dot{background:#e74c3c}.cat-Terrain .dot{background:#3498db}
-.cat-Class .section-title{color:#f5b342}.cat-Type .section-title{color:#2ecc71}.cat-Element .section-title{color:#e74c3c}.cat-Terrain .section-title{color:#3498db}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{padding:6px 14px;border-radius:6px;border:1.5px solid var(--border);background:transparent;color:var(--dim);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;user-select:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-.pill:hover{border-color:#555}
-.pill.on{color:#fff;border-color:currentColor}
-.cat-Class .pill.on{color:#f5b342;background:#f5b34218;border-color:#f5b342}
-.cat-Type .pill.on{color:#2ecc71;background:#2ecc7118;border-color:#2ecc71}
-.cat-Element .pill.on{color:#e74c3c;background:#e74c3c18;border-color:#e74c3c}
-.cat-Terrain .pill.on{color:#3498db;background:#3498db18;border-color:#3498db}
-.controls{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--card);border-radius:10px;border:1px solid var(--border);margin-bottom:20px}
-.controls label{font-size:13px;color:var(--dim);white-space:nowrap}
-.controls input[type=range]{-webkit-appearance:none;appearance:none;flex:0 0 220px;height:6px;background:var(--card2);border-radius:3px;outline:none;accent-color:var(--accent);cursor:pointer;padding:0}
-.controls input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--card);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.controls input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--card);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.controls .val{font-family:'Chakra Petch',sans-serif;font-size:22px;font-weight:600;min-width:28px;text-align:center;color:var(--accent)}
-.best{padding:16px 20px;border-radius:10px;margin-bottom:20px;background:linear-gradient(135deg,#f5b34212,#2ecc7112);border:1.5px solid #f5b34240}
-.best .label{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
-.best .row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.best .pct{font-family:'Chakra Petch',sans-serif;font-size:32px;font-weight:700;color:var(--accent)}
-.best .info{font-size:13px;color:var(--dim)}
-.empty{text-align:center;padding:48px 16px;color:var(--dim);font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-thead th{font-family:'Chakra Petch',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:10px 8px;color:var(--dim);border-bottom:1.5px solid var(--border);text-align:center;position:sticky;top:0;background:var(--bg);z-index:1}
-thead th:nth-child(2){text-align:left}
-tbody tr{border-bottom:1px solid #242830;cursor:pointer;transition:background .1s}
-tbody tr:hover{background:var(--card)}
-tbody tr.top{background:#f5b3420a}
-td{padding:8px;text-align:center}
-td:nth-child(2){text-align:left}
-.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;margin:1px 2px}
-.tag-Class{background:#f5b34220;color:#f5b342}.tag-Type{background:#2ecc7120;color:#2ecc71}.tag-Element{background:#e74c3c20;color:#e74c3c}.tag-Terrain{background:#3498db20;color:#3498db}
-.pct-hi{color:var(--green);font-weight:700}.pct-mid{color:var(--accent);font-weight:600}.pct-lo{font-weight:500}
-.s3{color:var(--accent);font-weight:700}
-.s-target-on{color:var(--accent);font-weight:700}
-.none-tag{color:var(--dim);font-style:italic;font-size:11px}
-.unit-names{font-size:10px;color:var(--dim);margin-top:4px;line-height:1.5}
-.tbl-wrap{border:1px solid var(--border);border-radius:10px;overflow:hidden;max-height:70vh;overflow-y:auto}
-.footer{margin-top:10px;font-size:11px;color:#444;text-align:right}
-
-/* Config panel (target tier + probability metric) */
-.mode-panel{padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.mode-panel .panel-label{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;margin-right:4px}
-.mode-panel .tier-opt{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:6px;border:1.5px solid var(--border);cursor:pointer;font-size:13px;color:var(--dim);transition:all .15s;user-select:none}
-.mode-panel .tier-opt input[type="radio"]{display:none}
-.mode-panel .tier-opt:hover{border-color:#555;color:var(--text)}
-.mode-panel .tier-opt.checked{color:var(--accent);background:#f5b34218;border-color:var(--accent);font-weight:600}
-.mode-panel .panel-divider{width:1px;height:22px;background:var(--border);margin:0 4px}
-.mode-panel .metric-opt{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:6px;border:1.5px solid var(--border);cursor:pointer;font-size:13px;color:var(--dim);transition:all .15s;user-select:none}
-.mode-panel .metric-opt input[type="radio"]{display:none}
-.mode-panel .metric-opt:hover{border-color:#555;color:var(--text)}
-.mode-panel .metric-opt.checked{color:var(--accent);background:#f5b34218;border-color:var(--accent);font-weight:600}
-.mode-panel .metric-help{flex-basis:100%;font-size:10px;color:var(--dim);font-style:italic;margin-top:2px}
-</style>
-
-<style>
-html, body { overflow-x: hidden !important; }
-body { padding-left: 220px !important; min-height: 100vh; }
-.mgg-sidenav {
-  position: fixed; top: 0; left: 0; width: 220px; height: 100vh;
-  background: #1d2025; border-right: 1px solid #2c3038;
-  padding: 20px 16px; display: flex; flex-direction: column; gap: 16px;
-  overflow-y: auto; z-index: 100;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  box-sizing: border-box;
+.ro-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: var(--sp-4); align-items: start; }
+@media (max-width: 64rem) { .ro-top { grid-template-columns: minmax(0, 1fr); } }
+.ro-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-1) var(--sp-3); }
+.ro-head h2 { font-size: var(--fs-base); }
+.ro-best { display: grid; gap: var(--sp-3); }
+.ro-best h2 { font-size: var(--fs-base); }
+.ro-pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.ro-chip {
+  display: inline-block; padding: 0 var(--sp-3);
+  border: 1px solid var(--primary-edge); border-radius: var(--radius-1);
+  background: var(--primary-tint); color: var(--text);
+  font-size: var(--fs-lg); font-weight: var(--fw-strong); line-height: 2rem; white-space: nowrap;
 }
-.mgg-sidenav .mgg-brand {
-  font-weight: 700; color: #f5b342; text-decoration: none; font-size: 17px;
-  padding: 4px 8px; padding-bottom: 12px; border-bottom: 1px solid #2c3038;
+.ro-stats { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); }
+.ro-stats .stat { max-width: 22rem; }
+.ro-units > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: 1.75rem; cursor: pointer; list-style: none; }
+@media (pointer: coarse) { .ro-units > summary { min-height: 2.25rem; } }
+.ro-units > summary::-webkit-details-marker { display: none; }
+.ro-units > summary::after {
+  content: ""; width: 0.4em; height: 0.4em; margin-left: var(--sp-1);
+  border: solid var(--text-3); border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); transition: transform var(--dur-1) var(--ease);
 }
-.mgg-sidenav nav { display: flex; flex-direction: column; gap: 4px; }
-.mgg-sidenav nav a {
-  color: #e3e3e3; text-decoration: none; font-size: 14px;
-  padding: 8px 12px; border-radius: 4px; transition: background 0.12s;
-}
-.mgg-sidenav nav a:hover { background: #15171a; color: #4ea1ff; }
-.mgg-sidenav nav a.current { background: #15171a; color: #f5b342; }
-.mgg-sidenav { transition: transform 0.2s ease; }
-.sn-collapse-btn { position: absolute; top: 10px; right: 8px; width: 24px; height: 24px; background: #15171a; border: 1px solid #2c3038; border-radius: 4px; color: #a8a8a8; cursor: pointer; padding: 0; line-height: 1; display: flex; align-items: center; justify-content: center; font-size: 16px; z-index: 11; transition: color .12s, border-color .12s; }
-.sn-collapse-btn:hover { color: #f5b342; border-color: #f5b342; }
-.sn-expand-btn { position: fixed; top: 10px; left: 10px; z-index: 200; width: 34px; height: 34px; background: #1d2025; border: 1px solid #2c3038; border-radius: 4px; color: #e3e3e3; cursor: pointer; padding: 0; align-items: center; justify-content: center; font-size: 18px; display: none; }
-.sn-expand-btn:hover { color: #f5b342; border-color: #f5b342; }
-body.sn-collapsed .mgg-sidenav { transform: translateX(-100%); }
-body.sn-collapsed { padding-left: 0 !important; }
-body.sn-collapsed .sn-expand-btn { display: flex; }
-body > .wrap { max-width: 100% !important; box-sizing: border-box; }
-@media (max-width: 900px) {
-  body { padding-left: 0 !important; }
-  .mgg-sidenav {
-    position: static; width: 100%; height: auto;
-    flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px;
-    border-right: none; border-bottom: 1px solid #2c3038;
-    padding: 10px 14px; overflow: visible;
-  }
-  .mgg-sidenav .mgg-brand { border-bottom: none; padding: 4px 8px; font-size: 15px; }
-  .mgg-sidenav nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
-  .mgg-sidenav nav a { padding: 4px 10px; font-size: 13px; }
-  body > .wrap { padding: 14px !important; }
-}
-@media (max-width: 480px) {
-  .mgg-sidenav nav a { font-size: 12px; padding: 3px 8px; }
-}
-/* Unbind the results table from its inner scroll container so sticky thead
-   pins to viewport (top of optimizer body) instead of .tbl-wrap. */
-body > .wrap .tbl-wrap {
-  max-height: none !important;
-  overflow-x: auto !important;
-  overflow-y: visible !important;
-  -webkit-overflow-scrolling: touch;
-}
-body > .wrap thead th { top: 0 !important; z-index: 5 !important; }
+.ro-units[open] > summary::after { transform: rotate(45deg); }
+.ro-names { display: grid; gap: var(--sp-1); margin: var(--sp-2) 0 var(--sp-1); color: var(--text-2); }
+.ro-names > div { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: var(--sp-2); align-items: start; }
 </style>
 </head>
 <body>
-<aside class="mgg-sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="mgg-brand" href="index.html">GMG Wiki</a>
-  <nav>
-    <a href="units/index.html">Units</a>
-    <a href="keywords/index.html">Keywords</a>
-    <a href="gacha-optimizer.html" class="current">Gacha Optimizer</a>
-    <a href="talent-simulator.html">Talent Simulator</a>
-    <a href="talent-manage.html">My Talents</a>
-    <a href="build-team.html">Build Team</a>
-    <a href="search-unit.html">Search &middot; Units</a>
-    <a href="search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="search-gear.html">Search &middot; Gear</a>
-    <a href="gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="search-runes.html">Search &middot; Runes</a>
-    <a href="search-godstone.html">Search &middot; Jewels</a>
-    <a href="search-blessing.html">Search &middot; Blessings</a>
-    <a href="search-limes.html">Ryms (Limes)</a>
-    <a href="search-vault.html">Shops &amp; Vaults</a>
-    <a href="search-foretell.html">Prophecies</a>
-    <a href="news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html" aria-current="page">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--tool" tabindex="-1">
+
+<h1>Recruit optimizer</h1>
+<p class="lede">Mark the tags on today's free recruit. Every combination of up to three is ranked by how likely it is to give the rarity you want.</p>
+
+<div class="stack">
+  <div class="ro-top">
+    <div class="stack">
+    <section class="filters" aria-labelledby="roTagsTitle">
+      <div class="ro-head">
+        <h2 id="roTagsTitle">Today's tags</h2>
+        <span class="count" id="tagCount"></span>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label" id="fl-Class">Class</span>
+        <div class="pills" id="pills-Class" role="group" aria-labelledby="fl-Class"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label" id="fl-Type">Type</span>
+        <div class="pills" id="pills-Type" role="group" aria-labelledby="fl-Type"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label" id="fl-Element">Element</span>
+        <div class="pills" id="pills-Element" role="group" aria-labelledby="fl-Element"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label" id="fl-Terrain">Terrain</span>
+        <div class="pills" id="pills-Terrain" role="group" aria-labelledby="fl-Terrain"></div>
+      </div>
+      <div><button class="btn btn--quiet btn--sm" type="button" id="clearBtn" hidden>Clear tags</button></div>
+    </section>
+
+    <div class="empty" id="empty">
+      <strong>No tags marked.</strong>Mark the tags the game shows you today to rank their combinations.
+    </div>
+
+    <section class="panel ro-best" id="best" aria-labelledby="bestTitle" hidden>
+      <h2 id="bestTitle">Best pick</h2>
+      <div class="ro-pick" id="bestPick"></div>
+      <div class="ro-stats" id="bestStats"></div>
+      <p class="note" id="bestOther" hidden></p>
+    </section>
+    </div>
+
+    <details class="filter-box" open data-narrow-closed>
+      <summary>Options</summary>
+      <div class="filters filters--stacked">
+        <div class="filter-group">
+          <span class="filter-label" id="l-target">Rarity you want</span>
+          <div class="seg seg--block" role="group" aria-labelledby="l-target" id="segTarget">
+            <button type="button" data-v="3">3-star</button>
+            <button type="button" data-v="2">2-star</button>
+            <button type="button" data-v="1">1-star</button>
+            <button type="button" data-v="0">0-star</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label" id="l-max">Tags to pick, at most</span>
+          <div class="seg seg--block" role="group" aria-labelledby="l-max" id="segMax">
+            <button type="button" data-v="1">1</button>
+            <button type="button" data-v="2">2</button>
+            <button type="button" data-v="3">3</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label" id="l-by">Rank by</span>
+          <div class="seg seg--block" role="group" aria-labelledby="l-by" id="segBy">
+            <button type="button" data-v="share">Share of pool</button>
+            <button type="button" data-v="chance">Roll chance</button>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="howNote"></p>
+    </details>
+  </div>
+
+  <div id="results" hidden>
+    <div class="results-bar"><p class="count" id="count"></p></div>
+    <div class="table-wrap" id="tableWrap">
+      <table class="data data--stack">
+        <thead><tr>
+          <th class="num">Rank</th>
+          <th>Tags</th>
+          <th class="num" id="thShare"><button class="sort" type="button" data-by="share"></button></th>
+          <th class="num" id="thChance"><button class="sort" type="button" data-by="chance"></button></th>
+          <th class="num">S</th><th class="num">A</th><th class="num">B</th><th class="num">C</th>
+          <th class="num">Units</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="leftOut" hidden></p>
+  </div>
+
+  <p class="note" id="poolNote"></p>
+</div>
+
 <script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
+(function () {
+  "use strict";
+  // The pool the daily tag recruit draws from. Filled in at build time (sitegen/data.py, parse_recruit_pool).
+  const UNITS=[{"star": 2, "name": "Astral Guardian", "cls": "Warrior", "type": "Divine", "elem": "Dark", "terrain": "Astral", "w": 100}, {"star": 3, "name": "Astral Fiend", "cls": "Mage", "type": "Divine", "elem": "Dark", "terrain": "Astral", "w": 10}, {"star": 3, "name": "Stellar Archer", "cls": "Archer", "type": "Divine", "elem": "Light", "terrain": "Astral", "w": 10}, {"star": 3, "name": "Imp", "cls": "Warrior", "type": "Divine", "elem": "Dark", "terrain": "Forest", "w": 10}, {"star": 0, "name": "Goblin Scout", "cls": "Warrior", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 10000}, {"star": 0, "name": "Goblin Hunter", "cls": "Archer", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 10000}, {"star": 1, "name": "Shining Maiden", "cls": "Warrior", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 1000}, {"star": 1, "name": "Goblin Warrior", "cls": "Warrior", "type": "Spirit", "elem": "Fire", "terrain": "Plains", "w": 1000}, {"star": 1, "name": "Sparkbolt", "cls": "Warrior", "type": "Spirit", "elem": "Light", "terrain": "Plains", "w": 1000}, {"star": 1, "name": "Goblin Mage", "cls": "Mage", "type": "Spirit", "elem": "Fire", "terrain": "Plains", "w": 1000}, {"star": 1, "name": "Star Pupil", "cls": "Mage", "type": "Spirit", "elem": "Dark", "terrain": "Plains", "w": 1000}, {"star": 2, "name": "Hunter Brave", "cls": "Warrior", "type": "Spirit", "elem": "Fire", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Pepper", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Lurking Shadow", "cls": "Archer", "type": "Spirit", "elem": "Dark", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Candy", "cls": "Archer", "type": "Spirit", "elem": "Fire", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Poppy", "cls": "Mage", "type": "Spirit", "elem": "Light", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Goblin Priest", "cls": "Priest", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Zhaocai", "cls": "Priest", "type": "Spirit", "elem": "Light", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Gale Warrior", "cls": "Warrior", "type": "Demon", "elem": "Wind", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Tempest Herald", "cls": "Mage", "type": "Demon", "elem": "Wind", "terrain": "Plains", "w": 100}, {"star": 3, "name": "Windstrider", "cls": "Archer", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 10}, {"star": 3, "name": "Earth Herald", "cls": "Mage", "type": "Spirit", "elem": "Earth", "terrain": "Plains", "w": 10}, {"star": 0, "name": "Slime Warrior", "cls": "Warrior", "type": "Demon", "elem": "Fire", "terrain": "Forest", "w": 10000}, {"star": 0, "name": "Slime Mage", "cls": "Mage", "type": "Demon", "elem": "Water", "terrain": "Forest", "w": 10000}, {"star": 0, "name": "Slime Priest", "cls": "Priest", "type": "Demon", "elem": "Light", "terrain": "Forest", "w": 10000}, {"star": 1, "name": "Academy Priest", "cls": "Priest", "type": "Spirit", "elem": "Light", "terrain": "Forest", "w": 1000}, {"star": 1, "name": "Treant Guard", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 1000}, {"star": 1, "name": "Slime Maid", "cls": "Priest", "type": "Demon", "elem": "Light", "terrain": "Forest", "w": 1000}, {"star": 1, "name": "Fairy Archer", "cls": "Archer", "type": "Construct", "elem": "Wind", "terrain": "Forest", "w": 1000}, {"star": 1, "name": "Lost Soul", "cls": "Mage", "type": "Undead", "elem": "Dark", "terrain": "Forest", "w": 1000}, {"star": 2, "name": "Giant Slime", "cls": "Warrior", "type": "Demon", "elem": "Water", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Elder Dryad", "cls": "Mage", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Thorn Dryad", "cls": "Mage", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Broken Blade", "cls": "Warrior", "type": "Construct", "elem": "Dark", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Lost Aegis", "cls": "Warrior", "type": "Construct", "elem": "Light", "terrain": "Forest", "w": 100}, {"star": 3, "name": "Slime Queen", "cls": "Mage", "type": "Demon", "elem": "Light", "terrain": "Forest", "w": 10}, {"star": 3, "name": "Holy Blade", "cls": "Warrior", "type": "Construct", "elem": "Light", "terrain": "Forest", "w": 10}, {"star": 3, "name": "Forest Nymph", "cls": "Priest", "type": "Divine", "elem": "Light", "terrain": "Forest", "w": 10}, {"star": 0, "name": "Bee Warrior", "cls": "Warrior", "type": "Spirit", "elem": "Dark", "terrain": "Plains", "w": 10000}, {"star": 0, "name": "Bee Hunter", "cls": "Archer", "type": "Spirit", "elem": "Dark", "terrain": "Plains", "w": 10000}, {"star": 1, "name": "Warg Warrior", "cls": "Warrior", "type": "Spirit", "elem": "Fire", "terrain": "Plains", "w": 1000}, {"star": 1, "name": "Harpy Girl", "cls": "Warrior", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 1000}, {"star": 1, "name": "Wolfkin Hunter", "cls": "Archer", "type": "Spirit", "elem": "Fire", "terrain": "Plains", "w": 1000}, {"star": 1, "name": "Wolfkin Shaman", "cls": "Mage", "type": "Spirit", "elem": "Earth", "terrain": "Plains", "w": 1000}, {"star": 2, "name": "Dire Wolf", "cls": "Warrior", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Warg Archer", "cls": "Archer", "type": "Spirit", "elem": "Earth", "terrain": "Plains", "w": 100}, {"star": 2, "name": "War Priest", "cls": "Priest", "type": "Spirit", "elem": "Fire", "terrain": "Plains", "w": 100}, {"star": 3, "name": "Harpy Princess", "cls": "Archer", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 10}, {"star": 3, "name": "Wasp Witch", "cls": "Mage", "type": "Spirit", "elem": "Dark", "terrain": "Plains", "w": 10}, {"star": 0, "name": "Gold Digger", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Mounts", "w": 10000}, {"star": 0, "name": "Mine Gatherer", "cls": "Archer", "type": "Spirit", "elem": "Earth", "terrain": "Mounts", "w": 10000}, {"star": 1, "name": "Troll Guard", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Mounts", "w": 1000}, {"star": 1, "name": "Troll Hurler", "cls": "Archer", "type": "Spirit", "elem": "Earth", "terrain": "Mounts", "w": 1000}, {"star": 1, "name": "Grand Explorer", "cls": "Warrior", "type": "Spirit", "elem": "Light", "terrain": "Mounts", "w": 1000}, {"star": 1, "name": "Silver Songstress", "cls": "Priest", "type": "Demon", "elem": "Light", "terrain": "Mounts", "w": 1000}, {"star": 2, "name": "Troll Overseer", "cls": "Priest", "type": "Spirit", "elem": "Earth", "terrain": "Mounts", "w": 100}, {"star": 2, "name": "Stone Guard", "cls": "Warrior", "type": "Demon", "elem": "Earth", "terrain": "Mounts", "w": 100}, {"star": 2, "name": "Fire Banshee", "cls": "Warrior", "type": "Demon", "elem": "Fire", "terrain": "Mounts", "w": 100}, {"star": 2, "name": "Boulder Gunner", "cls": "Archer", "type": "Demon", "elem": "Earth", "terrain": "Mounts", "w": 100}, {"star": 2, "name": "Gilt Archer", "cls": "Archer", "type": "Demon", "elem": "Light", "terrain": "Mounts", "w": 100}, {"star": 3, "name": "Earth Witch", "cls": "Mage", "type": "Spirit", "elem": "Earth", "terrain": "Mounts", "w": 10}, {"star": 3, "name": "Golden Maiden", "cls": "Warrior", "type": "Demon", "elem": "Light", "terrain": "Mounts", "w": 10}, {"star": 0, "name": "Fishfolk Scout", "cls": "Warrior", "type": "Spirit", "elem": "Water", "terrain": "Ocean", "w": 10000}, {"star": 0, "name": "Fishfolk Warrior", "cls": "Warrior", "type": "Spirit", "elem": "Water", "terrain": "Ocean", "w": 10000}, {"star": 0, "name": "Fishfolk Priest", "cls": "Priest", "type": "Spirit", "elem": "Water", "terrain": "Ocean", "w": 10000}, {"star": 1, "name": "Silverscale Guard", "cls": "Warrior", "type": "Spirit", "elem": "Water", "terrain": "Ocean", "w": 1000}, {"star": 1, "name": "Blueshark Drill", "cls": "Warrior", "type": "Spirit", "elem": "Water", "terrain": "Ocean", "w": 1000}, {"star": 1, "name": "Silverscale Siren", "cls": "Priest", "type": "Spirit", "elem": "Water", "terrain": "Ocean", "w": 1000}, {"star": 1, "name": "Ghost Sailor", "cls": "Warrior", "type": "Undead", "elem": "Dark", "terrain": "Ocean", "w": 1000}, {"star": 1, "name": "Ghost Gunner", "cls": "Archer", "type": "Undead", "elem": "Dark", "terrain": "Ocean", "w": 1000}, {"star": 2, "name": "Naga Archer", "cls": "Archer", "type": "Spirit", "elem": "Water", "terrain": "Ocean", "w": 100}, {"star": 2, "name": "Tide Guard", "cls": "Warrior", "type": "Demon", "elem": "Water", "terrain": "Ocean", "w": 100}, {"star": 2, "name": "Water Mage", "cls": "Mage", "type": "Demon", "elem": "Water", "terrain": "Ocean", "w": 100}, {"star": 2, "name": "Ghost Mate", "cls": "Warrior", "type": "Undead", "elem": "Dark", "terrain": "Ocean", "w": 100}, {"star": 3, "name": "Ghost Captain", "cls": "Warrior", "type": "Undead", "elem": "Dark", "terrain": "Ocean", "w": 10}, {"star": 3, "name": "Serene Undine", "cls": "Priest", "type": "Demon", "elem": "Water", "terrain": "Ocean", "w": 10}, {"star": 0, "name": "Silent Hunter", "cls": "Warrior", "type": "Spirit", "elem": "Wind", "terrain": "Forest", "w": 10000}, {"star": 0, "name": "Wildcat Hunter", "cls": "Archer", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 10000}, {"star": 1, "name": "Academy Apprentice", "cls": "Mage", "type": "Spirit", "elem": "Fire", "terrain": "Forest", "w": 1000}, {"star": 1, "name": "Fighter Apprentice", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 1000}, {"star": 2, "name": "Soul Mage", "cls": "Mage", "type": "Spirit", "elem": "Dark", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Academy Mentor", "cls": "Mage", "type": "Spirit", "elem": "Fire", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Magic Attendant", "cls": "Archer", "type": "Spirit", "elem": "Dark", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Botanist", "cls": "Priest", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Jungle Hunter", "cls": "Archer", "type": "Spirit", "elem": "Wind", "terrain": "Forest", "w": 100}, {"star": 3, "name": "Grand Magician", "cls": "Mage", "type": "Spirit", "elem": "Dark", "terrain": "Forest", "w": 10}, {"star": 3, "name": "Shadow Dragoness", "cls": "Warrior", "type": "Spirit", "elem": "Dark", "terrain": "Forest", "w": 10}, {"star": 1, "name": "Shell Maiden", "cls": "Archer", "type": "Spirit", "elem": "Water", "terrain": "Beach", "w": 1000}, {"star": 1, "name": "Aqua Soldier", "cls": "Warrior", "type": "Spirit", "elem": "Water", "terrain": "Beach", "w": 1000}, {"star": 2, "name": "Fish Herder", "cls": "Mage", "type": "Spirit", "elem": "Water", "terrain": "Beach", "w": 100}, {"star": 2, "name": "Aqua Commander", "cls": "Warrior", "type": "Spirit", "elem": "Water", "terrain": "Beach", "w": 100}, {"star": 2, "name": "Fishfolk Vanguard", "cls": "Warrior", "type": "Spirit", "elem": "Wind", "terrain": "Beach", "w": 100}, {"star": 2, "name": "Coco Tosser", "cls": "Archer", "type": "Spirit", "elem": "Wind", "terrain": "Beach", "w": 100}, {"star": 3, "name": "Flawless Sage", "cls": "Priest", "type": "Spirit", "elem": "Light", "terrain": "Beach", "w": 10}, {"star": 3, "name": "Dawn Dragoness", "cls": "Warrior", "type": "Spirit", "elem": "Water", "terrain": "Beach", "w": 10}, {"star": 0, "name": "Shroom Charmer", "cls": "Priest", "type": "Spirit", "elem": "Dark", "terrain": "Mounts", "w": 10000}, {"star": 0, "name": "Blue Shroom", "cls": "Mage", "type": "Spirit", "elem": "Water", "terrain": "Mounts", "w": 10000}, {"star": 1, "name": "Spore Guard", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Mounts", "w": 1000}, {"star": 1, "name": "Spore Archer", "cls": "Archer", "type": "Spirit", "elem": "Wind", "terrain": "Mounts", "w": 1000}, {"star": 1, "name": "Wandering Doll", "cls": "Warrior", "type": "Construct", "elem": "Dark", "terrain": "Mounts", "w": 1000}, {"star": 2, "name": "Spore Witch", "cls": "Mage", "type": "Spirit", "elem": "Earth", "terrain": "Mounts", "w": 100}, {"star": 2, "name": "Green Cap", "cls": "Priest", "type": "Spirit", "elem": "Wind", "terrain": "Mounts", "w": 100}, {"star": 2, "name": "Boom Shroom", "cls": "Archer", "type": "Spirit", "elem": "Fire", "terrain": "Mounts", "w": 100}, {"star": 2, "name": "Jade Golem", "cls": "Mage", "type": "Construct", "elem": "Wind", "terrain": "Mounts", "w": 100}, {"star": 3, "name": "Crystal Shroom", "cls": "Mage", "type": "Spirit", "elem": "Light", "terrain": "Mounts", "w": 10}, {"star": 3, "name": "Core Golem", "cls": "Warrior", "type": "Construct", "elem": "Earth", "terrain": "Mounts", "w": 10}, {"star": 0, "name": "Legion Scout", "cls": "Warrior", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 10000}, {"star": 0, "name": "Legion Priest", "cls": "Priest", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 10000}, {"star": 1, "name": "Legion Archer", "cls": "Archer", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 1000}, {"star": 1, "name": "Brawler Girl", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Plains", "w": 1000}, {"star": 2, "name": "Wild Beastmaster", "cls": "Warrior", "type": "Spirit", "elem": "Wind", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Minotaur Priest", "cls": "Priest", "type": "Spirit", "elem": "Earth", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Legion Cavalry", "cls": "Warrior", "type": "Spirit", "elem": "Fire", "terrain": "Plains", "w": 100}, {"star": 2, "name": "Minotaur Blade", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Plains", "w": 100}, {"star": 3, "name": "Legion Commander", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Plains", "w": 10}, {"star": 3, "name": "Minotaur Brave", "cls": "Warrior", "type": "Spirit", "elem": "Fire", "terrain": "Plains", "w": 10}, {"star": 3, "name": "Snowman Knightess", "cls": "Warrior", "type": "Demon", "elem": "Water", "terrain": "Tundra", "w": 10}, {"star": 3, "name": "Frost Spider Queen", "cls": "Archer", "type": "Spirit", "elem": "Water", "terrain": "Tundra", "w": 10}, {"star": 0, "name": "Desert Rogue", "cls": "Warrior", "type": "Spirit", "elem": "Fire", "terrain": "Desert", "w": 10000}, {"star": 0, "name": "Desert Hunter", "cls": "Warrior", "type": "Spirit", "elem": "Fire", "terrain": "Desert", "w": 10000}, {"star": 1, "name": "Ruin Seeker", "cls": "Mage", "type": "Spirit", "elem": "Fire", "terrain": "Desert", "w": 1000}, {"star": 1, "name": "Desert Guard", "cls": "Warrior", "type": "Spirit", "elem": "Light", "terrain": "Desert", "w": 1000}, {"star": 2, "name": "Mercenary Gunner", "cls": "Archer", "type": "Spirit", "elem": "Fire", "terrain": "Desert", "w": 100}, {"star": 2, "name": "Solar Priest", "cls": "Mage", "type": "Spirit", "elem": "Light", "terrain": "Desert", "w": 100}, {"star": 2, "name": "Lunar Priest", "cls": "Mage", "type": "Spirit", "elem": "Dark", "terrain": "Desert", "w": 100}, {"star": 2, "name": "Wasteland Hunter", "cls": "Warrior", "type": "Spirit", "elem": "Fire", "terrain": "Desert", "w": 100}, {"star": 3, "name": "Desert Dancer", "cls": "Archer", "type": "Spirit", "elem": "Fire", "terrain": "Desert", "w": 10}, {"star": 3, "name": "Titan Lancer", "cls": "Warrior", "type": "Construct", "elem": "Earth", "terrain": "Desert", "w": 10}, {"star": 2, "name": "Quicksand Assassin", "cls": "Archer", "type": "Demon", "elem": "Earth", "terrain": "Desert", "w": 100}, {"star": 2, "name": "Dune Herald", "cls": "Mage", "type": "Demon", "elem": "Earth", "terrain": "Desert", "w": 100}, {"star": 2, "name": "Stinger Assassin", "cls": "Warrior", "type": "Spirit", "elem": "Dark", "terrain": "Desert", "w": 100}, {"star": 2, "name": "Thorn Archer", "cls": "Archer", "type": "Spirit", "elem": "Earth", "terrain": "Desert", "w": 100}, {"star": 3, "name": "Timeless Lord", "cls": "Warrior", "type": "Demon", "elem": "Earth", "terrain": "Desert", "w": 10}, {"star": 3, "name": "Wish Djinn", "cls": "Priest", "type": "Construct", "elem": "Wind", "terrain": "Desert", "w": 10}, {"star": 3, "name": "Crimson Dragoness", "cls": "Warrior", "type": "Spirit", "elem": "Fire", "terrain": "Volcano", "w": 10}, {"star": 2, "name": "Silver Ranger", "cls": "Archer", "type": "Spirit", "elem": "Wind", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Silver Fox Oracle", "cls": "Priest", "type": "Spirit", "elem": "Light", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Red Fox Priestess", "cls": "Priest", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 100}, {"star": 2, "name": "Alchemy Witch", "cls": "Mage", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 100}, {"star": 3, "name": "Rose Sovereign", "cls": "Mage", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 10}, {"star": 3, "name": "Troll Sorceress", "cls": "Archer", "type": "Spirit", "elem": "Wind", "terrain": "Forest", "w": 10}, {"star": 3, "name": "Naga General", "cls": "Warrior", "type": "Spirit", "elem": "Water", "terrain": "Beach", "w": 10}, {"star": 1, "name": "Lizard Warrior", "cls": "Warrior", "type": "Spirit", "elem": "Dark", "terrain": "Swamp", "w": 1000}, {"star": 2, "name": "Lizard Archer", "cls": "Archer", "type": "Spirit", "elem": "Earth", "terrain": "Swamp", "w": 100}, {"star": 2, "name": "Silent Shaman", "cls": "Mage", "type": "Spirit", "elem": "Dark", "terrain": "Swamp", "w": 100}, {"star": 2, "name": "Marshes Traveler", "cls": "Priest", "type": "Spirit", "elem": "Water", "terrain": "Swamp", "w": 100}, {"star": 2, "name": "Marshes Nymph", "cls": "Warrior", "type": "Spirit", "elem": "Earth", "terrain": "Swamp", "w": 100}, {"star": 3, "name": "Velvet Thorn", "cls": "Priest", "type": "Spirit", "elem": "Earth", "terrain": "Forest", "w": 10}];
+  // Display order of the tags. A value that is in the pool but not listed here is added at the end.
+  const ALL={Class:["Warrior","Archer","Mage","Priest"],Type:["Spirit","Construct","Demon","Undead","Divine"],Element:["Earth","Wind","Water","Fire","Light","Dark"],Terrain:["Astral","Plains","Forest","Mounts","Ocean","Beach","Tundra","Desert","Swamp","Volcano"]};
+
+  const FIELD = { Class: "cls", Type: "type", Element: "elem", Terrain: "terrain" };
+  const CATS = Object.keys(FIELD);
+  const STEP = ["C", "B", "A", "S"];            // index = stars
+  const FALLBACK_WEIGHT = [10000, 1000, 100, 10]; // used only for a unit that carries no weight of its own
+  const MAX_TAGS = 3;                           // the game refuses a fourth tag
+  const OFFERED = 7;                            // tags the game shows each day
+  const $ = (id) => document.getElementById(id);
+  const esc = GMG.esc;
+  const num = (n) => n.toLocaleString("en");
+
+  for (const cat of CATS) {
+    const extra = [...new Set(UNITS.map((u) => u[FIELD[cat]]))].filter((v) => v && !ALL[cat].includes(v)).sort();
+    ALL[cat].push(...extra);
   }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
+
+  // ---- state, restored from the address
+  const int = (v, lo, hi, fallback) => {
+    const n = parseInt(v, 10);
+    return Number.isInteger(n) && n >= lo && n <= hi ? n : fallback;
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="assets/js/nes-switcher.js"></script>
+  const picked = {};
+  for (const cat of CATS) picked[cat] = new Set(GMG.params.get(cat.toLowerCase()).filter((v) => ALL[cat].includes(v)));
+  let target = int(GMG.params.get("target")[0], 0, 3, 3);
+  let maxTags = int(GMG.params.get("max")[0], 1, MAX_TAGS, MAX_TAGS);
+  let by = GMG.params.get("by")[0] === "chance" ? "chance" : "share";
 
-<div class="wrap">
-<h1>⚔ MGG Gacha Optimizer</h1>
-<div class="sub">Guild of Monster Girls — 134 standard recruit units. Pick today's available tags, see the best filter combo for the target-tier %.</div>
+  // ---- the maths
+  const weightOf = (u) => (u.w > 0 ? u.w : FALLBACK_WEIGHT[u.star]);
 
-<div id="unitModePanel" class="mode-panel">
-  <span class="panel-label">Target tier</span>
-  <label class="tier-opt checked" data-tier="3"><input type="radio" name="targetTier" value="3" checked> 3★</label>
-  <label class="tier-opt" data-tier="2"><input type="radio" name="targetTier" value="2"> 2★</label>
-  <label class="tier-opt" data-tier="1"><input type="radio" name="targetTier" value="1"> 1★</label>
-  <label class="tier-opt" data-tier="0"><input type="radio" name="targetTier" value="0"> 0★</label>
-  <span class="panel-divider"></span>
-  <span class="panel-label">% by</span>
-  <label class="metric-opt checked" data-metric="count"><input type="radio" name="unitMetric" value="count" checked> Pool count</label>
-  <label class="metric-opt" data-metric="weight"><input type="radio" name="unitMetric" value="weight"> Roll probability</label>
-  <span class="metric-help"><strong>Pool count</strong> = how dense the target tier is in the filtered pool (target-tier units / total units). <strong>Roll probability</strong> = the actual chance of pulling a target-tier unit when you do a daily-tag recruit, weighted per Step (S=10, A=100, B=1000, C=10000 — inverse rarity, see <code>visualise-session/mechanics/recruit-rates.md</code>).</span>
-</div>
-
-<div class="section cat-Class"><div class="section-title"><span class="dot"></span>Class</div><div class="pills" id="pills-Class"></div></div>
-<div class="section cat-Type"><div class="section-title"><span class="dot"></span>Type</div><div class="pills" id="pills-Type"></div></div>
-<div class="section cat-Element"><div class="section-title"><span class="dot"></span>Element</div><div class="pills" id="pills-Element"></div></div>
-<div class="section cat-Terrain"><div class="section-title"><span class="dot"></span>Terrain</div><div class="pills" id="pills-Terrain"></div></div>
-
-<div class="controls">
-  <label>Max picks</label>
-  <input type="range" id="maxPicks" min="0" max="5" value="3">
-  <span class="val" id="maxVal">3</span>
-</div>
-
-<div id="bestBox" class="best" style="display:none">
-  <div class="label" id="bestLabel">Best pick</div>
-  <div class="row"><span class="pct" id="bestPct"></span><span class="info" id="bestInfo"></span></div>
-</div>
-
-<div id="emptyMsg" class="empty">Select today's available tags to start</div>
-<div id="tblWrap" class="tbl-wrap" style="display:none">
-<table>
-<thead><tr id="thead-row"></tr></thead>
-<tbody id="tbody"></tbody>
-</table>
-</div>
-<div class="footer" id="footer"></div>
-</div>
-
-<script>
-const UNITS=[{"star":2,"name":"Astral Guardian","cls":"Warrior","type":"Divine","elem":"Dark","terrain":"Astral"},{"star":3,"name":"Astral Fiend","cls":"Mage","type":"Divine","elem":"Dark","terrain":"Astral"},{"star":3,"name":"Stellar Archer","cls":"Archer","type":"Divine","elem":"Light","terrain":"Astral"},{"star":3,"name":"Imp","cls":"Warrior","type":"Divine","elem":"Dark","terrain":"Forest"},{"star":0,"name":"Goblin Scout","cls":"Warrior","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":0,"name":"Goblin Hunter","cls":"Archer","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":1,"name":"Shining Maiden","cls":"Warrior","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":1,"name":"Goblin Warrior","cls":"Warrior","type":"Spirit","elem":"Fire","terrain":"Plains"},{"star":1,"name":"Sparkbolt","cls":"Warrior","type":"Spirit","elem":"Light","terrain":"Plains"},{"star":1,"name":"Goblin Mage","cls":"Mage","type":"Spirit","elem":"Fire","terrain":"Plains"},{"star":1,"name":"Star Pupil","cls":"Mage","type":"Spirit","elem":"Dark","terrain":"Plains"},{"star":2,"name":"Hunter Brave","cls":"Warrior","type":"Spirit","elem":"Fire","terrain":"Plains"},{"star":2,"name":"Pepper","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Plains"},{"star":2,"name":"Lurking Shadow","cls":"Archer","type":"Spirit","elem":"Dark","terrain":"Plains"},{"star":2,"name":"Candy","cls":"Archer","type":"Spirit","elem":"Fire","terrain":"Plains"},{"star":2,"name":"Poppy","cls":"Mage","type":"Spirit","elem":"Light","terrain":"Plains"},{"star":2,"name":"Goblin Priest","cls":"Priest","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":2,"name":"Zhaocai","cls":"Priest","type":"Spirit","elem":"Light","terrain":"Plains"},{"star":2,"name":"Gale Warrior","cls":"Warrior","type":"Demon","elem":"Wind","terrain":"Plains"},{"star":2,"name":"Tempest Herald","cls":"Mage","type":"Demon","elem":"Wind","terrain":"Plains"},{"star":3,"name":"Windstrider","cls":"Archer","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":3,"name":"Earth Herald","cls":"Mage","type":"Spirit","elem":"Earth","terrain":"Plains"},{"star":0,"name":"Slime Warrior","cls":"Warrior","type":"Demon","elem":"Fire","terrain":"Forest"},{"star":0,"name":"Slime Mage","cls":"Mage","type":"Demon","elem":"Water","terrain":"Forest"},{"star":0,"name":"Slime Priest","cls":"Priest","type":"Demon","elem":"Light","terrain":"Forest"},{"star":1,"name":"Academy Priest","cls":"Priest","type":"Spirit","elem":"Light","terrain":"Forest"},{"star":1,"name":"Treant Guard","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":1,"name":"Slime Maid","cls":"Priest","type":"Demon","elem":"Light","terrain":"Forest"},{"star":1,"name":"Fairy Archer","cls":"Archer","type":"Construct","elem":"Wind","terrain":"Forest"},{"star":1,"name":"Lost Soul","cls":"Mage","type":"Undead","elem":"Dark","terrain":"Forest"},{"star":2,"name":"Giant Slime","cls":"Warrior","type":"Demon","elem":"Water","terrain":"Forest"},{"star":2,"name":"Elder Dryad","cls":"Mage","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":2,"name":"Thorn Dryad","cls":"Mage","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":2,"name":"Broken Blade","cls":"Warrior","type":"Construct","elem":"Dark","terrain":"Forest"},{"star":2,"name":"Lost Aegis","cls":"Warrior","type":"Construct","elem":"Light","terrain":"Forest"},{"star":3,"name":"Slime Queen","cls":"Mage","type":"Demon","elem":"Light","terrain":"Forest"},{"star":3,"name":"Holy Blade","cls":"Warrior","type":"Construct","elem":"Light","terrain":"Forest"},{"star":3,"name":"Forest Nymph","cls":"Priest","type":"Divine","elem":"Light","terrain":"Forest"},{"star":0,"name":"Bee Warrior","cls":"Warrior","type":"Spirit","elem":"Dark","terrain":"Plains"},{"star":0,"name":"Bee Hunter","cls":"Archer","type":"Spirit","elem":"Dark","terrain":"Plains"},{"star":1,"name":"Warg Warrior","cls":"Warrior","type":"Spirit","elem":"Fire","terrain":"Plains"},{"star":1,"name":"Harpy Girl","cls":"Warrior","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":1,"name":"Wolfkin Hunter","cls":"Archer","type":"Spirit","elem":"Fire","terrain":"Plains"},{"star":1,"name":"Wolfkin Shaman","cls":"Mage","type":"Spirit","elem":"Earth","terrain":"Plains"},{"star":2,"name":"Dire Wolf","cls":"Warrior","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":2,"name":"Warg Archer","cls":"Archer","type":"Spirit","elem":"Earth","terrain":"Plains"},{"star":2,"name":"War Priest","cls":"Priest","type":"Spirit","elem":"Fire","terrain":"Plains"},{"star":3,"name":"Harpy Princess","cls":"Archer","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":3,"name":"Wasp Witch","cls":"Mage","type":"Spirit","elem":"Dark","terrain":"Plains"},{"star":0,"name":"Gold Digger","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Mounts"},{"star":0,"name":"Mine Gatherer","cls":"Archer","type":"Spirit","elem":"Earth","terrain":"Mounts"},{"star":1,"name":"Troll Guard","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Mounts"},{"star":1,"name":"Troll Hurler","cls":"Archer","type":"Spirit","elem":"Earth","terrain":"Mounts"},{"star":1,"name":"Grand Explorer","cls":"Warrior","type":"Spirit","elem":"Light","terrain":"Mounts"},{"star":1,"name":"Silver Songstress","cls":"Priest","type":"Demon","elem":"Light","terrain":"Mounts"},{"star":2,"name":"Troll Overseer","cls":"Priest","type":"Spirit","elem":"Earth","terrain":"Mounts"},{"star":2,"name":"Stone Guard","cls":"Warrior","type":"Demon","elem":"Earth","terrain":"Mounts"},{"star":2,"name":"Fire Banshee","cls":"Warrior","type":"Demon","elem":"Fire","terrain":"Mounts"},{"star":2,"name":"Boulder Gunner","cls":"Archer","type":"Demon","elem":"Earth","terrain":"Mounts"},{"star":2,"name":"Gilt Archer","cls":"Archer","type":"Demon","elem":"Light","terrain":"Mounts"},{"star":3,"name":"Earth Witch","cls":"Mage","type":"Spirit","elem":"Earth","terrain":"Mounts"},{"star":3,"name":"Golden Maiden","cls":"Warrior","type":"Demon","elem":"Light","terrain":"Mounts"},{"star":0,"name":"Fishfolk Scout","cls":"Warrior","type":"Spirit","elem":"Water","terrain":"Ocean"},{"star":0,"name":"Fishfolk Warrior","cls":"Warrior","type":"Spirit","elem":"Water","terrain":"Ocean"},{"star":0,"name":"Fishfolk Priest","cls":"Priest","type":"Spirit","elem":"Water","terrain":"Ocean"},{"star":1,"name":"Silverscale Guard","cls":"Warrior","type":"Spirit","elem":"Water","terrain":"Ocean"},{"star":1,"name":"Blueshark Drill","cls":"Warrior","type":"Spirit","elem":"Water","terrain":"Ocean"},{"star":1,"name":"Silverscale Siren","cls":"Priest","type":"Spirit","elem":"Water","terrain":"Ocean"},{"star":1,"name":"Ghost Sailor","cls":"Warrior","type":"Undead","elem":"Dark","terrain":"Ocean"},{"star":1,"name":"Ghost Gunner","cls":"Archer","type":"Undead","elem":"Dark","terrain":"Ocean"},{"star":2,"name":"Naga Archer","cls":"Archer","type":"Spirit","elem":"Water","terrain":"Ocean"},{"star":2,"name":"Tide Guard","cls":"Warrior","type":"Demon","elem":"Water","terrain":"Ocean"},{"star":2,"name":"Water Mage","cls":"Mage","type":"Demon","elem":"Water","terrain":"Ocean"},{"star":2,"name":"Ghost Mate","cls":"Warrior","type":"Undead","elem":"Dark","terrain":"Ocean"},{"star":3,"name":"Ghost Captain","cls":"Warrior","type":"Undead","elem":"Dark","terrain":"Ocean"},{"star":3,"name":"Serene Undine","cls":"Priest","type":"Demon","elem":"Water","terrain":"Ocean"},{"star":0,"name":"Silent Hunter","cls":"Warrior","type":"Spirit","elem":"Wind","terrain":"Forest"},{"star":0,"name":"Wildcat Hunter","cls":"Archer","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":1,"name":"Academy Apprentice","cls":"Mage","type":"Spirit","elem":"Fire","terrain":"Forest"},{"star":1,"name":"Fighter Apprentice","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":2,"name":"Soul Mage","cls":"Mage","type":"Spirit","elem":"Dark","terrain":"Forest"},{"star":2,"name":"Academy Mentor","cls":"Mage","type":"Spirit","elem":"Fire","terrain":"Forest"},{"star":2,"name":"Magic Attendant","cls":"Archer","type":"Spirit","elem":"Dark","terrain":"Forest"},{"star":2,"name":"Botanist","cls":"Priest","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":2,"name":"Jungle Hunter","cls":"Archer","type":"Spirit","elem":"Wind","terrain":"Forest"},{"star":3,"name":"Grand Magician","cls":"Mage","type":"Spirit","elem":"Dark","terrain":"Forest"},{"star":3,"name":"Shadow Dragoness","cls":"Warrior","type":"Spirit","elem":"Dark","terrain":"Forest"},{"star":1,"name":"Shell Maiden","cls":"Archer","type":"Spirit","elem":"Water","terrain":"Beach"},{"star":1,"name":"Aqua Soldier","cls":"Warrior","type":"Spirit","elem":"Water","terrain":"Beach"},{"star":2,"name":"Fish Herder","cls":"Mage","type":"Spirit","elem":"Water","terrain":"Beach"},{"star":2,"name":"Aqua Commander","cls":"Warrior","type":"Spirit","elem":"Water","terrain":"Beach"},{"star":2,"name":"Fishfolk Vanguard","cls":"Warrior","type":"Spirit","elem":"Wind","terrain":"Beach"},{"star":2,"name":"Coco Tosser","cls":"Archer","type":"Spirit","elem":"Wind","terrain":"Beach"},{"star":3,"name":"Flawless Sage","cls":"Priest","type":"Spirit","elem":"Light","terrain":"Beach"},{"star":3,"name":"Dawn Dragoness","cls":"Warrior","type":"Spirit","elem":"Water","terrain":"Beach"},{"star":0,"name":"Shroom Charmer","cls":"Priest","type":"Spirit","elem":"Dark","terrain":"Mounts"},{"star":0,"name":"Blue Shroom","cls":"Mage","type":"Spirit","elem":"Water","terrain":"Mounts"},{"star":1,"name":"Spore Guard","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Mounts"},{"star":1,"name":"Spore Archer","cls":"Archer","type":"Spirit","elem":"Wind","terrain":"Mounts"},{"star":1,"name":"Wandering Doll","cls":"Warrior","type":"Construct","elem":"Dark","terrain":"Mounts"},{"star":2,"name":"Spore Witch","cls":"Mage","type":"Spirit","elem":"Earth","terrain":"Mounts"},{"star":2,"name":"Green Cap","cls":"Priest","type":"Spirit","elem":"Wind","terrain":"Mounts"},{"star":2,"name":"Boom Shroom","cls":"Archer","type":"Spirit","elem":"Fire","terrain":"Mounts"},{"star":2,"name":"Jade Golem","cls":"Mage","type":"Construct","elem":"Wind","terrain":"Mounts"},{"star":3,"name":"Crystal Shroom","cls":"Mage","type":"Spirit","elem":"Light","terrain":"Mounts"},{"star":3,"name":"Core Golem","cls":"Warrior","type":"Construct","elem":"Earth","terrain":"Mounts"},{"star":0,"name":"Legion Scout","cls":"Warrior","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":0,"name":"Legion Priest","cls":"Priest","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":1,"name":"Legion Archer","cls":"Archer","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":1,"name":"Brawler Girl","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Plains"},{"star":2,"name":"Wild Beastmaster","cls":"Warrior","type":"Spirit","elem":"Wind","terrain":"Plains"},{"star":2,"name":"Minotaur Priest","cls":"Priest","type":"Spirit","elem":"Earth","terrain":"Plains"},{"star":2,"name":"Legion Cavalry","cls":"Warrior","type":"Spirit","elem":"Fire","terrain":"Plains"},{"star":2,"name":"Minotaur Blade","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Plains"},{"star":3,"name":"Legion Commander","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Plains"},{"star":3,"name":"Minotaur Brave","cls":"Warrior","type":"Spirit","elem":"Fire","terrain":"Plains"},{"star":3,"name":"Snowman Knightess","cls":"Warrior","type":"Demon","elem":"Water","terrain":"Tundra"},{"star":3,"name":"Frost Spider Queen","cls":"Archer","type":"Spirit","elem":"Water","terrain":"Tundra"},{"star":0,"name":"Desert Rogue","cls":"Warrior","type":"Spirit","elem":"Fire","terrain":"Desert"},{"star":0,"name":"Desert Hunter","cls":"Warrior","type":"Spirit","elem":"Fire","terrain":"Desert"},{"star":1,"name":"Ruin Seeker","cls":"Mage","type":"Spirit","elem":"Fire","terrain":"Desert"},{"star":1,"name":"Desert Guard","cls":"Warrior","type":"Spirit","elem":"Light","terrain":"Desert"},{"star":2,"name":"Mercenary Gunner","cls":"Archer","type":"Spirit","elem":"Fire","terrain":"Desert"},{"star":2,"name":"Solar Priest","cls":"Mage","type":"Spirit","elem":"Light","terrain":"Desert"},{"star":2,"name":"Lunar Priest","cls":"Mage","type":"Spirit","elem":"Dark","terrain":"Desert"},{"star":2,"name":"Wasteland Hunter","cls":"Warrior","type":"Spirit","elem":"Fire","terrain":"Desert"},{"star":3,"name":"Desert Dancer","cls":"Archer","type":"Spirit","elem":"Fire","terrain":"Desert"},{"star":3,"name":"Titan Lancer","cls":"Warrior","type":"Construct","elem":"Earth","terrain":"Desert"},{"star":3,"name":"Isekai Wanderer","cls":"Priest","type":"Spirit","elem":"Dark","terrain":"Plains"},{"star":2,"name":"Quicksand Assassin","cls":"Archer","type":"Demon","elem":"Earth","terrain":"Desert"},{"star":2,"name":"Dune Herald","cls":"Mage","type":"Demon","elem":"Earth","terrain":"Desert"},{"star":2,"name":"Stinger Assassin","cls":"Warrior","type":"Spirit","elem":"Dark","terrain":"Desert"},{"star":2,"name":"Thorn Archer","cls":"Archer","type":"Spirit","elem":"Earth","terrain":"Desert"},{"star":3,"name":"Timeless Lord","cls":"Warrior","type":"Demon","elem":"Earth","terrain":"Desert"},{"star":3,"name":"Wish Djinn","cls":"Priest","type":"Construct","elem":"Wind","terrain":"Desert"},{"star":3,"name":"Crimson Dragoness","cls":"Warrior","type":"Spirit","elem":"Fire","terrain":"Volcano"},{"star":2,"name":"Silver Ranger","cls":"Archer","type":"Spirit","elem":"Wind","terrain":"Forest"},{"star":2,"name":"Silver Fox Oracle","cls":"Priest","type":"Spirit","elem":"Light","terrain":"Forest"},{"star":2,"name":"Red Fox Priestess","cls":"Priest","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":2,"name":"Alchemy Witch","cls":"Mage","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":3,"name":"Rose Sovereign","cls":"Mage","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":3,"name":"Troll Sorceress","cls":"Archer","type":"Spirit","elem":"Wind","terrain":"Forest"},{"star":3,"name":"Naga General","cls":"Warrior","type":"Spirit","elem":"Water","terrain":"Beach"},{"star":1,"name":"Lizard Warrior","cls":"Warrior","type":"Spirit","elem":"Dark","terrain":"Swamp"},{"star":2,"name":"Lizard Archer","cls":"Archer","type":"Spirit","elem":"Earth","terrain":"Swamp"},{"star":2,"name":"Silent Shaman","cls":"Mage","type":"Spirit","elem":"Dark","terrain":"Swamp"},{"star":2,"name":"Marshes Traveler","cls":"Priest","type":"Spirit","elem":"Water","terrain":"Swamp"},{"star":2,"name":"Marshes Nymph","cls":"Warrior","type":"Spirit","elem":"Earth","terrain":"Swamp"},{"star":3,"name":"Silent Hunter","cls":"Archer","type":"Spirit","elem":"Dark","terrain":"Swamp"},{"star":3,"name":"Velvet Thorn","cls":"Priest","type":"Spirit","elem":"Earth","terrain":"Forest"},{"star":3,"name":"Heartstring Messenger","cls":"Archer","type":"Divine","elem":"Light","terrain":"Forest"}];
-
-const ALL={Class:["Warrior","Archer","Mage","Priest"],Type:["Spirit","Construct","Demon","Undead","Divine"],Element:["Earth","Wind","Water","Fire","Light","Dark"],Terrain:["Astral","Plains","Forest","Mounts","Ocean","Beach","Tundra","Desert","Swamp","Volcano"]};
-const F={};
-ALL.Class.forEach(a=>F[a]="cls");ALL.Type.forEach(a=>F[a]="type");ALL.Element.forEach(a=>F[a]="elem");ALL.Terrain.forEach(a=>F[a]="terrain");
-const CAT={};
-Object.entries(ALL).forEach(([c,as])=>as.forEach(a=>CAT[a]=c));
-
-// Pool weight per Step (per CLAUDE.md: S=10, A=100, B=1000, C=10000 — inverse to rarity).
-// Indexed by star integer (3=S, 2=A, 1=B, 0=C). Used by the "Roll probability"
-// percentage mode (weighted-uniform pick path of the daily-tag recruit, see
-// visualise-session/mechanics/recruit-rates.md).
-const STEP_WEIGHT = {3: 10, 2: 100, 1: 1000, 0: 10000};
-
-let available=[];
-let maxPicks=3;
-let targetTier = 3;         // 3 / 2 / 1 / 0
-// Probability metric:
-//   "count"  — count(target tier) / total filtered units (uniform per unit)
-//   "weight" — weighted by Step pool weight (per CLAUDE.md gacha mechanics):
-//              the actual roll probability when daily-tag recruit picks a unit
-//              from the filtered subpool via raw weighted pick.
-let unitMetric = "count";
-
-function combs(arr,k){if(k===0)return[[]];if(arr.length<k)return[];const r=[];function go(s,c){if(c.length===k){r.push([...c]);return}for(let i=s;i<=arr.length-(k-c.length);i++){c.push(arr[i]);go(i+1,c);c.pop()}}go(0,[]);return r}
-function conflict(attrs){const fs={};for(const a of attrs){const f=F[a];if(fs[f]&&fs[f]!==a)return true;fs[f]=a}return false}
-function match(u,attrs){return attrs.every(a=>u[F[a]]===a)}
-
-// Compute per-tier counts + weight totals for one combo.
-function analyze(attrs){
-  const m=UNITS.filter(u=>match(u,attrs));
-  const t=m.length;
-  const counts=[0,0,0,0]; // index by star: counts[3]=s3, counts[2]=s2, ...
-  const tierWeight=[0,0,0,0]; // sum of weights per tier in the filtered pool
-  let totalWeight=0;
-  for(const u of m){
-    counts[u.star]++;
-    const w=STEP_WEIGHT[u.star];
-    tierWeight[u.star]+=w;
-    totalWeight+=w;
+  // tags: [[category, value], ...]. share = units of the wanted rarity / units in the pool.
+  // chance = their summed weight / the pool's summed weight, which is how the game draws.
+  function analyse(tags) {
+    const pool = UNITS.filter((u) => tags.every((t) => u[FIELD[t[0]]] === t[1]));
+    const n = [0, 0, 0, 0], w = [0, 0, 0, 0], names = [[], [], [], []];
+    for (const u of pool) {
+      n[u.star]++;
+      w[u.star] += weightOf(u);
+      names[u.star].push(u.name);
+    }
+    const total = w[0] + w[1] + w[2] + w[3];
+    return {
+      tags, size: pool.length, n, names,
+      share: pool.length ? n[target] / pool.length : 0,
+      chance: total ? w[target] / total : 0,
+    };
   }
-  const namesByTier={
-    3: m.filter(u=>u.star===3).map(u=>u.name),
-    2: m.filter(u=>u.star===2).map(u=>u.name),
-    1: m.filter(u=>u.star===1).map(u=>u.name),
-    0: m.filter(u=>u.star===0).map(u=>u.name),
-  };
-  return {
-    attrs,
-    total:t,
-    s3:counts[3], s2:counts[2], s1:counts[1], s0:counts[0],
-    namesByTier,
-    targetCount: counts[targetTier],
-    // Pool count percentage — what % of the filtered units belong to the
-    // target tier, ignoring the per-unit pull weight. Useful for judging
-    // "filter density" but doesn't reflect the realistic odds of a single
-    // recruit pull resolving to a target-tier unit.
-    targetPct: t>0 ? counts[targetTier]/t*100 : 0,
-    // Weight-based percentage — the actual roll probability when the
-    // daily-tag recruit picks a unit from the filtered subpool via the
-    // weighted-uniform path documented in mechanics/recruit-rates.md.
-    targetPctWeight: totalWeight>0 ? (tierWeight[targetTier] / totalWeight) * 100 : 0,
-  };
-}
 
-const TIER_LABEL = {3: "3★", 2: "2★", 1: "1★", 0: "0★"};
-
-function setTargetTier(t){
-  targetTier = t;
-  document.querySelectorAll('.mode-panel .tier-opt').forEach(el => {
-    el.classList.toggle('checked', parseInt(el.dataset.tier) === t);
-  });
-  render();
-}
-
-function setUnitMetric(m){
-  unitMetric = m;
-  document.querySelectorAll('.mode-panel .metric-opt').forEach(el => {
-    el.classList.toggle('checked', el.dataset.metric === m);
-  });
-  render();
-}
-
-function buildHeaderRow(){
-  // Order: # | Combo | <target-tier %> | 3★ | 2★ | 1★ | 0★ | Total
-  const pctLabel = unitMetric === 'weight'
-    ? `${TIER_LABEL[targetTier]} roll %`
-    : `${TIER_LABEL[targetTier]} %`;
-  const headers = ['#','Combo', pctLabel, '3★','2★','1★','0★','Total'];
-  document.getElementById('thead-row').innerHTML =
-    headers.map(h => `<th>${h}</th>`).join('');
-}
-
-// Active percentage value for the current metric (count vs weight).
-function unitPct(r){
-  return unitMetric === 'weight' ? r.targetPctWeight : r.targetPct;
-}
-
-function render(){
-  const mp=Math.min(maxPicks,available.length);
-  document.getElementById("maxVal").textContent=mp;
-  const slider=document.getElementById("maxPicks");
-  slider.max=Math.min(available.length,5);
-  // Keep slider thumb in sync with the effective mp — browsers clamp .value to .max
-  // when .max shrinks, leaving the visible thumb at 0 while our JS state (maxPicks)
-  // still holds the higher intent. Sync explicitly so thumb reflects the display.
-  slider.value=mp;
-  buildHeaderRow();
-  if(!available.length){
-    document.getElementById("emptyMsg").style.display="";
-    document.getElementById("tblWrap").style.display="none";
-    document.getElementById("bestBox").style.display="none";
-    document.getElementById("footer").textContent="";
-    return;
+  // Every way to take at most maxTags of the marked tags, never two from one category.
+  function combinations() {
+    const out = [];
+    (function walk(i, chosen) {
+      if (i === CATS.length) { out.push(chosen); return; }
+      walk(i + 1, chosen);
+      if (chosen.length >= maxTags) return;
+      for (const v of ALL[CATS[i]]) {
+        if (picked[CATS[i]].has(v)) walk(i + 1, chosen.concat([[CATS[i], v]]));
+      }
+    })(0, []);
+    return out;
   }
-  const results=[];
-  for(let k=0;k<=mp;k++){
-    const cs=k===0?[[]]:combs(available,k);
-    for(const c of cs){
-      if(conflict(c))continue;
-      results.push(analyze(c));
+
+  function pct(x, digits) {
+    const v = x * 100;
+    if (v === 0 || v >= 99.995) return v.toFixed(0) + "%";
+    if (v < 0.01) return v.toPrecision(1) + "%";
+    return v.toFixed(digits) + "%";
+  }
+
+  // ---- rendering
+  const star = () => target + "-star";
+  const chips = (tags, cls) => (tags.length
+    ? tags.map((t) => `<span class="${cls}">${esc(t[1])}</span>`).join("")
+    : '<span class="muted">No tags</span>');
+
+  function namesHtml(r) {
+    let out = "";
+    for (let s = 3; s >= 0; s--) {
+      if (r.names[s].length) out += `<div>${GMG.badge(STEP[s])}<span>${esc(r.names[s].join(", "))}</span></div>`;
+    }
+    return out;
+  }
+
+  function renderBest(rows) {
+    const key = by, other = by === "chance" ? "share" : "chance";
+    const best = rows[0];
+    if (!best || best[key] === 0) {
+      $("bestPick").innerHTML = `<span class="muted">None of the marked tags can give a ${star()} unit.</span>`;
+      $("bestStats").innerHTML = "";
+      $("bestOther").hidden = true;
+      return;
+    }
+    $("bestPick").innerHTML = chips(best.tags, "ro-chip");
+    const share = `<div class="stat"><b>${pct(best.share, 1)}</b><span>of the pool is ${star()}: ${num(best.n[target])} of ${num(best.size)} unit${best.size === 1 ? "" : "s"}</span></div>`;
+    const chance = `<div class="stat"><b>${pct(best.chance, 2)}</b><span>chance that the roll is ${star()}</span></div>`;
+    $("bestStats").innerHTML = key === "share" ? share + chance : chance + share;
+    // Say so when the other way of ranking would pick something else.
+    const rival = rows.reduce((a, b) => (b[other] > a[other] ? b : a), best);
+    const note = $("bestOther");
+    note.hidden = rival === best;
+    if (rival !== best) {
+      const label = other === "chance" ? "By roll chance" : "By share of pool";
+      const digits = other === "chance" ? 2 : 1;
+      note.innerHTML = `${label} the best pick is <strong>${rival.tags.length ? esc(rival.tags.map((t) => t[1]).join(" + ")) : "no tags"}</strong> at ${pct(rival[other], digits)}.`;
     }
   }
-  // Rank by active percentage; tie-break on raw target count.
-  results.sort((a,b)=>unitPct(b)-unitPct(a) || b.targetCount-a.targetCount);
-  const best=results[0];
-  document.getElementById("emptyMsg").style.display="none";
-  document.getElementById("tblWrap").style.display="";
-  document.getElementById("bestBox").style.display="";
 
-  const tl = TIER_LABEL[targetTier];
-  const isWeight = unitMetric === 'weight';
-  const pctVal = unitPct(best);
-  const pctText = pctVal.toFixed(isWeight ? 2 : 1) + "%";
-  const metricLabel = isWeight ? "roll %" : "pool %";
-  document.getElementById("bestLabel").textContent = `Best pick · target ${tl} · ${metricLabel}`;
-  document.getElementById("bestPct").textContent = pctText;
-  const altPct = isWeight ? best.targetPct : best.targetPctWeight;
-  const altLabel = isWeight ? "pool" : "roll";
-  document.getElementById("bestInfo").textContent =
-    (best.attrs.length ? best.attrs.join(" + ") : "None") +
-    ` → ${best.targetCount}× ${tl} / ${best.total} total (${altLabel}: ${altPct.toFixed(altLabel === 'roll' ? 2 : 1)}%)`;
+  function render() {
+    const marked = CATS.reduce((n, cat) => n + picked[cat].size, 0);
+    $("tagCount").textContent = marked > OFFERED
+      ? `${marked} marked (the game shows ${OFFERED})`
+      : marked ? `${marked} of ${OFFERED} marked` : `The game shows ${OFFERED} a day`;
+    $("clearBtn").hidden = marked === 0;
+    $("thShare").firstElementChild.textContent = star() + " share";
+    $("thChance").firstElementChild.textContent = star() + " chance";
+    $("thShare").setAttribute("aria-sort", by === "share" ? "descending" : "none");
+    $("thChance").setAttribute("aria-sort", by === "chance" ? "descending" : "none");
+    saveAddress();
 
-  const tbody=document.getElementById("tbody");
-  tbody.innerHTML="";
-  results.forEach((r,i)=>{
-    const tr=document.createElement("tr");
-    if(i===0)tr.className="top";
-    const tags=r.attrs.length?r.attrs.map(a=>`<span class="tag tag-${CAT[a]}">${a}</span>`).join(""):`<span class="none-tag">None</span>`;
-    const pct = unitPct(r);
-    // Thresholds: count mode peaks much higher than weight mode (weight gives
-    // realistic-tiny S percentages e.g. 0.5%), so adjust per metric.
-    const pc = isWeight
-      ? (pct >= 5 ? "pct-hi" : pct >= 1 ? "pct-mid" : "pct-lo")
-      : (pct >= 40 ? "pct-hi" : pct >= 25 ? "pct-mid" : "pct-lo");
-    const dec = isWeight ? 2 : 1;
-    const mainCell = `<td class="${pc}">${r.total ? pct.toFixed(dec) : "—"}</td>`;
-    // Highlight the target-tier count column.
-    const cellCls = (tier) => (targetTier === tier) ? 'class="s-target-on"' : '';
-    const namesHTML = `3★: ${r.namesByTier[3].join(", ")||"—"}` +
-      (targetTier !== 3
-        ? `<br>2★: ${r.namesByTier[2].join(", ")||"—"}<br>1★: ${r.namesByTier[1].join(", ")||"—"}<br>0★: ${r.namesByTier[0].join(", ")||"—"}`
-        : "");
-    tr.innerHTML=`<td>${i+1}</td><td><div>${tags}</div><div class="unit-names" style="display:none">${namesHTML}</div></td>${mainCell}<td ${cellCls(3)}>${r.s3}</td><td ${cellCls(2)}>${r.s2}</td><td ${cellCls(1)}>${r.s1}</td><td ${cellCls(0)}>${r.s0}</td><td>${r.total}</td>`;
-    tr.onclick=()=>{const n=tr.querySelector(".unit-names");n.style.display=n.style.display==="none"?"block":"none"};
-    tbody.appendChild(tr);
+    $("empty").hidden = marked > 0;
+    $("best").hidden = $("results").hidden = marked === 0;
+    if (!marked) return;
+
+    const all = combinations().map(analyse);
+    const rows = all.filter((r) => r.size > 0);
+    const other = by === "chance" ? "share" : "chance";
+    rows.sort((a, b) => b[by] - a[by] || b[other] - a[other] || b.n[target] - a.n[target] || a.tags.length - b.tags.length);
+
+    renderBest(rows);
+    GMG.count($("count"), rows.length, rows.length, rows.length === 1 ? "combination" : "combinations");
+    const tierCell = (r, s) => `<td class="num" data-label="${STEP[s]}">${s === target ? "<strong>" + r.n[s] + "</strong>" : r.n[s]}</td>`;
+    $("tbody").innerHTML = rows.map((r, i) => `<tr>
+<td class="num" data-label="Rank">${i + 1}</td>
+<td class="title wrap"><details class="ro-units"><summary>${chips(r.tags, "tag")}</summary><div class="ro-names">${namesHtml(r)}</div></details></td>
+<td class="num" data-label="${star()} share">${pct(r.share, 1)}</td>
+<td class="num" data-label="${star()} chance">${pct(r.chance, 2)}</td>
+${tierCell(r, 3)}${tierCell(r, 2)}${tierCell(r, 1)}${tierCell(r, 0)}
+<td class="num" data-label="Units">${num(r.size)}</td></tr>`).join("");
+    const none = all.length - rows.length;
+    $("leftOut").hidden = none === 0;
+    $("leftOut").textContent = none === 1
+      ? "1 more combination matches no unit, so the game will not let you pick it."
+      : `${none} more combinations match no unit, so the game will not let you pick them.`;
+    GMG.markScrollable();
+  }
+
+  function saveAddress() {
+    const state = {};
+    for (const cat of CATS) state[cat.toLowerCase()] = ALL[cat].filter((v) => picked[cat].has(v));
+    if (target !== 3) state.target = String(target);
+    if (maxTags !== MAX_TAGS) state.max = String(maxTags);
+    if (by !== "share") state.by = by;
+    GMG.params.set(state);
+  }
+
+  // ---- controls
+  const pillSets = CATS.map((cat) => GMG.pills($("pills-" + cat), ALL[cat], picked[cat], render,
+    cat === "Element" ? (v) => GMG.element(v) : null));
+  $("clearBtn").addEventListener("click", () => {
+    for (const cat of CATS) picked[cat].clear();
+    pillSets.forEach((p) => p.sync());
+    render();
   });
-  document.getElementById("footer").textContent=results.length+" combinations · click row to expand unit names";
-}
 
-// === Wire up controls ===
-
-// Tag pills
-Object.entries(ALL).forEach(([cat,attrs])=>{
-  const box=document.getElementById("pills-"+cat);
-  attrs.forEach(a=>{
-    const btn=document.createElement("button");
-    btn.className="pill";btn.textContent=a;
-    btn.onclick=()=>{
-      if(available.includes(a)){available=available.filter(x=>x!==a);btn.classList.remove("on")}
-      else{available.push(a);btn.classList.add("on")}
+  function segment(id, read, write) {
+    const el = $(id);
+    const sync = () => el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(read()))));
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      write(b.dataset.v);
+      sync();
       render();
-    };
-    box.appendChild(btn);
-  });
-});
+    });
+    sync();
+    return sync;
+  }
+  segment("segTarget", () => target, (v) => { target = Number(v); });
+  segment("segMax", () => maxTags, (v) => { maxTags = Number(v); });
+  const syncBy = segment("segBy", () => by, (v) => { by = v; });
+  for (const id of ["thShare", "thChance"]) {
+    $(id).firstElementChild.addEventListener("click", (e) => {
+      by = e.currentTarget.dataset.by;
+      syncBy();
+      render();
+    });
+  }
 
-// Max picks slider
-document.getElementById("maxPicks").oninput=e=>{maxPicks=+e.target.value;render()};
+  // ---- fixed text that depends on the data
+  const weights = [3, 2, 1, 0].map((s) => {
+    const seen = [...new Set(UNITS.filter((u) => u.star === s).map(weightOf))];
+    return seen.length === 1 ? `${s}-star ${num(seen[0])}` : null;
+  }).filter(Boolean);
+  $("howNote").textContent = "Share of pool counts units: those of the rarity you want, out of all units the tags leave. "
+    + "Roll chance is the real odds, because the game draws by weight"
+    + (weights.length ? ` (${weights.join(", ")})` : "")
+    + ". One common unit in the pool takes almost the whole roll, so a pool can be half 3-star and still give one very rarely.";
+  $("poolNote").textContent = `The pool is the ${num(UNITS.length)} units the daily recruit can give. Limited rate-up units are not in it.`;
 
-// Target-tier radio
-document.querySelectorAll('.mode-panel input[name="targetTier"]').forEach(r => {
-  r.addEventListener('change', ev => { if(ev.target.checked) setTargetTier(parseInt(ev.target.value)); });
-});
-
-// Probability metric radio (Pool count vs Roll probability)
-document.querySelectorAll('.mode-panel input[name="unitMetric"]').forEach(r => {
-  r.addEventListener('change', ev => { if(ev.target.checked) setUnitMetric(ev.target.value); });
-});
-
-render();
+  render();
+})();
 </script>
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
+
+</main>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
+</footer>
 </div>
+</div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

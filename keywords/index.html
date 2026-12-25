@@ -3,186 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keywords — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="../style.css">
+<title>Keywords - GMG Wiki</title>
+<meta name="description" content="Keywords: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:title" content="Keywords - GMG Wiki">
+<meta property="og:description" content="Keywords: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="../assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site/site.css?v=6ccb4b04">
+<script src="../assets/site/site.js?v=6ccb4b04"></script>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="../index.html">GMG Wiki</a>
-  <nav>
-    <a href="../units/index.html">Units</a>
-    <a href="../keywords/index.html">Keywords</a>
-    <a href="../gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="../talent-simulator.html">Talent Simulator</a>
-    <a href="../talent-manage.html">My Talents</a>
-    <a href="../build-team.html">Build Team</a>
-    <a href="../search-unit.html">Search &middot; Units</a>
-    <a href="../search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="../search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="../search-gear.html">Search &middot; Gear</a>
-    <a href="../gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="../search-runes.html">Search &middot; Runes</a>
-    <a href="../search-godstone.html">Search &middot; Jewels</a>
-    <a href="../search-blessing.html">Search &middot; Blessings</a>
-    <a href="../search-limes.html">Ryms (Limes)</a>
-    <a href="../search-vault.html">Shops &amp; Vaults</a>
-    <a href="../search-foretell.html">Prophecies</a>
-    <a href="../news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
-<script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
-  }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="../assets/js/nes-switcher.js"></script>
-<div class="page">
-<main class="content">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="../gacha-optimizer.html">Recruit optimizer</a></li><li><a href="../units/index.html">Unit list</a></li><li><a href="../search-unit.html">Unit search</a></li><li><a href="../build-team.html">Team builder</a></li><li><a href="../keywords/index.html" aria-current="page">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="../search-talent.html">Talent search</a></li><li><a href="../search-talent-new.html">Talent text search</a></li><li><a href="../talent-simulator.html">Reroll simulator</a></li><li><a href="../talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="../search-gear.html">Gear search</a></li><li><a href="../gear-drop-rates.html">Drop rates</a></li><li><a href="../search-runes.html">Runes</a></li><li><a href="../search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="../search-blessing.html">Blessings</a></li><li><a href="../search-limes.html">Ryms</a></li><li><a href="../search-vault.html">Shops and vaults</a></li><li><a href="../search-foretell.html">Prophecies</a></li><li><a href="../mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="../news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--plain" tabindex="-1">
 <h1>Keywords</h1>
-<p>94 game-term reference pages from <code>KeywordDataTable</code>. Status keywords have richer fields (StatusID, Element, Tag, Priority).</p>
-<h2>Buff (9)</h2>
-<div class="unit-grid">
-  <a href="buff-bloodlust.html">Bloodlust</a>
-  <a href="buff-faith.html">Faith</a>
-  <a href="buff-growth.html">Growth</a>
-  <a href="buff-haste.html">Haste</a>
-  <a href="buff-precision.html">Precision</a>
-  <a href="buff-regen.html">Regen</a>
-  <a href="buff-shield.html">Shield</a>
-  <a href="buff-soothe.html">Soothe</a>
-  <a href="buff-thorns.html">Thorns</a>
-</div>
-<h2>Debuff (9)</h2>
-<div class="unit-grid">
-  <a href="debuff-burn.html">Burn</a>
-  <a href="debuff-chill.html">Chill</a>
-  <a href="debuff-expose.html">Expose</a>
-  <a href="debuff-hinder.html">Hinder</a>
-  <a href="debuff-shock.html">Shock</a>
-  <a href="debuff-slow.html">Slow</a>
-  <a href="debuff-stun.html">Stun</a>
-  <a href="debuff-taunt.html">Taunt</a>
-  <a href="debuff-vulnerable.html">Vulnerable</a>
-</div>
-<h2>Instant (6)</h2>
-<div class="unit-grid">
-  <a href="instant-cleanse.html">Cleanse</a>
-  <a href="instant-decay.html">Decay</a>
-  <a href="instant-fear.html">Fear</a>
-  <a href="instant-fortitude.html">Fortitude</a>
-  <a href="instant-inspire.html">Inspire</a>
-  <a href="instant-reversal.html">Reversal</a>
-</div>
-<h2>Stat (7)</h2>
-<div class="unit-grid">
-  <a href="stat-all-stats.html">All Stats</a>
-  <a href="stat-atk.html">Atk</a>
-  <a href="stat-def.html">Def</a>
-  <a href="stat-luck.html">Luck</a>
-  <a href="stat-spd.html">Spd</a>
-  <a href="stat-toughness.html">Toughness</a>
-  <a href="stat-weakness.html">Weakness</a>
-</div>
-<h2>Mechanic (33)</h2>
-<div class="unit-grid">
-  <a href="mechanic-absorb.html">Absorb</a>
-  <a href="mechanic-act-first.html">Act First</a>
-  <a href="mechanic-action-mana.html">Action Mana</a>
-  <a href="mechanic-ally-count.html">Ally Count</a>
-  <a href="mechanic-atk.html">Atk</a>
-  <a href="mechanic-attacking.html">Attacking</a>
-  <a href="mechanic-combat-stats.html">Combat Stats</a>
-  <a href="mechanic-corruption-level.html">Corruption Level</a>
-  <a href="mechanic-counter.html">Counter</a>
-  <a href="mechanic-def.html">Def</a>
-  <a href="mechanic-distance.html">Distance</a>
-  <a href="mechanic-extra-action.html">Extra Action</a>
-  <a href="mechanic-fixed.html">Fixed</a>
-  <a href="mechanic-follow-up.html">Follow Up</a>
-  <a href="mechanic-healing.html">Healing</a>
-  <a href="mechanic-high-hp.html">High Hp</a>
-  <a href="mechanic-high-toughness.html">High Toughness</a>
-  <a href="mechanic-hit-mana.html">Hit Mana</a>
-  <a href="mechanic-hp-gain.html">Hp Gain</a>
-  <a href="mechanic-hp-loss.html">Hp Loss</a>
-  <a href="mechanic-low-hp.html">Low Hp</a>
-  <a href="mechanic-low-toughness.html">Low Toughness</a>
-  <a href="mechanic-mana-gain.html">Mana Gain</a>
-  <a href="mechanic-mana-loss.html">Mana Loss</a>
-  <a href="mechanic-max-mana.html">Max Mana</a>
-  <a href="mechanic-remove.html">Remove</a>
-  <a href="mechanic-stack-cap.html">Stack Cap</a>
-  <a href="mechanic-stacks.html">Stacks</a>
-  <a href="mechanic-starting-mana.html">Starting Mana</a>
-  <a href="mechanic-total-dmg.html">Total Dmg</a>
-  <a href="mechanic-total-hp-restored.html">Total Hp Restored</a>
-  <a href="mechanic-weakness.html">Weakness</a>
-  <a href="mechanic-weakness-exposed.html">Weakness Exposed</a>
-</div>
-<h2>Class (4)</h2>
-<div class="unit-grid">
-  <a href="class-archer.html">Archer</a>
-  <a href="class-mage.html">Mage</a>
-  <a href="class-priest.html">Priest</a>
-  <a href="class-warrior.html">Warrior</a>
-</div>
-<h2>Element (6)</h2>
-<div class="unit-grid">
-  <a href="element-dark.html">Dark</a>
-  <a href="element-earth.html">Earth</a>
-  <a href="element-fire.html">Fire</a>
-  <a href="element-light.html">Light</a>
-  <a href="element-water.html">Water</a>
-  <a href="element-wind.html">Wind</a>
-</div>
-<h2>Race (9)</h2>
-<div class="unit-grid">
-  <a href="race-construct.html">Construct</a>
-  <a href="race-dark-star-mushroom.html">Dark Star Mushroom</a>
-  <a href="race-demon.html">Demon</a>
-  <a href="race-divine.html">Divine</a>
-  <a href="race-inferno-dragon.html">Inferno Dragon</a>
-  <a href="race-lava-elemental.html">Lava Elemental</a>
-  <a href="race-silver-elemental.html">Silver Elemental</a>
-  <a href="race-spirit.html">Spirit</a>
-  <a href="race-undead.html">Undead</a>
-</div>
-<h2>Terrain (10)</h2>
-<div class="unit-grid">
-  <a href="terrain-astral.html">Astral</a>
-  <a href="terrain-beach.html">Beach</a>
-  <a href="terrain-desert.html">Desert</a>
-  <a href="terrain-forest.html">Forest</a>
-  <a href="terrain-mounts.html">Mounts</a>
-  <a href="terrain-ocean.html">Ocean</a>
-  <a href="terrain-plains.html">Plains</a>
-  <a href="terrain-swamp.html">Swamp</a>
-  <a href="terrain-tundra.html">Tundra</a>
-  <a href="terrain-volcano.html">Volcano</a>
-</div>
-<h2>Moc (1)</h2>
-<div class="unit-grid">
-  <a href="MOC.html">MOC</a>
-</div>
+<p class="lede">The terms that skill, talent and gear text refers to: 94 pages.</p>
+<section class="section"><h2>Buffs <span class="count">9</span></h2>
+<ul class="link-cols"><li><a href="buff-bloodlust.html">Bloodlust</a></li><li><a href="buff-faith.html">Faith</a></li><li><a href="buff-growth.html">Growth</a></li><li><a href="buff-haste.html">Haste</a></li><li><a href="buff-precision.html">Precision</a></li><li><a href="buff-regen.html">Regen</a></li><li><a href="buff-shield.html">Shield</a></li><li><a href="buff-soothe.html">Soothe</a></li><li><a href="buff-thorns.html">Thorns</a></li></ul></section>
+<section class="section"><h2>Debuffs <span class="count">9</span></h2>
+<ul class="link-cols"><li><a href="debuff-burn.html">Burn</a></li><li><a href="debuff-chill.html">Chill</a></li><li><a href="debuff-expose.html">Expose</a></li><li><a href="debuff-hinder.html">Hinder</a></li><li><a href="debuff-shock.html">Shock</a></li><li><a href="debuff-slow.html">Slow</a></li><li><a href="debuff-stun.html">Stun</a></li><li><a href="debuff-taunt.html">Taunt</a></li><li><a href="debuff-vulnerable.html">Vulnerable</a></li></ul></section>
+<section class="section"><h2>Instant effects <span class="count">6</span></h2>
+<ul class="link-cols"><li><a href="instant-cleanse.html">Cleanse</a></li><li><a href="instant-decay.html">Decay</a></li><li><a href="instant-fear.html">Fear</a></li><li><a href="instant-fortitude.html">Fortitude</a></li><li><a href="instant-inspire.html">Inspire</a></li><li><a href="instant-reversal.html">Reversal</a></li></ul></section>
+<section class="section"><h2>Stats <span class="count">7</span></h2>
+<ul class="link-cols"><li><a href="stat-all-stats.html">All Stats</a></li><li><a href="stat-atk.html">ATK</a></li><li><a href="stat-def.html">DEF</a></li><li><a href="stat-luck.html">Luck</a></li><li><a href="stat-spd.html">SPD</a></li><li><a href="stat-toughness.html">Toughness</a></li><li><a href="stat-weakness.html">Weakness</a></li></ul></section>
+<section class="section"><h2>Mechanics <span class="count">33</span></h2>
+<ul class="link-cols"><li><a href="mechanic-absorb.html">Absorb</a></li><li><a href="mechanic-act-first.html">Act First</a></li><li><a href="mechanic-action-mana.html">Action Mana</a></li><li><a href="mechanic-ally-count.html">Ally Count</a></li><li><a href="mechanic-atk.html">ATK</a></li><li><a href="mechanic-attacking.html">Attacking</a></li><li><a href="mechanic-combat-stats.html">Combat Stats</a></li><li><a href="mechanic-corruption-level.html">Corruption Level</a></li><li><a href="mechanic-counter.html">Counter</a></li><li><a href="mechanic-def.html">DEF</a></li><li><a href="mechanic-distance.html">Distance</a></li><li><a href="mechanic-extra-action.html">Extra Action</a></li><li><a href="mechanic-fixed.html">Fixed</a></li><li><a href="mechanic-follow-up.html">Follow-Up</a></li><li><a href="mechanic-healing.html">Healing</a></li><li><a href="mechanic-high-hp.html">High HP</a></li><li><a href="mechanic-high-toughness.html">High Toughness</a></li><li><a href="mechanic-hit-mana.html">Hit Mana</a></li><li><a href="mechanic-hp-gain.html">HP Gain</a></li><li><a href="mechanic-hp-loss.html">HP Loss</a></li><li><a href="mechanic-low-hp.html">Low HP</a></li><li><a href="mechanic-low-toughness.html">Low Toughness</a></li><li><a href="mechanic-mana-gain.html">Mana Gain</a></li><li><a href="mechanic-mana-loss.html">Mana Loss</a></li><li><a href="mechanic-max-mana.html">Max Mana</a></li><li><a href="mechanic-remove.html">Remove</a></li><li><a href="mechanic-stack-cap.html">Stack Cap</a></li><li><a href="mechanic-stacks.html">Stacks</a></li><li><a href="mechanic-starting-mana.html">Starting Mana</a></li><li><a href="mechanic-total-dmg.html">Total DMG</a></li><li><a href="mechanic-total-hp-restored.html">Total HP Restored</a></li><li><a href="mechanic-weakness.html">Weakness</a></li><li><a href="mechanic-weakness-exposed.html">Weakness Exposed</a></li></ul></section>
+<section class="section"><h2>Classes <span class="count">4</span></h2>
+<ul class="link-cols"><li><a href="class-archer.html">Archer</a></li><li><a href="class-mage.html">Mage</a></li><li><a href="class-priest.html">Priest</a></li><li><a href="class-warrior.html">Warrior</a></li></ul></section>
+<section class="section"><h2>Elements <span class="count">6</span></h2>
+<ul class="link-cols"><li><a href="element-dark.html">Dark</a></li><li><a href="element-earth.html">Earth</a></li><li><a href="element-fire.html">Fire</a></li><li><a href="element-light.html">Light</a></li><li><a href="element-water.html">Water</a></li><li><a href="element-wind.html">Wind</a></li></ul></section>
+<section class="section"><h2>Races <span class="count">9</span></h2>
+<ul class="link-cols"><li><a href="race-construct.html">Construct</a></li><li><a href="race-dark-star-mushroom.html">Dark Star Mushroom</a></li><li><a href="race-demon.html">Demon</a></li><li><a href="race-divine.html">Divine</a></li><li><a href="race-inferno-dragon.html">Inferno Dragon</a></li><li><a href="race-lava-elemental.html">Lava Elemental</a></li><li><a href="race-silver-elemental.html">Silver Elemental</a></li><li><a href="race-spirit.html">Spirit</a></li><li><a href="race-undead.html">Undead</a></li></ul></section>
+<section class="section"><h2>Terrains <span class="count">10</span></h2>
+<ul class="link-cols"><li><a href="terrain-astral.html">Astral</a></li><li><a href="terrain-beach.html">Beach</a></li><li><a href="terrain-desert.html">Desert</a></li><li><a href="terrain-forest.html">Forest</a></li><li><a href="terrain-mounts.html">Mounts</a></li><li><a href="terrain-ocean.html">Ocean</a></li><li><a href="terrain-plains.html">Plains</a></li><li><a href="terrain-swamp.html">Swamp</a></li><li><a href="terrain-tundra.html">Tundra</a></li><li><a href="terrain-volcano.html">Volcano</a></li></ul></section>
+<section class="section"><h2>Moc <span class="count">1</span></h2>
+<ul class="link-cols"><li><a href="MOC.html">Keywords MOC</a></li></ul></section>
 </main>
-<footer>
-  <p>Static export from Obsidian vault · datamine version 1.1.1.0 · generated index</p>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="../news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
 </footer>
 </div>
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
 </div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

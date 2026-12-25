@@ -1,1039 +1,893 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>GMG My Talents</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My talents - GMG Wiki</title>
+<meta name="description" content="Keep a list of your Guild of Monster Girls units and the talents on each one, with notes, filters and backups. The list stays in your browser.">
+<meta property="og:title" content="My talents - GMG Wiki">
+<meta property="og:description" content="Keep a list of your Guild of Monster Girls units and the talents on each one, with notes, filters and backups. The list stays in your browser.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css?v=6ccb4b04">
+<script src="assets/site/site.js?v=6ccb4b04"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  /* Match standard style.css palette so page shares look with the rest of the wiki. */
-  --bg:#15171a;--card:#1d2025;--card2:#0f1114;--border:#2c3038;
-  --text:#e3e3e3;--dim:#a8a8a8;--accent:#f5b342;--link:#4ea1ff;
-  --orange:#ff9933;--purple:#b66dff;--blue:#4ea3ff;--green:#5fcf6b;
-  --good:#2ecc71;--bad:#c25c5c;
+.tm-bar { margin-bottom: var(--sp-2); }
+.tm-about { margin-bottom: var(--sp-3); max-width: var(--measure); }
+.tm-alerts > .callout { margin-bottom: var(--sp-3); }
+.tm-alerts .row { margin-top: var(--sp-2); }
+.tm-q { width: 100%; max-width: 24rem; }
+.tm-sort { display: inline-flex; align-items: center; gap: var(--sp-2); }
+
+/* One unit per row, parted by lines. The slots inside are the only boxes. */
+.tm-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.tm-unit { margin: 0; border-top: 1px solid var(--line); scroll-margin-top: 4rem; }
+.tm-head { display: flex; align-items: center; gap: var(--sp-2); }
+.tm-title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; }
+.tm-toggle {
+  display: flex; align-items: center; gap: var(--sp-3); width: 100%;
+  padding: var(--sp-2) var(--sp-1); border: 0; border-radius: var(--radius-2);
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
-body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.4}
-.wrap{max-width:1180px;margin:0 auto;padding:18px 14px}
-h1{font-family:'Chakra Petch',sans-serif;font-size:26px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:2px}
-.sub{color:var(--dim);font-size:12px;margin-bottom:18px}
+@media (hover: hover) { .tm-toggle:hover { background: var(--hover); } }
+.tm-toggle::before {
+  content: ""; flex: none; width: 0.45em; height: 0.45em;
+  border: solid var(--text-2); border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); transition: transform var(--dur-1) var(--ease);
+}
+.tm-toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+.tm-noicon { flex: none; width: 30px; height: 30px; }
+.tm-text { display: grid; gap: 2px; min-width: 0; }
+.tm-name { font-size: var(--fs-base); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.tm-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-3); color: var(--text-2); font-size: var(--fs-sm); }
+.tm-check { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--control-h); height: var(--control-h); cursor: pointer; }
+.tm-check input { width: 1.125rem; height: 1.125rem; scroll-margin-bottom: 6rem; }
+.tm-move { display: flex; flex: none; gap: var(--sp-1); }
 
-/* MGG Wiki sidenav (mgg- prefix to scope) */
-html,body{overflow-x:hidden}
-body{padding-left:220px!important;min-height:100vh}
-.mgg-sidenav{
-  position:fixed;top:0;left:0;width:220px;height:100vh;
-  background:#1d2025;border-right:1px solid #2c3038;
-  padding:20px 16px;display:flex;flex-direction:column;gap:16px;
-  overflow-y:auto;z-index:100;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  box-sizing:border-box
+.tm-body { display: grid; gap: var(--sp-3); padding: var(--sp-1) var(--sp-1) var(--sp-4); }
+.tm-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 40%)), 1fr)); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.tm-slot {
+  display: grid; align-content: start; gap: var(--sp-1); min-width: 0; margin: 0; padding: var(--sp-3);
+  border: 1px solid var(--line); border-radius: var(--radius-2); background: var(--surface);
 }
-.mgg-sidenav .mgg-brand{
-  font-weight:700;color:#f5b342;text-decoration:none;font-size:17px;
-  padding:4px 8px;padding-bottom:12px;border-bottom:1px solid #2c3038
-}
-.mgg-sidenav nav{display:flex;flex-direction:column;gap:4px}
-.mgg-sidenav nav a{
-  color:#e3e3e3;text-decoration:none;font-size:14px;
-  padding:8px 12px;border-radius:4px;transition:background .12s
-}
-.mgg-sidenav nav a:hover{background:#15171a;color:#4ea1ff}
-.mgg-sidenav nav a.current{background:#15171a;color:#f5b342}
-@media(max-width:900px){
-  body{padding-left:0!important}
-  .mgg-sidenav{
-    position:static;width:100%;height:auto;
-    flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;
-    border-right:none;border-bottom:1px solid #2c3038;padding:10px 14px;overflow:visible
-  }
-  .mgg-sidenav .mgg-brand{border-bottom:none;padding:4px 8px;font-size:15px}
-  .mgg-sidenav nav{flex-direction:row;flex-wrap:wrap;gap:4px}
-  .mgg-sidenav nav a{padding:4px 10px;font-size:13px}
-}
-@media(max-width:480px){
-  .mgg-sidenav nav a{font-size:12px;padding:3px 8px}
+.tm-slot--free { align-content: center; justify-items: start; border-style: dashed; background: transparent; }
+.tm-slot-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); }
+.tm-src { color: var(--text-2); font-size: var(--fs-sm); }
+.tm-slot-acts { display: flex; gap: var(--sp-1); margin-left: calc(-1 * var(--sp-2)); }
+.tm-notes textarea { width: 100%; max-width: var(--measure); min-height: 4.5rem; resize: vertical; }
+
+.tm-delbar {
+  position: sticky; bottom: 0; z-index: var(--z-sticky);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line-strong); border-radius: var(--radius-2);
+  background: var(--overlay);
 }
 
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px}
-.card-title{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--dim);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-
-button{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:8px 14px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.5px;cursor:pointer;transition:all .15s}
-button:hover{border-color:var(--accent);color:var(--accent)}
-button.primary{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
-button.primary:hover{background:#dbb35e;color:#1a1a1a}
-button.danger{border-color:var(--bad);color:var(--bad)}
-button.danger:hover{background:var(--bad);color:#fff}
-button:disabled{opacity:.4;cursor:not-allowed}
-input[type=text],textarea,select{width:100%;padding:8px 12px;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;font-size:13px;font-family:'Noto Sans',sans-serif}
-input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
-
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.toolbar input.search{flex:1 1 220px;min-width:180px}
-.toolbar .spacer{flex:1 1 auto}
-.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{padding:4px 10px;border-radius:5px;border:1.5px solid var(--border);background:transparent;color:var(--dim);font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:10px;cursor:pointer;transition:all .15s;text-transform:uppercase;letter-spacing:.5px}
-.chip:hover{border-color:#555}
-.chip.on{color:#fff;border-color:var(--accent);background:#c9a24e25}
-.chip.s-S{border-color:var(--orange)}.chip.on.s-S{background:var(--orange);color:#1a1a1a}
-.chip.s-A{border-color:var(--purple)}.chip.on.s-A{background:var(--purple);color:#fff}
-.chip.s-B{border-color:var(--blue)}.chip.on.s-B{background:var(--blue);color:#fff}
-.chip.s-C{border-color:var(--green)}.chip.on.s-C{background:var(--green);color:#1a1a1a}
-
-.tag-pill{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;margin-right:4px;font-family:'Chakra Petch',sans-serif;letter-spacing:.5px}
-.tag-cls{background:#c9a24e20;color:#c9a24e}
-.tag-race{background:#2ecc7120;color:#2ecc71}
-.tag-elem{background:#e74c3c20;color:#e74c3c}
-.tag-step{color:#1a1a1a}
-.tag-step.s-S{background:var(--orange)}
-.tag-step.s-A{background:var(--purple);color:#fff}
-.tag-step.s-B{background:var(--blue);color:#fff}
-.tag-step.s-C{background:var(--green)}
-
-/* character card */
-.char-card{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden}
-.char-card.match{border-color:var(--accent)}
-.char-head{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
-.char-head:hover{background:var(--card2)}
-.char-head .avatar{width:44px;height:44px;border-radius:6px;object-fit:cover;background:#0a0a10;flex:0 0 auto}
-.char-head .cbox{flex:0 0 auto}
-.char-head .info{flex:1;min-width:0}
-.char-head .name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.char-head .cname{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:15px}
-.char-head .calter{color:var(--accent);font-size:11px;font-style:italic}
-.char-head .meta{font-size:11px;color:var(--dim);margin-top:2px}
-.char-head .updown{display:flex;flex-direction:column;gap:2px}
-.char-head .updown button{padding:2px 6px;font-size:10px}
-.char-head .talent-count{font-size:11px;color:var(--dim);font-family:'Chakra Petch',sans-serif;white-space:nowrap}
-.char-head .drag-handle{cursor:grab;color:var(--dim);font-size:14px;padding:2px 4px}
-.char-head .chevron{transition:transform .15s;color:var(--dim)}
-.char-card.expanded .chevron{transform:rotate(90deg)}
-
-.char-body{display:none;padding:0 12px 12px}
-.char-card.expanded .char-body{display:block}
-
-.page-tabs{display:flex;gap:4px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
-.page-tab{padding:4px 12px;border-radius:14px;border:1.5px solid var(--border);background:transparent;color:var(--dim);font-size:11px;font-family:'Chakra Petch',sans-serif;font-weight:600;cursor:pointer}
-.page-tab.active{border-color:var(--accent);color:var(--accent);background:#c9a24e15}
-.page-tab-add,.page-tab-del{width:24px;height:24px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
-
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:600px){.slots{grid-template-columns:1fr}}
-.slot{background:var(--card2);border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;min-height:56px}
-.slot.filled{border-color:#3a3a4a}
-.slot.empty{display:flex;align-items:center;justify-content:center}
-.slot .stname{font-weight:700;font-size:13px;cursor:pointer}
-.slot .st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
-.slot .st-actions{display:flex;gap:4px;flex:0 0 auto}
-.slot .st-actions button{padding:2px 6px;font-size:11px}
-.slot .steffect{font-size:11.5px;color:var(--dim);margin-top:4px;line-height:1.5}
-.slot .steffect b{color:var(--text)}
-.slot .stsrc{font-size:10px;color:var(--dim);margin-top:3px;font-family:'Chakra Petch',sans-serif}
-.slot-add-btn{background:transparent;border:1.5px dashed var(--border);color:var(--dim);width:100%;height:100%;padding:10px}
-.slot-add-btn:hover{border-color:var(--accent);color:var(--accent)}
-
-.notes-wrap{margin-top:8px}
-.notes-wrap label{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:3px;font-family:'Chakra Petch',sans-serif}
-.notes-wrap textarea{min-height:44px;resize:vertical;font-size:12px}
-
-.empty-state{text-align:center;padding:50px 20px;color:var(--dim)}
-.empty-state .big{font-size:15px;margin-bottom:6px}
-.empty-state .small{font-size:12px}
-
-/* modals */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:10px;max-width:640px;width:100%;max-height:86vh;display:flex;flex-direction:column}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border)}
-.modal-head h3{font-family:'Chakra Petch',sans-serif;font-size:15px;color:var(--accent)}
-.modal-close{background:transparent;border:none;font-size:18px;color:var(--dim);cursor:pointer;padding:2px 8px}
-.modal-close:hover{color:var(--bad)}
-.modal-body{padding:14px 16px;overflow-y:auto;flex:1}
-.modal-foot{padding:12px 16px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
-
-.pick-list{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto}
-.pick-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:var(--card2)}
-.pick-row:hover{border-color:var(--accent)}
-.pick-row.disabled{opacity:.4;cursor:not-allowed}
-.pick-row img{width:36px;height:36px;border-radius:5px;object-fit:cover;background:#0a0a10;flex:0 0 auto}
-.pick-row .prow-name{font-weight:700;font-size:13px}
-.pick-row .prow-alter{color:var(--accent);font-size:10px;font-style:italic;margin-left:4px}
-.pick-row .prow-tags{margin-top:3px}
-.pick-row .prow-effect{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.4}
-.pick-load-more{text-align:center;padding:10px;color:var(--dim);font-size:11px}
-
-.overview-list{display:flex;flex-direction:column;gap:6px}
-.ov-row{padding:8px 10px;background:var(--card2);border:1px solid var(--border);border-radius:6px}
-.ov-row .ov-head{display:flex;justify-content:space-between;font-weight:700;font-size:13px}
-.ov-row .ov-entries{font-size:11px;color:var(--dim);margin-top:4px}
-
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--accent);color:var(--text);padding:10px 18px;border-radius:8px;font-size:13px;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,.4)}
-.toast.error{border-color:var(--bad);color:#ffb3b3}
-
-.footer{margin-top:24px;font-size:11px;color:#444;text-align:center;line-height:1.6}
-.hidden-input{display:none}
-
-@media(max-width:900px){
-  body{padding-bottom:90px}
-  .wrap{padding:14px 10px}
-  h1{font-size:21px}
-  .slots{grid-template-columns:1fr}
+/* Choosing from a long list: the search box stays, the list scrolls. */
+.tm-find { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); }
+.tm-picks { height: min(26rem, 50dvh); padding: var(--sp-1) var(--sp-2); overflow: auto; }
+.tm-pick {
+  display: flex; align-items: flex-start; gap: var(--sp-3); width: 100%;
+  padding: var(--sp-2); border: 0; border-bottom: 1px solid var(--line);
+  background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer;
 }
-</style>
-<style id="mgg-sidenav-collapse">
-.mgg-sidenav{transition:transform .2s ease}
-.sn-collapse-btn{position:absolute;top:10px;right:8px;width:24px;height:24px;background:#15171a;border:1px solid #2c3038;border-radius:4px;color:#a8a8a8;cursor:pointer;padding:0;line-height:1;display:flex;align-items:center;justify-content:center;font-size:16px;z-index:11;transition:color .12s,border-color .12s}
-.sn-collapse-btn:hover{color:#f5b342;border-color:#f5b342}
-.sn-expand-btn{position:fixed;top:10px;left:10px;z-index:200;width:34px;height:34px;background:#1d2025;border:1px solid #2c3038;border-radius:4px;color:#e3e3e3;cursor:pointer;padding:0;align-items:center;justify-content:center;font-size:18px;display:none}
-.sn-expand-btn:hover{color:#f5b342;border-color:#f5b342}
-body.sn-collapsed .mgg-sidenav{transform:translateX(-100%)}
-body.sn-collapsed{padding-left:0!important}
-body.sn-collapsed .sn-expand-btn{display:flex}
+.tm-pick:disabled { color: var(--text-3); cursor: default; }
+@media (hover: hover) { .tm-pick:not(:disabled):hover { background: var(--hover); } }
+.tm-pick .tm-text { flex: 1 1 auto; }
+.tm-find .check { min-height: var(--control-h); }
+.tm-none { padding: var(--sp-5) var(--sp-3); color: var(--text-2); text-align: center; }
+.tm-over td.tm-units { min-width: 12rem; }
+@media (max-width: 40rem) { .tm-over td.tm-units { min-width: 0; } }
 </style>
 </head>
 <body>
-<aside class="mgg-sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="mgg-brand" href="index.html">GMG Wiki</a>
-  <nav>
-    <a href="units/index.html">Units</a>
-    <a href="keywords/index.html">Keywords</a>
-    <a href="gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="talent-simulator.html">Talent Simulator</a>
-    <a href="talent-manage.html" class="current">My Talents</a>
-    <a href="build-team.html">Build Team</a>
-    <a href="search-unit.html">Search &middot; Units</a>
-    <a href="search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="search-gear.html">Search &middot; Gear</a>
-    <a href="gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="search-runes.html">Search &middot; Runes</a>
-    <a href="search-godstone.html">Search &middot; Jewels</a>
-    <a href="search-blessing.html">Search &middot; Blessings</a>
-    <a href="search-limes.html">Ryms (Limes)</a>
-    <a href="search-vault.html">Shops &amp; Vaults</a>
-    <a href="search-foretell.html">Prophecies</a>
-    <a href="news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
-<script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
-  }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="assets/js/nes-switcher.js"></script>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html" aria-current="page">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--tool" tabindex="-1">
+<h1>My talents</h1>
+<p class="lede">Record the units you own and the talents on each one. The list is kept in this browser only and is never uploaded.</p>
 
+<div id="loadError" class="callout callout--bad" hidden>The talent data did not load. Your saved list has not been touched. Reload the page to try again.</div>
 
-<div class="wrap">
-<h1>📋 My Talents</h1>
-<div class="sub">Personal talent tracker — client-side only, saved in this browser. Export a backup before clearing site data.</div>
-
-<div id="loading" class="card">Loading talent-manage-data.json...</div>
-
-<div id="app" style="display:none">
-
-<div class="card">
-  <div class="card-title">
-    <span id="overviewBtn" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted">Talent overview: <span id="ovCount">0</span> slotted</span>
-    <span id="charCount">0 characters</span>
-  </div>
-  <div class="toolbar">
-    <input type="text" class="search" id="globalSearch" placeholder="Search added characters by name or talent...">
-  </div>
-  <div class="toolbar">
-    <button class="primary" id="addCharBtn">+ Add Character</button>
-    <button id="deleteModeBtn">Delete Characters</button>
-    <button id="expandAllBtn">Expand all</button>
-    <button id="collapseAllBtn">Collapse all</button>
-    <span class="spacer"></span>
-    <select id="sortSelect" style="width:auto">
-      <option value="added">Sort: Added order</option>
-      <option value="class">Sort: Class</option>
-      <option value="step">Sort: Step</option>
-      <option value="element">Sort: Element</option>
-      <option value="star">Sort: Star (desc)</option>
-    </select>
-  </div>
-  <div class="chip-row" id="filterChips"></div>
-  <div class="toolbar" style="margin-top:2px">
-    <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);cursor:pointer">
-      <input type="checkbox" id="showExclusive" style="width:auto"> Show Exclusive talents in picker
-    </label>
-  </div>
-  <div class="toolbar" style="margin-top:6px">
-    <button id="importSaveBtn">Import from player_save.json</button>
-    <button id="importJsonBtn">Import JSON backup</button>
-    <button id="exportJsonBtn">Export JSON backup</button>
-    <input type="file" id="importSaveFile" class="hidden-input" accept=".json">
-    <input type="file" id="importJsonFile" class="hidden-input" accept=".json">
-  </div>
-  <div class="toolbar" id="deleteModeBar" style="display:none;margin-top:6px">
-    <span id="deleteModeCount" style="font-size:12px;color:var(--dim)">0 selected</span>
-    <span class="spacer"></span>
-    <button class="danger" id="deleteConfirmBtn">Delete selected</button>
-    <button id="deleteCancelBtn">Cancel</button>
-  </div>
+<div class="tm-alerts">
+<div id="damaged" class="callout callout--bad" hidden>
+<span id="damagedText"></span>
+<div class="row">
+<button class="btn" type="button" id="damagedSave">Download the saved data</button>
+<button class="btn" type="button" id="damagedGo"></button>
+</div>
+</div>
+<div id="saveWarn" class="callout callout--warn" role="alert" hidden>Warning: this browser is not saving your changes, so they will be gone when you close the page. Storage may be blocked or full. Export a backup to keep them.</div>
+<div id="importError" class="callout callout--bad" role="alert" hidden></div>
 </div>
 
-<div id="charList"></div>
-
-<div id="emptyState" class="empty-state" style="display:none">
-  <div class="big">No characters added.</div>
-  <div class="small">Click <strong>Add Character</strong> or <strong>Import player_save.json</strong> to start.</div>
+<div id="app" hidden>
+<div class="row spread tm-bar">
+<div class="row">
+<button class="btn btn--primary" type="button" id="addBtn">Add a unit</button>
+<button class="btn" type="button" id="overviewBtn">Talent overview</button>
 </div>
-
-<div class="card" style="margin-top:16px">
-  <div class="toolbar">
-    <button id="importSaveBtn2">Import from player_save.json</button>
-    <button id="importJsonBtn2">Import JSON backup</button>
-    <button id="exportJsonBtn2">Export JSON backup</button>
-  </div>
+<div class="row">
+<button class="btn" type="button" id="importSaveBtn">Import game save</button>
+<button class="btn" type="button" id="importJsonBtn">Import backup</button>
+<button class="btn" type="button" id="exportJsonBtn">Export backup</button>
 </div>
+<input type="file" id="importSaveFile" accept=".json" aria-label="Game save file" hidden>
+<input type="file" id="importJsonFile" accept=".json" aria-label="Backup file" hidden>
+</div>
+<p class="note tm-about">Export a backup before you clear site data. A backup holds your units, their talents and your notes. Star and level come only from a game save (player_save.json) and are not in a backup.</p>
 
-<div class="footer">Guild of Monster Girls · My Talents · data stored locally in your browser (localStorage), never uploaded anywhere.</div>
+<div id="work">
+<details class="filter-box" open data-narrow-closed>
+<summary>Filters <span class="n" id="filterCount"></span></summary>
+<div class="filters">
+<div class="filter-group">
+<label class="filter-label" for="q">Text</label>
+<input class="tm-q" id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Unit, talent or effect, such as Burn">
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-cls">Class</span>
+<div class="pills" id="pills-cls" role="group" aria-labelledby="fl-cls"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-step">Rarity</span>
+<div class="pills" id="pills-step" role="group" aria-labelledby="fl-step"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-elem">Element</span>
+<div class="pills" id="pills-elem" role="group" aria-labelledby="fl-elem"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-more">Only units</span>
+<div class="pills" id="pills-more" role="group" aria-labelledby="fl-more"></div>
+</div>
+</div>
+</details>
 
+<div class="results-bar">
+<div class="row">
+<p class="count" id="count"></p>
+<span class="muted" id="talentTotal"></span>
+<button class="btn btn--quiet btn--sm" type="button" id="clearBtn" hidden>Clear filters</button>
+</div>
+<div class="row">
+<span class="tm-sort"><label class="label" for="sort">Sort by</label>
+<select id="sort">
+<option value="added">Your order</option>
+<option value="class">Class</option>
+<option value="step">Rarity</option>
+<option value="element">Element</option>
+<option value="star">Star, highest first</option>
+</select></span>
+<button class="btn btn--quiet btn--sm" type="button" id="expandBtn">Expand all</button>
+<button class="btn btn--quiet btn--sm" type="button" id="collapseBtn">Collapse all</button>
+<button class="btn btn--quiet btn--sm" type="button" id="deleteModeBtn">Delete units</button>
 </div>
 </div>
 
-<!-- Add character modal -->
-<div class="modal-overlay" id="addCharModal" style="display:none">
-  <div class="modal">
-    <div class="modal-head"><h3>Add Character <span id="addCharTotal" style="color:var(--dim);font-size:11px;font-weight:400"></span></h3><button class="modal-close" data-close="addCharModal">✕</button></div>
-    <div class="modal-body">
-      <input type="text" id="addCharSearch" placeholder="Search character name (fuzzy match, e.g. 'star arch')...">
-      <div class="pick-list" id="addCharList" style="margin-top:10px"></div>
-      <div class="pick-load-more" id="addCharLoadMore" style="display:none">Scroll for more...</div>
-    </div>
-  </div>
+<ol class="tm-list" id="list"></ol>
+<div class="tm-delbar" id="deleteBar" role="group" aria-label="Delete units" hidden>
+<span class="grow" id="deleteCount" role="status"></span>
+<button class="btn btn--quiet btn--sm" type="button" id="deleteAllBtn">Select all shown</button>
+<button class="btn btn--sm" type="button" id="deleteCancelBtn">Cancel</button>
+<button class="btn btn--sm" type="button" id="deleteOkBtn">Delete selected</button>
+</div>
+<div class="empty" id="empty" hidden><strong>No unit in your list matches.</strong>Remove a filter or shorten the search text.<br><button class="btn" type="button" id="emptyClear">Clear filters</button></div>
 </div>
 
-<!-- Talent picker modal -->
-<div class="modal-overlay" id="talentPickModal" style="display:none">
-  <div class="modal">
-    <div class="modal-head"><h3>Choose a Talent</h3><button class="modal-close" data-close="talentPickModal">✕</button></div>
-    <div class="modal-body">
-      <input type="text" id="talentPickSearch" placeholder="Search talent name / effect...">
-      <div class="pick-list" id="talentPickList" style="margin-top:10px"></div>
-      <div class="pick-load-more" id="talentPickLoadMore" style="display:none">Scroll for more...</div>
-    </div>
-  </div>
+<div class="empty" id="start" hidden><strong>Your list is empty.</strong>Add a unit to start, or import a backup or a game save.</div>
 </div>
 
-<!-- Overview modal -->
-<div class="modal-overlay" id="overviewModal" style="display:none">
-  <div class="modal">
-    <div class="modal-head"><h3>Talent Overview</h3><button class="modal-close" data-close="overviewModal">✕</button></div>
-    <div class="modal-body">
-      <div class="overview-list" id="overviewList"></div>
-    </div>
-  </div>
+<dialog class="dialog" id="unitDialog" aria-labelledby="unitTitle">
+<div class="dialog-head"><h2 id="unitTitle">Add a unit</h2><button class="btn btn--sm" type="button" data-close>Close</button></div>
+<div class="tm-find">
+<div class="field"><label class="label" for="unitQ">Search units</label><input id="unitQ" type="search" autocomplete="off" spellcheck="false" placeholder="Name, such as Stellar Archer" autofocus></div>
+<p class="count" id="unitCount"></p>
 </div>
+<div class="tm-picks" id="unitList"></div>
+</dialog>
 
-<!-- Confirm modal (generic) -->
-<div class="modal-overlay" id="confirmModal" style="display:none">
-  <div class="modal" style="max-width:420px">
-    <div class="modal-head"><h3 id="confirmTitle">Confirm</h3><button class="modal-close" data-close="confirmModal">✕</button></div>
-    <div class="modal-body"><p id="confirmMsg" style="font-size:13px;line-height:1.6"></p></div>
-    <div class="modal-foot">
-      <button id="confirmCancelBtn">Cancel</button>
-      <button class="danger" id="confirmOkBtn">Confirm</button>
-    </div>
-  </div>
+<dialog class="dialog" id="talentDialog" aria-labelledby="talentTitle">
+<div class="dialog-head"><h2 id="talentTitle">Choose a talent</h2><button class="btn btn--sm" type="button" data-close>Close</button></div>
+<div class="tm-find">
+<div class="field"><label class="label" for="talentQ">Search talents</label><input id="talentQ" type="search" autocomplete="off" spellcheck="false" placeholder="Name, effect or ID, such as Chill" autofocus></div>
+<label class="check"><input type="checkbox" id="showExclusive"> Include talents exclusive to one unit</label>
+<p class="count" id="talentCount"></p>
 </div>
+<div class="tm-picks" id="talentList"></div>
+</dialog>
+
+<dialog class="dialog" id="overviewDialog" aria-labelledby="overviewTitle">
+<div class="dialog-head"><h2 id="overviewTitle">Talent overview</h2><button class="btn btn--sm" type="button" data-close>Close</button></div>
+<div class="dialog-body" id="overviewBody"></div>
+</dialog>
+
+<dialog class="dialog" id="askDialog" aria-labelledby="askTitle" aria-describedby="askText">
+<div class="dialog-head"><h2 id="askTitle"></h2></div>
+<div class="dialog-body"><p id="askText"></p></div>
+<div class="dialog-foot">
+<button class="btn" type="button" id="askCancel" autofocus></button>
+<button class="btn" type="button" id="askOk"></button>
+</div>
+</dialog>
+
+<p class="toast" id="toast" role="status" hidden></p>
 
 <script>
-const STORAGE_KEY = 'zergpt.talent-manage.v1';
-const LEGACY_KEY = ''; // no legacy key exists yet — placeholder for a future bump
-const PAGE_SIZE = 20;
+(function () {
+  "use strict";
+  // Saved list, unchanged since the first version of this page:
+  //   { version, updated_at, characters: [{ charId, notes, talentPages: [{ slots: [{ id } | null, x4] }],
+  //     _expanded, _activePageIdx, _star?, _level? }], ui: { sort, filter: { cls, step, elem, hasNotes, starMax }, showExclusive } }
+  // Backup file: { _type: "talent-manage", data: [{ charId, notes, talentPages }] }
+  const STORAGE_KEY = "zergpt.talent-manage.v1";
+  const BACKUP_TYPE = "talent-manage";
+  const SLOTS = 4, MAX_PAGES = 4, MAX_STAR = 5;
+  const STEP_ORDER = ["S", "A", "B", "C"];     // preferred order only: the values come from the data
 
-let DATA = null;           // { units:[], talents:{} }
-let unitById = {};
-let state = null;          // persisted+runtime state
-let deleteMode = false;
-let deleteSelected = new Set();
-let addCharVisibleCount = PAGE_SIZE;
-let talentPickVisibleCount = PAGE_SIZE;
-let talentPickCtx = null;  // {charIdx, pageIdx, slotIdx}
-let confirmCb = null;
+  const $ = (id) => document.getElementById(id);
+  const esc = GMG.esc;
+  const say = (n, one, many) => `${n.toLocaleString("en")} ${n === 1 ? one : many || one + "s"}`;
+  const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 
-const $ = id => document.getElementById(id);
+  let units = new Map(), talents = new Map(), talentRows = [];
+  let state = null;
+  let query = "";
+  let deleting = false;
+  let marked = new Set();       // character objects ticked for deletion
+  let pick = null;              // { ch, page, slot } the talent dialog is choosing for
 
-// ---------- fuzzy matcher (ported from hxsngh) ----------
-function fuzzy(text, query) {
-  const n = (text || '').toLowerCase();
-  const r = (query || '').trim().toLowerCase();
-  if (!r) return true;
-  return n.includes(r) || [...r].every(c => n.includes(c));
-}
+  // ---------- reading what was saved or imported ----------
+  const emptyPage = () => ({ slots: Array(SLOTS).fill(null) });
+  const blankState = () => ({ version: 1, updated_at: new Date().toISOString(), characters: [], ui: { sort: "added", filter: {}, showExclusive: false } });
 
-// ---------- storage ----------
-function loadState() {
-  let raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw && LEGACY_KEY) {
-    raw = localStorage.getItem(LEGACY_KEY);
-    if (raw) { localStorage.setItem(STORAGE_KEY, raw); localStorage.removeItem(LEGACY_KEY); }
-  }
-  if (raw) {
-    try {
-      const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.characters)) return parsed;
-    } catch {}
-  }
-  return { version: 1, updated_at: new Date().toISOString(), characters: [], ui: { sort: 'added', filter: {}, showExclusive: false } };
-}
-
-function saveState() {
-  state.updated_at = new Date().toISOString();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
-
-// ---------- helpers ----------
-function emptyPages() {
-  return [{ slots: [null, null, null, null] }];
-}
-
-function normalizePages(pages) {
-  const out = (pages || []).map(p => {
-    const slots = (p && Array.isArray(p.slots)) ? p.slots.slice(0, 4) : [];
-    while (slots.length < 4) slots.push(null);
-    return { slots };
-  });
-  if (out.length === 0) out.push({ slots: [null, null, null, null] });
-  return out.slice(0, 4);
-}
-
-function talentCount(ch) {
-  let n = 0;
-  ch.talentPages.forEach(p => p.slots.forEach(s => { if (s) n++; }));
-  return n;
-}
-
-function totalTalentCount() {
-  let n = 0;
-  state.characters.forEach(ch => n += talentCount(ch));
-  return n;
-}
-
-function stepWeight(step) {
-  return { S: 4, A: 3, B: 2, C: 1 }[String(step || '').toUpperCase()] || 0;
-}
-
-function toast(msg, isError) {
-  const el = document.createElement('div');
-  el.className = 'toast' + (isError ? ' error' : '');
-  el.textContent = msg;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 3200);
-}
-
-function showConfirm(title, msg, onOk) {
-  $('confirmTitle').textContent = title;
-  $('confirmMsg').textContent = msg;
-  confirmCb = onOk;
-  $('confirmModal').style.display = 'flex';
-}
-
-function closeModal(id) { $(id).style.display = 'none'; }
-
-document.querySelectorAll('[data-close]').forEach(btn => {
-  btn.addEventListener('click', () => closeModal(btn.dataset.close));
-});
-document.querySelectorAll('.modal-overlay').forEach(ov => {
-  ov.addEventListener('click', e => { if (e.target === ov) ov.style.display = 'none'; });
-});
-
-// ---------- render: character list ----------
-function visibleCharacters() {
-  let list = state.characters.map((ch, idx) => ({ ch, idx }));
-
-  // filter chips
-  const f = state.ui.filter || {};
-  if (f.cls) list = list.filter(({ ch }) => (unitById[ch.charId] || {}).cls === f.cls);
-  if (f.step) list = list.filter(({ ch }) => (unitById[ch.charId] || {}).step === f.step);
-  if (f.elem) list = list.filter(({ ch }) => (unitById[ch.charId] || {}).elem === f.elem);
-  if (f.hasNotes) list = list.filter(({ ch }) => (ch.notes || '').trim().length > 0);
-  if (f.starMax) list = list.filter(({ ch }) => (ch._star || 0) >= 5);
-
-  // search (two-bucket: name match first, then talent-content match)
-  const q = ($('globalSearch').value || '').trim();
-  if (q) {
-    const nameBucket = [], talentBucket = [];
-    list.forEach(item => {
-      const u = unitById[item.ch.charId] || {};
-      if (fuzzy(u.name, q) || fuzzy(u.alter, q)) { nameBucket.push(item); return; }
-      let hit = false;
-      item.ch.talentPages.forEach((p, pIdx) => p.slots.forEach(s => {
-        if (s && s.id) {
-          const t = DATA.talents[s.id];
-          if (t && (fuzzy(t.name, q) || fuzzy(t.effect, q))) { hit = true; item._matchPage = pIdx; }
-        }
-      }));
-      if (hit) talentBucket.push(item);
-    });
-    list = [...nameBucket, ...talentBucket];
-  } else {
-    list.forEach(item => delete item._matchPage);
-  }
-
-  // sort
-  const sort = state.ui.sort || 'added';
-  if (sort !== 'added') {
-    list = list.slice().sort((a, b) => {
-      const ua = unitById[a.ch.charId] || {}, ub = unitById[b.ch.charId] || {};
-      if (sort === 'class') return (ua.cls || '').localeCompare(ub.cls || '');
-      if (sort === 'element') return (ua.elem || '').localeCompare(ub.elem || '');
-      if (sort === 'step') return stepWeight(ub.step) - stepWeight(ua.step);
-      if (sort === 'star') return (b.ch._star || 0) - (a.ch._star || 0);
-      return 0;
-    });
-  }
-  return list;
-}
-
-function renderFilterChips() {
-  const classes = [...new Set(DATA.units.map(u => u.cls))].filter(Boolean).sort();
-  const steps = ['S', 'A', 'B', 'C'];
-  const elems = [...new Set(DATA.units.map(u => u.elem))].filter(Boolean).sort();
-  const f = state.ui.filter || {};
-  const wrap = $('filterChips');
-  wrap.innerHTML = '';
-
-  function addChip(label, key, value, extraClass) {
-    const on = f[key] === value;
-    const c = document.createElement('button');
-    c.className = 'chip' + (extraClass ? ' ' + extraClass : '') + (on ? ' on' : '');
-    c.textContent = label;
-    c.onclick = () => {
-      state.ui.filter = state.ui.filter || {};
-      state.ui.filter[key] = on ? null : value;
-      saveState(); render();
+  // Bring one saved unit into shape. `tally.bad` counts what could not be read, so nothing goes missing silently.
+  function readCharacter(raw, tally) {
+    if (!isObj(raw) || typeof raw.charId !== "string" || !raw.charId) { tally.bad++; return null; }
+    const readSlot = (s) => {
+      if (!s || (isObj(s) && !s.id)) return null;
+      if (isObj(s) && typeof s.id === "string") return { id: s.id };
+      tally.bad++;
+      return null;
     };
-    wrap.appendChild(c);
+    let pages = [];
+    if (Array.isArray(raw.talentPages)) {
+      pages = raw.talentPages.map((p) => {
+        if (!isObj(p) || !Array.isArray(p.slots)) { if (p) tally.bad++; return emptyPage(); }
+        if (p.slots.length > SLOTS) tally.bad++;
+        const slots = p.slots.slice(0, SLOTS).map(readSlot);
+        while (slots.length < SLOTS) slots.push(null);
+        return { slots };
+      });
+    } else if (raw.talentPages != null) tally.bad++;
+    if (pages.length > MAX_PAGES) { tally.bad++; pages = pages.slice(0, MAX_PAGES); }
+    if (!pages.length) pages.push(emptyPage());
+    let notes = raw.notes;
+    if (typeof notes !== "string") { if (notes != null) tally.bad++; notes = ""; }
+    return { charId: raw.charId, notes, talentPages: pages };
   }
-  classes.forEach(c => addChip(c, 'cls', c));
-  steps.forEach(s => addChip(s, 'step', s, 's-' + s));
-  elems.forEach(e => addChip(e, 'elem', e));
 
-  const notesChip = document.createElement('button');
-  notesChip.className = 'chip' + (f.hasNotes ? ' on' : '');
-  notesChip.textContent = 'Has notes';
-  notesChip.onclick = () => { state.ui.filter.hasNotes = !f.hasNotes; saveState(); render(); };
-  wrap.appendChild(notesChip);
-
-  const starChip = document.createElement('button');
-  starChip.className = 'chip' + (f.starMax ? ' on' : '');
-  starChip.textContent = 'Star max (5★)';
-  starChip.onclick = () => { state.ui.filter.starMax = !f.starMax; saveState(); render(); };
-  wrap.appendChild(starChip);
-}
-
-function slotHtml(ch, chIdx, pageIdx, slotIdx, slot) {
-  if (!slot || !slot.id) {
-    return `<div class="slot empty">
-      <button class="slot-add-btn" onclick="openTalentPicker(${chIdx},${pageIdx},${slotIdx})">+ Add talent</button>
-    </div>`;
+  // Returns { state, raw, bad, readable }. bad > 0 means part of the saved list could not be read.
+  function readStored() {
+    let raw = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { $("saveWarn").hidden = false; }
+    if (!raw) return { state: blankState(), raw, bad: 0, readable: true };
+    let saved = null;
+    try { saved = JSON.parse(raw); } catch (e) { /* handled below */ }
+    if (!isObj(saved) || !Array.isArray(saved.characters)) return { state: blankState(), raw, bad: 1, readable: false };
+    const tally = { bad: 0 };
+    saved.characters = saved.characters.map((c) => {
+      const clean = readCharacter(c, tally);
+      if (!clean) return null;
+      const ch = Object.assign({}, c, clean);
+      ch._expanded = !!ch._expanded;
+      const at = ch._activePageIdx;
+      ch._activePageIdx = Number.isInteger(at) && at >= 0 ? Math.min(at, ch.talentPages.length - 1) : 0;
+      return ch;
+    }).filter(Boolean);
+    if (!isObj(saved.ui)) saved.ui = { sort: "added", filter: {}, showExclusive: false };
+    if (!isObj(saved.ui.filter)) saved.ui.filter = {};
+    return { state: saved, raw, bad: tally.bad, readable: true };
   }
-  const t = DATA.talents[slot.id];
-  if (!t) {
-    return `<div class="slot filled">
-      <div class="st-head"><span class="stname" style="color:var(--dim)">Unknown talent (${slot.id})</span>
-      <div class="st-actions"><button onclick="removeSlot(${chIdx},${pageIdx},${slotIdx})">✕</button></div></div>
-    </div>`;
+
+  function save() {
+    state.updated_at = new Date().toISOString();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); $("saveWarn").hidden = true; }
+    catch (e) { $("saveWarn").hidden = false; }
   }
-  const stepColor = { S: 'var(--orange)', A: 'var(--purple)', B: 'var(--blue)', C: 'var(--green)' }[t.step] || 'var(--dim)';
-  const src = t.exclusive ? 'Exclusive' : (t.race ? 'Race: ' + t.race : t.cls ? 'Class: ' + t.cls : t.elem ? 'Element: ' + t.elem : 'Generic');
-  return `<div class="slot filled">
-    <div class="st-head">
-      <span class="stname" style="color:${stepColor}" onclick="toggleSlotExpand(this)">${escapeHtml(t.name)}</span>
-      <div class="st-actions"><button onclick="confirmRemoveSlot(${chIdx},${pageIdx},${slotIdx})">✕</button></div>
-    </div>
-    <div class="stsrc">${escapeHtml(src)}</div>
-    <div class="steffect">${t.effect}</div>
-  </div>`;
-}
 
-function toggleSlotExpand(el) {
-  const slot = el.closest('.slot');
-  const eff = slot.querySelector('.steffect');
-  eff.style.display = eff.style.display === 'none' ? 'block' : 'none';
-}
-
-function escapeHtml(s) {
-  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-function charCardHtml(item) {
-  const { ch, idx } = item;
-  const u = unitById[ch.charId] || { name: ch.charId, cls: '', race: '', elem: '', step: '', icon: '' };
-  const expandedCls = ch._expanded ? ' expanded' : '';
-  const matchCls = item._matchPage !== undefined ? ' match' : '';
-  const activePageIdx = ch._activePageIdx || 0;
-  const page = ch.talentPages[activePageIdx] || ch.talentPages[0];
-
-  const pageTabs = ch.talentPages.map((p, i) => `
-    <button class="page-tab${i === activePageIdx ? ' active' : ''}" onclick="event.stopPropagation();setActivePage(${idx},${i})">Page ${i + 1}</button>
-  `).join('');
-
-  const addPageBtn = ch.talentPages.length < 4
-    ? `<button class="page-tab-add" title="Add page" onclick="event.stopPropagation();addPage(${idx})">+</button>` : '';
-  const delPageBtn = ch.talentPages.length > 1
-    ? `<button class="page-tab-del" title="Remove this page" onclick="event.stopPropagation();confirmRemovePage(${idx},${activePageIdx})">−</button>` : '';
-
-  const slotsHtml = page.slots.map((s, si) => slotHtml(ch, idx, activePageIdx, si, s)).join('');
-
-  const starBadge = ch._star ? `<span class="talent-count">★${ch._star}${ch._level ? ' Lv' + ch._level : ''}</span>` : '';
-
-  return `<div class="char-card${expandedCls}${matchCls}" data-idx="${idx}">
-    <div class="char-head" onclick="toggleExpand(${idx})">
-      ${deleteMode ? `<input type="checkbox" class="cbox" onclick="event.stopPropagation();toggleDeleteSelect(${idx},this.checked)" ${deleteSelected.has(idx) ? 'checked' : ''}>` : `<span class="drag-handle" title="Reorder">⋮⋮</span>`}
-      <img class="avatar" src="${u.icon || ''}" onerror="this.style.visibility='hidden'" alt="">
-      <div class="info">
-        <div class="name-row">
-          <span class="cname">${escapeHtml(u.name)}</span>
-          ${u.alter ? `<span class="calter">${escapeHtml(u.alter)}</span>` : ''}
-          ${u.cls ? `<span class="tag-pill tag-cls">${escapeHtml(u.cls)}</span>` : ''}
-          ${u.elem ? `<span class="tag-pill tag-elem">${escapeHtml(u.elem)}</span>` : ''}
-          ${u.step ? `<span class="tag-pill tag-step s-${u.step}">${u.step}</span>` : ''}
-        </div>
-        <div class="meta">${talentCount(ch)} talent(s) slotted · ${ch.talentPages.length} page(s)${ch.notes ? ' · has notes' : ''}</div>
-      </div>
-      ${!deleteMode ? `<div class="updown"><button onclick="event.stopPropagation();moveChar(${idx},-1)">▲</button><button onclick="event.stopPropagation();moveChar(${idx},1)">▼</button></div>` : ''}
-      ${starBadge}
-      <span class="chevron">▶</span>
-    </div>
-    <div class="char-body">
-      <div class="page-tabs">${pageTabs}${addPageBtn}${delPageBtn}</div>
-      <div class="slots">${slotsHtml}</div>
-      <div class="notes-wrap">
-        <label>Notes</label>
-        <textarea placeholder="Freeform notes for this character..." onchange="setNotes(${idx}, this.value)">${escapeHtml(ch.notes || '')}</textarea>
-      </div>
-    </div>
-  </div>`;
-}
-
-function render() {
-  $('charCount').textContent = state.characters.length + ' character' + (state.characters.length === 1 ? '' : 's');
-  $('ovCount').textContent = totalTalentCount();
-  renderFilterChips();
-  $('showExclusive').checked = !!state.ui.showExclusive;
-  $('sortSelect').value = state.ui.sort || 'added';
-
-  const list = visibleCharacters();
-  $('charList').innerHTML = list.map(charCardHtml).join('');
-  $('emptyState').style.display = state.characters.length === 0 ? 'block' : 'none';
-  $('deleteModeBar').style.display = deleteMode ? 'flex' : 'none';
-  $('deleteModeCount').textContent = deleteSelected.size + ' selected';
-
-  document.querySelectorAll('.char-card').forEach(card => {
-    const idx = parseInt(card.dataset.idx, 10);
-    const ch = state.characters[idx];
-    if (ch && ch._expanded) card.classList.add('expanded');
-  });
-}
-
-// ---------- character actions ----------
-function toggleExpand(idx) {
-  if (deleteMode) return;
-  const ch = state.characters[idx];
-  ch._expanded = !ch._expanded;
-  render();
-}
-
-function setActivePage(idx, pageIdx) {
-  state.characters[idx]._activePageIdx = pageIdx;
-  render();
-}
-
-function addPage(idx) {
-  const ch = state.characters[idx];
-  if (ch.talentPages.length >= 4) return;
-  ch.talentPages.push({ slots: [null, null, null, null] });
-  ch._activePageIdx = ch.talentPages.length - 1;
-  saveState(); render();
-}
-
-function confirmRemovePage(idx, pageIdx) {
-  showConfirm('Remove page', `Remove Page ${pageIdx + 1} and its slotted talents?`, () => {
-    const ch = state.characters[idx];
-    ch.talentPages.splice(pageIdx, 1);
-    if (ch._activePageIdx >= ch.talentPages.length) ch._activePageIdx = ch.talentPages.length - 1;
-    saveState(); render();
-  });
-}
-
-function setNotes(idx, val) {
-  state.characters[idx].notes = val;
-  saveState();
-}
-
-function moveChar(idx, dir) {
-  const n = idx + dir;
-  if (n < 0 || n >= state.characters.length) return;
-  const arr = state.characters;
-  [arr[idx], arr[n]] = [arr[n], arr[idx]];
-  saveState(); render();
-}
-
-function removeSlot(chIdx, pageIdx, slotIdx) {
-  state.characters[chIdx].talentPages[pageIdx].slots[slotIdx] = null;
-  saveState(); render();
-}
-
-function confirmRemoveSlot(chIdx, pageIdx, slotIdx) {
-  const slot = state.characters[chIdx].talentPages[pageIdx].slots[slotIdx];
-  const t = slot ? DATA.talents[slot.id] : null;
-  showConfirm('Remove talent', `Remove ${t ? t.name : 'this talent'} from the slot?`, () => removeSlot(chIdx, pageIdx, slotIdx));
-}
-
-// ---------- delete mode ----------
-function toggleDeleteSelect(idx, checked) {
-  if (checked) deleteSelected.add(idx); else deleteSelected.delete(idx);
-  $('deleteModeCount').textContent = deleteSelected.size + ' selected';
-}
-
-// ---------- add character modal ----------
-function openAddCharModal() {
-  addCharVisibleCount = PAGE_SIZE;
-  $('addCharSearch').value = '';
-  $('addCharTotal').textContent = `(${DATA.units.length} total)`;
-  renderAddCharList();
-  $('addCharModal').style.display = 'flex';
-  $('addCharSearch').focus();
-}
-
-function renderAddCharList() {
-  const q = $('addCharSearch').value || '';
-  const addedIds = new Set(state.characters.map(c => c.charId));
-  let list = DATA.units;
-  if (q) list = list.filter(u => fuzzy(u.name, q) || fuzzy(u.alter, q));
-  const shown = list.slice(0, addCharVisibleCount);
-  $('addCharList').innerHTML = shown.map(u => {
-    const added = addedIds.has(u.id);
-    return `<div class="pick-row${added ? ' disabled' : ''}" onclick="${added ? '' : `pickAddChar('${u.id}')`}">
-      <img src="${u.icon || ''}" onerror="this.style.visibility='hidden'" alt="">
-      <div>
-        <span class="prow-name">${escapeHtml(u.name)}</span>${u.alter ? `<span class="prow-alter">${escapeHtml(u.alter)}</span>` : ''}
-        ${added ? '<span style="color:var(--dim);font-size:10px;margin-left:6px">(added)</span>' : ''}
-        <div class="prow-tags">
-          ${u.cls ? `<span class="tag-pill tag-cls">${escapeHtml(u.cls)}</span>` : ''}
-          ${u.elem ? `<span class="tag-pill tag-elem">${escapeHtml(u.elem)}</span>` : ''}
-          ${u.step ? `<span class="tag-pill tag-step s-${u.step}">${u.step}</span>` : ''}
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-  $('addCharLoadMore').style.display = list.length > shown.length ? 'block' : 'none';
-}
-
-function pickAddChar(id) {
-  state.characters.push({ charId: id, notes: '', talentPages: emptyPages(), _expanded: false, _activePageIdx: 0 });
-  saveState();
-  closeModal('addCharModal');
-  render();
-}
-
-$('addCharSearch').addEventListener('input', () => { addCharVisibleCount = PAGE_SIZE; renderAddCharList(); });
-$('addCharList').parentElement.addEventListener('scroll', e => {
-  const el = e.target;
-  if (el.scrollTop + el.clientHeight > el.scrollHeight - 60) {
-    addCharVisibleCount += PAGE_SIZE; renderAddCharList();
+  // ---------- names and text ----------
+  const plain = (html) => String(html == null ? "" : html).replace(/<\/?b>/g, "");
+  // Effects mark their numbers with <b>. Everything else in them is text.
+  const rich = (html) => esc(html).replace(/&lt;(\/?)b&gt;/g, "<$1strong>");
+  const unitName = (id) => {
+    const u = units.get(id);
+    return u ? (u.alter ? u.alter + " " : "") + u.name : `Unknown unit (${id})`;
+  };
+  const talentName = (id) => (talents.has(id) ? talents.get(id).name : `Unknown talent (${id})`);
+  function sourceOf(t) {
+    if (t.exclusive) return "Exclusive to " + t.specifyRoleIds.split(",").map((id) => id.trim()).map((id) => (units.has(id) ? unitName(id) : id)).join(", ");
+    return t.race ? "Race: " + t.race : t.cls ? "Class: " + t.cls : t.elem ? "Element: " + t.elem : "Generic";
   }
-});
+  const stepRank = (s) => { const i = STEP_ORDER.indexOf(s); return i < 0 ? STEP_ORDER.length : i; };
+  const slotsOf = (ch) => ch.talentPages.flatMap((p, page) => p.slots.map((s, slot) => ({ s, page, slot }))).filter((x) => x.s);
+  const talentCount = (list) => list.reduce((n, ch) => n + slotsOf(ch).length, 0);
 
-// ---------- talent picker modal ----------
-function openTalentPicker(chIdx, pageIdx, slotIdx) {
-  talentPickCtx = { chIdx, pageIdx, slotIdx };
-  talentPickVisibleCount = PAGE_SIZE;
-  $('talentPickSearch').value = '';
-  renderTalentPickList();
-  $('talentPickModal').style.display = 'flex';
-  $('talentPickSearch').focus();
-}
-window.openTalentPicker = openTalentPicker;
-window.removeSlot = removeSlot;
-window.confirmRemoveSlot = confirmRemoveSlot;
-window.toggleSlotExpand = toggleSlotExpand;
-window.toggleExpand = toggleExpand;
-window.setActivePage = setActivePage;
-window.addPage = addPage;
-window.confirmRemovePage = confirmRemovePage;
-window.setNotes = setNotes;
-window.moveChar = moveChar;
-window.toggleDeleteSelect = toggleDeleteSelect;
-window.pickAddChar = pickAddChar;
-
-function talentEntries() {
-  const showExcl = !!state.ui.showExclusive;
-  return Object.entries(DATA.talents)
-    .filter(([, t]) => showExcl || !t.exclusive)
-    .map(([uid, t]) => ({ uid, ...t }));
-}
-
-function renderTalentPickList() {
-  const q = $('talentPickSearch').value || '';
-  let list = talentEntries();
-  if (q) list = list.filter(t => fuzzy(t.name, q) || fuzzy(t.effect, q));
-  // group by name, highest step first
-  list.sort((a, b) => {
-    if (a.name !== b.name) return a.name.localeCompare(b.name);
-    return stepWeight(b.step) - stepWeight(a.step);
-  });
-  const shown = list.slice(0, talentPickVisibleCount);
-  const stepColor = { S: 'var(--orange)', A: 'var(--purple)', B: 'var(--blue)', C: 'var(--green)' };
-  $('talentPickList').innerHTML = shown.map(t => {
-    const src = t.exclusive ? 'Exclusive' : (t.race ? 'Race: ' + t.race : t.cls ? 'Class: ' + t.cls : t.elem ? 'Element: ' + t.elem : 'Generic');
-    return `<div class="pick-row" onclick="pickTalent('${t.uid}')">
-      <div>
-        <span class="prow-name" style="color:${stepColor[t.step] || 'var(--text)'}">${escapeHtml(t.name)}</span>
-        <span style="font-size:10px;color:var(--dim);margin-left:6px">${escapeHtml(src)}</span>
-        <div class="prow-effect">${t.effect}</div>
-      </div>
-    </div>`;
-  }).join('');
-  $('talentPickLoadMore').style.display = list.length > shown.length ? 'block' : 'none';
-}
-
-function pickTalent(uid) {
-  const { chIdx, pageIdx, slotIdx } = talentPickCtx;
-  state.characters[chIdx].talentPages[pageIdx].slots[slotIdx] = { id: uid };
-  saveState();
-  closeModal('talentPickModal');
-  render();
-}
-window.pickTalent = pickTalent;
-
-$('talentPickSearch').addEventListener('input', () => { talentPickVisibleCount = PAGE_SIZE; renderTalentPickList(); });
-$('talentPickList').parentElement.addEventListener('scroll', e => {
-  const el = e.target;
-  if (el.scrollTop + el.clientHeight > el.scrollHeight - 60) {
-    talentPickVisibleCount += PAGE_SIZE; renderTalentPickList();
-  }
-});
-
-// ---------- overview modal ----------
-function openOverview() {
-  const groups = {};
-  state.characters.forEach(ch => {
-    ch.talentPages.forEach((p, pIdx) => p.slots.forEach(s => {
-      if (!s || !s.id) return;
-      const t = DATA.talents[s.id];
-      if (!t) return;
-      groups[t.name] = groups[t.name] || { step: t.step, entries: [], total: 0 };
-      groups[t.name].total++;
-      const u = unitById[ch.charId] || { name: ch.charId };
-      groups[t.name].entries.push(`${u.name} (Page ${pIdx + 1})`);
+  // ---------- search: every word has to be there ----------
+  const words = (q) => GMG.fold(q).split(/[\s,]+/).filter(Boolean);
+  const hasAll = (text, ws) => ws.every((w) => text.includes(w));
+  // A shortened word ("star arch" for Stellar Archer): its letters, in order, inside one word of the name.
+  function abbreviates(text, ws) {
+    const parts = text.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    return ws.every((w) => parts.some((p) => {
+      if (p[0] !== w[0]) return false;
+      let i = 0;
+      for (const c of p) if (c === w[i]) i++;
+      return i === w.length;
     }));
-  });
-  const rows = Object.entries(groups).sort((a, b) => stepWeight(b[1].step) - stepWeight(a[1].step) || a[0].localeCompare(b[0]));
-  const stepColor = { S: 'var(--orange)', A: 'var(--purple)', B: 'var(--blue)', C: 'var(--green)' };
-  $('overviewList').innerHTML = rows.length ? rows.map(([name, g]) => `
-    <div class="ov-row">
-      <div class="ov-head"><span style="color:${stepColor[g.step] || 'var(--text)'}">${escapeHtml(name)}</span><span>${g.total}×</span></div>
-      <div class="ov-entries">${g.entries.map(escapeHtml).join(' · ')}</div>
-    </div>
-  `).join('') : '<div style="color:var(--dim);font-size:12px;text-align:center;padding:20px">No talents slotted yet.</div>';
-  $('overviewModal').style.display = 'flex';
-}
-
-// ---------- import from player_save.json ----------
-function importFromSave(json) {
-  const roleList = json.roleList;
-  if (!Array.isArray(roleList)) { toast('Invalid save file: missing roleList', true); return; }
-  const built = [];
-  roleList.forEach(r => {
-    const charId = r.iDs;
-    if (!charId || !unitById[charId]) return; // skip unknown
-    const talentIDs = (r.talent && r.talent.talentIDs) || [];
-    const pages = talentIDs.length ? talentIDs.map(page => ({
-      slots: (page || []).slice(0, 4).map(id => (id ? { id } : null))
-    })) : emptyPages();
-    built.push({
-      charId,
-      notes: '',
-      talentPages: normalizePages(pages),
-      _expanded: false,
-      _activePageIdx: 0,
-      _star: r.star || 0,
-      _level: r.level || 0,
-    });
-  });
-  if (built.length === 0) { toast('No matching characters found in save file', true); return; }
-
-  const doImport = () => {
-    state.characters = built;
-    saveState();
-    render();
-    toast(`Imported ${built.length} characters from save`);
-  };
-  if (state.characters.length > 0) {
-    showConfirm('Import from save', `This will replace your ${state.characters.length} saved character(s). Continue?`, doImport);
-  } else {
-    doImport();
   }
-}
 
-// ---------- manual JSON import/export ----------
-function exportJson() {
-  const data = state.characters.map(ch => ({
-    charId: ch.charId,
-    notes: ch.notes || '',
-    talentPages: ch.talentPages.map(p => ({ slots: p.slots.map(s => (s && s.id) ? { id: s.id } : null) })),
-  }));
-  const payload = { _type: 'talent-manage', data };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  const date = new Date().toISOString().slice(0, 10);
-  a.href = url; a.download = `talent-manage-${date}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  URL.revokeObjectURL(url);
-}
-
-function importJson(json) {
-  if (!json || json._type !== 'talent-manage' || !Array.isArray(json.data)) {
-    toast('Invalid file: missing _type or data', true); return;
-  }
-  const built = [];
-  json.data.forEach(e => {
-    if (!e.charId || !unitById[e.charId]) return; // skip unknown
-    built.push({
-      charId: e.charId,
-      notes: e.notes || '',
-      talentPages: normalizePages(e.talentPages),
-      _expanded: false,
-      _activePageIdx: 0,
-    });
-  });
-
-  const doImport = () => {
-    state.characters = built;
-    saveState();
-    render();
-    toast(`Imported ${built.length} characters`);
+  // ---------- filters ----------
+  const FIELDS = { cls: "cls", step: "step", elem: "elem" };
+  const MORE = { hasNotes: "With notes", starMax: `At star ${MAX_STAR}` };
+  const values = {}, chosen = {}, pills = {};
+  const passes = {
+    cls: (ch, v) => (units.get(ch.charId) || {}).cls === v,
+    step: (ch, v) => (units.get(ch.charId) || {}).step === v,
+    elem: (ch, v) => (units.get(ch.charId) || {}).elem === v,
+    hasNotes: (ch) => ch.notes.trim().length > 0,
+    starMax: (ch) => (ch._star || 0) >= MAX_STAR,
   };
-  if (state.characters.length > 0) {
-    showConfirm('Import JSON backup', `This will replace your ${state.characters.length} saved character(s). Continue?`, doImport);
-  } else {
-    doImport();
+  // The filters in force. A saved value the data no longer has is ignored: no pill could show it.
+  function active() {
+    const f = state.ui.filter, out = {};
+    for (const k in FIELDS) if (values[k].includes(f[k])) out[k] = f[k];
+    for (const k in MORE) if (f[k]) out[k] = true;
+    return out;
   }
-}
+  const passesAll = (ch, f, except) => Object.keys(f).every((k) => k === except || passes[k](ch, f[k]));
 
-function readFileAsJson(file, cb) {
-  const reader = new FileReader();
-  reader.onload = () => {
-    try { cb(JSON.parse(reader.result)); }
-    catch (e) { toast('Failed to parse file: ' + e.message, true); }
-  };
-  reader.readAsText(file);
-}
-
-// ---------- toolbar wiring ----------
-$('globalSearch').addEventListener('input', render);
-$('addCharBtn').addEventListener('click', openAddCharModal);
-$('expandAllBtn').addEventListener('click', () => { state.characters.forEach(c => c._expanded = true); render(); });
-$('collapseAllBtn').addEventListener('click', () => { state.characters.forEach(c => c._expanded = false); render(); });
-$('sortSelect').addEventListener('change', () => { state.ui.sort = $('sortSelect').value; saveState(); render(); });
-$('showExclusive').addEventListener('change', () => { state.ui.showExclusive = $('showExclusive').checked; saveState(); });
-$('overviewBtn').addEventListener('click', openOverview);
-
-$('deleteModeBtn').addEventListener('click', () => {
-  deleteMode = true; deleteSelected = new Set(); render();
-});
-$('deleteCancelBtn').addEventListener('click', () => {
-  deleteMode = false; deleteSelected = new Set(); render();
-});
-$('deleteConfirmBtn').addEventListener('click', () => {
-  if (deleteSelected.size === 0) { deleteMode = false; render(); return; }
-  showConfirm('Delete characters', `Delete ${deleteSelected.size} selected character(s)? This cannot be undone.`, () => {
-    const toDelete = [...deleteSelected].sort((a, b) => b - a);
-    toDelete.forEach(i => state.characters.splice(i, 1));
-    deleteMode = false; deleteSelected = new Set();
-    saveState(); render();
-  });
-});
-
-$('confirmOkBtn').addEventListener('click', () => {
-  closeModal('confirmModal');
-  if (confirmCb) { confirmCb(); confirmCb = null; }
-});
-$('confirmCancelBtn').addEventListener('click', () => { closeModal('confirmModal'); confirmCb = null; });
-
-function wireImportExport(suffix) {
-  $('exportJsonBtn' + suffix).addEventListener('click', exportJson);
-  $('importJsonBtn' + suffix).addEventListener('click', () => $('importJsonFile').click());
-  $('importSaveBtn' + suffix).addEventListener('click', () => $('importSaveFile').click());
-}
-wireImportExport('');
-wireImportExport('2');
-
-$('importJsonFile').addEventListener('change', e => {
-  const file = e.target.files[0];
-  if (file) readFileAsJson(file, importJson);
-  e.target.value = '';
-});
-$('importSaveFile').addEventListener('change', e => {
-  const file = e.target.files[0];
-  if (file) readFileAsJson(file, importFromSave);
-  e.target.value = '';
-});
-
-// ---------- init ----------
-function init() {
-  fetch('talent-manage-data.json').then(r => r.json()).then(data => {
-    DATA = data;
-    unitById = {};
-    DATA.units.forEach(u => unitById[u.id] = u);
-    state = loadState();
-    state.characters.forEach(ch => {
-      ch.talentPages = normalizePages(ch.talentPages);
-      if (ch._expanded === undefined) ch._expanded = false;
-      if (ch._activePageIdx === undefined) ch._activePageIdx = 0;
-    });
-    state.ui = state.ui || { sort: 'added', filter: {}, showExclusive: false };
-    state.ui.filter = state.ui.filter || {};
-
-    // deep-link ?char=ID
-    const params = new URLSearchParams(location.search);
-    const charParam = params.get('char');
-    if (charParam) {
-      const idx = state.characters.findIndex(c => c.charId === charParam);
-      if (idx >= 0) state.characters[idx]._expanded = true;
+  function buildFilters() {
+    for (const k in FIELDS) {
+      const present = [...new Set([...units.values()].map((u) => u[FIELDS[k]]).filter(Boolean))];
+      values[k] = present.sort((a, b) => (k === "step" ? stepRank(a) - stepRank(b) : 0) || a.localeCompare(b));
+      chosen[k] = new Set();
+      // The saved format holds one value per row, so choosing a second one replaces the first.
+      pills[k] = GMG.pills($("pills-" + k), values[k], chosen[k], () => {
+        const next = [...chosen[k]].filter((v) => v !== state.ui.filter[k]);
+        state.ui.filter[k] = next.length ? next[0] : null;
+        save(); render();
+      }, (v) => `${k === "elem" ? GMG.element(v) : esc(v)} <span class="n"></span>`);
     }
+    chosen.more = new Set();
+    pills.more = GMG.pills($("pills-more"), Object.keys(MORE), chosen.more, () => {
+      for (const k in MORE) state.ui.filter[k] = chosen.more.has(k);
+      save(); render();
+    }, (k) => `${esc(MORE[k])} <span class="n"></span>`);
+  }
 
-    $('loading').style.display = 'none';
-    $('app').style.display = 'block';
+  function clearFilters() {
+    query = ""; $("q").value = "";
+    for (const k in FIELDS) state.ui.filter[k] = null;
+    for (const k in MORE) state.ui.filter[k] = false;
+  }
+
+  // Units to show, in order, each with the talents the search text was found in.
+  function searched() {
+    const ws = words(query);
+    const all = state.characters.map((ch) => ({ ch, hits: [] }));
+    if (!ws.length) return all;
+    const nameText = (ch) => GMG.fold(unitName(ch.charId) + " " + ch.charId);
+    const byName = [], byTalent = [];
+    for (const item of all) {
+      if (hasAll(nameText(item.ch), ws)) { byName.push(item); continue; }
+      item.hits = slotsOf(item.ch).filter(({ s }) => hasAll(talents.has(s.id) ? talents.get(s.id).text : GMG.fold(s.id), ws));
+      if (item.hits.length) byTalent.push(item);
+    }
+    const found = byName.concat(byTalent);
+    return found.length ? found : all.filter((item) => abbreviates(nameText(item.ch), ws));
+  }
+  const sortKey = () => ([...$("sort").options].some((o) => o.value === state.ui.sort) ? state.ui.sort : "added");
+  function sorted(list) {
+    const u = (item) => units.get(item.ch.charId) || {};
+    const text = (k) => (a, b) => (u(a)[k] || "\uffff").localeCompare(u(b)[k] || "\uffff");   // unknown units last
+    const by = {
+      class: text("cls"), element: text("elem"),
+      step: (a, b) => stepRank(u(a).step) - stepRank(u(b).step),
+      star: (a, b) => (b.ch._star || 0) - (a.ch._star || 0),
+    }[sortKey()];
+    return by ? list.slice().sort(by) : list;    // ties keep the order of the list
+  }
+
+  // ---------- drawing ----------
+  const ICON = {
+    up: '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg>',
+    down: '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>',
+  };
+  const avatar = (id) => (units.has(id)
+    ? `<img class="avatar" src="assets/icons/Header/${esc(id)}.png" alt="" width="30" height="30" loading="lazy" data-optional>`
+    : '<span class="tm-noicon"></span>');
+  const unitFacts = (u) => (u ? `${GMG.badge(u.step)}<span>${esc(u.cls)}</span>${GMG.element(u.elem)}` : "<span>Not in the current game data</span>");
+
+  function summary(ch) {
+    const n = slotsOf(ch).length, p = ch.talentPages.length;
+    return (n ? say(n, "talent") : "No talents") + (p > 1 ? ` on ${p} pages` : "") + (ch.notes.trim() ? ", has notes" : "");
+  }
+
+  // data-k names a control, so focus can go back to it after the list is redrawn.
+  function slotHtml(ch, i, page, slot) {
+    const s = ch.talentPages[page].slots[slot];
+    const at = `data-i="${i}" data-slot="${slot}"`, key = `slot-${i}-${slot}`, n = slot + 1;
+    if (!s) return `<li class="tm-slot tm-slot--free"><button class="btn btn--quiet btn--sm" type="button" data-act="pick" data-k="${key}" ${at}>Add a talent<span class="visually-hidden"> to slot ${n}</span></button></li>`;
+    const t = talents.get(s.id), name = talentName(s.id);
+    return `<li class="tm-slot">
+<div class="tm-slot-name">${t ? GMG.badge(t.step) : ""}<strong>${esc(t ? t.name : "Unknown talent")}</strong><span class="id">${esc(s.id)}</span></div>
+${t ? `<div>${rich(t.effect)}</div><div class="tm-src">${esc(sourceOf(t))}</div>` : '<div class="tm-src">Not in the current game data. It stays saved until you remove it.</div>'}
+<div class="tm-slot-acts"><button class="btn btn--quiet btn--sm" type="button" data-act="pick" data-k="${key}" ${at} aria-label="Change ${esc(name)} in slot ${n}">Change</button><button class="btn btn--quiet btn--sm" type="button" data-act="remove" ${at} aria-label="Remove ${esc(name)} from slot ${n}">Remove</button></div></li>`;
+  }
+
+  function bodyHtml(ch, i) {
+    const page = ch._activePageIdx;
+    const tabs = ch.talentPages.map((p, j) => `<button type="button" data-act="page" data-k="page-${i}-${j}" data-i="${i}" data-page="${j}" aria-pressed="${j === page}">Page ${j + 1}</button>`).join("");
+    return `<div class="tm-body" id="tm-body-${i}">
+<div class="row">${ch.talentPages.length > 1 ? `<div class="seg" role="group" aria-label="Talent page">${tabs}</div>` : ""}
+${ch.talentPages.length < MAX_PAGES ? `<button class="btn btn--quiet btn--sm" type="button" data-act="addPage" data-k="addPage-${i}" data-i="${i}">Add a page</button>` : ""}
+${ch.talentPages.length > 1 ? `<button class="btn btn--quiet btn--sm" type="button" data-act="removePage" data-i="${i}">Remove page ${page + 1}</button>` : ""}</div>
+<ul class="tm-slots">${ch.talentPages[page].slots.map((s, slot) => slotHtml(ch, i, page, slot)).join("")}</ul>
+<div class="field tm-notes"><label class="label" for="tm-notes-${i}">Notes</label><textarea id="tm-notes-${i}" data-i="${i}" data-k="notes-${i}">${esc(ch.notes)}</textarea></div>
+</div>`;
+  }
+
+  function unitHtml({ ch, hits }, pos, shown) {
+    const i = state.characters.indexOf(ch), u = units.get(ch.charId), name = unitName(ch.charId);
+    const found = [...new Set(hits.map((h) => talentName(h.s.id) + (ch.talentPages.length > 1 ? ` (page ${h.page + 1})` : "")))];
+    const star = ch._star ? `<span>Star ${esc(ch._star)}${ch._level ? ", level " + esc(ch._level) : ""}</span>` : "";
+    const move = !deleting && sortKey() === "added" && shown.length > 1
+      ? `<div class="tm-move"><button class="icon-btn" type="button" data-act="up" data-k="up-${i}" data-i="${i}" aria-label="Move ${esc(name)} up"${pos === 0 ? " disabled" : ""}>${ICON.up}</button><button class="icon-btn" type="button" data-act="down" data-k="down-${i}" data-i="${i}" aria-label="Move ${esc(name)} down"${pos === shown.length - 1 ? " disabled" : ""}>${ICON.down}</button></div>` : "";
+    return `<li class="tm-unit" data-i="${i}"><div class="tm-head">
+${deleting ? `<label class="tm-check"><input type="checkbox" data-act="mark" data-k="mark-${i}" data-i="${i}" aria-label="Select ${esc(name)}"${marked.has(ch) ? " checked" : ""}></label>` : ""}
+<h2 class="tm-title"><button class="tm-toggle" type="button" data-act="toggle" data-k="toggle-${i}" data-i="${i}" aria-expanded="${ch._expanded}"${ch._expanded ? ` aria-controls="tm-body-${i}"` : ""}>${avatar(ch.charId)}<span class="tm-text"><span class="tm-name">${esc(name)}</span>
+<span class="tm-facts">${unitFacts(u)}${star}<span class="tm-sum">${esc(summary(ch))}</span></span>${found.length ? `<span class="tm-facts">Found in ${esc(found.join(", "))}</span>` : ""}</span></button></h2>${move}</div>
+${ch._expanded ? bodyHtml(ch, i) : ""}</li>`;
+  }
+
+  function counts() {
+    const n = talentCount(state.characters);
+    $("talentTotal").textContent = `${say(n, "talent")} recorded`;
+  }
+
+  // focusKey: the control to focus afterwards. Without it, focus stays on the same control as before.
+  function render(...focusKeys) {
+    const now = document.activeElement;
+    if (now && now.dataset && now.dataset.k && $("list").contains(now)) focusKeys.push(now.dataset.k);
+    const any = state.characters.length > 0;
+    if (!any) deleting = false;
+    $("work").hidden = !any;
+    $("start").hidden = any;
+    $("exportJsonBtn").disabled = !any;
+    $("overviewBtn").disabled = !any;
+
+    const f = active(), found = searched();
+    for (const k in FIELDS) {
+      chosen[k].clear();
+      if (f[k]) chosen[k].add(f[k]);
+      pills[k].sync();
+      const rest = found.filter((x) => passesAll(x.ch, f, k));
+      pills[k].each((v, b) => tell(b, rest.filter((x) => passes[k](x.ch, v)).length));
+    }
+    chosen.more.clear();
+    for (const k in MORE) if (f[k]) chosen.more.add(k);
+    pills.more.sync();
+    pills.more.each((k, b) => tell(b, found.filter((x) => passesAll(x.ch, f, k) && passes[k](x.ch)).length));
+
+    const shown = sorted(found.filter((x) => passesAll(x.ch, f)));
+    const on = Object.keys(f).length + (words(query).length ? 1 : 0);
+    $("filterCount").textContent = on ? `${on} active` : "";
+    $("clearBtn").hidden = !on;
+    $("sort").value = sortKey();
+    GMG.count($("count"), shown.length, state.characters.length, state.characters.length === 1 ? "unit" : "units");
+    counts();
+    $("list").innerHTML = shown.map((item, pos) => unitHtml(item, pos, shown)).join("");
+    $("list").hidden = !shown.length;
+    $("empty").hidden = !any || shown.length > 0;
+    $("deleteBar").hidden = !deleting;
+    $("deleteModeBtn").setAttribute("aria-pressed", String(deleting));
+    markedCount();
+    for (const k of focusKeys) {
+      const el = $("list").querySelector(`[data-k="${k}"]`);
+      if (el && !el.disabled) { el.focus({ preventScroll: true }); break; }
+    }
+    return shown;
+  }
+  function tell(button, n) {
+    button.querySelector(".n").textContent = n;
+    button.classList.toggle("is-empty", n === 0);
+  }
+  function markedCount() {
+    $("deleteCount").textContent = `${say(marked.size, "unit")} selected`;
+    $("deleteOkBtn").disabled = marked.size === 0;
+  }
+
+  // ---------- messages and questions ----------
+  let toastTimer = 0;
+  function toast(text) {
+    $("toast").textContent = text;
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $("toast").hidden = true; }, 4000);
+  }
+  function refuse(text) {
+    $("importError").textContent = text + " Your list has not changed.";
+    $("importError").hidden = false;
+  }
+  let onYes = null;
+  function ask(q) {
+    $("askTitle").textContent = q.title;
+    $("askText").textContent = q.text;
+    $("askCancel").textContent = q.no;
+    $("askOk").textContent = q.yes;
+    onYes = q.then;
+    $("askDialog").showModal();
+  }
+  $("askCancel").addEventListener("click", () => $("askDialog").close());
+  $("askOk").addEventListener("click", () => { const go = onYes; $("askDialog").close(); if (go) go(); });
+  $("askDialog").addEventListener("close", () => { onYes = null; });
+  for (const id of ["unitDialog", "talentDialog", "overviewDialog"]) {
+    const d = $(id);
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+  }
+  // "A, B and 3 more"
+  function nameList(names) {
+    const head = names.slice(0, 5), rest = names.length - head.length;
+    if (rest) return `${head.join(", ")} and ${rest} more`;
+    return head.length > 1 ? head.slice(0, -1).join(", ") + " and " + head[head.length - 1] : head[0];
+  }
+
+  // ---------- the list ----------
+  const ACTIONS = {
+    toggle(ch, el) { ch._expanded = !ch._expanded; render(); },
+    page(ch, el) { ch._activePageIdx = Number(el.dataset.page); render(); },
+    addPage(ch, el) {
+      if (ch.talentPages.length >= MAX_PAGES) return;
+      ch.talentPages.push(emptyPage());
+      ch._activePageIdx = ch.talentPages.length - 1;
+      save(); render(`page-${el.dataset.i}-${ch._activePageIdx}`);
+    },
+    removePage(ch, el) {
+      const at = ch._activePageIdx, page = ch.talentPages[at], names = page.slots.filter(Boolean).map((s) => talentName(s.id));
+      const go = () => {
+        const j = ch.talentPages.indexOf(page);
+        if (j < 0) return;
+        ch.talentPages.splice(j, 1);
+        ch._activePageIdx = Math.min(ch._activePageIdx, ch.talentPages.length - 1);
+        save(); render(`page-${el.dataset.i}-${ch._activePageIdx}`, `addPage-${el.dataset.i}`);
+      };
+      if (!names.length) { go(); return; }
+      ask({ title: `Remove page ${at + 1}?`, text: `This deletes ${nameList(names)} from page ${at + 1} of ${unitName(ch.charId)}.`, no: "Keep the page", yes: "Remove page", then: go });
+    },
+    pick(ch, el) { openTalents(ch, ch._activePageIdx, Number(el.dataset.slot)); },
+    remove(ch, el) {
+      const page = ch.talentPages[ch._activePageIdx], slot = Number(el.dataset.slot), s = page.slots[slot];
+      if (!s) return;
+      ask({ title: "Remove this talent?", text: `This deletes ${talentName(s.id)} from ${unitName(ch.charId)}.`, no: "Keep it", yes: "Remove talent",
+        then: () => { page.slots[slot] = null; save(); render(`slot-${el.dataset.i}-${slot}`); } });
+    },
+    up(ch) { move(ch, -1); },
+    down(ch) { move(ch, 1); },
+    mark(ch, el) { if (el.checked) marked.add(ch); else marked.delete(ch); markedCount(); },
+  };
+  // Move past the neighbour that is on screen, which a filter can make a different one from the next in the list.
+  function move(ch, dir) {
+    const shown = [...$("list").children].map((li) => state.characters[li.dataset.i]);
+    const other = shown[shown.indexOf(ch) + dir];
+    if (!other) return;
+    const list = state.characters, to = list.indexOf(other);
+    list.splice(list.indexOf(ch), 1);
+    list.splice(to, 0, ch);
+    save();
+    render(`${dir < 0 ? "up" : "down"}-${to}`, `${dir < 0 ? "down" : "up"}-${to}`);
+  }
+  $("list").addEventListener("click", (e) => {
+    const el = e.target.closest("[data-act]");
+    const ch = el && state.characters[el.dataset.i];
+    if (ch) ACTIONS[el.dataset.act](ch, el);
+  });
+  $("list").addEventListener("input", (e) => {
+    if (e.target.tagName !== "TEXTAREA") return;
+    const ch = state.characters[e.target.dataset.i];
+    ch.notes = e.target.value;
+    save();
+    e.target.closest(".tm-unit").querySelector(".tm-sum").textContent = summary(ch);
+  });
+
+  $("q").addEventListener("input", GMG.debounce(() => { query = $("q").value.trim(); render(); }, 150));
+  const clearAndDraw = () => { clearFilters(); save(); render(); $("sort").focus(); };
+  $("clearBtn").addEventListener("click", clearAndDraw);
+  $("emptyClear").addEventListener("click", clearAndDraw);
+  $("sort").addEventListener("change", () => { state.ui.sort = $("sort").value; save(); render(); });
+  $("expandBtn").addEventListener("click", () => { state.characters.forEach((c) => { c._expanded = true; }); render(); });
+  $("collapseBtn").addEventListener("click", () => { state.characters.forEach((c) => { c._expanded = false; }); render(); });
+
+  // ---------- deleting units ----------
+  function setDeleting(on) { deleting = on; marked = new Set(); render(); }
+  $("deleteModeBtn").addEventListener("click", () => setDeleting(!deleting));
+  $("deleteCancelBtn").addEventListener("click", () => { setDeleting(false); $("deleteModeBtn").focus(); });
+  $("deleteAllBtn").addEventListener("click", () => {
+    [...$("list").children].forEach((li) => marked.add(state.characters[li.dataset.i]));
     render();
+  });
+  $("deleteOkBtn").addEventListener("click", () => {
+    const gone = state.characters.filter((ch) => marked.has(ch));
+    if (!gone.length) return;
+    const notes = gone.filter((ch) => ch.notes.trim()).length;
+    ask({
+      title: `Delete ${say(gone.length, "unit")}?`,
+      text: `This deletes ${nameList(gone.map((ch) => unitName(ch.charId)))} with ${say(talentCount(gone), "talent")}${notes ? ` and the notes on ${say(notes, "unit")}` : ""}. It cannot be undone.`,
+      no: "Keep them", yes: `Delete ${say(gone.length, "unit")}`,
+      then: () => {
+        state.characters = state.characters.filter((ch) => !gone.includes(ch));
+        save(); setDeleting(false);
+        toast(`${say(gone.length, "unit")} deleted.`);
+        ($("work").hidden ? $("addBtn") : $("deleteModeBtn")).focus();
+      },
+    });
+  });
 
-    if (charParam) {
-      const idx = state.characters.findIndex(c => c.charId === charParam);
-      if (idx >= 0) {
-        const el = document.querySelector(`.char-card[data-idx="${idx}"]`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // ---------- adding a unit ----------
+  function drawUnits() {
+    const ws = words($("unitQ").value), have = new Set(state.characters.map((c) => c.charId));
+    const all = [...units.values()], text = (u) => GMG.fold(`${u.alter} ${u.name} ${u.id}`);
+    let list = all.filter((u) => hasAll(text(u), ws));
+    if (!list.length) list = all.filter((u) => abbreviates(text(u), ws));
+    GMG.count($("unitCount"), list.length, all.length, "units");
+    $("unitList").innerHTML = list.map((u) => `<button class="tm-pick" type="button" data-id="${esc(u.id)}"${have.has(u.id) ? " disabled" : ""}>${avatar(u.id)}<span class="tm-text"><strong>${esc(unitName(u.id))}</strong><span class="tm-facts">${unitFacts(u)}</span></span>${have.has(u.id) ? '<span class="tag">In your list</span>' : ""}</button>`).join("")
+      || '<p class="tm-none">No unit has this name. Check the spelling, or try part of the word.</p>';
+    $("unitList").scrollTop = 0;
+  }
+  $("addBtn").addEventListener("click", () => { $("unitQ").value = ""; $("unitDialog").showModal(); drawUnits(); });
+  $("unitQ").addEventListener("input", GMG.debounce(drawUnits, 120));
+  $("unitList").addEventListener("click", (e) => {
+    const b = e.target.closest(".tm-pick");
+    if (!b || b.disabled) return;
+    const ch = { charId: b.dataset.id, notes: "", talentPages: [emptyPage()], _expanded: true, _activePageIdx: 0 };
+    state.characters.push(ch);
+    save();
+    $("unitDialog").close();
+    const i = state.characters.length - 1;
+    const visible = render(`toggle-${i}`).some((x) => x.ch === ch);
+    if (visible) reveal(i);
+    toast(`${unitName(ch.charId)} added.${visible ? "" : " Your filters hide it."}`);
+  });
+  function reveal(i) {
+    const li = $("list").querySelector(`.tm-unit[data-i="${i}"]`);
+    if (li) li.scrollIntoView({ block: "nearest" });
+  }
+
+  // ---------- choosing a talent ----------
+  function openTalents(ch, page, slot) {
+    pick = { ch, page, slot };
+    $("talentTitle").textContent = `Talent for ${unitName(ch.charId)}`;
+    $("talentQ").value = "";
+    $("showExclusive").checked = !!state.ui.showExclusive;
+    $("talentDialog").showModal();
+    drawTalents();
+  }
+  function drawTalents() {
+    const ws = words($("talentQ").value), current = pick && pick.ch.talentPages[pick.page].slots[pick.slot];
+    const found = talentRows.filter((t) => hasAll(t.text, ws));
+    const list = state.ui.showExclusive ? found : found.filter((t) => !t.exclusive);
+    const hidden = found.length - list.length;
+    GMG.count($("talentCount"), list.length, talentRows.length, "talents");
+    $("talentList").innerHTML = list.map((t) => `<button class="tm-pick" type="button" data-id="${esc(t.id)}"><span class="tm-text"><span class="tm-slot-name">${GMG.badge(t.step)}<strong>${esc(t.name)}</strong><span class="id">${esc(t.id)}</span></span><span>${rich(t.effect)}</span><span class="tm-src">${esc(sourceOf(t))}</span></span>${current && current.id === t.id ? '<span class="tag">In this slot</span>' : ""}</button>`).join("")
+      || `<p class="tm-none">${hidden ? `Only talents exclusive to one unit match (${hidden}). Tick the box above to list them.` : "No talent matches. Check the spelling, or try fewer words."}</p>`;
+    $("talentList").scrollTop = 0;
+  }
+  $("talentQ").addEventListener("input", GMG.debounce(() => { if (pick) drawTalents(); }, 120));
+  $("showExclusive").addEventListener("change", () => { state.ui.showExclusive = $("showExclusive").checked; save(); drawTalents(); });
+  $("talentDialog").addEventListener("close", () => { pick = null; });
+  $("talentList").addEventListener("click", (e) => {
+    const b = e.target.closest(".tm-pick");
+    if (!b || !pick) return;
+    const { ch, page, slot } = pick;
+    ch.talentPages[page].slots[slot] = { id: b.dataset.id };
+    save();
+    $("talentDialog").close();
+    render(`slot-${state.characters.indexOf(ch)}-${slot}`);
+  });
+
+  // ---------- overview: one row per talent ID, since two talents can share a name ----------
+  $("overviewBtn").addEventListener("click", () => {
+    const rows = new Map();
+    for (const ch of state.characters) {
+      for (const { s, page } of slotsOf(ch)) {
+        if (!rows.has(s.id)) rows.set(s.id, { id: s.id, t: talents.get(s.id), n: 0, on: new Map() });
+        const r = rows.get(s.id), where = unitName(ch.charId) + (ch.talentPages.length > 1 ? `, page ${page + 1}` : "");
+        r.n++;
+        r.on.set(where, (r.on.get(where) || 0) + 1);
       }
     }
-  }).catch(err => {
-    $('loading').textContent = '⚠ Failed to load talent-manage-data.json — make sure it is in the same folder as this HTML.';
-    console.error(err);
+    const list = [...rows.values()].sort((a, b) => stepRank(a.t && a.t.step) - stepRank(b.t && b.t.step)
+      || talentName(a.id).localeCompare(talentName(b.id)) || a.id.localeCompare(b.id));
+    $("overviewBody").innerHTML = list.length ? `<div class="table-wrap"><table class="data data--stack tm-over">
+<thead><tr><th>Tier</th><th>Talent</th><th class="num">Count</th><th>On</th><th>ID</th></tr></thead><tbody>${list.map((r) => `<tr>
+<td>${r.t ? GMG.badge(r.t.step) : "—"}</td><td class="title"><strong>${esc(r.t ? r.t.name : "Unknown talent")}</strong></td><td class="num" data-label="Count">${r.n}</td>
+<td class="wrap tm-units">${[...r.on].map(([where, n]) => `<div>${esc(where)}${n > 1 ? ` (${n} times)` : ""}</div>`).join("")}</td><td><span class="id">${esc(r.id)}</span></td></tr>`).join("")}</tbody></table></div>`
+      : '<p class="tm-none">No talents recorded yet. Expand a unit and add one.</p>';
+    $("overviewDialog").showModal();
+    GMG.markScrollable();
   });
-}
 
-init();
+  // ---------- import and export ----------
+  function download(text, name) {
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const today = () => new Date().toISOString().slice(0, 10);
+  $("exportJsonBtn").addEventListener("click", () => {
+    const data = state.characters.map((ch) => ({
+      charId: ch.charId,
+      notes: ch.notes || "",
+      talentPages: ch.talentPages.map((p) => ({ slots: p.slots.map((s) => (s && s.id ? { id: s.id } : null)) })),
+    }));
+    download(JSON.stringify({ _type: BACKUP_TYPE, data }, null, 2), `talent-manage-${today()}.json`);
+    toast(`Backup of ${say(data.length, "unit")} exported.`);
+  });
+
+  function replaceList(built, what, extra) {
+    const strangers = built.filter((ch) => !units.has(ch.charId)).length
+      + built.flatMap(slotsOf).filter(({ s }) => !talents.has(s.id)).length;
+    const go = () => {
+      state.characters = built;
+      deleting = false; marked = new Set();
+      save(); render();
+      toast(`${say(built.length, "unit")} imported with ${say(talentCount(built), "talent")}.${strangers ? ` ${say(strangers, "entry", "entries")} not in the current game data, shown as unknown.` : ""}`);
+    };
+    const old = state.characters;
+    if (!old.length) { go(); return; }
+    const notes = old.filter((ch) => ch.notes.trim()).length;
+    const lost = [say(old.length, "unit"), say(talentCount(old), "talent")];
+    if (notes) lost.push(`the notes on ${say(notes, "unit")}`);
+    if (what === "backup" && old.some((ch) => ch._star)) lost.push("star and level");
+    ask({
+      title: "Replace your list?",
+      text: `The ${what} has ${say(built.length, "unit")} with ${say(talentCount(built), "talent")}. Importing it deletes what is in your list now: ${nameList(lost)}.${extra || ""} It cannot be undone.`,
+      no: "Keep my list", yes: "Replace my list", then: go,
+    });
+  }
+
+  function importBackup(json) {
+    if (!isObj(json) || json._type !== BACKUP_TYPE || !Array.isArray(json.data)) {
+      refuse(isObj(json) && Array.isArray(json.roleList) ? "This is a game save, not a backup. Use Import game save." : "This file is not a backup made by this page."); return;
+    }
+    const tally = { bad: 0 };
+    const built = json.data.map((e) => readCharacter(e, tally)).filter(Boolean);
+    if (tally.bad) { refuse(`This backup is damaged: ${say(tally.bad, "entry", "entries")} could not be read.`); return; }
+    if (!built.length) { refuse("This backup has no units in it."); return; }
+    if (!built.some((ch) => units.has(ch.charId))) { refuse("None of the units in this backup are in the game data."); return; }
+    replaceList(built.map((ch) => Object.assign(ch, { _expanded: false, _activePageIdx: 0 })), "backup");
+  }
+
+  function importGameSave(json) {
+    if (!isObj(json) || !Array.isArray(json.roleList)) {
+      refuse(isObj(json) && json._type === BACKUP_TYPE ? "This is a backup, not a game save. Use Import backup." : "This file is not a game save: it has no unit list."); return;
+    }
+    const tally = { bad: 0 }, built = [];
+    let cut = 0;
+    const number = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+    for (const r of json.roleList) {
+      let pages = isObj(r) && isObj(r.talent) && r.talent.talentIDs != null ? r.talent.talentIDs : [];
+      if (!isObj(r) || !Array.isArray(pages) || pages.some((p) => p != null && !Array.isArray(p))) { tally.bad++; continue; }
+      if (!r.iDs) continue;      // an empty record in the save
+      if (pages.length > MAX_PAGES) { cut += pages.slice(MAX_PAGES).flat().filter(Boolean).length; pages = pages.slice(0, MAX_PAGES); }
+      const ch = readCharacter({
+        charId: r.iDs, notes: "",
+        talentPages: pages.map((p) => ({ slots: (p || []).slice(0, SLOTS).map((id) => (id ? { id } : null)) })),
+      }, tally);
+      if (ch) built.push(Object.assign(ch, { _expanded: false, _activePageIdx: 0, _star: number(r.star), _level: number(r.level) }));
+    }
+    if (tally.bad) { refuse(`This game save is damaged: ${say(tally.bad, "entry", "entries")} could not be read.`); return; }
+    if (!built.some((ch) => units.has(ch.charId))) { refuse("This game save has no units that are in the game data."); return; }
+    replaceList(built, "game save", cut ? ` ${say(cut, "talent")} past page ${MAX_PAGES} will be left out.` : "");
+  }
+
+  function wireFile(button, input, use) {
+    $(button).addEventListener("click", () => $(input).click());
+    $(input).addEventListener("change", async () => {
+      const file = $(input).files[0];
+      $(input).value = "";
+      if (!file) return;
+      $("importError").hidden = true;
+      let json;
+      try { json = JSON.parse((await file.text()).replace(/^\ufeff/, "")); }
+      catch (e) { refuse("This file could not be read. It is not a JSON file, or it is incomplete."); return; }
+      use(json);
+    });
+  }
+  wireFile("importSaveBtn", "importSaveFile", importGameSave);
+  wireFile("importJsonBtn", "importJsonFile", importBackup);
+
+  // ---------- start ----------
+  function start(link) {
+    const stored = readStored();
+    for (const d of document.querySelectorAll("dialog[open]")) d.close();
+    state = stored.state;
+    deleting = false; marked = new Set();
+    // Show what is wrong before anything can be written over it.
+    $("damaged").hidden = !stored.bad;
+    $("app").hidden = !!stored.bad;
+    if (stored.bad) {
+      $("damagedText").textContent = stored.readable
+        ? `Part of your saved list could not be read (${say(stored.bad, "entry", "entries")}). Nothing has been deleted. Download the saved data first, then continue with the ${say(state.characters.length, "unit")} that can be read.`
+        : "Your saved list could not be read. Nothing has been deleted. Download the saved data first, then start a new list.";
+      $("damagedGo").textContent = stored.readable ? "Continue without them" : "Start a new list";
+      $("damagedSave").onclick = () => download(stored.raw, `talent-manage-saved-${today()}.json`);
+      $("damagedGo").onclick = () => ask({
+        title: stored.readable ? "Continue without the unreadable entries?" : "Start a new list?",
+        text: `This deletes ${stored.readable ? `the ${say(stored.bad, "entry", "entries")} that could not be read` : "the saved list that could not be read"}. It cannot be undone.`,
+        no: "Go back", yes: stored.readable ? "Delete them and continue" : "Delete it and start",
+        then: () => { save(); $("damaged").hidden = true; $("app").hidden = false; render(); $("addBtn").focus(); },
+      });
+      return;
+    }
+    // A link to one unit (?char=ID) opens it.
+    const at = link ? state.characters.findIndex((c) => c.charId === link) : -1;
+    if (at >= 0) state.characters[at]._expanded = true;
+    let shown = render();
+    if (at >= 0) {
+      if (!shown.some((x) => x.ch === state.characters[at])) { clearFilters(); render(); }
+      $("list").querySelector(`.tm-unit[data-i="${at}"]`).scrollIntoView({ block: "start" });
+    } else if (link) toast(`${unitName(link)} is not in your list.`);
+  }
+
+  // The list changed in another tab: show that version instead of saving over it.
+  window.addEventListener("storage", (e) => {
+    if (state && (e.key === STORAGE_KEY || e.key === null)) start("");
+  });
+
+  fetch("talent-manage-data.json?v=d55f576f").then((r) => {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then((data) => {
+    if (!Array.isArray(data.units) || !data.units.length || !isObj(data.talents)) throw new Error("unexpected data");
+    units = new Map(data.units.map((u) => [u.id, u]));
+    talentRows = Object.entries(data.talents).map(([id, t]) => Object.assign({ id }, t));
+    for (const t of talentRows) t.text = GMG.fold([t.name, plain(t.effect), sourceOf(t), t.id].join(" "));
+    const unnamed = (t) => (t.name.startsWith("[CN:") ? 1 : 0);     // not translated yet: after the rest
+    talentRows.sort((a, b) => unnamed(a) - unnamed(b) || a.name.localeCompare(b.name) || stepRank(a.step) - stepRank(b.step) || a.id.localeCompare(b.id));
+    talents = new Map(talentRows.map((t) => [t.id, t]));
+    buildFilters();
+    start(GMG.params.get("char")[0] || "");
+  }).catch(() => {
+    $("app").hidden = true;
+    $("loadError").hidden = false;
+  });
+})();
 </script>
 
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
+</main>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
+</footer>
 </div>
+</div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

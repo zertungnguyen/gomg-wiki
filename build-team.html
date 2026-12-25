@@ -3,1865 +3,850 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build Team — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="style.css">
+<title>Team builder - GMG Wiki</title>
+<meta name="description" content="Plan a Guild of Monster Girls team of up to three units with gear, talents, borrowed passives, runes and jewels, and see the gear stats and active set bonds.">
+<meta property="og:title" content="Team builder - GMG Wiki">
+<meta property="og:description" content="Plan a Guild of Monster Girls team of up to three units with gear, talents, borrowed passives, runes and jewels, and see the gear stats and active set bonds.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css?v=6ccb4b04">
+<script src="assets/site/site.js?v=6ccb4b04"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap');
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  /* Match standard style.css palette so page shares look with the rest of the wiki. */
-  --bg:#15171a; --card:#1d2025; --card2:#0f1114; --border:#2c3038;
-  --text:#e3e3e3; --dim:#a8a8a8; --accent:#f5b342; --link:#4ea1ff;
-  --orange:#ff9933; --purple:#b66dff; --blue:#4ea3ff; --green:#5fcf6b;
-  --SS:#c25c5c;
+.bt-bar { margin-bottom: var(--sp-3); }
+.bt-msg { margin-bottom: var(--sp-3); }
+.bt-msg ul { margin-top: var(--sp-1); }
+
+/* Unit tabs share the row equally, so three always fit on a phone. */
+.bt-tab { display: flex; flex: 0 1 16rem; align-items: center; gap: var(--sp-2); min-width: 6rem; text-align: left; }
+.bt-tab > span { min-width: 0; }
+.bt-tab small { display: block; color: var(--text-3); font-size: var(--fs-xs); font-weight: var(--fw-normal); }
+.bt-tab b { display: block; overflow: hidden; text-overflow: ellipsis; }
+.bt-blank { flex: none; width: 30px; height: 30px; border: 1px dashed var(--line-strong); border-radius: var(--radius-1); }
+
+/* Source order is unit, totals, slots: that is the phone order. Wide screens move the totals to the right. */
+.bt-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4) var(--sp-5); align-items: start; }
+@media (min-width: 64rem) {
+  .bt-layout { grid-template-columns: minmax(0, 1fr) 21rem; grid-template-rows: auto 1fr; }
+  .bt-totals { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--sticky-top, 0px) + var(--sp-3)); max-height: calc(100dvh - var(--sticky-top, 0px) - var(--sp-5)); overflow: auto; }
+  .bt-slots { grid-column: 1; }
+  .bt-unit:has(.empty):has(~ .bt-totals[hidden]) { grid-column: 1 / -1; }
 }
-/* Body font/bg inherited from style.css; only page-specific overrides below. */
-.wrap{max-width:1200px;margin:0 auto;padding:18px 14px 40px}
-h1{font-family:'Chakra Petch',sans-serif;font-size:26px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:2px}
-h2{font-family:'Chakra Petch',sans-serif;font-size:14px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin:14px 0 8px}
-.sub{color:var(--dim);font-size:12px;margin-bottom:18px}
+.bt-unit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.bt-unit h2 { overflow-wrap: anywhere; }
+.bt-unit-text { flex: 1 1 14rem; min-width: 0; }
+.bt-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-1); color: var(--text-2); }
 
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px}
-
-.top-actions{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
-button{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:8px 14px;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s}
-button:hover{background:#242433;border-color:var(--accent)}
-button.primary{background:var(--accent);color:#000;border-color:var(--accent)}
-button.primary:hover{background:#dab466}
-
-.tab-bar{display:flex;flex-wrap:wrap;gap:2px 4px;margin-bottom:12px;border-bottom:2px solid var(--border);row-gap:0}
-.tab-btn{padding:8px 14px;background:transparent;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--dim);font-family:'Chakra Petch',sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;display:inline-flex;align-items:center}
-.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
-.tab-btn:hover{color:var(--text)}
-.tab-btn .tab-close{margin-left:6px;padding:0 5px;font-size:13px;color:var(--dim);background:transparent;border:none;cursor:pointer;line-height:1;border-radius:3px}
-.tab-btn .tab-close:hover{color:#e0854a;background:rgba(224,133,74,.15)}
-.tab-btn.add-btn{color:var(--dim);font-weight:700}
-.tab-btn.add-btn:hover{color:var(--accent)}
-
-.char-panel{display:none}
-.char-panel.active{display:block}
-
-.field{margin-bottom:8px}
-.field label{display:block;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;font-family:'Chakra Petch',sans-serif}
-.field input, .field select{width:100%;padding:7px 10px;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;font-family:'Noto Sans',sans-serif;font-size:13px}
-.field input:focus, .field select:focus{outline:none;border-color:var(--accent)}
-.field select{cursor:pointer}
-.field select option{background:var(--card2)}
-
-.slot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.slot-grid.slot-4{grid-template-columns:repeat(2,1fr)}
-.slot-grid.slot-3{grid-template-columns:repeat(3,1fr)}
-.slot-grid.slot-10{grid-template-columns:repeat(2,1fr)}
-.slot-grid.slot-6{grid-template-columns:repeat(2,1fr)}
-@media(max-width:800px){
-  .slot-grid, .slot-grid.slot-3, .slot-grid.slot-10, .slot-grid.slot-6{grid-template-columns:1fr}
+.bt-fold + .bt-fold { margin-top: var(--sp-5); }
+.bt-fold > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--control-h); cursor: pointer; list-style: none; }
+.bt-fold > summary::-webkit-details-marker { display: none; }
+.bt-fold > summary::before {
+  content: ""; flex: none; width: 0.45em; height: 0.45em; margin: 0 0.2em;
+  border: solid var(--text-2); border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); transition: transform var(--dur-1) var(--ease);
 }
+.bt-fold[open] > summary::before { transform: rotate(45deg); }
+.bt-fold h2 { font-size: var(--fs-lg); }
+.bt-fold > .note { margin-bottom: var(--sp-2); }
+.bt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--sp-2); }
+.bt-jewels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--sp-4) var(--sp-2); }
+.bt-jewels h3 { margin-bottom: var(--sp-1); font-size: var(--fs-md); }
+.bt-jewel { display: grid; gap: var(--sp-2); align-content: start; }
 
-.slot{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:8px 10px}
-.slot-label{font-family:'Chakra Petch',sans-serif;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
-.slot-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.slot-row select{flex:1;min-width:0;padding:5px 8px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px;font-size:12px}
-.slot-row .mini{width:60px;padding:5px 8px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px;font-size:12px}
-.slot-row .cb{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--dim);white-space:nowrap}
-.slot-row .cb input{width:auto}
+.bt-slot { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-2); background: var(--surface); }
+.bt-slot.is-blank { border-style: dashed; border-color: var(--line-strong); background: transparent; }
+.bt-slot-top { display: flex; align-items: flex-start; }
+.bt-pick, .bt-opt {
+  display: flex; align-items: flex-start; gap: var(--sp-2);
+  width: 100%; min-width: 0; min-height: 3rem; padding: var(--sp-2) var(--sp-3);
+  border: 0; border-radius: var(--radius-2); background: transparent; color: var(--text);
+  font-size: var(--fs-md); line-height: var(--lh-ui); text-align: left;
+}
+.bt-pick { flex: 1; width: auto; }
+.bt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bt-text > span { display: block; }
+.bt-label { color: var(--text-3); font-size: var(--fs-xs); }
+.bt-sub { color: var(--text-2); font-size: var(--fs-sm); }
+.bt-slot-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: 0 var(--sp-3) var(--sp-2); font-size: var(--fs-sm); }
+.bt-slot-foot label { display: inline-flex; align-items: center; gap: var(--sp-2); }
+@media (pointer: coarse) { .bt-slot-foot label, .bt-dialog .check, .bt-more > summary { min-height: var(--control-h); } }
+@media (hover: hover) { .bt-pick:not(:disabled):hover, .bt-opt:not(:disabled):hover { background: var(--hover); } }
 
-.godstone-block{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:8px}
-.godstone-block .gs-title{font-family:'Chakra Petch',sans-serif;font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
-.gs-affixes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-@media(max-width:700px){.gs-affixes{grid-template-columns:1fr}}
-.gs-affix .affix-row{display:flex;gap:4px;align-items:center}
-.gs-affix .affix-row select{flex:1;min-width:0;padding:4px 6px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px;font-size:11px}
-.gs-affix .affix-row .tier{width:50px;padding:4px 6px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px;font-size:11px}
-.gs-affix .affix-row .tier:disabled,.gs-affix .affix-row .tier.disabled{opacity:0.35;background:transparent;cursor:not-allowed;color:var(--dim)}
+.bt-totals h3 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-md); }
+.bt-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.bt-stats + .note { margin-top: var(--sp-3); }
+.bt-stats dt { color: var(--text-2); font-size: var(--fs-sm); }
+.bt-stats dd { margin: 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.bt-stats .is-zero dd { color: var(--text-3); font-weight: var(--fw-normal); }
+.bt-bonds { margin: 0; padding: 0; list-style: none; }
+.bt-bonds li { padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.bt-bonds li + li { margin-top: 0; }
+.bt-bonds .row { justify-content: space-between; }
+.bt-more { margin-top: var(--sp-3); }
+.bt-more > summary { color: var(--link); cursor: pointer; }
+.bt-notes { margin-top: var(--sp-5); display: grid; gap: var(--sp-3); }
+.bt-notes textarea, .bt-code { width: 100%; padding: var(--sp-2) var(--sp-3); resize: vertical; }
+.bt-code { height: 18rem; font-family: var(--font-mono); font-size: var(--fs-sm); }
 
-/* Searchable combobox */
-.cbx{position:relative;display:flex;align-items:stretch;background:var(--bg);border:1px solid var(--border);border-radius:4px;overflow:visible;flex:1;min-width:0}
-.cbx-input{flex:1;min-width:0;padding:5px 8px;background:transparent;border:none;color:var(--text);font-family:'Noto Sans',sans-serif;font-size:12px;outline:none}
-.cbx-input:focus{outline:none}
-.cbx-clear{width:32px;background:transparent;border:none;color:var(--dim);font-size:20px;cursor:pointer;padding:0;line-height:1;font-weight:700;display:flex;align-items:center;justify-content:center}
-.cbx-clear:hover{color:var(--accent);background:transparent;border-color:transparent}
-.cbx-dropdown{position:absolute;top:100%;left:0;right:0;margin-top:2px;max-height:280px;overflow-y:auto;background:var(--card2);border:1px solid var(--border);border-radius:4px;z-index:100;box-shadow:0 4px 16px rgba(0,0,0,0.5)}
-.cbx-group{padding:4px 8px;font-family:'Chakra Petch',sans-serif;font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0}
-.cbx-option{padding:5px 10px;font-size:12px;cursor:pointer;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #23232f;display:flex;align-items:center;gap:8px}
-.cbx-option .cbx-icon{width:28px;height:28px;object-fit:contain;flex-shrink:0;background:var(--card);border-radius:3px}
-.cbx-option .cbx-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-
-/* Grid mode — icon-only 3-column layout for role/support/gear pickers */
-.cbx-dropdown.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;max-height:340px}
-.cbx-dropdown.grid .cbx-group{grid-column:1/-1;position:sticky;top:0;margin:2px 0}
-.cbx-dropdown.grid .cbx-empty{grid-column:1/-1;padding:12px}
-.cbx-dropdown.grid .cbx-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;border:1.5px solid transparent;border-radius:5px;border-bottom:1.5px solid transparent;background:var(--bg);transition:border-color .12s,background .12s;min-width:0;width:100%;box-sizing:border-box}
-.cbx-dropdown.grid .cbx-option:hover{background:var(--card);border-color:var(--accent)}
-.cbx-dropdown.grid .cbx-option.sel{border-color:var(--accent);background:var(--accent)40}
-.cbx-dropdown.grid .cbx-option .cbx-icon{width:64px;height:64px}
-.cbx-dropdown.grid .cbx-option .cbx-label{display:none}
-.cbx-dropdown.grid .cbx-option.cbx-none-opt{flex-direction:row;justify-content:center;grid-column:1/-1;padding:6px;font-size:11px;color:var(--dim)}
-.cbx-dropdown.grid .cbx-option.cbx-none-opt .cbx-label{display:inline}
-.cbx-option:hover{background:var(--accent)20;color:var(--accent)}
-.cbx-option.sel{background:var(--accent)40;color:var(--accent);font-weight:600}
-.cbx-empty{padding:12px;text-align:center;color:var(--dim);font-size:12px;font-style:italic}
-
-/* Bigger cbx for standalone (role/supports/talents) */
-.field .cbx,.slot-row .cbx{min-height:30px}
-.gs-affix .cbx{min-height:26px}
-.gs-affix .cbx-input{font-size:11px;padding:4px 6px}
-
-.export-box{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:10px;margin-top:12px}
-.export-box textarea{width:100%;height:280px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:8px;font-family:'Consolas',monospace;font-size:11px;resize:vertical}
-
-.step-S{color:var(--orange)}
-.step-A{color:var(--purple)}
-.step-B{color:var(--blue)}
-.step-C{color:var(--green)}
-.step-SS{color:var(--SS)}
-
-.status{padding:8px 12px;border-radius:4px;font-size:12px;font-family:'Chakra Petch',sans-serif;margin-left:auto}
-.status.ok{background:#2ecc7120;color:#2ecc71}
-.status.err{background:#e74c3c20;color:#e74c3c}
-
-/* Sidenav + page margin handled by standard style.css — no inline overrides. */
-
-/* ============ Talent-Simulator-style unit picker (Character + Support sections) ============ */
-.unit-selected{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px;background:var(--card2);border-radius:8px;border:1px solid var(--border);margin-bottom:12px}
-.unit-selected .portrait-big{width:96px;height:96px;border-radius:8px;background:var(--card);border:2px solid var(--accent);object-fit:cover;display:block}
-.unit-selected .info{min-width:0}
-.unit-selected .info .uname{font-weight:700;font-size:20px;color:var(--text);margin-bottom:2px;line-height:1.2}
-.unit-selected .info .ualter{color:var(--accent);font-size:13px;font-style:italic;margin-bottom:6px}
-.unit-selected .info .upool{font-size:11px;color:var(--dim)}
-.unit-empty{padding:16px;text-align:center;color:var(--dim);font-size:12px;font-style:italic;background:var(--card2);border-radius:8px;border:1px dashed var(--border);margin-bottom:12px}
-
-.picker{margin-bottom:0}
-.picker-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
-.picker-bar input.search{flex:1;min-width:160px;padding:7px 12px;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;font-size:13px}
-.picker-bar input.search:focus{outline:none;border-color:var(--accent)}
-.picker-bar .filter-label{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;padding:0 4px}
-.f-pill{padding:5px 10px;border-radius:5px;border:1.5px solid var(--border);background:transparent;color:var(--dim);font-weight:600;font-size:11px;cursor:pointer;transition:all .12s;text-transform:uppercase;letter-spacing:1px}
-.f-pill:hover{border-color:#555}
-.f-pill.on{color:#fff;border-color:var(--accent);background:#f5b34225}
-.f-pill.on.s-S{color:#1a1a1a;background:var(--orange);border-color:var(--orange)}
-.f-pill.on.s-A{color:#fff;background:var(--purple);border-color:var(--purple)}
-.f-pill.on.s-B{color:#fff;background:var(--blue);border-color:var(--blue)}
-.f-pill.on.s-C{color:#1a1a1a;background:var(--green);border-color:var(--green)}
-
-.picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:340px;overflow-y:auto;padding:8px;background:var(--card2);border:1px solid var(--border);border-radius:6px}
-.u-card{position:relative;border-radius:6px;padding:4px;cursor:pointer;text-align:center;background:var(--card);border:1.5px solid var(--border);transition:all .12s;overflow:hidden;display:flex;flex-direction:column;gap:2px;align-items:center}
-.u-card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.u-card.selected{border-color:var(--accent);background:#f5b34215;box-shadow:0 0 12px #f5b34244}
-.u-card img{width:80px;height:80px;border-radius:4px;object-fit:cover;background:var(--card2);display:block}
-.u-card .step{position:absolute;top:6px;left:6px;width:18px;height:18px;border-radius:3px;font-weight:700;font-size:10px;display:flex;align-items:center;justify-content:center}
-.u-card .step.s-S{background:var(--orange);color:#1a1a1a}
-.u-card .step.s-A{background:var(--purple);color:#fff}
-.u-card .step.s-B{background:var(--blue);color:#fff}
-.u-card .step.s-C{background:var(--green);color:#1a1a1a}
-.u-card .uname-s{font-size:11px;font-weight:600;line-height:1.15;padding:0 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
-.u-card .ualter-s{font-size:9px;color:var(--accent);line-height:1;font-style:italic;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
-.picker-empty{grid-column:1/-1;text-align:center;padding:20px;color:var(--dim);font-size:12px}
-
-/* Team + Talents cards: 2-col layout — chips stacked vertically LEFT, picker RIGHT */
-.team-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;align-items:start}
-.team-row > *{min-width:0}
-.team-picker{min-width:0}
-.picker{min-width:0}
-.picker-bar{min-width:0}
-@media(max-width:800px){.team-row{grid-template-columns:1fr}}
-.team-row .support-slots,
-.team-row .talent-slots,
-.team-row .equip-slots,
-.team-row .rune-slots,
-.team-row .gs-slots{grid-template-columns:minmax(0,1fr);margin-bottom:0;min-width:0}
-.team-row .equip-slot,
-.team-row .rune-slot,
-.team-row .support-slot,
-.team-row .talent-slot,
-.team-row .gs-stone{min-width:0;max-width:100%}
-
-/* Talent slot chips */
-.talent-slots{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:10px;min-width:0}
-.talent-slot{padding:8px 10px;background:var(--card2);border:1.5px solid var(--border);border-radius:6px;cursor:pointer;transition:border-color .12s;display:flex;flex-direction:column;gap:4px;min-height:60px;position:relative}
-.talent-slot:hover{border-color:#555}
-.talent-slot.active{border-color:var(--accent);background:#f5b34215}
-.talent-slot .ts-label{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:600}
-.talent-slot.active .ts-label{color:var(--accent)}
-.talent-slot .ts-body .tsname{font-size:12px;color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.talent-slot .ts-body .empty-mark{font-size:11px;color:var(--dim);font-style:italic}
-.talent-slot .ts-clear{position:absolute;top:4px;right:6px;background:var(--card);border:1px solid var(--border);color:var(--dim);font-size:16px;cursor:pointer;padding:0;line-height:1;width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700}
-.talent-slot .ts-clear:hover{color:var(--accent)}
-
-/* Talent picker grid (no icons — text cards) */
-.talent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;max-height:340px;overflow-y:auto;padding:8px;background:var(--card2);border:1px solid var(--border);border-radius:6px}
-.t-card{position:relative;border-radius:6px;padding:8px 30px 8px 10px;cursor:pointer;background:var(--card);border:1.5px solid var(--border);transition:all .12s;display:flex;flex-direction:column;gap:3px;min-height:52px}
-.t-card:hover{border-color:var(--accent)}
-.t-card.selected{border-color:var(--accent);background:#f5b34215;box-shadow:0 0 8px #f5b34244}
-.t-card .tname{font-size:12px;font-weight:700;color:var(--text);line-height:1.2}
-.t-card .teffect{font-size:10px;color:var(--dim);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.t-card .step{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:3px;font-weight:700;font-size:10px;display:flex;align-items:center;justify-content:center}
-.t-card .step.s-S{background:var(--orange);color:#1a1a1a}
-.t-card .step.s-A{background:var(--purple);color:#fff}
-.t-card .step.s-B{background:var(--blue);color:#fff}
-.t-card .step.s-C{background:var(--green);color:#1a1a1a}
-
-/* Equip slot chips + gear grid picker (2-col like Team) */
-.equip-slots{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:10px;min-width:0}
-.equip-slot{padding:6px 30px 6px 8px;background:var(--card2);border:1.5px solid var(--border);border-radius:6px;cursor:pointer;transition:border-color .12s;display:flex;flex-direction:column;gap:2px;position:relative;min-height:52px}
-.equip-slot:hover{border-color:#555}
-.equip-slot.active{border-color:var(--accent);background:#f5b34215}
-.equip-slot .es-label{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:600}
-.equip-slot.active .es-label{color:var(--accent)}
-.equip-slot .es-body{display:flex;align-items:center;gap:6px;min-width:0}
-.equip-slot .es-body img{width:28px;height:28px;border-radius:4px;object-fit:contain;background:var(--card);flex-shrink:0;border:1.5px solid var(--border);image-rendering:pixelated;image-rendering:crisp-edges;transition:border-color .15s,box-shadow .15s}
-.equip-slot.step-SS .es-body img{border-color:rgba(255,71,87,.6);box-shadow:0 0 8px rgba(255,71,87,.3)}
-.equip-slot.step-S  .es-body img{border-color:rgba(245,179,66,.6);box-shadow:0 0 8px rgba(245,179,66,.3)}
-.equip-slot.step-A  .es-body img{border-color:rgba(194,144,232,.6);box-shadow:0 0 8px rgba(194,144,232,.3)}
-.equip-slot.step-B  .es-body img{border-color:rgba(78,161,255,.6);box-shadow:0 0 8px rgba(78,161,255,.3)}
-.equip-slot.step-C  .es-body img{border-color:rgba(108,192,144,.6);box-shadow:0 0 8px rgba(108,192,144,.3)}
-.equip-slot .es-body .esname{font-size:11px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.equip-slot .es-body .empty-mark{font-size:11px;color:var(--dim);font-style:italic;flex:1}
-.equip-slot .es-body .es-star{width:34px;padding:2px 4px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:3px;font-size:11px;flex-shrink:0}
-.equip-slot .es-body .es-h{font-size:10px;color:var(--dim);display:inline-flex;align-items:center;gap:2px;white-space:nowrap;flex-shrink:0}
-.equip-slot .es-body .es-h input{width:auto;margin:0}
-.equip-slot .es-clear{position:absolute;top:4px;right:6px;background:var(--card);border:1px solid var(--border);color:var(--dim);font-size:16px;cursor:pointer;padding:0;line-height:1;width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700}
-.equip-slot .es-clear:hover{color:var(--accent)}
-
-.gear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;max-height:340px;overflow-y:auto;padding:8px;background:var(--card2);border:1px solid var(--border);border-radius:6px}
-.g-card{position:relative;border-radius:6px;padding:6px 4px;cursor:pointer;text-align:center;background:var(--card);border:1.5px solid var(--border);transition:all .12s;overflow:hidden;display:flex;flex-direction:column;gap:2px;align-items:center;min-height:88px}
-.g-card.disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
-.g-card.disabled:hover{border-color:var(--border);background:var(--card)}
-.g-card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.g-card.selected{border-color:var(--accent);background:#f5b34215;box-shadow:0 0 8px #f5b34244}
-.g-card img{width:52px;height:52px;object-fit:contain;background:var(--card2);border-radius:6px;border:1.5px solid var(--border);image-rendering:pixelated;image-rendering:crisp-edges;transition:border-color .15s,box-shadow .15s}
-.g-card.step-SS img{border-color:rgba(255,71,87,.6);box-shadow:0 0 10px rgba(255,71,87,.25)}
-.g-card.step-S  img{border-color:rgba(245,179,66,.6);box-shadow:0 0 10px rgba(245,179,66,.25)}
-.g-card.step-A  img{border-color:rgba(194,144,232,.6);box-shadow:0 0 10px rgba(194,144,232,.25)}
-.g-card.step-B  img{border-color:rgba(78,161,255,.6);box-shadow:0 0 10px rgba(78,161,255,.25)}
-.g-card.step-C  img{border-color:rgba(108,192,144,.6);box-shadow:0 0 10px rgba(108,192,144,.25)}
-.g-card.step-SS:hover img{box-shadow:0 0 14px rgba(255,71,87,.5)}
-.g-card.step-S:hover  img{box-shadow:0 0 14px rgba(245,179,66,.5)}
-.g-card.step-A:hover  img{box-shadow:0 0 14px rgba(194,144,232,.5)}
-.g-card.step-B:hover  img{box-shadow:0 0 14px rgba(78,161,255,.5)}
-.g-card.step-C:hover  img{box-shadow:0 0 14px rgba(108,192,144,.5)}
-.g-card .gname{font-size:11px;font-weight:600;line-height:1.15;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
-.g-card .garea{font-size:9px;color:var(--dim);width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.g-card .step{position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:3px;font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center}
-.g-card .step.s-SS{background:var(--SS);color:#fff}
-.g-card .step.s-S{background:var(--orange);color:#1a1a1a}
-.g-card .step.s-A{background:var(--purple);color:#fff}
-.g-card .step.s-B{background:var(--blue);color:#fff}
-.g-card .step.s-C{background:var(--green);color:#1a1a1a}
-
-/* Rune slot chips (same pattern as equip; no Heritage, unique per-char) */
-.rune-slots{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:10px;min-width:0}
-.rune-slot{padding:6px 30px 6px 8px;background:var(--card2);border:1.5px solid var(--border);border-radius:6px;cursor:pointer;transition:border-color .12s;display:flex;flex-direction:column;gap:2px;position:relative;min-height:48px}
-.rune-slot:hover{border-color:#555}
-.rune-slot.active{border-color:var(--accent);background:#f5b34215}
-.rune-slot .rs-label{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:600}
-.rune-slot.active .rs-label{color:var(--accent)}
-.rune-slot .rs-body{display:flex;align-items:center;gap:6px;min-width:0}
-.rune-slot .rs-body img{width:28px;height:28px;border-radius:4px;object-fit:contain;background:var(--card);flex-shrink:0;border:1.5px solid var(--border);image-rendering:pixelated;image-rendering:crisp-edges;transition:border-color .15s,box-shadow .15s}
-.rune-slot.step-SS .rs-body img{border-color:rgba(255,71,87,.6);box-shadow:0 0 8px rgba(255,71,87,.3)}
-.rune-slot.step-S  .rs-body img{border-color:rgba(245,179,66,.6);box-shadow:0 0 8px rgba(245,179,66,.3)}
-.rune-slot.step-A  .rs-body img{border-color:rgba(194,144,232,.6);box-shadow:0 0 8px rgba(194,144,232,.3)}
-.rune-slot.step-B  .rs-body img{border-color:rgba(78,161,255,.6);box-shadow:0 0 8px rgba(78,161,255,.3)}
-.rune-slot.step-C  .rs-body img{border-color:rgba(108,192,144,.6);box-shadow:0 0 8px rgba(108,192,144,.3)}
-.rune-slot .rs-body .rsname{font-size:11px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rune-slot .rs-body .empty-mark{font-size:11px;color:var(--dim);font-style:italic;flex:1}
-.rune-slot .rs-body .rs-star{width:34px;padding:2px 4px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:3px;font-size:11px;flex-shrink:0}
-.rune-slot .rs-clear{position:absolute;top:4px;right:6px;background:var(--card);border:1px solid var(--border);color:var(--dim);font-size:16px;cursor:pointer;padding:0;line-height:1;width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700}
-.rune-slot .rs-clear:hover{color:var(--accent)}
-
-/* Rune picker grid (uses same .gear-grid + .g-card since visual pattern matches) */
-
-/* Godstone: 6 stones LEFT (each with 3 affix mini-chips) + affix grid picker RIGHT */
-.gs-slots{display:flex;flex-direction:column;gap:8px;margin-bottom:0}
-.gs-stone{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:6px 8px}
-.gs-stone .gs-stone-title{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px}
-.gs-stone .gs-affix-row{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-width:0}
-.gs-affix-chip{padding:6px 26px 6px 8px;background:var(--card);border:1.5px solid var(--border);border-radius:4px;cursor:pointer;position:relative;transition:border-color .12s;display:flex;align-items:flex-start;gap:6px;min-height:32px;min-width:0;max-width:100%}
-.gs-affix-chip:hover{border-color:#555}
-.gs-affix-chip.active{border-color:var(--accent);background:#f5b34215}
-.gs-affix-chip .gac-name{font-size:11px;color:var(--text);flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35}
-.gs-affix-chip .gac-name.empty{color:var(--dim);font-style:italic;font-size:10px;white-space:nowrap}
-.gs-affix-chip .gac-tier{font-size:9px;color:var(--dim);font-weight:600;padding:1px 4px;border-radius:2px;background:var(--card2);white-space:nowrap;flex-shrink:0}
-.gs-affix-chip .gac-clear{position:absolute;top:50%;right:4px;transform:translateY(-50%);background:transparent;border:none;color:var(--dim);font-size:14px;cursor:pointer;padding:0;line-height:1;width:18px;height:18px;border-radius:3px;display:flex;align-items:center;justify-content:center}
-.gs-affix-chip .gac-clear:hover{color:var(--accent);background:var(--card2)}
-
-/* Affix picker grid (text-only cards) */
-.affix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;max-height:340px;overflow-y:auto;padding:8px;background:var(--card2);border:1px solid var(--border);border-radius:6px}
-.a-card{position:relative;border-radius:6px;padding:8px 10px;cursor:pointer;background:var(--card);border:1.5px solid var(--border);transition:all .12s;display:flex;flex-direction:column;gap:2px;min-height:60px}
-.a-card:hover{border-color:var(--accent)}
-.a-card.selected{border-color:var(--accent);background:#f5b34215;box-shadow:0 0 8px #f5b34244}
-.a-card .aname{font-size:11px;font-weight:700;color:var(--text);line-height:1.2;padding-right:24px}
-.a-card .aeffect{font-size:10px;color:var(--dim);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.a-card .step{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:3px;font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center}
-.a-card .step.s-SS{background:var(--SS);color:#fff}
-.a-card .step.s-S{background:var(--orange);color:#1a1a1a}
-.a-card .step.s-A{background:var(--purple);color:#fff}
-.a-card .step.s-B{background:var(--blue);color:#fff}
-.a-card .step.s-C{background:var(--green);color:#1a1a1a}
-
-/* Godstone affix tier inputs (small inline, below chip) — kept via existing .gs-affix .tier CSS */
-.gs-affix-chip .gac-tier-inputs{display:flex;gap:2px}
-.gs-affix-chip .gac-tier-inputs input{width:32px;padding:1px 3px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:2px;font-size:10px;text-align:center}
-.gs-affix-chip .gac-tier-inputs input:disabled{opacity:0.35;background:transparent;cursor:not-allowed}
-/* Team-slot chips (Character + 3 Supports) */
-.support-slots{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:10px;min-width:0}
-.support-slot{padding:8px 10px;background:var(--card2);border:1.5px solid var(--border);border-radius:6px;cursor:pointer;transition:border-color .12s;display:flex;flex-direction:column;gap:4px;min-height:76px;position:relative}
-.support-slot:hover{border-color:#555}
-.support-slot.active{border-color:var(--accent);background:#f5b34215}
-.support-slot.char-slot{border-color:var(--accent)70}
-.support-slot.char-slot.active{border-color:var(--accent);background:#f5b34225}
-.support-slot .ss-label{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:600}
-.support-slot.active .ss-label{color:var(--accent)}
-.support-slot.char-slot .ss-label{color:var(--accent)}
-.support-slot .ss-body{display:flex;align-items:center;gap:8px;min-width:0}
-.support-slot .ss-body img{width:36px;height:36px;border-radius:4px;background:var(--card);object-fit:cover;flex-shrink:0}
-.support-slot.char-slot .ss-body img{width:44px;height:44px;border:1.5px solid var(--accent)}
-.support-slot .ss-body .sname{font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;line-height:1.2}
-.support-slot .ss-body .empty-mark{font-size:11px;color:var(--dim);font-style:italic}
-.support-slot .ss-clear{position:absolute;top:4px;right:6px;background:var(--card);border:1px solid var(--border);color:var(--dim);font-size:16px;cursor:pointer;padding:0;line-height:1;width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700}
-.support-slot .ss-clear:hover{color:var(--accent)}
-
-/* ============ Live Team Stats & Synergy Bar ============ */
-.synergy-bar{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin-bottom:14px;position:sticky;top:10px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,0.45);backdrop-filter:blur(10px)}
-.syn-top-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px}
-.syn-char-title{display:flex;align-items:center;gap:8px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:14px;color:var(--accent);letter-spacing:.5px}
-.syn-char-title .syn-badge-name{color:var(--text);font-size:13px;font-weight:600}
-.syn-counts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.syn-pill{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--card2);border:1px solid var(--border);color:var(--dim);letter-spacing:.5px}
-.syn-pill.full{border-color:#2ecc71;color:#2ecc71;background:rgba(46,204,113,0.12)}
-.syn-bonds-section{border-top:1px solid rgba(255,255,255,0.08);padding-top:8px;margin-top:6px}
-.syn-bonds-header{font-family:'Chakra Petch',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--dim);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
-.syn-bonds-grid{display:flex;flex-wrap:wrap;gap:8px}
-.syn-bond-chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1.5px solid var(--border);border-radius:5px;padding:4px 10px;font-size:11.5px;color:var(--text);transition:all .15s}
-.syn-bond-chip.active{border-color:var(--accent);background:rgba(245,179,66,0.12);box-shadow:0 0 10px rgba(245,179,66,0.22)}
-.syn-bond-chip .syn-bond-badge{font-family:'Chakra Petch',sans-serif;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;background:var(--border);color:var(--dim);text-transform:uppercase}
-.syn-bond-chip.active .syn-bond-badge{background:var(--accent);color:#000}
-.syn-bond-chip .syn-bond-name{font-weight:600}
-.syn-bond-chip .syn-bond-eff{font-size:10.5px;color:var(--dim);border-left:1px solid var(--border);padding-left:6px}
-.syn-bond-chip.active .syn-bond-eff{color:#eee}
-.syn-stats-row{margin-top:8px;font-family:'Chakra Petch',sans-serif;font-size:11px;color:var(--dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.syn-stat-label{text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--accent);font-size:10px}
-.syn-stat-val{color:var(--text);font-weight:700;font-family:'Consolas',monospace}
-
-/* NES Retro UI Overrides */
-body.nes-theme .synergy-bar{background:#212529 !important;border:3px solid #fff !important;box-shadow:4px 4px 0px #000 !important;border-radius:0 !important}
-body.nes-theme .syn-char-title{font-family:'Press Start 2P',monospace !important;font-size:10px !important}
-body.nes-theme .syn-pill{font-family:'Press Start 2P',monospace !important;font-size:8px !important;border-radius:0 !important;border:2px solid #fff !important}
-body.nes-theme .syn-bond-chip{border:2px solid #fff !important;border-radius:0 !important;background:#000 !important}
-body.nes-theme .syn-bond-chip.active{border-color:#f7d51d !important;background:#212529 !important;color:#f7d51d !important}
-body.nes-theme .syn-bond-chip .syn-bond-badge{border-radius:0 !important;font-family:'Press Start 2P',monospace !important;font-size:8px !important}
-body.nes-theme .syn-bond-chip.active .syn-bond-badge{background:#f7d51d !important;color:#000 !important}
+dialog.dialog.bt-dialog { width: min(52rem, calc(100% - 1rem)); height: min(48rem, calc(100dvh - 1rem)); max-height: none; }
+dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
+.bt-dialog .dialog-body { flex: 1; min-height: 0; }
+.bt-dialog .dialog-foot { justify-content: space-between; }
+.bt-find { display: grid; gap: var(--sp-2); }
+.bt-find .filter-group { align-items: center; }
+.bt-find .filter-label { padding-top: 0; }
+.bt-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--sp-1); }
+.bt-opt { border: 1px solid var(--line); background: var(--surface); }
+.bt-opt[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-tint); }
+.bt-opt:disabled { border-style: dashed; }
+.bt-showmore { margin-top: var(--sp-3); }
+@media (max-width: 40rem) {
+  .bt-tab { flex: 1 1 0; padding: var(--sp-2) var(--sp-1); }
+  .bt-dialog .dialog-body { padding: var(--sp-3); }
+}
 </style>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="index.html">GMG Wiki</a>
-  <nav>
-    <a href="units/index.html">Units</a>
-    <a href="keywords/index.html">Keywords</a>
-    <a href="gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="talent-simulator.html">Talent Simulator</a>
-    <a href="talent-manage.html">My Talents</a>
-    <a href="build-team.html" class="current">Build Team</a>
-    <a href="search-unit.html">Search &middot; Units</a>
-    <a href="search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="search-gear.html">Search &middot; Gear</a>
-    <a href="gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="search-runes.html">Search &middot; Runes</a>
-    <a href="search-godstone.html">Search &middot; Jewels</a>
-    <a href="search-blessing.html">Search &middot; Blessings</a>
-    <a href="search-limes.html">Ryms (Limes)</a>
-    <a href="search-vault.html">Shops &amp; Vaults</a>
-    <a href="search-foretell.html">Prophecies</a>
-    <a href="news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html" aria-current="page">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--tool" tabindex="-1">
+
+<h1>Team builder</h1>
+<p class="lede">Plan a team of up to three units with their gear, talents, borrowed passives, runes and jewels. The gear stats and set bonds add up as you choose.</p>
+
+<div class="callout callout--bad" id="loadError" role="alert" hidden>The team data did not load. Reload the page to try again.</div>
+
+<div id="app" hidden>
+<div class="row bt-bar">
+  <button class="btn btn--primary" type="button" id="saveBtn">Save in this browser</button>
+  <button class="btn" type="button" id="loadBtn">Load saved team</button>
+  <button class="btn" type="button" id="importBtn">Import</button>
+  <button class="btn" type="button" id="exportBtn">Export</button>
+  <button class="btn btn--quiet" type="button" id="resetBtn">Clear team</button>
+</div>
+<div class="callout callout--warn bt-msg" id="problems" hidden></div>
+
+<div class="tabs" role="tablist" aria-label="Units in the team" id="tabs"></div>
+<div id="member" role="tabpanel">
+  <div class="bt-layout">
+    <section class="bt-unit" id="unitBox" aria-label="Unit"></section>
+    <section class="panel bt-totals" id="totals" aria-labelledby="totalsTitle">
+      <h2 id="totalsTitle">Gear totals</h2>
+      <dl class="bt-stats" id="stats"></dl>
+      <p class="note">Base values of the equipped gear. Stars and Legacy are kept with the team but not added to these stats or bond counts.</p>
+      <h3>Active set bonds <span class="count" id="bondCount"></span></h3>
+      <ul class="bt-bonds" id="bonds"></ul>
+      <p class="note" id="noBonds"></p>
+      <details class="bt-more" id="pendingBox"><summary id="pendingTitle"></summary><ul class="bt-bonds" id="pending"></ul></details>
+      <p class="note" id="teamGear"></p>
+    </section>
+    <div class="bt-slots" id="slots">
+      <details class="bt-fold" open>
+        <summary><h2>Borrowed passives <span class="count" id="n-support"></span></h2></summary>
+        <p class="note">Each slot takes one passive from a unit you are not fielding. A support unit can lend only one passive to the whole team. What each unit lends is listed in the <a href="units/support-index.html">support index</a>.</p>
+        <div class="bt-grid" id="g-support"></div>
+      </details>
+      <details class="bt-fold" open>
+        <summary><h2>Gear <span class="count" id="n-gear"></span></h2></summary>
+        <div class="bt-grid" id="g-gear"></div>
+      </details>
+      <details class="bt-fold" open>
+        <summary><h2>Talents <span class="count" id="n-talent"></span></h2></summary>
+        <p class="note">The same talent can go in more than one slot.</p>
+        <div class="bt-grid" id="g-talent"></div>
+      </details>
+      <details class="bt-fold" open data-narrow-closed>
+        <summary><h2>Runes <span class="count" id="n-rune"></span></h2></summary>
+        <p class="note">A unit can use each rune once.</p>
+        <div class="bt-grid" id="g-rune"></div>
+      </details>
+      <details class="bt-fold" open data-narrow-closed>
+        <summary><h2>Jewel affixes <span class="count" id="n-affix"></span></h2></summary>
+        <p class="note">Effects are written at their highest tier.</p>
+        <div class="bt-jewels" id="g-affix"></div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<div class="bt-notes">
+  <div class="field" id="unitNoteField"><label class="label" for="unitNote" id="unitNoteLabel">Unit note</label>
+    <textarea id="unitNote" rows="2" placeholder="Role in the team, or gear still missing"></textarea></div>
+  <div class="field"><label class="label" for="teamNote">Team note</label>
+    <textarea id="teamNote" rows="2" placeholder="What the team is for, such as Peak Challenge"></textarea></div>
+  <p class="note">Notes are saved and exported with the team.</p>
+</div>
+</div>
+
+<dialog class="dialog bt-dialog" id="pickDialog" aria-labelledby="pickTitle">
+  <div class="dialog-head"><h2 id="pickTitle"></h2><button class="icon-btn" type="button" id="pickClose" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div class="dialog-body" id="pickBody">
+    <div class="bt-find">
+      <div class="field"><label class="label" for="pickQ">Search</label><input id="pickQ" type="search" autocomplete="off"></div>
+      <div class="bt-find" id="pickFilters"></div>
+    </div>
+    <div class="results-bar"><p class="count" id="pickCount"></p><button class="btn btn--quiet btn--sm" type="button" id="pickReset" hidden>Clear filters</button></div>
+    <div class="bt-opts" id="pickList"></div>
+    <div class="empty" id="pickEmpty" hidden><strong>Nothing matches.</strong>Shorten the search text or clear the filters.</div>
+    <button class="btn bt-showmore" type="button" id="pickMore" hidden></button>
+  </div>
+  <div class="dialog-foot">
+    <label class="check" id="pickNextWrap"><input type="checkbox" id="pickNext"> Then go to the next empty slot</label>
+    <button class="btn" type="button" id="pickCancel">Cancel</button>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="askDialog" aria-labelledby="askTitle">
+  <div class="dialog-head"><h2 id="askTitle"></h2></div>
+  <div class="dialog-body"><p id="askText"></p></div>
+  <div class="dialog-foot"><button class="btn" type="button" id="askNo">Cancel</button><button class="btn" type="button" id="askYes"></button></div>
+</dialog>
+
+<dialog class="dialog" id="exportDialog" aria-labelledby="exportTitle">
+  <div class="dialog-head"><h2 id="exportTitle">Export team</h2></div>
+  <div class="dialog-body stack-sm">
+    <p id="exportInfo"></p>
+    <label class="label" for="exportArea">Team as JSON</label>
+    <textarea class="bt-code" id="exportArea" readonly spellcheck="false"></textarea>
+    <p class="note" id="exportStatus" role="status"></p>
+  </div>
+  <div class="dialog-foot"><button class="btn" type="button" id="exportClose">Close</button><button class="btn" type="button" id="exportDownload">Download file</button><button class="btn" type="button" id="exportCopy">Copy</button></div>
+</dialog>
+
+<dialog class="dialog" id="importDialog" aria-labelledby="importTitle">
+  <div class="dialog-head"><h2 id="importTitle">Import team</h2></div>
+  <div class="dialog-body stack-sm">
+    <p>Paste a team exported from this page. It replaces the team on screen.</p>
+    <label class="label" for="importArea">Team as JSON</label>
+    <textarea class="bt-code" id="importArea" spellcheck="false"></textarea>
+    <div class="callout callout--bad" id="importError" role="alert" hidden></div>
+  </div>
+  <div class="dialog-foot"><button class="btn" type="button" id="importCancel">Cancel</button><button class="btn" type="button" id="importOk">Replace team</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="build-team-data.js?v=d532a112"></script>
 <script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = GMG.esc;
+  const DATA = window.BUILD_TEAM_DATA;
+  if (!DATA || !Array.isArray(DATA.roles) || !Array.isArray(DATA.equips) || !Array.isArray(DATA.slotTypes)) { $("loadError").hidden = false; return; }
+
+  const MAX_TEAM = 3;        // the game fields at most three
+  const MAX_LOADED = 20;     // teams saved by the older page could hold up to 20 entries: they still open
+  const MAX_STARS = 3;
+  const TALENTS = 4, JEWELS = 6, AFFIXES = 3;
+  const STEPS = ["SS", "S", "A", "B", "C"];
+  const SUPPORT_LABELS = ["Perk", "Trait", "Title"];   // index = position in the saved and exported list
+  const SLOT_TYPES = DATA.slotTypes;
+  const GEAR_SLOTS = SLOT_TYPES.length;
+  // Display order only: Main, Off, Amulet, Badge, Ring, Head, Body, Gloves, Belt, Boots.
+  const SLOT_ORDER = [0, 1, 7, 9, 8, 2, 3, 4, 5, 6].filter((i) => i < GEAR_SLOTS);
+  for (let i = 0; i < GEAR_SLOTS; i++) if (!SLOT_ORDER.includes(i)) SLOT_ORDER.push(i);
+
+  const byId = (list) => new Map((list || []).map((x) => [x.id, x]));
+  const ROLES = byId(DATA.roles), TALENT = byId(DATA.talents), EQUIP = byId(DATA.equips), RUNE = byId(DATA.runes), AFFIX = byId(DATA.godStoneAffixes);
+  const BONDS = DATA.bondData || {};
+  const bondKey = (b) => b.key || b.name;
+  const bondName = (k, b) => (BONDS[k] && BONDS[k].name) || b.name;
+  const unitWord = (n) => `${n} ${n === 1 ? "unit" : "units"}`;
+
+  // ---- the team ----
+  const emptyGear = () => ({ IDs: "", star: 3, Heritage: true });
+  const emptyRune = () => ({ IDs: "", star: 3 });
+  const emptyAffix = () => ({ IDs: "", tier0: 1, tier1: 1 });
+  const times = (n, make) => Array.from({ length: n }, (_, i) => make(i));
+  function emptyChar() {
+    return {
+      roleId: "", comment: "",
+      talents: times(TALENTS, () => ""),
+      supports: times(SUPPORT_LABELS.length, () => ""),
+      equipList: times(GEAR_SLOTS, emptyGear),
+      runeList: times(GEAR_SLOTS, emptyRune),
+      godStones: times(JEWELS, () => ({ affixes: times(AFFIXES, emptyAffix) })),
+    };
   }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
+  const str = (v) => (typeof v === "string" ? v : "");
+  const list = (v) => (Array.isArray(v) ? v : []);
+  function clampInt(v, lo, hi, fallback) {
+    const n = parseInt(v, 10);
+    return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
+  }
+  const readGear = (e) => (e && e.IDs ? { IDs: str(e.IDs), star: clampInt(e.star, 0, MAX_STARS, 3), Heritage: !!e.Heritage } : emptyGear());
+  const readRune = (r) => (r && r.IDs ? { IDs: str(r.IDs), star: clampInt(r.star, 0, MAX_STARS, 3) } : emptyRune());
+  function readAffix(a) {
+    if (!a || !a.IDs) return emptyAffix();
+    const d = AFFIX.get(a.IDs);
+    const tier = (v, count) => clampInt(v, 1, count > 0 ? count : 99, 1);
+    return { IDs: str(a.IDs), tier0: tier(a.tier0, d && d.value0Count), tier1: tier(a.tier1, d && d.value1Count) };
+  }
+  // One saved entry, made safe to draw: missing or damaged parts become empty slots.
+  function readChar(raw) {
+    const c = raw && typeof raw === "object" ? raw : {};
+    const stones = list(c.godStones);
+    return {
+      roleId: str(c.roleId), comment: str(c.comment),
+      talents: times(TALENTS, (i) => str(list(c.talents)[i])),
+      supports: times(SUPPORT_LABELS.length, (i) => str(list(c.supports)[i])),
+      equipList: times(GEAR_SLOTS, (i) => readGear(list(c.equipList)[i])),
+      runeList: times(GEAR_SLOTS, (i) => readRune(list(c.runeList)[i])),
+      godStones: times(JEWELS, (g) => ({ affixes: times(AFFIXES, (a) => readAffix(list(stones[g] && stones[g].affixes)[a])) })),
+    };
+  }
+  const affixesOf = (c) => c.godStones.flatMap((g) => g.affixes);
+  const hasSetup = (c) => !!(c.comment.trim() || c.talents.some(Boolean) || c.supports.some(Boolean) || c.equipList.some((e) => e.IDs) || c.runeList.some((r) => r.IDs) || affixesOf(c).some((a) => a.IDs));
+  const isUsed = (c) => !!c.roleId || hasSetup(c);
+
+  let team = times(MAX_TEAM, emptyChar);
+  let teamNotes = "";
+  let current = 0;
+  const snapshot = () => JSON.stringify({ notes: teamNotes, chars: team });
+  let stored = snapshot();
+  const unsaved = () => (team.some(isUsed) || !!teamNotes.trim()) && snapshot() !== stored;
+  function setTeam(chars, notes) {
+    team = chars.slice(0, MAX_LOADED);
+    while (team.length < MAX_TEAM) team.push(emptyChar());
+    teamNotes = notes;
+    current = 0;
+    render();
+  }
+
+  // ---- game rules ----
+  const roleClass = (c) => (ROLES.get(c.roleId) || {}).cls || "";
+  function fits(gearClass, cls) {
+    if (!cls || !gearClass || gearClass === "All-Class") return true;
+    return gearClass.split(",").map((s) => s.trim()).includes(cls);
+  }
+  // Where a unit already is: "" when it is free. skip = the slot being filled.
+  function unitUse(id, skip) {
+    for (let c = 0; c < team.length; c++) {
+      if (team[c].roleId === id && !(skip.kind === "unit" && skip.c === c)) return `Fielded as unit ${c + 1}`;
+      for (let i = 0; i < team[c].supports.length; i++) {
+        if (team[c].supports[i] === id && !(skip.kind === "support" && skip.c === c && skip.i === i)) return `Lends a ${SUPPORT_LABELS[i]} to unit ${c + 1}`;
+      }
+    }
+    return "";
+  }
+  // A saved or imported team can hold things the pickers refuse. Say what they are, change nothing.
+  function findProblems() {
+    const out = [];
+    const nameOf = (id) => (ROLES.get(id) || { name: id }).name;
+    const fielded = team.map((c) => c.roleId).filter(Boolean);
+    if (fielded.length > MAX_TEAM) out.push(`${fielded.length} units are set, and the game fields ${MAX_TEAM}. Remove ${fielded.length - MAX_TEAM}.`);
+    for (const id of new Set(fielded)) if (fielded.filter((x) => x === id).length > 1) out.push(`${nameOf(id)} is fielded more than once.`);
+    const lent = team.flatMap((c) => c.supports).filter(Boolean);
+    for (const id of new Set(lent)) {
+      if (lent.filter((x) => x === id).length > 1) out.push(`${nameOf(id)} lends more than one passive.`);
+      if (fielded.includes(id)) out.push(`${nameOf(id)} is fielded and also lends a passive.`);
+    }
+    team.forEach((c, n) => {
+      const who = `Unit ${n + 1}: `, cls = roleClass(c);
+      c.equipList.forEach((e, i) => {
+        const d = EQUIP.get(e.IDs);
+        if (!d) return;
+        if (d.type !== SLOT_TYPES[i]) out.push(`${who}${d.name} is ${d.type} gear in the ${SLOT_TYPES[i]} slot.`);
+        if (!fits(d.cls, cls)) out.push(`${who}${d.name} cannot be worn by class ${cls}.`);
+      });
+      const runes = c.runeList.map((r) => r.IDs).filter(Boolean);
+      for (const id of new Set(runes)) if (runes.filter((x) => x === id).length > 1) out.push(`${who}${(RUNE.get(id) || { name: id }).name} is used more than once.`);
+      const missing = [[ROLES, [c.roleId, ...c.supports]], [TALENT, c.talents], [EQUIP, c.equipList.map((e) => e.IDs)], [RUNE, runes], [AFFIX, affixesOf(c).map((a) => a.IDs)]]
+        .flatMap(([map, ids]) => ids.filter((id) => id && !map.has(id)));
+      if (missing.length) out.push(`${who}not in the current game data: ${[...new Set(missing)].join(", ")}.`);
+    });
+    return out;
+  }
+
+  // ---- gear totals: sum of base stats, and pieces per set bond ----
+  function totalsOf(c) {
+    const stats = {}, pieces = new Map(), first = {};
+    for (const s of ["STR", "SPI", "AGI", "HP", "SPD", "Luck", "Tough", "Mana"]) stats[s] = 0;
+    for (const slot of c.equipList) {
+      const eq = EQUIP.get(slot.IDs);
+      if (!eq) continue;
+      for (const [k, v] of Object.entries(eq.stats || {})) if (v) stats[k] = (stats[k] || 0) + v;
+      for (const b of list(eq.bonds)) {
+        if (!b || !b.name) continue;
+        const k = bondKey(b);
+        first[k] = first[k] || b;
+        pieces.set(k, (pieces.get(k) || 0) + (b.count || 1));
+      }
+    }
+    const active = [], pending = [];
+    for (const [k, count] of pieces) {
+      const bd = BONDS[k], name = bondName(k, first[k]);
+      if (!bd || !list(bd.tiers).length) { pending.push({ name, count, need: 0, effect: "No bond data for this set." }); continue; }
+      let reached = null, next = null;
+      for (const t of bd.tiers) {
+        if (count >= t.pieces) reached = t;
+        else if (!next) next = t;
+      }
+      if (reached) active.push({ name, count, at: reached.pieces, next: next ? next.pieces : 0, effect: reached.effect || bd.basicDesc || "" });
+      else pending.push({ name, count, need: next.pieces, effect: bd.basicDesc || next.effect || "" });
+    }
+    active.sort((a, b) => b.at - a.at || a.name.localeCompare(b.name));
+    pending.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    return { stats, active, pending };
+  }
+
+  // ---- drawing ----
+  const X = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+  const icon = (dir, id, cls) => `<img class="avatar${cls || ""}" src="assets/icons/${dir}/${esc(id)}.png" alt="" loading="lazy" data-optional>`;
+  const roleFacts = (r) => `${esc(r.cls)}, ${esc(r.race)}, ${GMG.element(r.element)}`;
+  const bondList = (e) => list(e.bonds).filter((b) => b && b.name).map((b) => bondName(bondKey(b), b)).join(", ");
+  const statList = (e) => Object.entries(e.stats || {}).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(", ");
+
+  // Each kind of slot: what it holds, how a choice reads, and what can be chosen.
+  const KINDS = {
+    unit: {
+      title: () => `Choose unit ${current + 1}`, noun: "units", hint: "Name, race, class, element or ID", dir: "Header", map: ROLES,
+      slots: () => [0], get: (c) => c.roleId,
+      set: (c, i, id) => {
+        c.roleId = id;
+        const cls = roleClass(c);
+        const dropped = c.equipList.filter((e) => EQUIP.has(e.IDs) && !fits(EQUIP.get(e.IDs).cls, cls)).length;
+        if (dropped) {
+          c.equipList = c.equipList.map((e) => (EQUIP.has(e.IDs) && !fits(EQUIP.get(e.IDs).cls, cls) ? emptyGear() : e));
+          toast(`Removed ${dropped} ${dropped === 1 ? "piece" : "pieces"} of gear that class ${cls} cannot wear.`);
+        }
+      },
+      pool: () => DATA.roles, sub: roleFacts, search: (r) => [r.name, r.id, r.race, r.element, r.cls],
+      blocked: (r, p) => unitUse(r.id, p),
+      filters: [["Rarity", (r) => r.step, STEPS], ["Class", (r) => r.cls, ["Warrior", "Archer", "Mage", "Priest"]], ["Element", (r) => r.element, ["Light", "Dark", "Fire", "Water", "Wind", "Earth"]]],
+    },
+    support: {
+      title: (i) => `Choose a unit to lend its ${SUPPORT_LABELS[i]}`, noun: "units", label: (i) => `${SUPPORT_LABELS[i]} from`,
+      slots: () => SUPPORT_LABELS.map((_, i) => i), get: (c, i) => c.supports[i], set: (c, i, id) => { c.supports[i] = id; },
+    },
+    gear: {
+      title: (i) => `Choose ${SLOT_TYPES[i]} gear`, noun: "pieces", hint: "Name, set bond, area or ID", dir: "Equip", map: EQUIP, label: (i) => SLOT_TYPES[i],
+      slots: () => SLOT_ORDER, get: (c, i) => c.equipList[i].IDs, set: (c, i, id) => { c.equipList[i].IDs = id; }, clear: (c, i) => { c.equipList[i] = emptyGear(); },
+      pool: (c, i) => DATA.equips.filter((e) => e.type === SLOT_TYPES[i] && fits(e.cls, roleClass(c))),
+      sub: (e) => esc(bondList(e)), more: (e) => esc([statList(e), e.area === "Any" ? "Any area" : e.area].filter(Boolean).join(". ")),
+      search: (e) => [e.name, e.id, e.area, e.cls, bondList(e)],
+      filters: [["Rarity", (e) => e.step, STEPS]],
+    },
+    talent: {
+      title: (i) => `Choose talent ${i + 1}`, noun: "talents", hint: "Name, effect or ID", map: TALENT, label: (i) => `Talent ${i + 1}`,
+      slots: () => times(TALENTS, (i) => i), get: (c, i) => c.talents[i], set: (c, i, id) => { c.talents[i] = id; },
+      pool: () => DATA.talents, sub: (t) => esc(t.effect), search: (t) => [t.name, t.effect, t.id],
+      filters: [["Rarity", (t) => t.step, STEPS]],
+    },
+    rune: {
+      title: (i) => `Choose a rune for ${SLOT_TYPES[i]}`, noun: "runes", hint: "Name, material or ID", dir: "Rune", map: RUNE, label: (i) => SLOT_TYPES[i],
+      slots: () => SLOT_ORDER, get: (c, i) => c.runeList[i].IDs, set: (c, i, id) => { c.runeList[i].IDs = id; }, clear: (c, i) => { c.runeList[i] = emptyRune(); },
+      pool: () => DATA.runes, sub: (r) => esc(r.material), search: (r) => [r.name, r.id, r.material],
+      blocked: (r, p) => { const at = team[p.c].runeList.findIndex((x, i) => i !== p.i && x.IDs === r.id); return at < 0 ? "" : `Used in ${SLOT_TYPES[at]}`; },
+      filters: [["Rarity", (r) => r.step, STEPS]],
+    },
+    affix: {
+      title: (i) => `Choose affix ${i % AFFIXES + 1} for jewel ${Math.floor(i / AFFIXES) + 1}`, noun: "affixes", hint: "Effect or ID", map: AFFIX, label: (i) => `Affix ${i % AFFIXES + 1}`,
+      slots: () => times(JEWELS * AFFIXES, (i) => i), get: (c, i) => affixesOf(c)[i].IDs,
+      set: (c, i, id) => {
+        const slot = affixesOf(c)[i], d = AFFIX.get(id);
+        if (slot.IDs === id) return;             // same affix again: keep the tiers that were set
+        slot.IDs = id;
+        slot.tier0 = d && d.value0Count > 0 ? d.value0Count : 1;
+        slot.tier1 = d && d.value1Count > 0 ? d.value1Count : 1;
+      },
+      clear: (c, i) => { c.godStones[Math.floor(i / AFFIXES)].affixes[i % AFFIXES] = emptyAffix(); },
+      pool: () => DATA.godStoneAffixes || [], name: (a) => a.effect, sub: (a) => esc(a.type), search: (a) => [a.effect, a.type, a.location, a.id],
+      filters: [["Rarity", (a) => a.step, STEPS], ["Type", (a) => a.type, []]],
+    },
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+  for (const k of ["hint", "dir", "map", "pool", "sub", "search", "blocked", "filters"]) KINDS.support[k] = KINDS.unit[k];
+  const nameIn = (K, d) => (K.name ? K.name(d) : d.name);
+
+  const options = (from, to, value, word) => times(to - from + 1, (n) => `<option value="${from + n}"${from + n === value ? " selected" : ""}>${word(from + n)}</option>`).join("");
+  const starSelect = (kind, i, value) => `<select data-set="${kind}Star" data-i="${i}" data-k="${kind}Star:${i}" aria-label="Stars, ${esc(SLOT_TYPES[i])} ${kind}">${options(0, MAX_STARS, value, (n) => `${n} ${n === 1 ? "star" : "stars"}`)}</select>`;
+  function tierSelects(a, i) {
+    const d = AFFIX.get(a.IDs);
+    if (!d) return "";
+    const two = d.value0Count > 0 && d.value1Count > 0;
+    return [["tier0", d.value0Count, "First value"], ["tier1", d.value1Count, "Second value"]].filter((t) => t[1] > 0)
+      .map(([key, max, word]) => `<label>${two ? word : "Tier"} <select data-set="${key}" data-i="${i}" data-k="${key}:${i}">${options(1, max, a[key], (n) => (two ? `tier ${n}` : n))}</select></label>`).join("");
+  }
+  function slotHtml(c, kind, i, foot) {
+    const K = KINDS[kind], id = K.get(c, i), d = K.map.get(id), label = K.label(i);
+    const locked = kind === "gear" && !c.roleId;
+    const art = !K.dir ? "" : d ? icon(K.dir, d.id) : '<span class="bt-blank"></span>';
+    const text = d ? `<span>${esc(nameIn(K, d))}</span><span class="bt-sub">${K.sub(d)}</span>`
+      : `<span class="muted">${id ? `Unknown ID ${esc(id)}` : locked ? "Choose a unit first" : "Choose"}</span>`;
+    return `<div class="bt-slot${id ? "" : " is-blank"}"><div class="bt-slot-top">
+<button class="bt-pick" type="button" data-act="open" data-kind="${kind}" data-i="${i}" data-k="${kind}:${i}" aria-haspopup="dialog"${locked ? " disabled" : ""}>${art}<span class="bt-text"><span class="bt-label">${esc(label)}</span>${text}</span>${d ? GMG.badge(d.step) : ""}</button>
+${id ? `<button class="icon-btn" type="button" data-act="clear" data-kind="${kind}" data-i="${i}" aria-label="Clear ${esc(kind === "affix" ? `jewel ${Math.floor(i / AFFIXES) + 1} ${label}` : kind === "rune" ? `${label} rune` : label)}">${X}</button>` : ""}</div>${id && foot ? `<div class="bt-slot-foot">${foot}</div>` : ""}</div>`;
+  }
+
+  function renderTabs() {
+    $("tabs").innerHTML = team.map((c, i) => {
+      const r = ROLES.get(c.roleId);
+      return `<button class="tab bt-tab" role="tab" type="button" id="tab-${i}" data-i="${i}" data-k="tab:${i}" aria-controls="member" aria-selected="${i === current}"${i === current ? "" : ' tabindex="-1"'}>${r ? icon("Header", r.id) : '<span class="bt-blank"></span>'}<span><small>Unit ${i + 1}</small><b>${esc(r ? r.name : c.roleId || "Empty")}</b></span></button>`;
+    }).join("");
+    $("member").setAttribute("aria-labelledby", "tab-" + current);
+  }
+  function renderUnit(c) {
+    const r = ROLES.get(c.roleId);
+    const remove = isUsed(c) || team.length > MAX_TEAM ? '<button class="btn btn--quiet" type="button" data-act="remove" data-k="remove">Remove unit</button>' : "";
+    const change = (word) => `<button class="btn" type="button" data-act="open" data-kind="unit" data-i="0" data-k="unit:0" aria-haspopup="dialog">${word}</button>`;
+    $("unitBox").innerHTML = r
+      ? `${icon("Header", r.id, " avatar--3x")}<div class="bt-unit-text"><h2>${esc(r.name)}</h2><div class="bt-facts">${GMG.badge(r.step)}<span>${esc(r.cls)}</span><span>${esc(r.race)}</span>${GMG.element(r.element)}<span class="id">${esc(r.id)}</span></div></div><div class="row">${change("Change unit")}${remove}</div>`
+      : `<div class="empty grow"><strong>${c.roleId ? `Unknown unit ${esc(c.roleId)}` : `Unit ${current + 1} is empty.`}</strong>Choose a unit to give it gear, talents and borrowed passives.<br>${change("Choose a unit")} ${remove}</div>`;
+  }
+  function bondItem(b, pieces) {
+    return `<li><div class="row"><strong>${esc(b.name)}</strong><span class="num muted">${pieces}</span></div><div class="bt-sub">${esc(b.effect)}</div></li>`;
+  }
+  const pcs = (n) => `${n} ${n === 1 ? "piece" : "pieces"}`;
+  function renderTotals(c) {
+    const t = totalsOf(c);
+    $("stats").innerHTML = Object.entries(t.stats).map(([k, v]) => `<div class="${v ? "" : "is-zero"}"><dt>${esc(k)}</dt><dd>${v ? "+" + v : 0}</dd></div>`).join("");
+    $("bondCount").textContent = t.active.length;
+    $("bonds").innerHTML = t.active.map((b) => bondItem(b, b.next ? `${pcs(b.count)}, next at ${b.next}` : pcs(b.count))).join("");
+    $("noBonds").hidden = t.active.length > 0;
+    $("noBonds").textContent = t.pending.length ? "No set has enough pieces yet." : "Equip gear to see its set bonds.";
+    $("pendingBox").hidden = !t.pending.length;
+    $("pendingTitle").textContent = `${t.pending.length} not active yet`;
+    $("pending").innerHTML = t.pending.map((b) => bondItem(b, b.need ? `${b.count} of ${b.need} pieces` : pcs(b.count))).join("");
+    const worn = team.reduce((n, x) => n + x.equipList.filter((e) => e.IDs).length, 0);
+    $("teamGear").textContent = `Whole team: ${worn} of ${team.length * GEAR_SLOTS} gear slots filled.`;
+  }
+  function renderSlots(c) {
+    for (const kind of ["support", "gear", "talent", "rune", "affix"]) {
+      const K = KINDS[kind], all = K.slots();
+      $("n-" + kind).textContent = `${all.filter((i) => K.get(c, i)).length} of ${all.length}`;
+      if (kind === "affix") continue;
+      $("g-" + kind).innerHTML = all.map((i) => slotHtml(c, kind, i,
+        kind === "gear" ? `${starSelect("gear", i, c.equipList[i].star)}<label class="check"><input type="checkbox" data-set="legacy" data-i="${i}" data-k="legacy:${i}"${c.equipList[i].Heritage ? " checked" : ""}> Legacy</label>`
+          : kind === "rune" ? starSelect("rune", i, c.runeList[i].star) : "")).join("");
+    }
+    const flat = affixesOf(c);
+    $("g-affix").innerHTML = times(JEWELS, (g) => `<div class="bt-jewel" role="group" aria-labelledby="jw-${g}"><h3 id="jw-${g}">Jewel ${g + 1}</h3>${times(AFFIXES, (a) => slotHtml(c, "affix", g * AFFIXES + a, tierSelects(flat[g * AFFIXES + a], g * AFFIXES + a))).join("")}</div>`).join("");
+  }
+  const focusKey = (k) => { const el = k && document.querySelector(`#app [data-k="${k}"]`); if (el && !el.disabled) { el.focus(); return true; } return false; };
+  // Redraw the unit on screen. The control that had the focus gets it back.
+  function render() {
+    const held = document.activeElement && document.activeElement.getAttribute("data-k");
+    if (current >= team.length) current = team.length - 1;
+    const c = team[current];
+    renderTabs();
+    renderUnit(c);
+    renderTotals(c);
+    const open = isUsed(c);
+    $("slots").hidden = $("totals").hidden = $("unitNoteField").hidden = !open;
+    renderSlots(c);
+    $("unitNoteLabel").textContent = `Note for unit ${current + 1}`;
+    if ($("unitNote").value !== c.comment) $("unitNote").value = c.comment;
+    if ($("teamNote").value !== teamNotes) $("teamNote").value = teamNotes;
+    const bad = findProblems();
+    $("problems").hidden = !bad.length;
+    $("problems").innerHTML = bad.length ? `<strong>Warning: the game would not accept this team.</strong><ul>${bad.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
+    if (held && !document.querySelector("dialog[open]")) focusKey(held);
+  }
+
+  // ---- picker: one dialog for every kind of slot ----
+  const PAGE = 100;
+  const pick = { kind: "", c: 0, i: 0, opener: "", limit: PAGE, pills: [] };
+  const chosen = {};      // filters stay as they were for the next slot of the same kind
+  const filterKey = (kind) => (kind === "support" ? "unit" : kind);
+  function openPicker(kind, i, opener) {
+    if (opener) pick.opener = opener;
+    Object.assign(pick, { kind, i, c: current, limit: PAGE });
+    const K = KINDS[kind], pool = K.pool(team[current], i);
+    $("pickTitle").textContent = K.title(i);
+    $("pickQ").value = "";
+    $("pickQ").placeholder = K.hint;
+    $("pickNextWrap").hidden = K.slots().length < 2;
+    const sel = chosen[filterKey(kind)] = chosen[filterKey(kind)] || {};
+    $("pickFilters").innerHTML = K.filters.map(([label], n) => `<div class="filter-group"><span class="filter-label" id="pf-${n}">${label}</span><div class="pills" role="group" aria-labelledby="pf-${n}" id="pp-${n}"></div></div>`).join("");
+    pick.pills = K.filters.map(([label, of, order], n) => {
+      const present = new Set(pool.map(of).filter(Boolean));
+      sel[label] = sel[label] || new Set();
+      const values = order.filter((v) => present.has(v) || sel[label].has(v)).concat([...present].filter((v) => !order.includes(v)).sort());
+      return GMG.pills($("pp-" + n), values, sel[label], () => { pick.limit = PAGE; renderPicker(); }, null);
+    });
+    if (!$("pickDialog").open) $("pickDialog").showModal();
+    $("pickBody").scrollTop = 0;
+    renderPicker();
+    // On a touch screen the search field would open the keyboard over the list.
+    if (matchMedia("(pointer: fine)").matches) $("pickQ").focus();
+  }
+  function renderPicker() {
+    const K = KINDS[pick.kind], c = team[pick.c], sel = chosen[filterKey(pick.kind)];
+    const words = GMG.fold($("pickQ").value.trim());
+    const now = K.get(c, pick.i);
+    const pool = K.pool(c, pick.i);
+    const rank = (d) => { const n = STEPS.indexOf(d.step); return n < 0 ? 9 : n; };
+    const found = pool.filter((d) => K.filters.every(([label, of]) => !sel[label].size || sel[label].has(of(d))) && (!words || GMG.fold(K.search(d).join(" ")).includes(words)))
+      .sort((a, b) => rank(a) - rank(b) || GMG.byName(nameIn(K, a), nameIn(K, b)) || a.id.localeCompare(b.id));
+    GMG.count($("pickCount"), found.length, pool.length, K.noun);
+    $("pickReset").hidden = !words && K.filters.every(([label]) => !sel[label].size);
+    $("pickEmpty").hidden = found.length > 0;
+    $("pickList").innerHTML = found.slice(0, pick.limit).map((d) => {
+      const why = d.id !== now && K.blocked ? K.blocked(d, pick) : "";
+      const also = pick.kind === "talent" ? c.talents.map((t, i) => (t === d.id && i !== pick.i ? i + 1 : 0)).filter(Boolean) : [];
+      const extra = why || (also.length ? `Also in talent ${also.join(", ")}` : "");
+      return `<button class="bt-opt" type="button" data-id="${esc(d.id)}" aria-pressed="${d.id === now}"${why ? " disabled" : ""}>${K.dir ? icon(K.dir, d.id) : ""}<span class="bt-text"><span>${esc(nameIn(K, d))}</span><span class="bt-sub">${K.sub(d)}</span>${K.more ? `<span class="bt-label">${K.more(d)}</span>` : ""}${extra ? `<span class="bt-label">${esc(extra)}</span>` : ""}</span>${GMG.badge(d.step)}</button>`;
+    }).join("");
+    const left = found.length - pick.limit;
+    $("pickMore").hidden = left <= 0;
+    $("pickMore").textContent = `Show ${Math.min(left, PAGE)} more`;
+  }
+  function choose(id) {
+    const K = KINDS[pick.kind], c = team[pick.c];
+    K.set(c, pick.i, id);
+    render();
+    if ($("pickNext").checked && !$("pickNextWrap").hidden) {
+      const all = K.slots(), at = all.indexOf(pick.i);
+      const next = all.slice(at + 1).concat(all.slice(0, at)).find((i) => !K.get(c, i));
+      if (next !== undefined) { openPicker(pick.kind, next, ""); return; }
+    }
+    $("pickDialog").close();
+  }
+  $("pickList").addEventListener("click", (e) => { const b = e.target.closest(".bt-opt"); if (b) choose(b.dataset.id); });
+  $("pickQ").addEventListener("input", GMG.debounce(() => { pick.limit = PAGE; if ($("pickDialog").open) renderPicker(); }, 120));
+  $("pickMore").addEventListener("click", () => {
+    const from = pick.limit;
+    pick.limit += PAGE;
+    renderPicker();
+    const next = [...$("pickList").children].slice(from).find((b) => !b.disabled);
+    if (next) next.focus();
+  });
+  $("pickReset").addEventListener("click", () => {
+    Object.values(chosen[filterKey(pick.kind)]).forEach((s) => s.clear());
+    pick.pills.forEach((p) => p.sync());
+    $("pickQ").value = "";
+    pick.limit = PAGE;
+    renderPicker();
+    $("pickQ").focus();
+  });
+  // Arrow keys walk the list, starting from the search field.
+  $("pickDialog").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const all = [...$("pickList").querySelectorAll(".bt-opt:not(:disabled)")], at = all.indexOf(document.activeElement);
+    if (at < 0 && document.activeElement !== $("pickQ")) return;
+    e.preventDefault();
+    if (e.key === "ArrowUp" && at <= 0) $("pickQ").focus();
+    else if (all.length) all[Math.min(all.length - 1, at + (e.key === "ArrowDown" ? 1 : -1))].focus();
+  });
+  $("pickDialog").addEventListener("close", () => focusKey(pick.opener));
+  for (const id of ["pickClose", "pickCancel"]) $(id).addEventListener("click", () => $("pickDialog").close());
+
+  // ---- confirmations and messages ----
+  let toastTimer = 0;
+  function toast(text) {
+    $("toast").textContent = text;
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $("toast").hidden = true; }, 4000);
+  }
+  let onYes = null;
+  function ask(title, text, yes, fn) {
+    $("askTitle").textContent = title;
+    $("askText").textContent = text;
+    $("askYes").textContent = yes;
+    onYes = fn;
+    $("askDialog").showModal();
+  }
+  $("askNo").addEventListener("click", () => $("askDialog").close());
+  $("askYes").addEventListener("click", () => { const fn = onYes; onYes = null; $("askDialog").close(); if (fn) fn(); });
+  for (const d of document.querySelectorAll("dialog.dialog")) d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+
+  // ---- the unit on screen ----
+  $("member").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    const act = b.dataset.act, kind = b.dataset.kind, i = Number(b.dataset.i);
+    if (act === "open") openPicker(kind, i, b.dataset.k);
+    else if (act === "clear") {
+      const K = KINDS[kind];
+      (K.clear || ((c, n) => K.set(c, n, "")))(team[current], i);
+      render();
+      if (!focusKey(`${kind}:${i}`)) focusKey("unit:0");
+    } else if (act === "remove") {
+      const at = current, drop = () => {
+        if (team.length > MAX_TEAM) team.splice(at, 1); else team[at] = emptyChar();
+        render();
+        focusKey("unit:0");
+        toast("Unit removed.");
+      };
+      if (hasSetup(team[at])) ask(`Remove unit ${at + 1}?`, "Its gear, talents, borrowed passives, runes, jewels and note are removed with it.", "Remove unit", drop);
+      else drop();
+    }
+  });
+  $("member").addEventListener("change", (e) => {
+    const el = e.target, what = el.dataset.set, i = Number(el.dataset.i), c = team[current];
+    if (what === "gearStar") c.equipList[i].star = clampInt(el.value, 0, MAX_STARS, 3);
+    else if (what === "runeStar") c.runeList[i].star = clampInt(el.value, 0, MAX_STARS, 3);
+    else if (what === "legacy") c.equipList[i].Heritage = el.checked;
+    else if (what === "tier0" || what === "tier1") affixesOf(c)[i][what] = clampInt(el.value, 1, 99, 1);
+  });
+  $("unitNote").addEventListener("input", (e) => { team[current].comment = e.target.value; });
+  $("teamNote").addEventListener("input", (e) => { teamNotes = e.target.value; });
+
+  function showUnit(i) { current = i; render(); }
+  $("tabs").addEventListener("click", (e) => { const t = e.target.closest(".tab"); if (t) showUnit(Number(t.dataset.i)); });
+  $("tabs").addEventListener("keydown", (e) => {
+    const n = team.length;
+    const to = { ArrowRight: (current + 1) % n, ArrowLeft: (current + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    showUnit(to);
+    focusKey("tab:" + to);
+  });
+
+  // ---- save and load: same key and shape as always, {notes, chars}; the first version stored a bare array ----
+  const STORAGE_KEY = "gmg_build_team_v1";
+  $("saveBtn").addEventListener("click", () => {
+    try { localStorage.setItem(STORAGE_KEY, snapshot()); }
+    catch (e) { toast("This browser did not save the team. Storage may be blocked or full. Export it instead."); return; }
+    stored = snapshot();
+    toast("Team saved in this browser.");
+  });
+  function readSaved() {
+    let raw = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage blocked: nothing saved */ }
+    if (!raw) return { error: "No team is saved in this browser." };
+    try {
+      const v = JSON.parse(raw);
+      const chars = Array.isArray(v) ? v : v && v.chars;
+      if (Array.isArray(chars) && chars.length) return { chars: chars.map(readChar), notes: Array.isArray(v) ? "" : str(v.notes) };
+    } catch (e) { /* fall through */ }
+    return { error: "The saved team could not be read." };
+  }
+  // Ask first when the team on screen has changes that are not saved.
+  const guard = (title, yes, fn) => (unsaved() ? ask(title, "The team on screen has changes that are not saved. They will be lost.", yes, fn) : fn());
+  $("loadBtn").addEventListener("click", () => {
+    const saved = readSaved();
+    if (saved.error) { toast(saved.error); return; }
+    guard("Load the saved team?", "Load saved team", () => {
+      setTeam(saved.chars, saved.notes);
+      stored = snapshot();
+      toast(`Loaded ${unitWord(team.filter((c) => c.roleId).length)}.`);
+    });
+  });
+  $("resetBtn").addEventListener("click", () => {
+    const clear = () => { setTeam([], ""); toast("Team cleared."); };
+    if (team.some(isUsed) || teamNotes.trim()) ask("Clear the team?", "Every unit on screen and the notes are removed. A team saved in this browser stays saved.", "Clear team", clear);
+    else clear();
+  });
+
+  // ---- export and import: an object keyed by unit ID; keys that start with _ are notes ----
+  function buildExport() {
+    const out = {};
+    if (teamNotes.trim()) out._notes = teamNotes;
+    for (const c of team) {
+      if (!c.roleId) continue;
+      const entry = {};
+      if (c.comment.trim()) entry._comment = c.comment;
+      const talents = c.talents.filter(Boolean);
+      if (talents.length) entry.talents = talents;
+      if (c.supports.some(Boolean)) entry.supports = c.supports.slice();   // empty places are kept: position = passive
+      const equipList = c.equipList.filter((e) => e.IDs).map((e) => ({ IDs: e.IDs, star: e.star, Heritage: e.Heritage }));
+      if (equipList.length) entry.equipList = equipList;
+      const runeList = c.runeList.filter((r) => r.IDs).map((r) => ({ IDs: r.IDs, star: r.star }));
+      if (runeList.length) entry.runeList = runeList;
+      const affixes = affixesOf(c).filter((a) => a.IDs).map((a) => {
+        const d = AFFIX.get(a.IDs), tiers = [];
+        if (!d || d.value0Count > 0) tiers.push(a.tier0);
+        if (!d || d.value1Count > 0) tiers.push(a.tier1);
+        return { IDs: a.IDs, valueTiers: tiers.length ? tiers : [1] };
+      });
+      if (affixes.length) entry.godStoneAffixes = affixes;
+      out[c.roleId] = entry;
+    }
+    return out;
+  }
+  const unitKeys = (o) => Object.keys(o).filter((k) => !k.startsWith("_"));
+  $("exportBtn").addEventListener("click", () => {
+    const json = buildExport(), n = unitKeys(json).length;
+    if (!n) { toast("Choose a unit before you export."); return; }
+    const noUnit = team.filter((c) => !c.roleId && hasSetup(c)).length;
+    const twice = team.filter((c) => c.roleId).length - n;
+    $("exportInfo").textContent = `${unitWord(n)} in this export.` + (noUnit ? ` ${noUnit} left out because no unit is chosen.` : "") + (twice ? " A unit that is fielded twice is exported once, with its last setup." : "");
+    $("exportArea").value = JSON.stringify(json, null, 4);
+    $("exportStatus").textContent = "";
+    $("exportDialog").showModal();
+  });
+  $("exportClose").addEventListener("click", () => $("exportDialog").close());
+  $("exportCopy").addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText($("exportArea").value); ok = true; }
+    catch (e) { $("exportArea").select(); try { ok = document.execCommand("copy"); } catch (err) { ok = false; } }
+    $("exportStatus").textContent = ok ? "Copied." : "The browser blocked copying. Select the text and copy it by hand.";
+  });
+  $("exportDownload").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([$("exportArea").value], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "character_overrides.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $("exportStatus").textContent = "Download started.";
+  });
+
+  function readImport(roleId, raw) {
+    const e = raw && typeof raw === "object" ? raw : {};
+    const c = emptyChar();
+    c.roleId = roleId;
+    c.comment = str(e._comment);
+    list(e.talents).slice(0, TALENTS).forEach((t, i) => { c.talents[i] = str(t); });
+    list(e.supports).slice(0, c.supports.length).forEach((s, i) => { c.supports[i] = str(s); });
+    // The export leaves out empty slots, so a piece's place in the list says nothing: its own type gives the slot.
+    const rest = [];
+    for (const g of list(e.equipList).slice(0, GEAR_SLOTS).map(readGear).filter((g) => g.IDs)) {
+      const at = SLOT_TYPES.indexOf((EQUIP.get(g.IDs) || {}).type);
+      if (at >= 0 && !c.equipList[at].IDs) c.equipList[at] = g; else rest.push(g);
+    }
+    for (const g of rest) c.equipList[c.equipList.findIndex((x) => !x.IDs)] = g;
+    list(e.runeList).slice(0, GEAR_SLOTS).forEach((r, i) => { c.runeList[i] = readRune(r); });
+    list(e.godStoneAffixes).slice(0, JEWELS * AFFIXES).forEach((a, i) => {
+      const t = list(a && a.valueTiers);
+      c.godStones[Math.floor(i / AFFIXES)].affixes[i % AFFIXES] = readAffix(a && { IDs: a.IDs, tier0: t[0], tier1: t[1] });
+    });
+    return c;
+  }
+  const importError = (text) => { $("importError").textContent = text; $("importError").hidden = !text; };
+  $("importBtn").addEventListener("click", () => { importError(""); $("importDialog").showModal(); $("importArea").focus(); });
+  $("importCancel").addEventListener("click", () => $("importDialog").close());
+  $("importOk").addEventListener("click", () => {
+    const text = $("importArea").value.trim();
+    if (!text) { importError("Paste an exported team first."); return; }
+    let obj;
+    try { obj = JSON.parse(text); } catch (e) { importError("This is not valid JSON. Copy the whole export and paste it again."); return; }
+    const ids = obj && typeof obj === "object" && !Array.isArray(obj) ? unitKeys(obj) : [];
+    if (!ids.length) { importError("No unit was found in this text. Paste a team exported from this page."); return; }
+    const used = ids.slice(0, MAX_LOADED);
+    setTeam(used.map((id) => readImport(id, obj[id])), str(obj._notes));
+    $("importArea").value = "";
+    $("importDialog").close();
+    toast(`Imported ${unitWord(used.length)}.` + (ids.length > used.length ? ` ${ids.length - used.length} more did not fit.` : ""));
+  });
+
+  $("app").hidden = false;
+  render();
 })();
 </script>
-<script src="assets/js/nes-switcher.js"></script>
 
-
-<div class="page">
-<div class="wrap">
-
-<h1>Build Team</h1>
-<div class="sub">Configure complete battle loadouts — characters, supports, gear sets, runes, and jewel matrices. Export JSON for <code>character_overrides.json</code>.</div>
-
-<div class="top-actions">
-  <button onclick="doExport()" class="primary">Export JSON</button>
-  <button onclick="doImport()">Import JSON</button>
-  <button onclick="doReset()">Reset All</button>
-  <button onclick="saveLocal()">Save to browser</button>
-  <button onclick="loadLocal()">Load from browser</button>
-  <span id="status" class="status"></span>
-</div>
-
-<div class="card" style="margin-bottom:12px">
-  <label for="team-notes" style="display:block;font-family:'Chakra Petch',sans-serif;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Team notes (exported as top-level <code>_notes</code>, ignored by patcher)</label>
-  <textarea id="team-notes" placeholder="e.g. 'Peak-36 team, alt build with Frost focus, Windstrider support'..." style="width:100%;min-height:44px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:6px 8px;font-family:'Noto Sans',sans-serif;font-size:12px;resize:vertical" oninput="onTeamNotesChange(this.value)"></textarea>
-</div>
-
-<!-- Live Team Stats & Synergy Bar -->
-<div id="liveSynergyBar" class="synergy-bar"></div>
-
-<div class="tab-bar" id="tab-bar"></div>
-
-<div id="char-panels"></div>
-
-<div class="card export-box" id="exportBox" style="display:none">
-  <h2>Exported JSON</h2>
-  <textarea id="exportArea" readonly></textarea>
-  <div style="margin-top:8px;display:flex;gap:8px">
-    <button onclick="copyExport()">Copy to Clipboard</button>
-    <button onclick="downloadJson()">Download</button>
-    <button onclick="document.getElementById('exportBox').style.display='none'">Close</button>
-  </div>
-</div>
-
-<div class="card" id="importBox" style="display:none">
-  <h2>Paste JSON to Import</h2>
-  <textarea id="importArea" style="width:100%;height:200px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:8px;font-family:Consolas,monospace;font-size:11px"></textarea>
-  <div style="margin-top:8px;display:flex;gap:8px">
-    <button onclick="applyImport()" class="primary">Load</button>
-    <button onclick="document.getElementById('importBox').style.display='none'">Cancel</button>
-  </div>
-</div>
-
+</main>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
+</footer>
 </div>
 </div>
-
-<script src="build-team-data.js"></script>
-<script>
-const DATA = window.BUILD_TEAM_DATA;
-const SLOT_TYPES = DATA.slotTypes;
-// Display-only reorder: Main, Off, Amulet, Badge, Ring, Head, Body, Gloves, Belt, Boots.
-// Underlying state indices (equipList[i], runeList[i]) stay the same — only iteration order shifts.
-const SLOT_DISPLAY_ORDER = [0, 1, 7, 9, 8, 2, 3, 4, 5, 6];
-const SUPPORT_LABELS = ["Perk source", "Trait source", "Title source"];
-
-const MAX_TEAM = 20;   // soft cap — arbitrary but prevents runaway
-const DEFAULT_TEAM = 3;
-const state = Array.from({length: DEFAULT_TEAM}, () => makeEmptyChar());
-let currentTab = 0;
-let teamNotes = "";    // top-level free-form note (exported as `_notes`)
-
-function onTeamNotesChange(v) { teamNotes = v; }
-
-function makeEmptyChar() {
-  return {
-    roleId: "",
-    comment: "",     // per-character free-form note (exported as `_comment`)
-    talents: ["", "", "", ""],
-    supports: ["", "", ""],
-    equipList: Array.from({length: 10}, () => ({IDs: "", star: 3, Heritage: true})),
-    runeList: Array.from({length: 10}, () => ({IDs: "", star: 3})),
-    godStones: Array.from({length: 6}, () => ({
-      affixes: [
-        {IDs: "", tier0: 1, tier1: 1},
-        {IDs: "", tier0: 1, tier1: 1},
-        {IDs: "", tier0: 1, tier1: 1}
-      ]
-    })),
-    // Picker state (Talent-Simulator-style grid picker for Character + Support sections).
-    charFilter: {search: "", steps: {S: true, A: true, B: false, C: false}, classes: {Warrior: true, Archer: true, Mage: true, Priest: true}},
-    supportFilter: {search: "", steps: {S: true, A: true, B: true, C: true}, classes: {Warrior: true, Archer: true, Mage: true, Priest: true}},
-    activeSupport: 0,   // which support slot (0/1/2) the picker click will fill (-1 = Character)
-    talentFilter: {search: "", steps: {S: true, A: true, B: false, C: false}},
-    activeTalent: 0,    // which talent slot (0..3) the picker click will fill
-    equipFilter: {search: "", steps: {SS: true, S: true, A: true, B: false, C: false}},
-    activeEquip: 0,     // which equip slot (0..9) the picker click will fill; also drives slot-type filter
-    runeFilter: {search: "", steps: {SS: true, S: true, A: true, B: false, C: false}},
-    activeRune: 0,      // which rune slot (0..9)
-    godstoneFilter: {search: "", steps: {SS: true, S: true, A: true, B: true, C: true}},
-    activeGodstone: {stone: 0, affix: 0}   // which of 6 stones × 3 affixes is active
-  };
-}
-function findRole(id) { return DATA.roles.find(r => r.id === id); }
-
-// Group helpers
-function talentsByStep() {
-  const groups = {S: [], A: [], B: [], C: [], "": []};
-  DATA.talents.forEach(t => (groups[t.step] || groups[""]).push(t));
-  return groups;
-}
-function equipsBySlot() {
-  const groups = {};
-  SLOT_TYPES.forEach(s => groups[s] = []);
-  DATA.equips.forEach(e => {
-    if (!e.type) return;
-    (groups[e.type] = groups[e.type] || []).push(e);
-  });
-  return groups;
-}
-const TALENTS_BY_STEP = talentsByStep();
-const EQUIPS_BY_SLOT = equipsBySlot();
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-}
-function escapeAttr(s) {
-  return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-}
-
-// ============ Searchable combobox ============
-// State keyed by generated input id. Cleared on renderAll.
-const CBX = new Map();
-let cbxSeq = 0;
-
-function cbxRender({groups, selectedValue, onChangeKey, placeholder, grid}) {
-  // groups: [{label: "S-step", items: [{value, label, icon}]}]
-  // onChangeKey: string like "role:0" or "talent:0:2" — dispatched via cbxDispatch
-  // grid: true → dropdown renders as 3-column icon grid (label hidden)
-  const id = "cbx" + (++cbxSeq);
-  const flat = groups.flatMap(g => g.items);
-  const sel = flat.find(o => o.value === selectedValue);
-  const text = sel ? sel.label : "";
-  CBX.set(id, {groups, flat, onChangeKey, selectedValue: selectedValue || "", selectedLabel: text, grid: !!grid});
-  const dropClass = grid ? "cbx-dropdown grid" : "cbx-dropdown";
-  return `<div class="cbx" id="${id}-wrap">
-    <input class="cbx-input" id="${id}" type="text" value="${escapeHtml(text)}" placeholder="${escapeHtml(placeholder || "Search or select…")}" autocomplete="off"
-           oninput="cbxOnInput('${id}')" onfocus="cbxOnFocus('${id}')" onblur="cbxOnBlur('${id}')" onkeydown="cbxOnKey('${id}', event)">
-    <button class="cbx-clear" onmousedown="event.preventDefault();cbxClear('${id}')" title="Clear" tabindex="-1">×</button>
-    <div class="${dropClass}" id="${id}-drop" style="display:none"></div>
-  </div>`;
-}
-
-function cbxRenderList(id, filter) {
-  const state = CBX.get(id);
-  if (!state) return "";
-  const q = (filter || "").toLowerCase().trim();
-  let html = "";
-  // "— None —" option (always visible when unfiltered, or when "none" matches query)
-  if (!q || "none".includes(q)) {
-    const noneCls = state.grid ? "cbx-option cbx-none-opt" : "cbx-option";
-    html += `<div class="${noneCls} ${!state.selectedValue ? "sel" : ""}" onmousedown="event.preventDefault();cbxPick('${id}', '')"><span class="cbx-label">— None —</span></div>`;
-  }
-  let totalShown = 0;
-  const MAX = 300;
-  for (const g of state.groups) {
-    const filtered = g.items.filter(o => {
-      if (!q) return true;
-      return o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q);
-    });
-    if (!filtered.length) continue;
-    html += `<div class="cbx-group">${escapeHtml(g.label)} (${filtered.length})</div>`;
-    for (const o of filtered) {
-      if (totalShown >= MAX) break;
-      const iconHtml = o.icon
-        ? `<img class="cbx-icon" src="${escapeAttr(o.icon)}" alt="" onerror="this.style.visibility='hidden'">`
-        : "";
-      // Grid mode: no visible label but keep tooltip via title attr for hover discovery.
-      const titleAttr = state.grid ? ` title="${escapeAttr(o.label)}"` : "";
-      html += `<div class="cbx-option ${o.value === state.selectedValue ? "sel" : ""}"${titleAttr} onmousedown="event.preventDefault();cbxPick('${id}', '${escapeAttr(o.value)}')">${iconHtml}<span class="cbx-label">${escapeHtml(o.label)}</span></div>`;
-      totalShown++;
-    }
-    if (totalShown >= MAX) break;
-  }
-  if (!html) html = `<div class="cbx-empty">No matches</div>`;
-  return html;
-}
-
-function cbxOnInput(id) {
-  const inp = document.getElementById(id);
-  const drop = document.getElementById(id + "-drop");
-  if (!inp || !drop) return;
-  drop.innerHTML = cbxRenderList(id, inp.value);
-  drop.style.display = "block";
-}
-function cbxOnFocus(id) {
-  const inp = document.getElementById(id);
-  const drop = document.getElementById(id + "-drop");
-  if (!inp || !drop) return;
-  // On focus, show full list (do NOT filter by current text — allows browsing all)
-  inp.select();
-  drop.innerHTML = cbxRenderList(id, "");
-  drop.style.display = "block";
-}
-function cbxOnBlur(id) {
-  // Delay hide so option click (onmousedown) can fire first
-  setTimeout(() => {
-    const drop = document.getElementById(id + "-drop");
-    if (drop) drop.style.display = "none";
-    // Revert input text to selected label
-    const state = CBX.get(id);
-    const inp = document.getElementById(id);
-    if (state && inp) inp.value = state.selectedLabel || "";
-  }, 150);
-}
-function cbxOnKey(id, e) {
-  if (e.key === "Escape") {
-    const inp = document.getElementById(id);
-    const state = CBX.get(id);
-    if (inp && state) inp.value = state.selectedLabel || "";
-    inp.blur();
-  } else if (e.key === "Enter") {
-    // Pick first visible option
-    const drop = document.getElementById(id + "-drop");
-    if (drop) {
-      const first = drop.querySelector(".cbx-option:not(.sel)") || drop.querySelector(".cbx-option");
-      if (first) {
-        first.dispatchEvent(new MouseEvent("mousedown"));
-      }
-    }
-    e.preventDefault();
-  }
-}
-function cbxPick(id, value) {
-  const state = CBX.get(id);
-  if (!state) return;
-  const sel = value ? state.flat.find(o => o.value === value) : null;
-  state.selectedValue = value;
-  state.selectedLabel = sel ? sel.label : "";
-  const inp = document.getElementById(id);
-  if (inp) { inp.value = state.selectedLabel; inp.blur(); }
-  const drop = document.getElementById(id + "-drop");
-  if (drop) drop.style.display = "none";
-  cbxDispatch(state.onChangeKey, value);
-}
-function cbxClear(id) {
-  cbxPick(id, "");
-}
-
-// Dispatch onChangeKey to appropriate handler
-function cbxDispatch(key, value) {
-  const parts = key.split(":");
-  const kind = parts[0];
-  const c = parseInt(parts[1], 10);
-  if (kind === "role")    { onRoleChange(c, value); return; }
-  if (kind === "talent")  { onTalentChange(c, parseInt(parts[2],10), value); return; }
-  if (kind === "support") { onSupportChange(c, parseInt(parts[2],10), value); return; }
-  if (kind === "equip")   { onEquipChange(c, parseInt(parts[2],10), value); return; }
-  if (kind === "rune")    { onRuneChange(c, parseInt(parts[2],10), value); return; }
-  if (kind === "affix")   { onAffixChange(c, parseInt(parts[2],10), parseInt(parts[3],10), value); return; }
-}
-
-// ============ Groups builders ============
-// Icon path builders (M-id → MD-prefixed for roles; Z/F IDs preserved for gear/rune).
-function roleIcon(id)  { return "assets/icons/Header/" + id + ".png"; }
-function equipIcon(id) { return "assets/icons/Equip/" + id + ".png"; }
-function runeIcon(id)  { return "assets/icons/Rune/" + id + ".png"; }
-
-function roleGroups() {
-  return ["S", "A", "B", "C"].map(step => {
-    const items = DATA.roles.filter(r => r.step === step).map(r => ({
-      value: r.id,
-      label: `${r.name} · ${r.cls}/${r.race}/${r.element}`,
-      icon: roleIcon(r.id)
-    }));
-    return items.length ? {label: `${step}-step`, items} : null;
-  }).filter(Boolean);
-}
-function talentGroups() {
-  return ["S", "A", "B", "C"].map(step => {
-    const items = (TALENTS_BY_STEP[step] || []).map(t => ({
-      value: t.id,
-      label: t.effect ? `${t.name} — ${t.effect.slice(0, 80)}` : t.name
-    }));
-    return items.length ? {label: `${step}-step`, items} : null;
-  }).filter(Boolean);
-}
-function equipGroups(slotType) {
-  const pool = EQUIPS_BY_SLOT[slotType] || [];
-  return ["SS", "S", "A", "B", "C"].map(step => {
-    const items = pool.filter(e => e.step === step).map(e => ({
-      value: e.id,
-      label: e.area ? `${e.name} · ${e.area}` : e.name,
-      icon: equipIcon(e.id)
-    }));
-    return items.length ? {label: `${step}-step`, items} : null;
-  }).filter(Boolean);
-}
-function runeGroups(c, currentSlot) {
-  // Runes must be unique within a character. Exclude IDs picked in OTHER slots
-  // of state[c].runeList (skip currentSlot's own selection so it still appears).
-  const usedElsewhere = new Set();
-  if (typeof c === "number") {
-    state[c].runeList.forEach((r, i) => {
-      if (i !== currentSlot && r.IDs) usedElsewhere.add(r.IDs);
-    });
-  }
-  return ["SS", "S", "A", "B", "C"].map(step => {
-    const items = DATA.runes
-      .filter(r => r.step === step && !usedElsewhere.has(r.id))
-      .map(r => ({
-        value: r.id,
-        label: r.material ? `${r.name} · ${r.material}` : r.name,
-        icon: runeIcon(r.id)
-      }));
-    return items.length ? {label: `${step}-step`, items} : null;
-  }).filter(Boolean);
-}
-function affixGroups() {
-  return ["SS", "S", "A", "B", "C"].map(step => {
-    const items = DATA.godStoneAffixes.filter(a => a.step === step).map(a => ({
-      value: a.id,
-      label: `${a.location} — ${a.effect.slice(0, 80)}`
-    }));
-    return items.length ? {label: `${step}-step`, items} : null;
-  }).filter(Boolean);
-}
-
-// ============ Section render helpers (return cbx HTML) ============
-function renderRoleSelect(c, selId) {
-  return cbxRender({groups: roleGroups(), selectedValue: selId, onChangeKey: `role:${c}`, placeholder: "Search unit…", grid: true});
-}
-function renderTalentSelect(c, i, selId) {
-  return cbxRender({groups: talentGroups(), selectedValue: selId, onChangeKey: `talent:${c}:${i}`, placeholder: "Search talent…"});
-}
-function renderSupportSelect(c, i, selId) {
-  return cbxRender({groups: roleGroups(), selectedValue: selId, onChangeKey: `support:${c}:${i}`, placeholder: "Search source unit…", grid: true});
-}
-function renderEquipSelect(c, i, slotType, selId) {
-  return cbxRender({groups: equipGroups(slotType), selectedValue: selId, onChangeKey: `equip:${c}:${i}`, placeholder: `Search ${slotType}…`, grid: true});
-}
-function renderRuneSelect(c, i, selId) {
-  return cbxRender({groups: runeGroups(c, i), selectedValue: selId, onChangeKey: `rune:${c}:${i}`, placeholder: "Search rune…"});
-}
-function renderAffixSelect(c, g, a, selId) {
-  return cbxRender({groups: affixGroups(), selectedValue: selId, onChangeKey: `affix:${c}:${g}:${a}`, placeholder: "Search affix…"});
-}
-
-function findAffix(id) {
-  return DATA.godStoneAffixes.find(a => a.id === id);
-}
-
-// ============ Character/Support picker (talent-simulator style) ============
-
-function renderSelectedUnit(roleId) {
-  if (!roleId) {
-    return `<div class="unit-empty">No unit selected — pick one below</div>`;
-  }
-  const r = findRole(roleId);
-  if (!r) return `<div class="unit-empty">Unknown unit "${escapeHtml(roleId)}"</div>`;
-  return `<div class="unit-selected">
-    <img class="portrait-big" src="${escapeAttr(roleIcon(r.id))}" alt="" onerror="this.style.visibility='hidden'">
-    <div class="info">
-      <div class="uname">${escapeHtml(r.name)}</div>
-      <div class="ualter">${escapeHtml(r.cls)} · ${escapeHtml(r.race)} · ${escapeHtml(r.element)}</div>
-      <div class="upool">${escapeHtml(r.id)} · Step ${escapeHtml(r.step)}</div>
-    </div>
-  </div>`;
-}
-
-function renderTeamUnitGridBody(charIdx, kind, selectedIds) {
-  const c = state[charIdx];
-  const filter = kind === "char" ? c.charFilter : c.supportFilter;
-  const q = (filter.search || "").toLowerCase().trim();
-  const selSet = new Set(selectedIds);
-  const list = DATA.roles.filter(u => {
-    if (!filter.steps[u.step]) return false;
-    if (!filter.classes[u.cls]) return false;
-    if (q) {
-      const hay = `${u.name} ${u.id} ${u.race} ${u.element} ${u.cls}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  }).sort((a, b) => {
-    const sr = {S:0,A:1,B:2,C:3};
-    return (sr[a.step] ?? 9) - (sr[b.step] ?? 9) || a.cls.localeCompare(b.cls) || a.name.localeCompare(b.name);
-  });
-  if (!list.length) return `<div class="picker-empty">No units match these filters</div>`;
-  let html = "";
-  for (const u of list.slice(0, 400)) {
-    const sel = selSet.has(u.id) ? "selected" : "";
-    html += `<div class="u-card ${sel}" onclick="onPickTeamUnit(${charIdx}, '${escapeAttr(u.id)}')" title="${escapeAttr(u.name + ' · ' + u.cls + '/' + u.race + '/' + u.element + ' · ' + u.id)}">
-      <div class="step s-${u.step}">${u.step}</div>
-      <img src="${escapeAttr(roleIcon(u.id))}" alt="" loading="lazy" onerror="this.style.background='var(--card2)';this.removeAttribute('src')">
-      <div class="uname-s">${escapeHtml(u.name)}</div>
-      <div class="ualter-s">${escapeHtml(u.cls)} · ${escapeHtml(u.element)}</div>
-    </div>`;
-  }
-  return html;
-}
-function renderPickerBlock({kind, charIdx, filter, selectedIds, placeholder}) {
-  const steps = ["S","A","B","C"];
-  const cls = ["Warrior","Archer","Mage","Priest"];
-  let html = `<div class="picker ${kind}-picker-inner"><div class="picker-bar">`;
-  html += `<input type="text" class="search" data-picker-kind="${kind}" value="${escapeAttr(filter.search || "")}" placeholder="${escapeAttr(placeholder)}" oninput="onFilterSearch('${kind}', ${charIdx}, this.value)">`;
-  html += `<span class="filter-label">Step:</span>`;
-  for (const s of steps) {
-    const on = filter.steps[s] ? "on" : "";
-    html += `<button class="f-pill ${on} s-${s}" onclick="toggleFilterStep('${kind}', ${charIdx}, '${s}')">${s}</button>`;
-  }
-  html += `<span class="filter-label">Class:</span>`;
-  for (const cl of cls) {
-    const on = filter.classes[cl] ? "on" : "";
-    html += `<button class="f-pill ${on}" onclick="toggleFilterClass('${kind}', ${charIdx}, '${cl}')">${cl}</button>`;
-  }
-  html += `</div>`;
-  // Cache selectedIds on the grid div so search patches can rebuild with the same selection set.
-  const gridId = `unitGrid-${kind}-${charIdx}`;
-  const selJson = escapeAttr(JSON.stringify(selectedIds));
-  html += `<div class="picker-grid" id="${gridId}" data-kind="${kind}" data-selected='${selJson}'>${renderTeamUnitGridBody(charIdx, kind, selectedIds)}</div></div>`;
-  return html;
-}
-
-function onFilterSearch(kind, c, val) {
-  const filter = kind === "char" ? state[c].charFilter : state[c].supportFilter;
-  filter.search = val;
-  // Targeted grid patch — no full renderAll flicker on each keystroke.
-  const grid = document.getElementById(`unitGrid-${kind}-${c}`);
-  if (grid) {
-    let selectedIds = [];
-    try { selectedIds = JSON.parse(grid.getAttribute("data-selected") || "[]"); } catch (e) {}
-    grid.innerHTML = renderTeamUnitGridBody(c, kind, selectedIds);
-  }
-}
-function toggleFilterStep(kind, c, s) {
-  const filter = kind === "char" ? state[c].charFilter : state[c].supportFilter;
-  filter.steps[s] = !filter.steps[s];
-  renderAll();
-}
-function toggleFilterClass(kind, c, cl) {
-  const filter = kind === "char" ? state[c].charFilter : state[c].supportFilter;
-  filter.classes[cl] = !filter.classes[cl];
-  renderAll();
-}
-// Unified team slots: activeSupport = -1 means Character slot; 0/1/2 = support slots.
-function onPickTeamUnit(c, id) {
-  const slot = state[c].activeSupport;
-  if (slot === -1) {
-    // Character slot
-    state[c].roleId = state[c].roleId === id ? "" : id;
-    // Rescan equipped gear: drop any whose class no longer matches the new role.
-    const newRoleCls = state[c].roleId ? (findRole(state[c].roleId)?.cls || null) : null;
-    if (newRoleCls) {
-      const gearMatches = (gearCls) => {
-        if (!gearCls || gearCls === "All-Class") return true;
-        return gearCls.split(",").map(s => s.trim()).includes(newRoleCls);
-      };
-      for (let i = 0; i < 10; i++) {
-        const eId = state[c].equipList[i].IDs;
-        if (!eId) continue;
-        const eq = findEquip(eId);
-        if (eq && !gearMatches(eq.cls)) state[c].equipList[i].IDs = "";
-      }
-    }
-    // Auto-advance to first empty support slot
-    if (state[c].roleId) {
-      for (let i = 0; i < 3; i++) {
-        if (!state[c].supports[i]) { state[c].activeSupport = i; break; }
-      }
-    }
-  } else {
-    state[c].supports[slot] = state[c].supports[slot] === id ? "" : id;
-    if (state[c].supports[slot]) {
-      // Cycle: -1 → 0 → 1 → 2 → -1, find next empty
-      const order = [0, 1, 2, -1];
-      const startIdx = order.indexOf(slot);
-      for (let step = 1; step <= order.length; step++) {
-        const next = order[(startIdx + step) % order.length];
-        const filled = next === -1 ? !!state[c].roleId : !!state[c].supports[next];
-        if (!filled) { state[c].activeSupport = next; break; }
-      }
-    }
-  }
-  renderAll();
-}
-function setActiveSupport(c, i) {
-  state[c].activeSupport = i;
-  renderAll();
-}
-function clearSupport(c, i) {
-  if (i === -1) state[c].roleId = "";
-  else state[c].supports[i] = "";
-  renderAll();
-}
-// Backward-compat aliases (old buttons might still call these).
-function onPickChar(c, id)    { setActiveSupport(c, -1); onPickTeamUnit(c, id); }
-function onPickSupport(c, id) { onPickTeamUnit(c, id); }
-
-// === Talent picker (2-col like Team; 4 slots LEFT + shared grid RIGHT) ===
-function setActiveTalent(c, i) { state[c].activeTalent = i; renderAll(); }
-function clearTalent(c, i)     { state[c].talents[i] = ""; renderAll(); }
-function onPickTalent(c, id) {
-  const slot = state[c].activeTalent;
-  state[c].talents[slot] = state[c].talents[slot] === id ? "" : id;
-  // Advance to next empty talent slot for convenience.
-  if (state[c].talents[slot]) {
-    for (let i = 1; i <= 4; i++) {
-      const next = (slot + i) % 4;
-      if (!state[c].talents[next]) { state[c].activeTalent = next; break; }
-    }
-  }
-  renderAll();
-}
-function onTalentFilterSearch(c, val) {
-  state[c].talentFilter.search = val;
-  const grid = document.getElementById(`talentGrid-${c}`);
-  if (grid) grid.innerHTML = renderTalentGridBody(c);
-}
-function toggleTalentStep(c, s) {
-  state[c].talentFilter.steps[s] = !state[c].talentFilter.steps[s];
-  renderAll();
-}
-
-function renderTalentGridBody(charIdx) {
-  const c = state[charIdx];
-  const filter = c.talentFilter;
-  const q = (filter.search || "").toLowerCase().trim();
-  const selSet = new Set(c.talents.filter(x => x));
-  const list = DATA.talents.filter(t => {
-    if (!filter.steps[t.step]) return false;
-    if (q) {
-      const hay = `${t.name} ${t.effect} ${t.id}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  }).sort((a, b) => {
-    const sr = {S:0,A:1,B:2,C:3};
-    return (sr[a.step] ?? 9) - (sr[b.step] ?? 9) || a.name.localeCompare(b.name);
-  });
-  if (!list.length) return `<div class="picker-empty">No talents match these filters</div>`;
-  let html = "";
-  for (const t of list.slice(0, 500)) {
-    const sel = selSet.has(t.id) ? "selected" : "";
-    const effect = t.effect ? t.effect.slice(0, 120) : "";
-    html += `<div class="t-card ${sel}" onclick="onPickTalent(${charIdx}, '${escapeAttr(t.id)}')" title="${escapeAttr(t.id + ' — ' + t.effect)}">
-      <div class="step s-${t.step}">${t.step}</div>
-      <div class="tname">${escapeHtml(t.name)}</div>
-      <div class="teffect">${escapeHtml(effect)}</div>
-    </div>`;
-  }
-  return html;
-}
-function renderTalentPickerBlock(charIdx) {
-  const c = state[charIdx];
-  const filter = c.talentFilter;
-  const steps = ["S","A","B","C"];
-  const activeLabel = `slot ${c.activeTalent + 1}`;
-  let html = `<div class="picker talent-picker"><div class="picker-bar">`;
-  html += `<input type="text" class="search" value="${escapeAttr(filter.search || "")}" placeholder="Search talent for ${activeLabel}…" oninput="onTalentFilterSearch(${charIdx}, this.value)">`;
-  html += `<span class="filter-label">Step:</span>`;
-  for (const s of steps) {
-    const on = filter.steps[s] ? "on" : "";
-    html += `<button class="f-pill ${on} s-${s}" onclick="toggleTalentStep(${charIdx}, '${s}')">${s}</button>`;
-  }
-  html += `</div><div class="talent-grid" id="talentGrid-${charIdx}">${renderTalentGridBody(charIdx)}</div></div>`;
-  return html;
-}
-
-function findTalent(id) { return DATA.talents.find(t => t.id === id); }
-function findEquip(id)  { return DATA.equips.find(e => e.id === id); }
-function findRune(id)   { return DATA.runes.find(r => r.id === id); }
-
-// === Rune picker (2-col; uniqueness enforced — no dup rune in other slots) ===
-function setActiveRune(c, i) { state[c].activeRune = i; renderAll(); }
-function clearRune(c, i)     { state[c].runeList[i].IDs = ""; renderAll(); }
-function onPickRune(c, id) {
-  const slot = state[c].activeRune;
-  state[c].runeList[slot].IDs = state[c].runeList[slot].IDs === id ? "" : id;
-  if (state[c].runeList[slot].IDs) {
-    const startIdx = SLOT_DISPLAY_ORDER.indexOf(slot);
-    for (let step = 1; step <= SLOT_DISPLAY_ORDER.length; step++) {
-      const next = SLOT_DISPLAY_ORDER[(startIdx + step) % SLOT_DISPLAY_ORDER.length];
-      if (!state[c].runeList[next].IDs) { state[c].activeRune = next; break; }
-    }
-  }
-  renderAll();
-}
-function onRuneFilterSearch(c, val) {
-  state[c].runeFilter.search = val;
-  // Targeted grid update — avoids full-page renderAll flicker on each keystroke.
-  const grid = document.getElementById(`runeGrid-${c}`);
-  if (grid) grid.innerHTML = renderRuneGridBody(c);
-}
-function toggleRuneStep(c, s) {
-  state[c].runeFilter.steps[s] = !state[c].runeFilter.steps[s];
-  renderAll();
-}
-
-function renderRuneGridBody(charIdx) {
-  const c = state[charIdx];
-  const filter = c.runeFilter;
-  const q = (filter.search || "").toLowerCase().trim();
-  const usedElsewhere = new Set();
-  c.runeList.forEach((r, i) => { if (i !== c.activeRune && r.IDs) usedElsewhere.add(r.IDs); });
-  const currentSlotId = c.runeList[c.activeRune].IDs;
-  const list = DATA.runes.filter(r => {
-    if (usedElsewhere.has(r.id)) return false;
-    if (!filter.steps[r.step]) return false;
-    if (q) {
-      const hay = `${r.name} ${r.id} ${r.material || ""}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  }).sort((a, b) => {
-    const sr = {SS:0,S:1,A:2,B:3,C:4};
-    return (sr[a.step] ?? 9) - (sr[b.step] ?? 9) || a.name.localeCompare(b.name);
-  });
-  if (!list.length) return `<div class="picker-empty">No runes match these filters</div>`;
-  let html = "";
-  for (const r of list.slice(0, 500)) {
-    const sel = r.id === currentSlotId ? "selected" : "";
-    html += `<div class="g-card step-${r.step} ${sel}" onclick="onPickRune(${charIdx}, '${escapeAttr(r.id)}')" title="${escapeAttr(r.id + ' — ' + r.name + (r.material ? ' · ' + r.material : ''))}">
-      <div class="step s-${r.step}">${r.step}</div>
-      <img src="${escapeAttr(runeIcon(r.id))}" alt="" loading="lazy" onerror="this.style.background='var(--card2)';this.removeAttribute('src')">
-      <div class="gname">${escapeHtml(r.name)}</div>
-      <div class="garea">${escapeHtml(r.material || "")}</div>
-    </div>`;
-  }
-  return html;
-}
-function renderRunePickerBlock(charIdx) {
-  const c = state[charIdx];
-  const filter = c.runeFilter;
-  const steps = ["SS","S","A","B","C"];
-  let html = `<div class="picker rune-picker"><div class="picker-bar">`;
-  html += `<input type="text" class="search" value="${escapeAttr(filter.search || "")}" placeholder="Search rune for slot ${c.activeRune + 1} (${SLOT_TYPES[c.activeRune]})…" oninput="onRuneFilterSearch(${charIdx}, this.value)">`;
-  html += `<span class="filter-label">Step:</span>`;
-  for (const s of steps) {
-    const on = filter.steps[s] ? "on" : "";
-    html += `<button class="f-pill ${on} s-${s}" onclick="toggleRuneStep(${charIdx}, '${s}')">${s}</button>`;
-  }
-  html += `</div><div class="gear-grid" id="runeGrid-${charIdx}">${renderRuneGridBody(charIdx)}</div></div>`;
-  return html;
-}
-
-// === Godstone picker (2-col; 6 stones × 3 affix chips LEFT + affix grid RIGHT) ===
-function findAffix(id) { return DATA.godStoneAffixes.find(a => a.id === id); }
-function setActiveGodstone(c, stone, affix) {
-  state[c].activeGodstone = {stone, affix};
-  renderAll();
-}
-function clearGodstone(c, stone, affix) {
-  state[c].godStones[stone].affixes[affix].IDs = "";
-  state[c].godStones[stone].affixes[affix].tier0 = 1;
-  state[c].godStones[stone].affixes[affix].tier1 = 1;
-  renderAll();
-}
-function onPickAffix(c, id) {
-  const {stone, affix} = state[c].activeGodstone;
-  const slot = state[c].godStones[stone].affixes[affix];
-  if (slot.IDs === id) {
-    slot.IDs = ""; slot.tier0 = 1; slot.tier1 = 1;
-  } else {
-    slot.IDs = id;
-    const ad = findAffix(id);
-    slot.tier0 = ad && ad.value0Count > 0 ? ad.value0Count : 1;
-    slot.tier1 = ad && ad.value1Count > 0 ? ad.value1Count : 1;
-    // Auto-advance to next empty affix slot within same stone, else next stone
-    let advanced = false;
-    for (let a = 1; a <= 3; a++) {
-      const nextA = (affix + a) % 3;
-      if (!state[c].godStones[stone].affixes[nextA].IDs) {
-        state[c].activeGodstone = {stone, affix: nextA};
-        advanced = true; break;
-      }
-    }
-    if (!advanced) {
-      for (let s = 1; s <= 6; s++) {
-        const nextS = (stone + s) % 6;
-        for (let a = 0; a < 3; a++) {
-          if (!state[c].godStones[nextS].affixes[a].IDs) {
-            state[c].activeGodstone = {stone: nextS, affix: a};
-            advanced = true; break;
-          }
-        }
-        if (advanced) break;
-      }
-    }
-  }
-  renderAll();
-}
-function onGodstoneFilterSearch(c, val) {
-  state[c].godstoneFilter.search = val;
-  const grid = document.getElementById(`godstoneGrid-${c}`);
-  if (grid) grid.innerHTML = renderGodstoneGridBody(c);
-}
-function toggleGodstoneStep(c, s) {
-  state[c].godstoneFilter.steps[s] = !state[c].godstoneFilter.steps[s];
-  renderAll();
-}
-function onGodstoneTier(c, stone, affix, which, val) {
-  const v = parseInt(val) || 1;
-  const slot = state[c].godStones[stone].affixes[affix];
-  if (which === 0) slot.tier0 = v; else slot.tier1 = v;
-}
-
-function renderGodstoneGridBody(charIdx) {
-  const c = state[charIdx];
-  const filter = c.godstoneFilter;
-  const q = (filter.search || "").toLowerCase().trim();
-  const {stone: aStone, affix: aAffix} = c.activeGodstone;
-  const currentSlotId = c.godStones[aStone].affixes[aAffix].IDs;
-  const list = DATA.godStoneAffixes.filter(a => {
-    if (!filter.steps[a.step]) return false;
-    if (q) {
-      const hay = `${a.effect} ${a.id} ${a.location || ""}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  }).sort((x, y) => {
-    const sr = {SS:0,S:1,A:2,B:3,C:4};
-    return (sr[x.step] ?? 9) - (sr[y.step] ?? 9) || (x.location || "").localeCompare(y.location || "") || (x.effect || "").localeCompare(y.effect || "");
-  });
-  if (!list.length) return `<div class="picker-empty">No affixes match these filters</div>`;
-  let html = "";
-  for (const a of list.slice(0, 500)) {
-    const sel = a.id === currentSlotId ? "selected" : "";
-    const effectShort = (a.effect || "").slice(0, 100);
-    html += `<div class="a-card ${sel}" onclick="onPickAffix(${charIdx}, '${escapeAttr(a.id)}')" title="${escapeAttr(a.id + ' — ' + a.effect)}">
-      <div class="step s-${a.step}">${a.step}</div>
-      <div class="aname">${escapeHtml(a.location || a.id)}</div>
-      <div class="aeffect">${escapeHtml(effectShort)}</div>
-    </div>`;
-  }
-  return html;
-}
-function renderGodstonePickerBlock(charIdx) {
-  const c = state[charIdx];
-  const filter = c.godstoneFilter;
-  const steps = ["SS","S","A","B","C"];
-  const {stone: aStone, affix: aAffix} = c.activeGodstone;
-  let html = `<div class="picker godstone-picker"><div class="picker-bar">`;
-  html += `<input type="text" class="search" value="${escapeAttr(filter.search || "")}" placeholder="Search affix for Stone ${aStone + 1} · Affix ${aAffix + 1}…" oninput="onGodstoneFilterSearch(${charIdx}, this.value)">`;
-  html += `<span class="filter-label">Step:</span>`;
-  for (const s of steps) {
-    const on = filter.steps[s] ? "on" : "";
-    html += `<button class="f-pill ${on} s-${s}" onclick="toggleGodstoneStep(${charIdx}, '${s}')">${s}</button>`;
-  }
-  html += `</div><div class="affix-grid" id="godstoneGrid-${charIdx}">${renderGodstoneGridBody(charIdx)}</div></div>`;
-  return html;
-}
-
-// === Equip picker (2-col; 10 slots LEFT + shared grid RIGHT, grid auto-filters by active slot type) ===
-function setActiveEquip(c, i)  { state[c].activeEquip = i; renderAll(); }
-function clearEquip(c, i)      { state[c].equipList[i].IDs = ""; renderAll(); }
-function onPickEquip(c, id) {
-  if (!state[c].roleId) return;
-  const slot = state[c].activeEquip;
-  state[c].equipList[slot].IDs = state[c].equipList[slot].IDs === id ? "" : id;
-  // Advance to next empty equip slot in DISPLAY order (matches chip layout).
-  if (state[c].equipList[slot].IDs) {
-    const startIdx = SLOT_DISPLAY_ORDER.indexOf(slot);
-    for (let step = 1; step <= SLOT_DISPLAY_ORDER.length; step++) {
-      const next = SLOT_DISPLAY_ORDER[(startIdx + step) % SLOT_DISPLAY_ORDER.length];
-      if (!state[c].equipList[next].IDs) { state[c].activeEquip = next; break; }
-    }
-  }
-  renderAll();
-}
-function onEquipFilterSearch(c, val) {
-  state[c].equipFilter.search = val;
-  const grid = document.getElementById(`equipGrid-${c}`);
-  if (grid) grid.innerHTML = renderEquipGridBody(c);
-}
-function toggleEquipStep(c, s) {
-  state[c].equipFilter.steps[s] = !state[c].equipFilter.steps[s];
-  renderAll();
-}
-
-function renderEquipGridBody(charIdx) {
-  const c = state[charIdx];
-  const filter = c.equipFilter;
-  const activeSlotType = SLOT_TYPES[c.activeEquip];
-  const q = (filter.search || "").toLowerCase().trim();
-  const selSet = new Set(c.equipList.map(e => e.IDs).filter(x => x));
-  const roleCls = c.roleId ? (findRole(c.roleId)?.cls || null) : null;
-  const matchesClass = (gearCls) => {
-    if (!roleCls) return true;
-    if (!gearCls) return true;
-    if (gearCls === "All-Class") return true;
-    return gearCls.split(",").map(s => s.trim()).includes(roleCls);
-  };
-  const list = (EQUIPS_BY_SLOT[activeSlotType] || []).filter(e => {
-    if (!matchesClass(e.cls)) return false;
-    if (!filter.steps[e.step]) return false;
-    if (q) {
-      const hay = `${e.name} ${e.id} ${e.area || ""} ${e.cls || ""}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  }).sort((a, b) => {
-    const sr = {SS:0,S:1,A:2,B:3,C:4};
-    return (sr[a.step] ?? 9) - (sr[b.step] ?? 9) || a.name.localeCompare(b.name);
-  });
-  const noRole = !c.roleId;
-  const noRoleBanner = noRole ? `<div class="picker-empty" style="grid-column:1/-1">Pick a Character above to enable gear selection.</div>` : "";
-  if (!list.length) return `<div class="picker-empty">No ${activeSlotType} gear matches these filters</div>`;
-  let html = noRoleBanner;
-  for (const e of list.slice(0, 500)) {
-    const sel = selSet.has(e.id) ? "selected" : "";
-    const disabled = noRole ? "disabled" : "";
-    const clsShort = e.cls === "All-Class" ? "All" : (e.cls || "").replace(/,/g, "/");
-    html += `<div class="g-card step-${e.step} ${sel} ${disabled}" onclick="onPickEquip(${charIdx}, '${escapeAttr(e.id)}')" title="${escapeAttr(e.id + ' — ' + e.name + (e.area ? ' · ' + e.area : '') + (e.cls ? ' · ' + e.cls : ''))}">
-      <div class="step s-${e.step}">${e.step}</div>
-      <img src="${escapeAttr(equipIcon(e.id))}" alt="" loading="lazy" onerror="this.style.background='var(--card2)';this.removeAttribute('src')">
-      <div class="gname">${escapeHtml(e.name)}</div>
-      <div class="garea">${escapeHtml(clsShort)}${e.area ? " · " + escapeHtml(e.area) : ""}</div>
-    </div>`;
-  }
-  return html;
-}
-function renderEquipPickerBar(charIdx) {
-  const c = state[charIdx];
-  const filter = c.equipFilter;
-  const activeSlotType = SLOT_TYPES[c.activeEquip];
-  const steps = ["SS","S","A","B","C"];
-  const roleCls = c.roleId ? (findRole(c.roleId)?.cls || null) : null;
-  const placeholderText = roleCls
-    ? `Search ${activeSlotType} gear for ${roleCls}…`
-    : `Search ${activeSlotType} gear (pick a Character to filter by class)…`;
-  let html = `<div class="picker-bar equip-picker">`;
-  html += `<input type="text" class="search" value="${escapeAttr(filter.search || "")}" placeholder="${escapeAttr(placeholderText)}" oninput="onEquipFilterSearch(${charIdx}, this.value)">`;
-  html += `<span class="filter-label">Step:</span>`;
-  for (const s of steps) {
-    const on = filter.steps[s] ? "on" : "";
-    html += `<button class="f-pill ${on} s-${s}" onclick="toggleEquipStep(${charIdx}, '${s}')">${s}</button>`;
-  }
-  html += `</div>`;
-  return html;
-}
-function renderEquipPickerGrid(charIdx) {
-  return `<div class="gear-grid" id="equipGrid-${charIdx}">${renderEquipGridBody(charIdx)}</div>`;
-}
-// Compat wrapper — combines bar + grid into original single-block layout.
-function renderEquipPickerBlock(charIdx) {
-  return `<div class="picker equip-picker">${renderEquipPickerBar(charIdx)}${renderEquipPickerGrid(charIdx)}</div>`;
-}
-
-function renderCharPanel(charIdx) {
-  const c = state[charIdx];
-
-  // Per-character comment (exported as `_comment` inside the unit entry)
-  let html = `<div class="card" style="margin-bottom:12px">
-    <label for="c-note-${charIdx}" style="display:block;font-family:'Chakra Petch',sans-serif;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Character ${charIdx + 1} note (exported as <code>_comment</code>, ignored by patcher)</label>
-    <textarea id="c-note-${charIdx}" placeholder="e.g. 'Main DPS with Frost Wind sniper build; borrow Astral Echo perk'..." style="width:100%;min-height:38px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:6px 8px;font-family:'Noto Sans',sans-serif;font-size:12px;resize:vertical" oninput="onCharCommentChange(${charIdx}, this.value)">${escapeHtml(c.comment || "")}</textarea>
-  </div>`;
-
-  // === Unified Team card: 1 Character slot + 3 Support slots + shared picker ===
-  //   activeSupport = -1 → Character; 0/1/2 → Perk/Trait/Title source.
-  // Slot definitions: [id, label, filledId, isCharacter]
-  const slots = [
-    [-1, "Character",     c.roleId,      true],
-    [ 0, SUPPORT_LABELS[0], c.supports[0], false],
-    [ 1, SUPPORT_LABELS[1], c.supports[1], false],
-    [ 2, SUPPORT_LABELS[2], c.supports[2], false],
-  ];
-  const activeLabel = slots.find(s => s[0] === c.activeSupport)?.[1] || "";
-  html += `<div class="card"><h2>FORMATION &amp; SUPPORTS</h2>`;
-  html += `<div class="team-row"><div class="support-slots">`;
-  for (const [sid, label, filledId, isChar] of slots) {
-    const src = filledId ? findRole(filledId) : null;
-    const active = c.activeSupport === sid ? "active" : "";
-    const charCls = isChar ? "char-slot" : "";
-    const bodyHtml = src
-      ? `<img src="${escapeAttr(roleIcon(src.id))}" alt="" onerror="this.style.visibility='hidden'"><div class="sname">${escapeHtml(src.name)}</div>`
-      : `<div class="empty-mark">(empty)</div>`;
-    const clearBtn = src
-      ? `<button class="ss-clear" onclick="event.stopPropagation();clearSupport(${charIdx}, ${sid})" title="Clear">×</button>`
-      : "";
-    html += `<div class="support-slot ${active} ${charCls}" onclick="setActiveSupport(${charIdx}, ${sid})">
-      <div class="ss-label">${escapeHtml(label)}</div>
-      <div class="ss-body">${bodyHtml}</div>
-      ${clearBtn}
-    </div>`;
-  }
-  html += `</div>`;
-  // Shared picker — filter state = c.charFilter when active char, else c.supportFilter.
-  const isCharActive = c.activeSupport === -1;
-  const pickerFilter = isCharActive ? c.charFilter : c.supportFilter;
-  const pickerKind   = isCharActive ? "char" : "support";
-  const selectedIds  = (c.roleId ? [c.roleId] : []).concat(c.supports.filter(x => x));
-  const placeholder  = isCharActive
-    ? "Search unit for Character slot — name / id / race / element / class…"
-    : `Search source unit for ${activeLabel}…`;
-  html += `<div class="team-picker">`;
-  html += renderPickerBlock({kind: pickerKind, charIdx, filter: pickerFilter, selectedIds, placeholder});
-  html += `</div>`;   // team-picker
-  html += `</div>`;   // team-row
-  html += `</div>`;   // card
-
-  // === Talents: 4 slot chips LEFT + shared grid picker RIGHT (2-col like Team) ===
-  html += `<div class="card"><h2>TALENT ARCHITECTURE</h2>`;
-  html += `<div class="team-row"><div class="talent-slots">`;
-  for (let i = 0; i < 4; i++) {
-    const tid = c.talents[i];
-    const t = tid ? findTalent(tid) : null;
-    const active = c.activeTalent === i ? "active" : "";
-    const bodyHtml = t
-      ? `<div class="tsname">${escapeHtml(t.name)}</div>`
-      : `<div class="empty-mark">(empty)</div>`;
-    const clearBtn = t
-      ? `<button class="ts-clear" onclick="event.stopPropagation();clearTalent(${charIdx}, ${i})" title="Clear">×</button>`
-      : "";
-    html += `<div class="talent-slot ${active}" onclick="setActiveTalent(${charIdx}, ${i})">
-      <div class="ts-label">Slot ${i+1}</div>
-      <div class="ts-body">${bodyHtml}</div>
-      ${clearBtn}
-    </div>`;
-  }
-  html += `</div><div class="team-picker">`;
-  html += renderTalentPickerBlock(charIdx);
-  html += `</div></div></div>`;
-
-  // === Equip: 10 slot chips LEFT + shared grid picker RIGHT (2-col like Team) ===
-  html += `<div class="card"><h2>EQUIPMENT LOADOUT</h2>`;
-  html += `<div class="team-row"><div class="equip-slots">`;
-  for (const i of SLOT_DISPLAY_ORDER) {
-    const slotType = SLOT_TYPES[i];
-    const e = c.equipList[i];
-    const eq = e.IDs ? findEquip(e.IDs) : null;
-    const active = c.activeEquip === i ? "active" : "";
-    const stepClass = eq ? `step-${eq.step}` : "";
-    const bodyHtml = eq
-      ? `<img src="${escapeAttr(equipIcon(eq.id))}" alt="" onerror="this.style.visibility='hidden'"><div class="esname">${escapeHtml(eq.name)}</div>`
-      : `<div class="empty-mark">(empty)</div>`;
-    const starInput = `<input class="es-star" type="number" min="0" max="3" value="${e.star}" onclick="event.stopPropagation()" onchange="onEquipStar(${charIdx}, ${i}, this.value)" title="Star (0-3)">`;
-    const heritageCb = `<label class="es-h" onclick="event.stopPropagation()"><input type="checkbox" ${e.Heritage ? "checked" : ""} onchange="onEquipHeritage(${charIdx}, ${i}, this.checked)">Leg</label>`;
-    const clearBtn = eq
-      ? `<button class="es-clear" onclick="event.stopPropagation();clearEquip(${charIdx}, ${i})" title="Clear">×</button>`
-      : "";
-    html += `<div class="equip-slot ${stepClass} ${active}" onclick="setActiveEquip(${charIdx}, ${i})">
-      <div class="es-label">${slotType}</div>
-      <div class="es-body">${bodyHtml}${starInput}${heritageCb}</div>
-      ${clearBtn}
-    </div>`;
-  }
-  html += `</div><div class="team-picker">`;
-  html += renderEquipPickerBlock(charIdx);
-  html += `</div></div></div>`;
-
-  // === Rune: 10 slot chips LEFT + shared grid picker RIGHT (uniqueness enforced) ===
-  html += `<div class="card"><h2>RUNE MATRIX</h2>`;
-  html += `<div class="team-row"><div class="rune-slots">`;
-  for (const i of SLOT_DISPLAY_ORDER) {
-    const r = c.runeList[i];
-    const rn = r.IDs ? findRune(r.IDs) : null;
-    const active = c.activeRune === i ? "active" : "";
-    const stepClass = rn ? `step-${rn.step}` : "";
-    const bodyHtml = rn
-      ? `<img src="${escapeAttr(runeIcon(rn.id))}" alt="" onerror="this.style.visibility='hidden'"><div class="rsname">${escapeHtml(rn.name)}</div>`
-      : `<div class="empty-mark">(empty)</div>`;
-    const starInput = `<input class="rs-star" type="number" min="0" max="3" value="${r.star}" onclick="event.stopPropagation()" onchange="onRuneStar(${charIdx}, ${i}, this.value)" title="Star (0-3)">`;
-    const clearBtn = rn
-      ? `<button class="rs-clear" onclick="event.stopPropagation();clearRune(${charIdx}, ${i})" title="Clear">×</button>`
-      : "";
-    html += `<div class="rune-slot ${stepClass} ${active}" onclick="setActiveRune(${charIdx}, ${i})">
-      <div class="rs-label">${SLOT_TYPES[i]}</div>
-      <div class="rs-body">${bodyHtml}${starInput}</div>
-      ${clearBtn}
-    </div>`;
-  }
-  html += `</div><div class="team-picker">`;
-  html += renderRunePickerBlock(charIdx);
-  html += `</div></div></div>`;
-
-  // === Godstone: 6 stones × 3 affix chips LEFT + affix grid RIGHT ===
-  html += `<div class="card"><h2>GODSTONE MATRIX</h2>`;
-  html += `<div class="team-row"><div class="gs-slots">`;
-  for (let g = 0; g < 6; g++) {
-    const gs = c.godStones[g];
-    html += `<div class="gs-stone"><div class="gs-stone-title">Stone ${g + 1}</div><div class="gs-affix-row">`;
-    for (let a = 0; a < 3; a++) {
-      const affix = gs.affixes[a];
-      const active = (c.activeGodstone.stone === g && c.activeGodstone.affix === a) ? "active" : "";
-      const ad = affix.IDs ? findAffix(affix.IDs) : null;
-      const maxV0 = ad ? ad.value0Count : 0;
-      const maxV1 = ad ? ad.value1Count : 0;
-      const hasV0 = maxV0 > 0;
-      const hasV1 = maxV1 > 0;
-      const nameHtml = ad
-        ? `<div class="gac-name" title="${escapeAttr((ad.location || ad.id) + ': ' + (ad.effect || ''))}">${escapeHtml(ad.location || ad.id)}: ${escapeHtml(ad.effect || "")}</div>`
-        : `<div class="gac-name empty">Affix ${a + 1} (empty)</div>`;
-      const tierInputs = ad
-        ? `<div class="gac-tier-inputs" onclick="event.stopPropagation()">
-             <input type="number" min="1" max="${hasV0 ? maxV0 : 1}" value="${hasV0 ? affix.tier0 : ""}" placeholder="${hasV0 ? "" : "—"}" title="${hasV0 ? "Value0 tier max " + maxV0 : "No Value0"}" ${hasV0 ? "" : "disabled"} onchange="onGodstoneTier(${charIdx}, ${g}, ${a}, 0, this.value)">
-             <input type="number" min="1" max="${hasV1 ? maxV1 : 1}" value="${hasV1 ? affix.tier1 : ""}" placeholder="${hasV1 ? "" : "—"}" title="${hasV1 ? "Value1 tier max " + maxV1 : "No Value1"}" ${hasV1 ? "" : "disabled"} onchange="onGodstoneTier(${charIdx}, ${g}, ${a}, 1, this.value)">
-           </div>`
-        : "";
-      const clearBtn = ad
-        ? `<button class="gac-clear" onclick="event.stopPropagation();clearGodstone(${charIdx}, ${g}, ${a})" title="Clear">×</button>`
-        : "";
-      html += `<div class="gs-affix-chip ${active}" onclick="setActiveGodstone(${charIdx}, ${g}, ${a})">
-        ${nameHtml}
-        ${tierInputs}
-        ${clearBtn}
-      </div>`;
-    }
-    html += `</div></div>`;
-  }
-  html += `</div><div class="team-picker">`;
-  html += renderGodstonePickerBlock(charIdx);
-  html += `</div></div></div>`;
-
-  return html;
-}
-
-function renderTabs() {
-  const bar = document.getElementById("tab-bar");
-  const n = state.length;
-  if (currentTab >= n) currentTab = Math.max(0, n - 1);
-  let html = "";
-  for (let i = 0; i < n; i++) {
-    const close = n > 1
-      ? `<button class="tab-close" title="Remove this character" onclick="event.stopPropagation();removeCharacter(${i})">×</button>`
-      : "";
-    html += `<button class="tab-btn ${i === currentTab ? "active" : ""}" data-char="${i}" onclick="switchTab(${i})">Character ${i + 1}${close}</button>`;
-  }
-  if (n < MAX_TEAM) {
-    html += `<button class="tab-btn add-btn" title="Add a character to the team" onclick="addCharacter()">+ Add character</button>`;
-  }
-  bar.innerHTML = html;
-}
-
-function renderAll() {
-  renderTabs();
-  const panels = document.getElementById("char-panels");
-  // Clear stale combobox registry (old ids are dead once innerHTML is replaced)
-  CBX.clear();
-  cbxSeq = 0;
-  let html = "";
-  for (let i = 0; i < state.length; i++) {
-    html += `<div class="char-panel ${i === currentTab ? "active" : ""}" data-char="${i}">${renderCharPanel(i)}</div>`;
-  }
-  panels.innerHTML = html;
-  updateLiveSynergyBar();
-}
-
-function switchTab(idx) {
-  if (idx < 0 || idx >= state.length) return;
-  currentTab = idx;
-  document.querySelectorAll(".tab-btn").forEach((b, i) => {
-    const dc = b.getAttribute("data-char");
-    if (dc !== null) b.classList.toggle("active", parseInt(dc) === idx);
-  });
-  document.querySelectorAll(".char-panel").forEach((p, i) => p.classList.toggle("active", i === idx));
-  updateLiveSynergyBar();
-}
-
-function updateLiveSynergyBar() {
-  const el = document.getElementById("liveSynergyBar");
-  if (!el) return;
-  const c = state[currentTab];
-  if (!c) {
-    el.innerHTML = "";
-    return;
-  }
-  const role = c.roleId ? findRole(c.roleId) : null;
-  const roleName = role ? role.name : "Unassigned Unit";
-  const roleClass = role ? `[${role.cls || ""}${role.element ? " · " + role.element : ""}]` : "";
-
-  // 1. Calculate Loadout Counts for active character
-  const equipCount = c.equipList.filter(e => e.IDs).length;
-  const runeCount = c.runeList.filter(r => r.IDs).length;
-  const talentCount = c.talents.filter(t => t).length;
-  let affixCount = 0;
-  c.godStones.forEach(gs => {
-    gs.affixes.forEach(a => {
-      if (a.IDs) affixCount++;
-    });
-  });
-
-  // Calculate team total equipment
-  let teamTotalEquip = 0;
-  let teamTotalRunes = 0;
-  state.forEach(char => {
-    teamTotalEquip += char.equipList.filter(e => e.IDs).length;
-    teamTotalRunes += char.runeList.filter(r => r.IDs).length;
-  });
-
-  // 2. Calculate Active Gear Set Bonds & Aggregated Stats
-  const bondCounts = {};
-  const statsTotal = { STR: 0, SPI: 0, AGI: 0, HP: 0, SPD: 0, Luck: 0, Tough: 0, Mana: 0 };
-  let hasStats = false;
-
-  for (const eqSlot of c.equipList) {
-    if (!eqSlot.IDs) continue;
-    const eq = findEquip(eqSlot.IDs);
-    if (!eq) continue;
-
-    // Accumulate stats
-    if (eq.stats) {
-      for (const [k, v] of Object.entries(eq.stats)) {
-        if (v) {
-          statsTotal[k] = (statsTotal[k] || 0) + v;
-          hasStats = true;
-        }
-      }
-    }
-
-    // Accumulate bonds
-    if (eq.bonds && Array.isArray(eq.bonds)) {
-      for (const b of eq.bonds) {
-        if (b && b.name) {
-          bondCounts[b.name] = (bondCounts[b.name] || 0) + (b.count || 1);
-        }
-      }
-    }
-  }
-
-  // Scan bondCounts against DATA.bondData
-  const bondData = DATA.bondData || {};
-  const activeBonds = [];
-  const pendingBonds = [];
-
-  for (const [bName, count] of Object.entries(bondCounts)) {
-    const bd = bondData[bName];
-    if (bd && bd.tiers && bd.tiers.length > 0) {
-      let highestActiveTier = null;
-      let nextTier = null;
-      for (const tier of bd.tiers) {
-        if (count >= tier.pieces) {
-          highestActiveTier = tier;
-        } else if (!nextTier) {
-          nextTier = tier;
-        }
-      }
-      if (highestActiveTier) {
-        activeBonds.push({
-          name: bName,
-          count: count,
-          reqPieces: highestActiveTier.pieces,
-          active: true,
-          effect: highestActiveTier.effect || bd.basicDesc || ""
-        });
-      } else if (nextTier) {
-        pendingBonds.push({
-          name: bName,
-          count: count,
-          reqPieces: nextTier.pieces,
-          active: false,
-          effect: bd.basicDesc || nextTier.effect || ""
-        });
-      }
-    } else {
-      if (count >= 2) {
-        activeBonds.push({
-          name: bName,
-          count: count,
-          reqPieces: 2,
-          active: true,
-          effect: "Set Active"
-        });
-      } else {
-        pendingBonds.push({
-          name: bName,
-          count: count,
-          reqPieces: 2,
-          active: false,
-          effect: "Need 1 more"
-        });
-      }
-    }
-  }
-
-  activeBonds.sort((a, b) => b.reqPieces - a.reqPieces || a.name.localeCompare(b.name));
-  pendingBonds.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-
-  let bondsHtml = "";
-  if (activeBonds.length === 0 && pendingBonds.length === 0) {
-    bondsHtml = `<div style="font-size:11px;color:var(--dim);font-style:italic">No equipment equipped yet — select items from Equipment Loadout below to activate gear set bonds.</div>`;
-  } else {
-    bondsHtml = `<div class="syn-bonds-grid">`;
-    for (const b of activeBonds) {
-      const descHtml = b.effect ? `<span class="syn-bond-eff">${escapeHtml(b.effect)}</span>` : "";
-      bondsHtml += `<div class="syn-bond-chip active" title="${escapeAttr(b.name + ' (' + b.count + '/' + b.reqPieces + '): Active - ' + b.effect)}">
-        <span class="syn-bond-name">${escapeHtml(b.name)} (${b.count}/${b.reqPieces})</span>
-        <span class="syn-bond-badge">ACTIVE</span>
-        ${descHtml}
-      </div>`;
-    }
-    for (const b of pendingBonds.slice(0, 4)) {
-      bondsHtml += `<div class="syn-bond-chip" style="opacity:0.65" title="${escapeAttr(b.name + ': ' + b.count + '/' + b.reqPieces + ' pieces')}">
-        <span class="syn-bond-name">${escapeHtml(b.name)}</span>
-        <span class="syn-bond-badge">${b.count}/${b.reqPieces}</span>
-      </div>`;
-    }
-    bondsHtml += `</div>`;
-  }
-
-  let statsHtml = "";
-  if (hasStats) {
-    const statChips = Object.entries(statsTotal)
-      .filter(([k, v]) => v > 0)
-      .map(([k, v]) => `<span>${k} <strong class="syn-stat-val">+${v}</strong></span>`)
-      .join(" &bull; ");
-    if (statChips) {
-      statsHtml = `<div class="syn-stats-row"><span class="syn-stat-label">Equip Stats:</span> ${statChips}</div>`;
-    }
-  }
-
-  el.innerHTML = `
-    <div class="syn-top-row">
-      <div class="syn-char-title">
-        <span>MEMBER ${currentTab + 1}:</span>
-        <span class="syn-badge-name">${escapeHtml(roleName)}</span>
-        <span style="font-size:11px;color:var(--dim);font-weight:400">${escapeHtml(roleClass)}</span>
-      </div>
-      <div class="syn-counts">
-        <span class="syn-pill ${equipCount === 10 ? 'full' : ''}">${equipCount}/10 EQUIP</span>
-        <span class="syn-pill ${runeCount === 10 ? 'full' : ''}">${runeCount}/10 RUNES</span>
-        <span class="syn-pill ${talentCount === 4 ? 'full' : ''}">${talentCount}/4 TALENTS</span>
-        <span class="syn-pill ${affixCount === 18 ? 'full' : ''}">${affixCount}/18 JEWELS</span>
-        <span class="syn-pill" style="color:var(--accent);border-color:var(--accent)66" title="Total squad equipped gear across ${state.length} members">SQUAD: ${teamTotalEquip}/${state.length * 10}</span>
-      </div>
-    </div>
-    <div class="syn-bonds-section">
-      <div class="syn-bonds-header">
-        <span>Active Gear Set Bonds &amp; Synergies</span>
-        <span style="color:var(--accent);font-weight:700">${activeBonds.length} Active Set${activeBonds.length === 1 ? '' : 's'}</span>
-      </div>
-      ${bondsHtml}
-      ${statsHtml}
-    </div>
-  `;
-}
-
-function addCharacter() {
-  if (state.length >= MAX_TEAM) { setStatus("Max " + MAX_TEAM + " characters", "err"); return; }
-  state.push(makeEmptyChar());
-  currentTab = state.length - 1;
-  renderAll();
-  setStatus("Added Character " + state.length, "ok");
-}
-
-function removeCharacter(idx) {
-  if (state.length <= 1) { setStatus("Must keep at least 1 character", "err"); return; }
-  if (idx < 0 || idx >= state.length) return;
-  const c = state[idx];
-  const filled = c.roleId || (c.talents || []).some(t => t) || (c.supports || []).some(s => s)
-    || (c.equipList || []).some(e => e.IDs) || (c.runeList || []).some(r => r.IDs);
-  if (filled && !confirm("Remove Character " + (idx + 1) + "? This character has data set.")) return;
-  state.splice(idx, 1);
-  if (currentTab >= state.length) currentTab = state.length - 1;
-  renderAll();
-  setStatus("Removed character (team size " + state.length + ")", "ok");
-}
-
-// Change handlers
-function onCharCommentChange(c, v) { state[c].comment = v; }
-function onRoleChange(c, v) { state[c].roleId = v; updateLiveSynergyBar(); }
-function onTalentChange(c, i, v) { state[c].talents[i] = v; updateLiveSynergyBar(); }
-function onSupportChange(c, i, v) { state[c].supports[i] = v; updateLiveSynergyBar(); }
-function onEquipChange(c, i, v) { state[c].equipList[i].IDs = v; updateLiveSynergyBar(); }
-function onEquipStar(c, i, v) { state[c].equipList[i].star = parseInt(v) || 0; updateLiveSynergyBar(); }
-function onEquipHeritage(c, i, v) { state[c].equipList[i].Heritage = !!v; updateLiveSynergyBar(); }
-function onRuneChange(c, i, v) { state[c].runeList[i].IDs = v; renderAll(); }
-function onRuneStar(c, i, v) { state[c].runeList[i].star = parseInt(v) || 0; updateLiveSynergyBar(); }
-function onAffixChange(c, g, a, v) {
-  const slot = state[c].godStones[g].affixes[a];
-  slot.IDs = v;
-  // Always reset tiers to the new affix's max (or 1 if cleared / affix has no value slot).
-  // "Default max value tier" — new affix always starts at its max, even when switching.
-  const ad = v ? findAffix(v) : null;
-  slot.tier0 = ad && ad.value0Count > 0 ? ad.value0Count : 1;
-  slot.tier1 = ad && ad.value1Count > 0 ? ad.value1Count : 1;
-  renderAll();
-}
-function onAffixTier(c, g, a, which, v) {
-  const val = parseInt(v) || 1;
-  if (which === 0) state[c].godStones[g].affixes[a].tier0 = val;
-  else state[c].godStones[g].affixes[a].tier1 = val;
-  updateLiveSynergyBar();
-}
-
-// Build character_overrides.json compatible object
-function buildOverrideJson() {
-  const out = {};
-  // Top-level free-form team note (comes first for readability; patcher ignores `_`-keys)
-  if (teamNotes && teamNotes.trim()) out._notes = teamNotes;
-  for (let i = 0; i < state.length; i++) {
-    const c = state[i];
-    if (!c.roleId) continue;
-    const entry = {};
-    if (c.comment && c.comment.trim()) entry._comment = c.comment;
-    const talents = c.talents.filter(t => t);
-    if (talents.length) entry.talents = talents;
-    // Supports: preserve order + empty slots ("" for empty)
-    if (c.supports.some(s => s)) entry.supports = c.supports.slice();
-    const equipList = c.equipList
-      .map(e => e.IDs ? {IDs: e.IDs, star: e.star, Heritage: e.Heritage} : null)
-      .filter(e => e);
-    if (equipList.length) entry.equipList = equipList;
-    const runeList = c.runeList
-      .map(r => r.IDs ? {IDs: r.IDs, star: r.star} : null)
-      .filter(r => r);
-    if (runeList.length) entry.runeList = runeList;
-    // Godstones: flatten to affix list
-    const affixes = [];
-    c.godStones.forEach(gs => {
-      gs.affixes.forEach(a => {
-        if (!a.IDs) return;
-        const ad = findAffix(a.IDs);
-        const hasV0 = ad ? ad.value0Count > 0 : true;
-        const hasV1 = ad ? ad.value1Count > 0 : true;
-        const tiers = [];
-        if (hasV0) tiers.push(a.tier0);
-        if (hasV1) tiers.push(a.tier1);
-        affixes.push({IDs: a.IDs, valueTiers: tiers.length ? tiers : [1]});
-      });
-    });
-    if (affixes.length) entry.godStoneAffixes = affixes;
-    out[c.roleId] = entry;
-  }
-  return out;
-}
-
-function doExport() {
-  const json = buildOverrideJson();
-  const text = JSON.stringify(json, null, 4);
-  const area = document.getElementById("exportArea");
-  area.value = text;
-  document.getElementById("exportBox").style.display = "block";
-  document.getElementById("exportBox").scrollIntoView({behavior: "smooth"});
-  setStatus("Exported " + Object.keys(json).length + " unit(s)", "ok");
-}
-
-function copyExport() {
-  const area = document.getElementById("exportArea");
-  area.select();
-  document.execCommand("copy");
-  setStatus("Copied to clipboard", "ok");
-}
-
-function downloadJson() {
-  const text = document.getElementById("exportArea").value;
-  const blob = new Blob([text], {type: "application/json"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "character_overrides.json";
-  a.click();
-  URL.revokeObjectURL(url);
-  setStatus("Downloaded", "ok");
-}
-
-function doImport() {
-  document.getElementById("importBox").style.display = "block";
-  document.getElementById("importArea").focus();
-}
-
-function applyImport() {
-  const text = document.getElementById("importArea").value.trim();
-  if (!text) return;
-  let obj;
-  try {
-    obj = JSON.parse(text);
-  } catch (e) {
-    setStatus("Invalid JSON", "err");
-    return;
-  }
-  const roleIds = Object.keys(obj).filter(k => !k.startsWith("_"));
-  // Resize state to fit imported units (clamped to MAX_TEAM); always keep at least 1 slot.
-  const n = Math.max(1, Math.min(roleIds.length, MAX_TEAM));
-  state.length = 0;
-  for (let i = 0; i < n; i++) state.push(makeEmptyChar());
-  // Top-level `_notes` → team notes textarea
-  teamNotes = typeof obj._notes === "string" ? obj._notes : "";
-  const tnEl = document.getElementById("team-notes");
-  if (tnEl) tnEl.value = teamNotes;
-  roleIds.slice(0, MAX_TEAM).forEach((roleId, i) => {
-    const entry = obj[roleId] || {};
-    if (typeof entry !== "object") return;
-    state[i].roleId = roleId;
-    if (typeof entry._comment === "string") state[i].comment = entry._comment;
-    (entry.talents || []).slice(0, 4).forEach((t, j) => state[i].talents[j] = t);
-    (entry.supports || []).slice(0, 3).forEach((s, j) => state[i].supports[j] = s);
-    (entry.equipList || []).slice(0, 10).forEach((e, j) => {
-      state[i].equipList[j] = {
-        IDs: e.IDs || "",
-        star: e.star ?? 3,
-        Heritage: !!e.Heritage
-      };
-    });
-    (entry.runeList || []).slice(0, 10).forEach((r, j) => {
-      state[i].runeList[j] = {IDs: r.IDs || "", star: r.star ?? 3};
-    });
-    // Godstones: distribute 18 affixes across 6×3
-    (entry.godStoneAffixes || []).slice(0, 18).forEach((a, j) => {
-      const g = Math.floor(j / 3);
-      const k = j % 3;
-      if (g >= 6) return;
-      const tiers = a.valueTiers || [1, 1];
-      state[i].godStones[g].affixes[k] = {
-        IDs: a.IDs || "",
-        tier0: tiers[0] || 1,
-        tier1: tiers[1] || 1
-      };
-    });
-  });
-  renderAll();
-  document.getElementById("importBox").style.display = "none";
-  setStatus("Imported " + roleIds.length + " unit(s)", "ok");
-}
-
-function doReset() {
-  if (!confirm("Clear all " + state.length + " character(s) and reset to " + DEFAULT_TEAM + " empty slots?")) return;
-  state.length = 0;
-  for (let i = 0; i < DEFAULT_TEAM; i++) state.push(makeEmptyChar());
-  teamNotes = "";
-  const tnEl = document.getElementById("team-notes");
-  if (tnEl) tnEl.value = "";
-  currentTab = 0;
-  renderAll();
-  setStatus("Reset", "ok");
-}
-
-const STORAGE_KEY = "gmg_build_team_v1";
-function saveLocal() {
-  // v2 shape: {notes, chars: [...]}; falls back to bare array on load for v1 payloads.
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({notes: teamNotes, chars: state}));
-  setStatus("Saved to browser", "ok");
-}
-function loadLocal() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) { setStatus("Nothing saved", "err"); return; }
-  try {
-    const parsed = JSON.parse(raw);
-    let arr, notes = "";
-    if (Array.isArray(parsed)) {
-      arr = parsed;
-    } else if (parsed && Array.isArray(parsed.chars)) {
-      arr = parsed.chars;
-      notes = typeof parsed.notes === "string" ? parsed.notes : "";
-    } else {
-      throw new Error("bad shape");
-    }
-    if (!arr.length) throw new Error("empty");
-    const n = Math.min(arr.length, MAX_TEAM);
-    state.length = 0;
-    for (let i = 0; i < n; i++) state.push(Object.assign(makeEmptyChar(), arr[i]));
-    teamNotes = notes;
-    const tnEl = document.getElementById("team-notes");
-    if (tnEl) tnEl.value = teamNotes;
-    if (currentTab >= state.length) currentTab = state.length - 1;
-    renderAll();
-    setStatus("Loaded " + n + " character(s) from browser", "ok");
-  } catch (e) {
-    setStatus("Load failed: " + e.message, "err");
-  }
-}
-
-let statusTimer = null;
-function setStatus(msg, cls) {
-  const el = document.getElementById("status");
-  el.textContent = msg;
-  el.className = "status " + (cls || "");
-  clearTimeout(statusTimer);
-  statusTimer = setTimeout(() => { el.textContent = ""; el.className = "status"; }, 3000);
-}
-
-if (!DATA) {
-  document.body.innerHTML = "<div style='padding:40px;text-align:center;color:#e74c3c'>Failed to load build-team-data.js — regenerate via <code>py web-session/tools/build_team_data.py</code></div>";
-} else {
-  renderAll();
-}
-</script>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

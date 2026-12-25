@@ -1,1103 +1,925 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>GMG Talent Reroll Simulator</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reroll simulator - GMG Wiki</title>
+<meta name="description" content="Roll Talent Fruit for any unit in Guild of Monster Girls, lock rows, watch both pity counters, and estimate how many rerolls a target talent takes.">
+<meta property="og:title" content="Reroll simulator - GMG Wiki">
+<meta property="og:description" content="Roll Talent Fruit for any unit in Guild of Monster Girls, lock rows, watch both pity counters, and estimate how many rerolls a target talent takes.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css?v=6ccb4b04">
+<script src="assets/site/site.js?v=6ccb4b04"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  /* Match standard style.css palette so page shares look with the rest of the wiki. */
-  --bg:#15171a;--card:#1d2025;--card2:#0f1114;--border:#2c3038;
-  --text:#e3e3e3;--dim:#a8a8a8;--accent:#f5b342;--link:#4ea1ff;
-  --orange:#ff9933;--purple:#b66dff;--blue:#4ea3ff;--green:#5fcf6b;--picked:#ffd84a;
-  --good:#2ecc71;--bad:#c25c5c;
+.ts-unit { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--sp-3) var(--sp-4); align-items: start; }
+.ts-art { display: grid; place-items: center; min-width: 4rem; min-height: 4.5rem; padding: var(--sp-1); border-radius: var(--radius-1); background: var(--plate); }
+.ts-art { grid-row: span 2; }
+.ts-aim { display: grid; gap: var(--sp-2); grid-column: 2; min-width: 0; }
+.ts-aim .field { max-width: 32rem; }
+@media (max-width: 40rem) { .ts-art { grid-row: auto; } .ts-aim { grid-column: 1 / -1; } }
+.ts-art img { image-rendering: pixelated; }
+.ts-who { display: grid; gap: var(--sp-2); min-width: 0; }
+.ts-who h2 { font-size: var(--fs-lg); overflow-wrap: anywhere; }
+.ts-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); color: var(--text-2); }
+.ts-target { max-width: var(--measure); color: var(--text-2); }
+
+.ts-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem); gap: var(--sp-4); align-items: start; }
+@media (max-width: 64rem) { .ts-main { grid-template-columns: minmax(0, 1fr); } }
+.ts-half { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--sp-5); align-items: start; }
+.ts-half > * { min-width: 0; }
+.ts-half h2 { margin-bottom: var(--sp-3); font-size: var(--fs-base); }
+
+.ts-buttons { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ts-buttons + .note, .table-wrap + .note, .ts-axis + .note { margin-top: var(--sp-2); }
+.ts-status { min-height: 1.4em; margin: var(--sp-3) 0; }
+.ts-rows { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.ts-row {
+  display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center;
+  min-height: 4rem; margin: 0; padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line); border-radius: var(--radius-2);
 }
-body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.4}
-.wrap{max-width:1180px;margin:0 auto;padding:18px 14px}
-h1{font-family:'Chakra Petch',sans-serif;font-size:26px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:2px}
-.sub{color:var(--dim);font-size:12px;margin-bottom:18px}
+.ts-row.is-empty { border-style: dashed; color: var(--text-2); }
+.ts-row.is-locked { border-color: var(--primary); background: var(--primary-tint); }
+.ts-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font-weight: var(--fw-strong); }
+.ts-effect { color: var(--text-2); overflow-wrap: anywhere; }
+.ts-lock { min-width: 5.75rem; }
+.ts-lock svg { width: 1rem; height: 1rem; }
+.ts-lock .ts-open, .ts-lock[aria-pressed="true"] .ts-shut { display: block; }
+.ts-lock .ts-shut, .ts-lock[aria-pressed="true"] .ts-open { display: none; }
+.ts-lock[aria-pressed="true"] { border-color: var(--primary); }
+.ts-lock:disabled { visibility: hidden; }
+.ts-buttons .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px}
-.card-title{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--dim);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.card-title .pool-info{color:var(--accent);font-size:11px;font-weight:500;letter-spacing:1px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.grid > .card{margin-bottom:0}
-.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:12px}
-.grid3 > .card{margin-bottom:0;min-width:0}
+.ts-stats { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); }
+.ts-run h2 { margin: 0; font-size: var(--fs-base); }
+.ts-run .ts-stats { margin-top: var(--sp-3); }
+.ts-run .note, .ts-rows + .note { margin-top: var(--sp-2); }
+.ts-run h3 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-md); }
+.ts-run dl { margin: 0; }
+.ts-kv { display: grid; gap: var(--sp-1); }
+.ts-kv > div { display: flex; justify-content: space-between; gap: var(--sp-3); }
+.ts-kv dt { color: var(--text-2); }
+.ts-kv dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.row-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.field label{display:block;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
-.field input,.field select{width:100%;padding:7px 10px;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;font-family:'Chakra Petch',sans-serif;font-weight:500;font-size:13px}
-.field select{cursor:pointer}
-.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.ts-bar { min-width: 5rem; width: 35%; }
+@media (max-width: 40rem) { .ts-bar { display: none; } }
+.ts-history { max-height: 17rem; overflow: auto; }
+.ts-history .badge, .ts-none { min-width: 1.75rem; text-align: center; }
+.ts-none { display: inline-block; color: var(--text-3); }
+.ts-held { border-style: dashed; }
+.ts-hit { outline: 2px solid var(--gold); outline-offset: 1px; }
 
-.unit-row{display:grid;grid-template-columns:2fr 2fr 1.5fr;gap:10px}
-.tag-pill{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;margin-right:4px;font-family:'Chakra Petch',sans-serif;letter-spacing:0.5px}
-.tag-cls{background:#c9a24e20;color:#c9a24e}
-.tag-race{background:#2ecc7120;color:#2ecc71}
-.tag-elem{background:#e74c3c20;color:#e74c3c}
-.unit-summary{margin-top:8px;font-size:12px;color:var(--dim);font-family:'Chakra Petch',sans-serif}
+.ts-hist { display: flex; align-items: flex-end; gap: 1px; height: 8rem; border-bottom: 1px solid var(--line-strong); }
+.ts-hist > i { flex: 1; height: calc(var(--v, 0) * 1%); background: var(--primary); }
+.ts-axis { display: flex; justify-content: space-between; margin-top: var(--sp-1); color: var(--text-2); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.ts-mc { margin-top: var(--sp-4); }
 
-/* Roll display: 4 row cards */
-.rolls{display:flex;flex-direction:column;gap:8px}
-.roll-row{
-  display:grid;grid-template-columns:32px 90px minmax(0,1fr) 50px;
-  gap:10px;align-items:center;padding:8px 12px;border-radius:8px;
-  border:1.5px solid var(--border);background:var(--card2);
-  height:64px;transition:border-color .25s,background .25s,box-shadow .25s
+.ts-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: var(--sp-3); align-items: end; }
+.ts-set h3 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-md); }
+.ts-set h3:first-child { margin-top: 0; }
+.ts-how li { max-width: var(--measure); }
+
+.ts-dialog .filters { padding: 0; border: 0; background: none; }
+.ts-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--sp-1); height: 22rem; margin-top: var(--sp-2); overflow: auto; align-content: start; padding: 3px; }
+.ts-pick {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center;
+  min-height: 2.75rem; padding: var(--sp-1) var(--sp-2);
+  border: 1px solid transparent; border-radius: var(--radius-1);
+  background: none; color: var(--text); text-align: left;
 }
-.roll-row .talent-cell{min-width:0;overflow:hidden}
-.roll-row .slot{font-family:'Chakra Petch',sans-serif;font-size:11px;color:var(--dim);text-align:center;font-weight:600}
-.roll-row .tier-tag{
-  font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;
-  text-align:center;padding:4px 6px;border-radius:4px;text-transform:uppercase
-}
-.roll-row .talent-name{font-family:'Chakra Petch',sans-serif;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.roll-row .talent-effect{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.roll-row .lock-btn{
-  width:36px;height:36px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--dim);
-  transition:all .15s;font-family:'Chakra Petch',sans-serif
-}
-.roll-row .lock-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
-.roll-row .lock-btn:disabled{opacity:0.3;cursor:not-allowed}
-.roll-row.locked{border-color:var(--accent);background:#c9a24e0a}
-.roll-row.locked .lock-btn{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
-.roll-row.empty{opacity:0.45;border-style:dashed}
-.roll-row.empty .empty-msg{grid-column:2 / 4;color:var(--dim);font-size:12px;font-style:italic;font-family:'Noto Sans',sans-serif}
-.roll-row.tier-S{border-color:var(--orange);background:#ff993308}
-.roll-row.tier-A{border-color:var(--purple);background:#b66dff08}
-.roll-row.tier-B{border-color:var(--blue);background:#4ea3ff08}
-.roll-row.tier-C{border-color:var(--green);background:#5fcf6b08}
-.roll-row.tier-S.locked,.roll-row.tier-A.locked,.roll-row.tier-B.locked,.roll-row.tier-C.locked{background:#c9a24e15}
-.roll-row.is-target{box-shadow:0 0 18px var(--picked) inset, 0 0 12px var(--picked)44}
-.tier-S .tier-tag{background:var(--orange);color:#1a1a1a}
-.tier-A .tier-tag{background:var(--purple);color:#fff}
-.tier-B .tier-tag{background:var(--blue);color:#fff}
-.tier-C .tier-tag{background:var(--green);color:#1a1a1a}
-.target-star{color:var(--picked);font-size:14px;margin-right:4px}
-@keyframes flash{0%{transform:scale(.97);opacity:.5}55%{transform:scale(1.02);opacity:1}100%{transform:scale(1)}}
-.roll-row.flash{animation:flash .35s ease-out}
-
-.cost-bar{
-  display:flex;gap:18px;align-items:center;flex-wrap:wrap;
-  margin-top:10px;padding:8px 12px;background:var(--card2);border-radius:6px;border:1px solid var(--border);
-  font-family:'Chakra Petch',sans-serif;font-size:13px
-}
-.cost-bar .item{display:flex;align-items:center;gap:6px}
-.cost-bar .lbl{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:1px}
-.cost-bar .v{color:var(--accent);font-weight:700}
-.cost-bar .v.warn{color:var(--orange)}
-.cost-bar .v.bad{color:var(--bad)}
-
-.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-button{padding:9px 16px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:1px;font-size:12px;cursor:pointer;border-radius:6px;transition:all .15s;text-transform:uppercase}
-button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
-button:active{transform:translateY(1px)}
-button.primary{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
-button.primary:hover:not(:disabled){background:#e8c36a;color:#0e0e12}
-button.danger:hover:not(:disabled){border-color:var(--bad);color:var(--bad)}
-button:disabled{opacity:0.4;cursor:not-allowed}
-
-.stat-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
-.stat-row:last-child{border-bottom:none}
-.stat-row .label{color:var(--dim)}
-.stat-row .val{font-family:'Chakra Petch',sans-serif;font-weight:600}
-.stat-row .val.hi{color:var(--accent)}
-.stat-row .val.warn{color:var(--orange)}
-.stat-row .val.good{color:var(--good)}
-
-.tier-bars{display:flex;flex-direction:column;gap:5px}
-.tier-bar{display:flex;align-items:center;gap:8px;font-size:11px}
-.tier-bar .name{width:60px;font-weight:700;text-transform:uppercase;font-family:'Chakra Petch',sans-serif;letter-spacing:1px}
-.tier-bar .bar{flex:1;height:14px;background:var(--card2);border-radius:3px;overflow:hidden;border:1px solid var(--border)}
-.tier-bar .fill{height:100%;transition:width .25s}
-.tier-bar .count{min-width:130px;text-align:right;color:var(--dim);font-family:'Chakra Petch',sans-serif}
-.tier-bar .ex{opacity:.65;margin-left:4px}
-
-.history{height:160px;overflow-y:auto;font-size:11px;font-family:'Chakra Petch',sans-serif}
-.h-click{padding:6px 8px;border-bottom:1px solid #1a1a24;display:grid;grid-template-columns:50px 1fr 60px;gap:6px;align-items:center}
-.h-click:hover{background:var(--card2)}
-.h-click.has-target{background:#ffd84a08}
-.h-click .num{color:var(--dim)}
-.h-click .rows-strip{display:flex;gap:4px}
-.h-click .pip{display:inline-block;padding:2px 5px;border-radius:3px;font-weight:700;font-size:9px;letter-spacing:1px}
-.h-click .pip.t-S{background:var(--orange);color:#1a1a1a}
-.h-click .pip.t-A{background:var(--purple);color:#fff}
-.h-click .pip.t-B{background:var(--blue);color:#fff}
-.h-click .pip.t-C{background:var(--green);color:#1a1a1a}
-.h-click .pip.t-X{background:var(--card2);color:var(--dim);border:1px dashed var(--border)}
-.h-click .pip.target{outline:2px solid var(--picked)}
-.h-click .cost{color:var(--dim);text-align:right}
-
-.mc-stat{display:flex;justify-content:space-between;padding:4px 0;font-family:'Chakra Petch',sans-serif;font-size:13px;border-bottom:1px solid var(--border)}
-.mc-stat:last-child{border-bottom:none}
-.mc-stat .v{font-weight:600;color:var(--accent)}
-.histogram{display:flex;align-items:flex-end;gap:1px;height:80px;margin-top:8px;padding:0 4px;background:var(--card2);border-radius:6px;border:1px solid var(--border)}
-.histogram .b{flex:1;background:var(--accent);min-width:2px;border-radius:1px 1px 0 0;opacity:.85}
-.hist-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);font-family:'Chakra Petch',sans-serif;margin-top:4px;padding:0 4px}
-
-.note{font-size:11px;color:var(--dim);line-height:1.5;padding:8px 10px;background:var(--card2);border-radius:6px;border-left:3px solid var(--accent);margin-top:8px}
-
-/* MGG Wiki sidenav (mgg- prefix to scope) */
-html,body{overflow-x:hidden}
-body{padding-left:220px!important;min-height:100vh}
-.mgg-sidenav{
-  position:fixed;top:0;left:0;width:220px;height:100vh;
-  background:#1d2025;border-right:1px solid #2c3038;
-  padding:20px 16px;display:flex;flex-direction:column;gap:16px;
-  overflow-y:auto;z-index:100;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  box-sizing:border-box
-}
-.mgg-sidenav .mgg-brand{
-  font-weight:700;color:#f5b342;text-decoration:none;font-size:17px;
-  padding:4px 8px;padding-bottom:12px;border-bottom:1px solid #2c3038
-}
-.mgg-sidenav nav{display:flex;flex-direction:column;gap:4px}
-.mgg-sidenav nav a{
-  color:#e3e3e3;text-decoration:none;font-size:14px;
-  padding:8px 12px;border-radius:4px;transition:background .12s
-}
-.mgg-sidenav nav a:hover{background:#15171a;color:#4ea1ff}
-.mgg-sidenav nav a.current{background:#15171a;color:#f5b342}
-@media(max-width:900px){
-  body{padding-left:0!important}
-  .mgg-sidenav{
-    position:static;width:100%;height:auto;
-    flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;
-    border-right:none;border-bottom:1px solid #2c3038;padding:10px 14px;overflow:visible
-  }
-  .mgg-sidenav .mgg-brand{border-bottom:none;padding:4px 8px;font-size:15px}
-  .mgg-sidenav nav{flex-direction:row;flex-wrap:wrap;gap:4px}
-  .mgg-sidenav nav a{padding:4px 10px;font-size:13px}
-}
-@media(max-width:480px){
-  .mgg-sidenav nav a{font-size:12px;padding:3px 8px}
-}
-
-/* Responsive: simulator content */
-@media(max-width:900px){
-  body{padding-bottom:90px}  /* clearance for fixed BMC widget */
-  .wrap{padding:14px 10px}
-  .grid,.grid3{grid-template-columns:1fr;gap:10px}  /* collapse multi-col grids */
-  .card{padding:12px 12px;margin-bottom:10px}
-  h1{font-size:22px}
-  .sub{font-size:12px;margin-bottom:14px}
-  .card-title{font-size:10px;flex-wrap:wrap;gap:4px}
-  .card-title .pool-info{font-size:10px}
-  .stat-row{font-size:12px;padding:5px 0}
-  .stat-row .label{flex:1 1 auto;min-width:0}
-  .stat-row .val{flex:0 0 auto;white-space:nowrap}
-  .roll-row{grid-template-columns:24px 70px minmax(0,1fr) 38px;gap:8px;padding:6px 8px;height:58px}
-  .roll-row .tier-tag{font-size:10px;padding:3px 4px}
-  .roll-row .talent-name{font-size:13px}
-  .roll-row .talent-effect{font-size:10px}
-  .roll-row .lock-btn{width:30px;height:30px;font-size:14px}
-  .cost-bar{gap:12px;padding:6px 10px;font-size:12px}
-  .unit-selected{grid-template-columns:72px 1fr;gap:10px;padding:8px}
-  .unit-selected .portrait-big{width:72px;height:72px;border-width:1.5px}
-  .unit-selected .info .uname{font-size:17px}
-  .unit-selected .info .ualter{font-size:13px;margin-bottom:4px}
-  .picker-bar{gap:5px}
-  .picker-bar input.search{flex:1 0 100%;min-width:0}
-  .picker-bar .filter-label{font-size:9px;padding:0 2px}
-  .f-pill{padding:4px 8px;font-size:10px}
-  .picker-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;max-height:280px;padding:6px}
-  .u-card img,.u-card>div[style*="width:80px"]{width:68px;height:68px}
-  .u-card .uname-s{font-size:10px}
-  .u-card .ualter-s{font-size:8px}
-  button{padding:8px 12px;font-size:11px;letter-spacing:0.5px}
-  .btn-row{gap:6px}
-  .row-fields{grid-template-columns:repeat(2,1fr);gap:8px}
-  .row-fields .field input{padding:6px 8px;font-size:12px}
-  .field label{font-size:9px}
-  .h-click{grid-template-columns:42px 1fr 50px;font-size:10px;padding:5px 6px}
-  .tier-bar .name{width:50px;font-size:10px}
-  .tier-bar .count{min-width:90px;font-size:10px}
-  .note{font-size:10px;padding:6px 8px}
-  .footer{font-size:10px;padding:0 8px}
-}
-@media(max-width:480px){
-  h1{font-size:19px}
-  .roll-row{grid-template-columns:20px 56px minmax(0,1fr) 32px;gap:6px;padding:5px 6px;height:54px}
-  .roll-row .tier-tag{font-size:9px;letter-spacing:0.5px}
-  .roll-row .talent-name{font-size:12px}
-  .roll-row .lock-btn{width:26px;height:26px;font-size:12px}
-  .cost-bar{font-size:11px;gap:10px}
-  .unit-selected{grid-template-columns:60px 1fr;gap:8px}
-  .unit-selected .portrait-big{width:60px;height:60px}
-  .unit-selected .info .uname{font-size:15px}
-  .picker-grid{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:4px}
-  .u-card img,.u-card>div[style*="width:80px"]{width:60px;height:60px}
-  .row-fields{grid-template-columns:1fr 1fr}
-  button{padding:7px 10px;font-size:10px}
-}
-
-/* Unit picker */
-.unit-selected{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px;background:var(--card2);border-radius:8px;border:1px solid var(--border);margin-bottom:12px}
-.unit-selected .portrait-big{width:96px;height:96px;border-radius:8px;background:#0a0a10;border:2px solid var(--accent);object-fit:cover;display:block}
-.unit-selected .info{min-width:0}
-.unit-selected .info .uname{font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:2px;line-height:1.2}
-.unit-selected .info .ualter{color:var(--accent);font-size:14px;font-style:italic;margin-bottom:6px}
-.unit-selected .info .utags{margin-bottom:4px}
-.unit-selected .info .upool{font-size:11px;color:var(--dim);font-family:'Chakra Petch',sans-serif}
-.unit-selected .actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.unit-selected .actions button{white-space:nowrap}
-
-.picker{margin-bottom:10px}
-.picker-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
-.picker-bar input.search{flex:1;min-width:160px;padding:7px 12px;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;font-size:13px}
-.picker-bar input.search:focus{outline:none;border-color:var(--accent)}
-.picker-bar .filter-label{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-family:'Chakra Petch',sans-serif;padding:0 4px}
-.f-pill{padding:5px 10px;border-radius:5px;border:1.5px solid var(--border);background:transparent;color:var(--dim);font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:11px;cursor:pointer;transition:all .15s;text-transform:uppercase;letter-spacing:1px}
-.f-pill:hover{border-color:#555}
-.f-pill.on{color:#fff;border-color:var(--accent);background:#c9a24e25}
-.f-pill.on.s-S{color:#1a1a1a;background:var(--orange);border-color:var(--orange)}
-.f-pill.on.s-A{color:#fff;background:var(--purple);border-color:var(--purple)}
-.f-pill.on.s-B{color:#fff;background:var(--blue);border-color:var(--blue)}
-.f-pill.on.s-C{color:#1a1a1a;background:var(--green);border-color:var(--green)}
-
-.picker-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;
-  max-height:340px;overflow-y:auto;padding:8px;background:var(--card2);border:1px solid var(--border);border-radius:6px
-}
-.u-card{
-  position:relative;border-radius:6px;padding:4px;cursor:pointer;text-align:center;
-  background:var(--card);border:1.5px solid var(--border);transition:all .15s;overflow:hidden;
-  display:flex;flex-direction:column;gap:2px;align-items:center
-}
-.u-card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.u-card.selected{border-color:var(--accent);background:#c9a24e15;box-shadow:0 0 12px #c9a24e44}
-.u-card img{width:80px;height:80px;border-radius:4px;object-fit:cover;background:#0a0a10;display:block}
-.u-card .step{position:absolute;top:6px;left:6px;width:18px;height:18px;border-radius:3px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:10px;display:flex;align-items:center;justify-content:center}
-.u-card .step.s-S{background:var(--orange);color:#1a1a1a}
-.u-card .step.s-A{background:var(--purple);color:#fff}
-.u-card .step.s-B{background:var(--blue);color:#fff}
-.u-card .step.s-C{background:var(--green);color:#1a1a1a}
-.u-card .uname-s{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:600;line-height:1.15;padding:0 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
-.u-card .ualter-s{font-size:9px;color:var(--accent);line-height:1;font-style:italic;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
-.u-card .utiny{font-size:9px;color:var(--dim);font-family:'Chakra Petch',sans-serif;letter-spacing:0.5px}
-.picker-empty{grid-column:1/-1;text-align:center;padding:20px;color:var(--dim);font-size:12px}
-
-.target-row{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
-@media (min-width:600px){.target-row{grid-template-columns:1fr}}
-
-.warn-banner{padding:10px 14px;background:#e74c3c20;border:1px solid #e74c3c;border-radius:6px;color:#ffcccc;font-size:13px;margin-bottom:12px}
-.footer{margin-top:24px;font-size:11px;color:#444;text-align:center;line-height:1.6}
-</style>
-<style id="mgg-sidenav-collapse">
-.mgg-sidenav{transition:transform .2s ease}
-.sn-collapse-btn{position:absolute;top:10px;right:8px;width:24px;height:24px;background:#15171a;border:1px solid #2c3038;border-radius:4px;color:#a8a8a8;cursor:pointer;padding:0;line-height:1;display:flex;align-items:center;justify-content:center;font-size:16px;z-index:11;transition:color .12s,border-color .12s}
-.sn-collapse-btn:hover{color:#f5b342;border-color:#f5b342}
-.sn-expand-btn{position:fixed;top:10px;left:10px;z-index:200;width:34px;height:34px;background:#1d2025;border:1px solid #2c3038;border-radius:4px;color:#e3e3e3;cursor:pointer;padding:0;align-items:center;justify-content:center;font-size:18px;display:none}
-.sn-expand-btn:hover{color:#f5b342;border-color:#f5b342}
-body.sn-collapsed .mgg-sidenav{transform:translateX(-100%)}
-body.sn-collapsed{padding-left:0!important}
-body.sn-collapsed .sn-expand-btn{display:flex}
+.ts-pick[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-tint); }
+.ts-pick small { display: block; color: var(--text-2); font-size: var(--fs-xs); }
+.ts-pick > .ts-nm { grid-column: 2; overflow-wrap: anywhere; line-height: var(--lh-tight); }
+@media (hover: hover) { .ts-pick:hover { background: var(--hover); } }
 </style>
 </head>
 <body>
-<aside class="mgg-sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="mgg-brand" href="index.html">GMG Wiki</a>
-  <nav>
-    <a href="units/index.html">Units</a>
-    <a href="keywords/index.html">Keywords</a>
-    <a href="gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="talent-simulator.html" class="current">Talent Simulator</a>
-    <a href="talent-manage.html">My Talents</a>
-    <a href="build-team.html">Build Team</a>
-    <a href="search-unit.html">Search &middot; Units</a>
-    <a href="search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="search-gear.html">Search &middot; Gear</a>
-    <a href="gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="search-runes.html">Search &middot; Runes</a>
-    <a href="search-godstone.html">Search &middot; Jewels</a>
-    <a href="search-blessing.html">Search &middot; Blessings</a>
-    <a href="search-limes.html">Ryms (Limes)</a>
-    <a href="search-vault.html">Shops &amp; Vaults</a>
-    <a href="search-foretell.html">Prophecies</a>
-    <a href="news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html" aria-current="page">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--tool" tabindex="-1">
+<h1>Reroll simulator</h1>
+<p class="lede">Choose a unit and the S talent you want, then spend pretend Talent Fruit on it. Lock the rows you want to keep, or let the simulation estimate how many rerolls the target takes.</p>
+
+<div id="loadError" class="callout callout--bad" hidden>The talent data did not load. Reload the page to try again.</div>
+
+<div id="app" class="stack" hidden>
+<section class="panel ts-unit" aria-labelledby="uName">
+<div class="ts-art" id="uArt"></div>
+<div class="ts-who">
+<div class="row spread">
+<h2 id="uName"></h2>
+<button class="btn btn--sm" type="button" id="changeUnit">Change unit</button>
+</div>
+<div class="ts-facts" id="uFacts"></div>
+<div class="ts-facts" id="uPool"></div>
+</div>
+<div class="ts-aim">
+<div class="field">
+<label class="label" for="targetSel">Target talent (S)</label>
+<select id="targetSel"></select>
+</div>
+<p class="ts-target" id="targetEffect"></p>
+</div>
+</section>
+
+<div class="ts-main">
+<section class="panel" aria-labelledby="rollTitle">
+<h2 id="rollTitle">Rerolls</h2>
+<div class="ts-buttons" id="rollButtons">
+<button class="btn btn--primary" type="button" data-n="1">Roll once</button>
+<button class="btn" type="button" data-n="10">Roll 10</button>
+<button class="btn" type="button" data-n="50">Roll 50</button>
+<button class="btn" type="button" data-n="100">Roll 100</button>
+<button class="btn" type="button" data-n="1000">Roll 1,000</button>
+<button class="btn" type="button" data-until="orange">Roll until an S talent</button>
+<button class="btn" type="button" data-until="target">Roll until the target</button>
+</div>
+<p class="ts-status" id="runStatus" role="status"></p>
+<ol class="ts-rows" id="rolls"></ol>
+<p class="note" id="nextCost"></p>
+</section>
+
+<section class="panel ts-run" aria-labelledby="runTitle">
+<div class="row spread">
+<h2 id="runTitle">This run</h2>
+<button class="btn btn--quiet btn--sm" type="button" id="btnReset" hidden>Reset run</button>
+</div>
+<div class="ts-stats">
+<div class="stat"><b id="sClicks">0</b><span>rerolls</span></div>
+<div class="stat"><b id="sFruits">0</b><span>Talent Fruit spent</span></div>
+<div class="stat"><b id="sHits">0</b><span>rerolls with the target</span></div>
+</div>
+<h3>Pity</h3>
+<dl class="ts-kv">
+<div><dt>Rerolls without an S talent</dt><dd id="sDry"></dd></div>
+<div><dt>S rerolls without the target</dt><dd id="sNonP"></dd></div>
+<div><dt>S chance per row, next reroll</dt><dd id="sOrange"></dd></div>
+</dl>
+<h3>If the next row is S, it is</h3>
+<dl class="ts-kv">
+<div><dt>The target</dt><dd id="rTarget"></dd></div>
+<div><dt>Another exclusive talent</dt><dd id="rExcl"></dd></div>
+<div><dt>Another race, class or element talent</dt><dd id="rRestr"></dd></div>
+<div><dt>Another generic talent</dt><dd id="rGen"></dd></div>
+</dl>
+<p class="note" id="rMode"></p>
+</section>
+</div>
+
+<section class="panel" aria-labelledby="mcTitle">
+<h2 id="mcTitle">How long the target takes</h2>
+<div class="ts-buttons">
+<button class="btn" type="button" id="btnMC">Run 10,000 trials</button>
+<button class="btn" type="button" id="btnMC100k">Run 100,000 trials</button>
+<button class="btn btn--quiet" type="button" id="btnStop" hidden>Stop</button>
+</div>
+<p class="note" id="mcStatus" role="status"></p>
+<div class="ts-half ts-mc" id="mcResult" hidden>
+<div>
+<div class="ts-stats">
+<div class="stat"><b id="mcMedian"></b><span>rerolls or fewer in half of the trials</span></div>
+<div class="stat"><b id="mcMean"></b><span>rerolls on average</span></div>
+</div>
+<h3 class="visually-hidden">Spread of the trials</h3>
+<dl class="ts-kv ts-mc">
+<div><dt>Luckiest quarter, at most</dt><dd id="mcP25"></dd></div>
+<div><dt>Three quarters of trials, at most</dt><dd id="mcP75"></dd></div>
+<div><dt>90% of trials, at most</dt><dd id="mcP90"></dd></div>
+<div><dt>99% of trials, at most</dt><dd id="mcP99"></dd></div>
+<div><dt>Shortest and longest</dt><dd id="mcMinMax"></dd></div>
+</dl>
+</div>
+<div>
+<div class="ts-hist" id="mcHist" role="img"></div>
+<div class="ts-axis" aria-hidden="true"><span>1</span><span id="histMid"></span><span id="histMax"></span></div>
+<p class="note" id="histNote"></p>
+</div>
+</div>
+</section>
+
+<div class="ts-half">
+<section aria-labelledby="tierTitle">
+<h2 id="tierTitle">What the rows gave</h2>
+<div class="table-wrap">
+<table class="data">
+<thead><tr><th>Result</th><th class="num">Rows</th><th class="num">Share</th><th class="num">Expected</th><th class="ts-bar"><span class="visually-hidden">Bar</span></th></tr></thead>
+<tbody id="tierBody"></tbody>
+</table>
+</div>
+<p class="note">Counts every row that was rolled; locked rows are left out. Expected is what the base rates give without pity.</p>
+</section>
+<section aria-labelledby="histTitle">
+<h2 id="histTitle">History</h2>
+<div class="empty" id="historyEmpty">No rerolls yet. Roll once to start the run.</div>
+<div id="historyBox" hidden>
+<div class="table-wrap ts-history" tabindex="0" role="region" aria-label="Reroll history">
+<table class="data">
+<thead><tr><th class="num">Reroll</th><th>Row 1</th><th>Row 2</th><th>Row 3</th><th>Row 4</th><th class="num">Fruit</th></tr></thead>
+<tbody id="history"></tbody>
+</table>
+</div>
+<p class="note" id="historyNote"></p>
+</div>
+</section>
+</div>
+
+<details class="disc" id="settings">
+<summary>Rates and pity settings</summary>
+<div class="ts-set">
+<h3>Chance that a row appears (%)</h3>
+<div class="ts-fields">
+<div class="field"><label class="label" for="rowR1">First open row</label><input type="number" id="rowR1" min="0" max="100" step="0.1" value="100"></div>
+<div class="field"><label class="label" for="rowR2">Second open row</label><input type="number" id="rowR2" min="0" max="100" step="0.1" value="80"></div>
+<div class="field"><label class="label" for="rowR3">Third open row</label><input type="number" id="rowR3" min="0" max="100" step="0.1" value="50"></div>
+<div class="field"><label class="label" for="rowR4">Fourth open row</label><input type="number" id="rowR4" min="0" max="100" step="0.1" value="10"></div>
+</div>
+<h3>Rarity of a row (%)</h3>
+<div class="ts-fields">
+<div class="field"><label class="label" for="baseS">S</label><input type="number" id="baseS" min="0" max="100" step="0.1" value="2"></div>
+<div class="field"><label class="label" for="baseA">A</label><input type="number" id="baseA" min="0" max="100" step="0.1" value="6"></div>
+<div class="field"><label class="label" for="baseB">B</label><input type="number" id="baseB" min="0" max="100" step="0.1" value="36"></div>
+<div class="field"><label class="label" for="baseC">C</label><input type="number" id="baseC" min="0" max="100" step="0.1" value="56"></div>
+</div>
+<p class="note" id="sumNote" hidden></p>
+<h3>Pity</h3>
+<div class="ts-fields">
+<div class="field"><label class="label" for="p1Thr">S pity starts after</label><input type="number" id="p1Thr" min="0" value="50"></div>
+<div class="field"><label class="label" for="p1Step">S pity step (%)</label><input type="number" id="p1Step" min="0" step="0.1" value="5"></div>
+<div class="field"><label class="label" for="p2Thr">Target pity starts after</label><input type="number" id="p2Thr" min="0" value="50"></div>
+<div class="field"><label class="label" for="p2Step">Target pity step (%)</label><input type="number" id="p2Step" min="0" step="0.1" value="5"></div>
+</div>
+<h3>Weight of each kind of S talent</h3>
+<div class="ts-fields">
+<div class="field"><label class="label" for="wExcl">Exclusive</label><input type="number" id="wExcl" min="0" value="10"></div>
+<div class="field"><label class="label" for="wRestr">Race, class, element</label><input type="number" id="wRestr" min="0" value="100"></div>
+<div class="field"><label class="label" for="wGen">Generic</label><input type="number" id="wGen" min="0" value="200"></div>
+</div>
+<p><button class="btn btn--sm" type="button" id="btnDefaults">Restore defaults</button></p>
+</div>
+</details>
+
+<details class="disc">
+<summary>How the simulation works</summary>
+<ul class="ts-how">
+<li><strong>Cost.</strong> A reroll costs 1 Talent Fruit plus 1 for each locked row. With all four rows locked there is nothing to roll.</li>
+<li><strong>Locks.</strong> The chances that a row appears go to the open rows in order. Lock row 3 and row 4 takes the third chance.</li>
+<li><strong>S pity.</strong> Every reroll without an S talent adds one to the counter, and any S talent sets it back to 0. Each count above the start value adds one step to the S chance: with the defaults the bonus is 0 at 50 and 5% at 51.</li>
+<li><strong>Target pity.</strong> Every reroll with an S talent but not the target adds one. The target sets it back to 0, and a reroll without an S talent leaves it alone. Each count above the start value adds one step, which is how the game's talent screen works out the bonus it shows. The bonus counts only when a row rolls S.</li>
+<li><strong>No repeats.</strong> A reroll never gives two talents with the same name, which is a rule the game states. A name on a locked row, or one already rolled in the same reroll, is left out of the rows that follow, whatever its rarity. While a locked row holds the target, or another rarity of the same talent, the target cannot come up.</li>
+<li><strong>Which S talent.</strong> The weights decide between exclusive, restricted (race, class or element) and generic talents, and every talent of one kind is equally likely. While target pity is active, its bonus is the chance that an S talent is forced to be the target. When it is not forced, the talent is rolled as usual and the target can still come up on its own.</li>
+<li><strong>Target.</strong> The target is what the game calls the Picked Talent. Changing it keeps the run and both pity counters. Changing the unit starts a new run. In the game code this page was checked against (May 2026), only A and S units can choose their Picked Talent, and a B or C unit keeps its own exclusive talent. This page lets every unit choose, so for a B or C unit a result for any other target may be too hopeful.</li>
+<li><strong>Trials.</strong> Each trial starts with both counters at 0, locks nothing, and ends when the target appears in any row, so fruit spent equals rerolls.</li>
+</ul>
+</details>
+</div>
+
+<dialog class="dialog ts-dialog" id="picker" aria-labelledby="pickTitle">
+<div class="dialog-head"><h2 id="pickTitle">Choose a unit</h2><button class="btn btn--quiet btn--sm" type="button" id="pickClose">Close</button></div>
+<div class="dialog-body">
+<div class="filters">
+<div class="filter-group">
+<label class="filter-label" for="pickQ">Text</label>
+<input id="pickQ" type="search" autocomplete="off" placeholder="Name, race or ID, such as Fiend">
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-step">Rarity</span>
+<div class="pills" id="pills-step" role="group" aria-labelledby="fl-step"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-cls">Class</span>
+<div class="pills" id="pills-cls" role="group" aria-labelledby="fl-cls"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-elem">Element</span>
+<div class="pills" id="pills-elem" role="group" aria-labelledby="fl-elem"></div>
+</div>
+</div>
+<div class="results-bar">
+<p class="count" id="pickCount"></p>
+<button class="btn btn--quiet btn--sm" type="button" id="pickClear" hidden>Clear filters</button>
+</div>
+<div class="ts-list" id="pickList"></div>
+<div class="empty" id="pickEmpty" hidden><strong>No unit matches.</strong>Remove a filter or shorten the search text.</div>
+</div>
+</dialog>
+
+<script src="talent-simulator-data.js?v=e14d4c56"></script>
 <script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
-  }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = GMG.esc;
+  const DATA = window.TALENT_POOL;
+  if (!DATA || !Array.isArray(DATA.units) || !DATA.units.length || !DATA.talents) { $("loadError").hidden = false; return; }
+  const TALENTS = DATA.talents;
+  const TIERS = ["S", "A", "B", "C"];
+  const LAST_KEPT = 1000;        // rerolls kept in the history
+  const UNTIL_LIMIT = 100000;    // "roll until" gives up here
+  const fmt = (n) => n.toLocaleString("en");
+  const pct = (p) => (p * 100).toFixed(2) + "%";
+  const plural = (n, word) => `${fmt(n)} ${word}${n === 1 ? "" : "s"}`;
+
+  // The tier of each talent comes from the data file (TalentDataTable.Step), not from its ID.
+
+  let unit = null;
+  let target = null;
+  let state = null;
+
+  // ---- settings
+  const FIELDS = [...$("settings").querySelectorAll("input")];
+  // Blank counts as 0; a value outside the field's range is held at its limit.
+  const val = (id) => {
+    const el = $(id), v = +el.value || 0;
+    return Math.min(el.max === "" ? Infinity : +el.max, Math.max(0, v));
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="assets/js/nes-switcher.js"></script>
-
-
-<div class="wrap">
-<h1>🎯 Talent Reroll Simulator</h1>
-<div class="sub">Guild of Monster Girls · per-unit talent pool · 4-row reroll · lock + soft-pity model</div>
-
-<div id="loading" class="warn-banner">Loading talent-simulator-data.js...</div>
-
-<div id="app" style="display:none">
-
-<div class="card">
-  <div class="card-title">Unit & target<span class="pool-info" id="poolInfo"></span></div>
-
-  <div class="unit-selected" id="unitSelectedBox">
-    <img class="portrait-big" id="portraitBig" alt="" />
-    <div class="info">
-      <div class="uname" id="uName">—</div>
-      <div class="ualter" id="uAlter"></div>
-      <div class="utags" id="uTags"></div>
-      <div class="upool" id="uPool"></div>
-    </div>
-  </div>
-
-  <div class="picker">
-    <div class="picker-bar">
-      <input type="text" class="search" id="pickerSearch" placeholder="Search by name / id / race / element..." />
-      <span class="filter-label">Step:</span>
-      <button class="f-pill on s-S" data-step="S">S</button>
-      <button class="f-pill s-A" data-step="A">A</button>
-      <button class="f-pill s-B" data-step="B">B</button>
-      <button class="f-pill s-C" data-step="C">C</button>
-      <span class="filter-label">Class:</span>
-      <button class="f-pill on" data-cls="Warrior">Warrior</button>
-      <button class="f-pill on" data-cls="Archer">Archer</button>
-      <button class="f-pill on" data-cls="Mage">Mage</button>
-      <button class="f-pill on" data-cls="Priest">Priest</button>
-    </div>
-    <div class="picker-grid" id="pickerGrid"></div>
-  </div>
-
-  <div class="target-row">
-    <div class="field"><label>Target talent (S-tier)</label><select id="targetSel"></select></div>
-  </div>
-</div>
-
-<div class="grid3">
-  <div class="card">
-    <div class="card-title">Last roll <span id="rollMeta" class="pool-info"></span></div>
-    <div class="rolls" id="rolls"></div>
-    <div class="cost-bar">
-      <div class="item"><span class="lbl">Locked</span><span class="v" id="cLocked">0/4</span></div>
-      <div class="item"><span class="lbl">Next cost</span><span class="v warn" id="cNext">1 fruit</span></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-title">Live state</div>
-    <div class="stat-row"><span class="label">Pity 1 dry streak (no S)</span><span class="val" id="sDry">0 / 50</span></div>
-    <div class="stat-row"><span class="label">S/Orange rate (next row)</span><span class="val warn" id="sOrange">2.00%</span></div>
-    <div class="stat-row"><span class="label">Pity 2 non-target Oranges</span><span class="val" id="sNonP">0 / 50</span></div>
-    <div class="stat-row"><span class="label">Target hits / click count</span><span class="val good" id="sHits">0 / 0</span></div>
-    <div class="stat-row"><span class="label">Total fruits spent</span><span class="val hi" id="sFruits">0</span></div>
-  </div>
-  <div class="card">
-    <div class="card-title">Within Orange (next row)<span class="pool-info" id="rMode"></span></div>
-    <div class="stat-row"><span class="label">Target Talent Rate</span><span class="val" id="rTarget" style="color:var(--picked)">—</span></div>
-    <div class="stat-row"><span class="label">Exclusive Talent Rate</span><span class="val" id="rExcl" style="color:var(--orange)">—</span></div>
-    <div class="stat-row"><span class="label">Restricted Talent Rate</span><span class="val" id="rRestr" style="color:var(--green)">—</span></div>
-    <div class="stat-row"><span class="label">Generic Talent Rate</span><span class="val" id="rGen" style="color:#aaa">—</span></div>
-    <div class="note" style="margin-top:6px;font-size:10px">Rates conditional on Orange rolling. Sum = 100%. Pity-2 inactive: target's rate is its natural share within its category. Pity-2 active: target carved out as separate slot, removed from its category for the split.</div>
-  </div>
-</div>
-
-<div class="btn-row">
-  <button class="primary" id="btn1">Roll x1</button>
-  <button id="btn10">x10</button>
-  <button id="btn50">x50</button>
-  <button id="btn100">x100</button>
-  <button id="btn1k">x1000</button>
-  <button id="btnUntilOrange">Until orange</button>
-  <button id="btnUntil">Until target</button>
-  <button id="btnReset" class="danger">Reset run</button>
-</div>
-
-<div class="grid">
-  <div class="card">
-    <div class="card-title">Tier distribution (per row roll, all clicks)</div>
-    <div class="tier-bars" id="tierBars"></div>
-    <div class="note">Counts per tier, summed across all 4 row slots over all clicks. "exp" = expected count from base rates, ignoring pity.</div>
-  </div>
-  <div class="card">
-    <div class="card-title">Click history (last 1000)</div>
-    <div class="history" id="history"><div style="padding:14px;text-align:center;color:var(--dim);font-size:11px">No rolls yet</div></div>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-title">Monte Carlo — clicks until first target appears</div>
-  <div class="btn-row">
-    <button class="primary" id="btnMC">Run 10,000 trials</button>
-    <button id="btnMC100k">Run 100,000 trials</button>
-    <span style="align-self:center;font-size:11px;color:var(--dim)" id="mcStatus"></span>
-  </div>
-  <div id="mcResult" style="display:none">
-    <div class="grid" style="margin-bottom:0">
-      <div>
-        <div class="mc-stat"><span>Mean clicks</span><span class="v" id="mcMean">-</span></div>
-        <div class="mc-stat"><span>Mean fruits (no locks)</span><span class="v" id="mcMeanF">-</span></div>
-        <div class="mc-stat"><span>p25 / p50 / p75 clicks</span><span class="v" id="mcQ">-</span></div>
-        <div class="mc-stat"><span>p90 / p99 clicks</span><span class="v" id="mcP90P99">-</span></div>
-        <div class="mc-stat"><span>Min / Max clicks</span><span class="v" id="mcMinMax">-</span></div>
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">Distribution (capped at p99)</div>
-        <div class="histogram" id="mcHist"></div>
-        <div class="hist-axis"><span>0</span><span id="histMid">-</span><span id="histMax">-</span></div>
-      </div>
-    </div>
-    <div class="note">MC simulates with no locks (locks are interactive). Each trial = clicks until target appears in any of the 4 rows. Pity counters carry across rows within a trial.</div>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-title">Roll mechanics (editable)</div>
-  <div class="row-fields">
-    <div class="field"><label>Row 1 appear %</label><input type="number" id="rowR1" min="0" max="100" step="0.1" value="100"></div>
-    <div class="field"><label>Row 2 appear %</label><input type="number" id="rowR2" min="0" max="100" step="0.1" value="80"></div>
-    <div class="field"><label>Row 3 appear %</label><input type="number" id="rowR3" min="0" max="100" step="0.1" value="50"></div>
-    <div class="field"><label>Row 4 appear %</label><input type="number" id="rowR4" min="0" max="100" step="0.1" value="10"></div>
-    <div class="field"><label>S/Orange %</label><input type="number" id="baseS" min="0" max="100" step="0.1" value="2"></div>
-    <div class="field"><label>A/Purple %</label><input type="number" id="baseA" min="0" max="100" step="0.1" value="6"></div>
-    <div class="field"><label>B/Blue %</label><input type="number" id="baseB" min="0" max="100" step="0.1" value="36"></div>
-    <div class="field"><label>C/Green %</label><input type="number" id="baseC" min="0" max="100" step="0.1" value="56"></div>
-    <div class="field"><label>Pity1 thr</label><input type="number" id="p1Thr" min="0" value="50"></div>
-    <div class="field"><label>Pity1 step %</label><input type="number" id="p1Step" min="0" step="0.1" value="5"></div>
-    <div class="field"><label>Pity2 thr</label><input type="number" id="p2Thr" min="0" value="50"></div>
-    <div class="field"><label>Pity2 step %</label><input type="number" id="p2Step" min="0" step="0.1" value="5"></div>
-    <div class="field" style="grid-column:1/-1;border-top:1px solid var(--border);margin-top:6px;padding-top:8px"><label style="color:var(--orange);font-weight:600;letter-spacing:1.5px">Within-Orange category weights (int)</label></div>
-    <div class="field"><label>Exclusive weight</label><input type="number" id="wExcl" min="0" value="10"></div>
-    <div class="field"><label>Restricted weight</label><input type="number" id="wRestr" min="0" value="100"></div>
-    <div class="field"><label>Generic weight</label><input type="number" id="wGen" min="0" value="200"></div>
-  </div>
-  <div class="note">
-    <b>Lock shift:</b> appearance rates [r1,r2,r3,r4] queue assigns to unlocked rows in order — locked rows skip the queue. Lock row 3 → row 4 uses r3's rate.
-    <br><b>Cost:</b> 1 + lockedCount talent fruits per click. 4 locked = roll disabled.
-    <br><b>Pity 1 (per click):</b> dry +1 if no S rolled this click; resets to 0 when any S appears. S-rate next click = base + step × max(0, dry − thr+1).
-    <br><b>Pity 2 (per click counter, per-row check):</b> nonP +1 if click had S but no target; resets to 0 when target appears; unchanged if no S. Bonus = step × max(0, nonP − thr+1) applied <i>only when an S row rolls</i> (conditional within Orange, per loc text).
-    <br><b>Within-Orange split:</b> Orange budget is split E (Exclusive) / R (Restricted = race+class+element) / G (Generic) by user weights × pool-nonempty. <b>Pity-2 inactive:</b> target sits inside its natural category — natural P(target | Orange) = (cat_weight / totalW) × (1/cat_size). <b>Pity-2 active</b> (bonus &gt; 0): target carved out as separate slot ★ = pity-2 bonus, removed from its category for the E/R/G split. So when the only exclusive in the pool IS the target and pity activates, exclusive pool drops to 0 → wE×0 = 0%.
-  </div>
-</div>
-
-</div>
-
-<div class="footer">
-  Roll-pool data extracted from <code>TalentDataTable.md</code> via <code>tools/build_talent_pool.py</code>. Filter logic mirrors the in-game eligibility (SpecifyRoleIDs / Race-name / Class / Element / Generic).<br>
-  Tier suffix mapping: <code>_004=S</code>, <code>_003=A</code>, <code>_002=B</code>, <code>_001=C</code>, bare ID = S-only.
-</div>
-
-</div>
-
-<script src="talent-simulator-data.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-
-const cfg = () => ({
-  rowRates: [
-    (+$('rowR1').value || 0) / 100,
-    (+$('rowR2').value || 0) / 100,
-    (+$('rowR3').value || 0) / 100,
-    (+$('rowR4').value || 0) / 100,
-  ],
-  base: {
-    S: (+$('baseS').value || 0) / 100,
-    A: (+$('baseA').value || 0) / 100,
-    B: (+$('baseB').value || 0) / 100,
-    C: (+$('baseC').value || 0) / 100,
-  },
-  p1Thr: +$('p1Thr').value || 0,
-  p1Step: (+$('p1Step').value || 0) / 100,
-  p2Thr: +$('p2Thr').value || 0,
-  p2Step: (+$('p2Step').value || 0) / 100,
-  wExcl: Math.max(0, +$('wExcl').value || 0),
-  wRestr: Math.max(0, +$('wRestr').value || 0),
-  wGen: Math.max(0, +$('wGen').value || 0),
-});
-
-function srcCat(tid) {
-  const c = unit.src[tid];
-  if (c === 'e') return 'e';
-  if (c === 'r' || c === 'c' || c === 'm') return 'restr';
-  return 'gen';
-}
-
-function categoryPools(excludeTarget) {
-  const sPool = unit.pool.S;
-  const excl = [], restr = [], gen = [];
-  for (const tid of sPool) {
-    if (excludeTarget && tid === target) continue;
-    const cat = srcCat(tid);
-    if (cat === 'e') excl.push(tid);
-    else if (cat === 'restr') restr.push(tid);
-    else gen.push(tid);
-  }
-  return { excl, restr, gen };
-}
-
-function orangeSplit(c, pity2bonus) {
-  // Pity-2 active → target carved out as separate slot, removed from its category.
-  // Pity-2 inactive → target stays in its natural category (3-way split uses full pools).
-  const pityActive = target && pity2bonus > 0;
-  const { excl, restr, gen } = categoryPools(pityActive);
-  const wE = excl.length > 0 ? c.wExcl : 0;
-  const wR = restr.length > 0 ? c.wRestr : 0;
-  const wG = gen.length > 0 ? c.wGen : 0;
-  const totalW = wE + wR + wG;
-  const pTarget = pityActive ? Math.min(1, pity2bonus) : 0;
-  const rest = 1 - pTarget;
-  if (totalW === 0) {
-    return { pTarget: target ? 1 : 0, pE: 0, pR: 0, pG: 0, excl, restr, gen, pityActive };
-  }
-  return {
-    pTarget,
-    pE: rest * wE / totalW,
-    pR: rest * wR / totalW,
-    pG: rest * wG / totalW,
-    excl, restr, gen, pityActive,
-  };
-}
-
-// Effective P(target | Orange) for display: pity-2 bonus when active, else target's natural rate inside its category
-function targetGivenOrange(c, sp) {
-  if (!target) return 0;
-  if (sp.pityActive) return sp.pTarget;
-  const cat = srcCat(target);
-  if (cat === 'e') return sp.excl.length ? sp.pE / sp.excl.length : 0;
-  if (cat === 'restr') return sp.restr.length ? sp.pR / sp.restr.length : 0;
-  return sp.gen.length ? sp.pG / sp.gen.length : 0;
-}
-
-// Mutually-exclusive 4-way orange split: target / excl-other / restr-other / gen-other (sums to 1.0)
-function withinOrangeRates(c, pity2) {
-  const sp = orangeSplit(c, pity2);
-  if (!target) {
-    return { target: 0, excl: sp.pE, restr: sp.pR, gen: sp.pG, pityActive: false };
-  }
-  if (sp.pityActive) {
-    // Target carved out + removed from its category in the split
-    return { target: sp.pTarget, excl: sp.pE, restr: sp.pR, gen: sp.pG, pityActive: true };
-  }
-  // Pity inactive: target sits inside its full category. Carve it out of category for display.
-  const cat = srcCat(target);
-  let pTargetNat = 0, pE = sp.pE, pR = sp.pR, pG = sp.pG;
-  if (cat === 'e' && sp.excl.length) { pTargetNat = sp.pE / sp.excl.length; pE = sp.pE - pTargetNat; }
-  else if (cat === 'restr' && sp.restr.length) { pTargetNat = sp.pR / sp.restr.length; pR = sp.pR - pTargetNat; }
-  else if (cat === 'gen' && sp.gen.length) { pTargetNat = sp.pG / sp.gen.length; pG = sp.pG - pTargetNat; }
-  return { target: pTargetNat, excl: pE, restr: pR, gen: pG, pityActive: false };
-}
-
-function rollOrange(c) {
-  const pity2 = Math.max(0, state.pity.nonP - (c.p2Thr - 1)) * c.p2Step;
-  const s = orangeSplit(c, pity2);
-  const r = Math.random();
-  if (r < s.pTarget) {
-    return { tier: 'S', talentId: target, isTarget: true, forced: true };
-  }
-  let pool;
-  if (r < s.pTarget + s.pE) pool = s.excl;
-  else if (r < s.pTarget + s.pE + s.pR) pool = s.restr;
-  else pool = s.gen;
-  if (!pool || pool.length === 0) {
-    // Edge fallback: only target left in S pool
-    return { tier: 'S', talentId: target || unit.pool.S[0], isTarget: true, forced: false };
-  }
-  const tid = pool[Math.floor(Math.random() * pool.length)];
-  return { tier: 'S', talentId: tid, isTarget: tid === target, forced: false };
-}
-
-let unit = null;
-let target = null;
-let state = null;
-let pickerFilters = {
-  search: '',
-  steps: { S: true, A: false, B: false, C: false },
-  classes: { Warrior: true, Archer: true, Mage: true, Priest: true }
-};
-
-function newState() {
-  return {
-    rows: [null, null, null, null],
-    locks: [false, false, false, false],
-    pity: { dry: 0, nonP: 0 },
-    totals: { clicks: 0, fruits: 0, hits: 0, rowRolls: 0, tierCounts: { S: 0, A: 0, B: 0, C: 0, X: 0 } },
-    history: []
-  };
-}
-
-function init() {
-  if (!window.TALENT_POOL) {
-    $('loading').textContent = '⚠ Failed to load talent-simulator-data.js — make sure it is in the same folder as this HTML.';
-    return;
-  }
-  $('loading').style.display = 'none';
-  $('app').style.display = 'block';
-
-  // Default: Frostbound Astral Fiend, fallback to first S, fallback to first
-  const defaultId = 'M53301_001';
-  const startId = window.TALENT_POOL.units.find(u => u.id === defaultId)?.id
-    || window.TALENT_POOL.units.find(u => u.step === 'S')?.id
-    || window.TALENT_POOL.units[0].id;
-
-  $('pickerSearch').oninput = e => { pickerFilters.search = e.target.value.toLowerCase(); renderPicker(); };
-  document.querySelectorAll('.f-pill[data-step]').forEach(b => {
-    b.onclick = () => {
-      const k = b.dataset.step;
-      pickerFilters.steps[k] = !pickerFilters.steps[k];
-      b.classList.toggle('on', pickerFilters.steps[k]);
-      renderPicker();
-    };
-  });
-  document.querySelectorAll('.f-pill[data-cls]').forEach(b => {
-    b.onclick = () => {
-      const k = b.dataset.cls;
-      pickerFilters.classes[k] = !pickerFilters.classes[k];
-      b.classList.toggle('on', pickerFilters.classes[k]);
-      renderPicker();
-    };
+  const cfg = () => ({
+    rowRates: [val("rowR1") / 100, val("rowR2") / 100, val("rowR3") / 100, val("rowR4") / 100],
+    base: { S: val("baseS") / 100, A: val("baseA") / 100, B: val("baseB") / 100, C: val("baseC") / 100 },
+    p1Thr: val("p1Thr"),
+    p1Step: val("p1Step") / 100,
+    p2Thr: val("p2Thr"),
+    p2Step: val("p2Step") / 100,
+    wExcl: val("wExcl"),
+    wRestr: val("wRestr"),
+    wGen: val("wGen"),
   });
 
-  selectById(startId);
-
-  ['rowR1', 'rowR2', 'rowR3', 'rowR4', 'baseS', 'baseA', 'baseB', 'baseC', 'p1Thr', 'p1Step', 'p2Thr', 'p2Step', 'wExcl', 'wRestr', 'wGen'].forEach(id => {
-    $(id).oninput = render;
-  });
-  $('targetSel').onchange = e => { target = e.target.value; render(); };
-
-  $('btn1').onclick = () => rollN(1);
-  $('btn10').onclick = () => rollN(10);
-  $('btn50').onclick = () => rollN(50);
-  $('btn100').onclick = () => rollN(100);
-  $('btn1k').onclick = () => rollN(1000);
-  $('btnUntilOrange').onclick = () => rollN(100000, 'orange');
-  $('btnUntil').onclick = () => rollN(100000, 'target');
-  $('btnReset').onclick = resetRun;
-  $('btnMC').onclick = () => runMC(10000);
-  $('btnMC100k').onclick = () => runMC(100000);
-}
-
-function selectById(id) {
-  unit = window.TALENT_POOL.units.find(u => u.id === id);
-  if (!unit) return;
-  $('poolInfo').textContent = `Pool · S=${unit.pool.S.length} · A=${unit.pool.A.length} · B=${unit.pool.B.length} · C=${unit.pool.C.length}`;
-
-  const portrait = $('portraitBig');
-  if (unit.icon) { portrait.src = unit.icon; portrait.style.display = 'block'; }
-  else { portrait.removeAttribute('src'); }
-  $('uName').innerHTML = `<span style="color:var(--accent);font-size:14px;margin-right:6px">${unit.step}★</span>${escapeHtml(unit.name)} <code style="font-size:11px;color:var(--dim);font-weight:400">${unit.id}</code>`;
-  $('uAlter').textContent = unit.alter ? `[${unit.alter}]` : '';
-  $('uTags').innerHTML = `<span class="tag-pill tag-cls">${unit.cls}</span><span class="tag-pill tag-race">${unit.race}</span><span class="tag-pill tag-elem">${unit.elem}</span>`;
-  $('uPool').textContent = `Talent pool · S=${unit.pool.S.length} · A=${unit.pool.A.length} · B=${unit.pool.B.length} · C=${unit.pool.C.length}`;
-
-  const tsel = $('targetSel');
-  tsel.innerHTML = '';
-  if (unit.pool.S.length === 0) {
-    const o = document.createElement('option');
-    o.textContent = '(no S-tier talents in pool)';
-    o.disabled = true;
-    tsel.appendChild(o);
-    target = null;
-  } else {
-    const SRC_META = {
-      e: { label: '★ Excl',   order: 0, color: '#ffd84a', long: `Exclusive to ${unit.name}` },
-      r: { label: 'Race',     order: 1, color: '#5fcf6b', long: `Race-restricted (${unit.race})` },
-      c: { label: 'Class',    order: 2, color: '#c9a24e', long: `Class-restricted (${unit.cls})` },
-      m: { label: 'Elem',     order: 3, color: '#e74c3c', long: `Element-restricted (${unit.elem})` },
-      g: { label: 'Generic',  order: 4, color: '#888',    long: 'Generic — no restriction' },
-    };
-    const sorted = [...unit.pool.S].sort((a, b) => {
-      const ca = unit.src[a] || 'g';
-      const cb = unit.src[b] || 'g';
-      return SRC_META[ca].order - SRC_META[cb].order
-        || (window.TALENT_POOL.talents[a].name || '').localeCompare(window.TALENT_POOL.talents[b].name || '');
-    });
-    let lastGroup = null;
-    sorted.forEach(tid => {
-      const t = window.TALENT_POOL.talents[tid];
-      const code = unit.src[tid] || 'g';
-      const meta = SRC_META[code];
-      if (code !== lastGroup) {
-        const div = document.createElement('option');
-        div.disabled = true;
-        div.textContent = `── ${meta.long} ──`;
-        div.style.color = meta.color;
-        div.style.fontStyle = 'italic';
-        tsel.appendChild(div);
-        lastGroup = code;
-      }
-      const o = document.createElement('option');
-      o.value = tid;
-      o.textContent = `[${meta.label}] ${t.name} (${tid})`;
-      o.style.color = meta.color;
-      tsel.appendChild(o);
-    });
-    target = sorted[0];
-    tsel.value = target;
+  // ---- the model ("orange" in the game's text is S)
+  // Where a talent comes from for this unit: its own, restricted (race, class or element) or generic.
+  function srcCat(tid) {
+    const c = unit.src[tid];
+    if (c === "e") return "e";
+    if (c === "r" || c === "c" || c === "m") return "restr";
+    return "gen";
   }
-  renderPicker();
-  resetRun();
-}
+  const KINDS = ["e", "restr", "gen"];
 
-function renderPicker() {
-  const q = pickerFilters.search;
-  const list = window.TALENT_POOL.units.filter(u => {
-    if (!pickerFilters.steps[u.step]) return false;
-    if (!pickerFilters.classes[u.cls]) return false;
-    if (q) {
-      const hay = `${u.name} ${u.alter} ${u.id} ${u.race} ${u.elem} ${u.cls}`.toLowerCase();
-      if (!hay.includes(q)) return false;
+  // The unit's pools as lists of { id, name, tier }, the S pool split by kind. Built once per unit.
+  let pools = null;
+  function buildPools() {
+    const entry = (tier) => (tid) => ({ id: tid, name: talentName(tid), tier });
+    const S = { e: [], restr: [], gen: [] };
+    for (const t of unit.pool.S.map(entry("S"))) S[srcCat(t.id)].push(t);
+    pools = { S, A: unit.pool.A.map(entry("A")), B: unit.pool.B.map(entry("B")), C: unit.pool.C.map(entry("C")) };
+  }
+
+  // A reroll never gives two talents with the same name (the game's rule text says so), whatever
+  // their rarity. So every pick leaves out the names in `taken`: those on locked rows and those
+  // rolled earlier in the same reroll.
+  const isFree = (t, taken) => !taken.includes(t.name);
+  function countFree(pool, taken) {
+    if (!taken.length) return pool.length;
+    let n = 0;
+    for (const t of pool) if (isFree(t, taken)) n++;
+    return n;
+  }
+  function pickFree(pool, taken) {
+    if (!pool.length) return null;
+    if (!taken.length) return pool[Math.floor(Math.random() * pool.length)];
+    for (let tries = 0; tries < 32; tries++) {          // nearly always the first try
+      const t = pool[Math.floor(Math.random() * pool.length)];
+      if (isFree(t, taken)) return t;
     }
-    return true;
-  });
-  list.sort((a, b) => {
-    const sr = { S: 0, A: 1, B: 2, C: 3 };
-    return (sr[a.step] ?? 9) - (sr[b.step] ?? 9) || a.cls.localeCompare(b.cls) || a.name.localeCompare(b.name);
-  });
-  if (list.length === 0) {
-    $('pickerGrid').innerHTML = '<div class="picker-empty">No units match these filters</div>';
-    return;
+    const left = pool.filter((t) => isFree(t, taken));
+    return left.length ? left[Math.floor(Math.random() * left.length)] : null;
   }
-  $('pickerGrid').innerHTML = list.map(u => {
-    const sel = unit && u.id === unit.id ? 'selected' : '';
-    const img = u.icon ? `<img src="${u.icon}" alt="" loading="lazy" onerror="this.style.background='#222';this.removeAttribute('src')" />` : `<div style="width:80px;height:80px;border-radius:4px;background:#0a0a10;display:flex;align-items:center;justify-content:center;color:#444;font-size:10px">no img</div>`;
-    const display = u.alter ? u.alter : u.name;
-    const sub = u.alter ? u.name : `${u.cls}`;
-    return `<div class="u-card ${sel}" data-id="${u.id}" title="${escapeHtml(u.name)}${u.alter ? ' [' + escapeHtml(u.alter) + ']' : ''} · ${u.cls}/${u.race}/${u.elem} · ${u.id}">
-      <div class="step s-${u.step}">${u.step}</div>
-      ${img}
-      <div class="uname-s">${escapeHtml(display)}</div>
-      <div class="ualter-s">${escapeHtml(sub)}</div>
-    </div>`;
-  }).join('');
-  $('pickerGrid').querySelectorAll('.u-card').forEach(el => {
-    el.onclick = () => selectById(el.dataset.id);
-  });
-}
 
-function resetRun() {
-  state = newState();
-  render();
-}
+  // Chances of S, A and B for a row that appears; C takes what is left. S pity is fixed when the reroll starts.
+  function tierOdds(c, dry) {
+    const s = Math.min(1, c.base.S + Math.max(0, dry - c.p1Thr) * c.p1Step);
+    const lower = c.base.A + c.base.B + c.base.C, rest = Math.max(0, 1 - s);
+    return { s, a: lower > 0 ? c.base.A / lower * rest : 0, b: lower > 0 ? c.base.B / lower * rest : 0 };
+  }
 
-function appearanceRates(c, locks) {
-  const queue = [...c.rowRates];
-  return locks.map(L => L ? 1.0 : (queue.shift() ?? 0));
-}
+  // What decides an S row, given the names already taken. Target pity is the chance that the row is
+  // forced to be the target (the game's text: "the chance that it is certain to be the Picked
+  // Talent"). When it is not forced the roll is the usual one: the three kinds by weight, every
+  // talent of a kind equally likely, the target still among them. So pity can only raise the
+  // target's chance, and a target whose name is taken cannot come up at all.
+  function sOdds(c, nonP, taken) {
+    const open = Boolean(target) && !taken.includes(talentName(target));
+    const n = { e: countFree(pools.S.e, taken), restr: countFree(pools.S.restr, taken), gen: countFree(pools.S.gen, taken) };
+    const w = { e: n.e ? c.wExcl : 0, restr: n.restr ? c.wRestr : 0, gen: n.gen ? c.wGen : 0 };
+    const forced = open ? Math.min(1, Math.max(0, nonP - c.p2Thr) * c.p2Step) : 0;
+    return { open, n, w, total: w.e + w.restr + w.gen, forced };
+  }
 
-function pickFromTier(tier) {
-  const pool = unit.pool[tier];
-  if (!pool || pool.length === 0) return null;
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-function lockedCount() { return state.locks.filter(Boolean).length; }
-function nextCost() { return 1 + lockedCount(); }
-function canRoll() { return target && lockedCount() < 4; }
-
-function doClick(c) {
-  if (!canRoll()) return null;
-  const cost = nextCost();
-  state.totals.clicks++;
-  state.totals.fruits += cost;
-
-  // Pity rates fixed at click start
-  const sRate = Math.min(1, c.base.S + Math.max(0, state.pity.dry - (c.p1Thr - 1)) * c.p1Step);
-  const restW = c.base.A + c.base.B + c.base.C;
-  const rest = Math.max(0, 1 - sRate);
-  const pA = restW > 0 ? c.base.A / restW * rest : 0;
-  const pB = restW > 0 ? c.base.B / restW * rest : 0;
-
-  const rates = appearanceRates(c, state.locks);
-  const newRows = [];
-  let hadOrange = false;
-  let hadTarget = false;
-
-  for (let i = 0; i < 4; i++) {
-    if (state.locks[i]) {
-      newRows.push(state.rows[i]);
-      continue;
+  function rollS(c, nonP, taken) {
+    const o = sOdds(c, nonP, taken);
+    if (o.forced > 0 && Math.random() < o.forced) return { id: target, name: talentName(target), tier: "S", forced: true };
+    if (!(o.total > 0)) {
+      // Every weight is 0: the target if it can come up, else any S talent that is left.
+      if (o.open) return { id: target, name: talentName(target), tier: "S" };
+      return pickFree([...pools.S.e, ...pools.S.restr, ...pools.S.gen], taken);
     }
-    if (Math.random() < rates[i]) {
-      const r = Math.random();
-      let result;
-      if (r < sRate) {
-        result = rollOrange(c);
-      } else if (r < sRate + pA) {
-        result = { tier: 'A', talentId: pickFromTier('A'), isTarget: false, forced: false };
-      } else if (r < sRate + pA + pB) {
-        result = { tier: 'B', talentId: pickFromTier('B'), isTarget: false, forced: false };
-      } else {
-        result = { tier: 'C', talentId: pickFromTier('C'), isTarget: false, forced: false };
+    const r = Math.random() * o.total;
+    return pickFree(pools.S[r < o.w.e ? "e" : r < o.w.e + o.w.restr ? "restr" : "gen"], taken);
+  }
+
+  // The four outcomes of an S row, which add up to 1: the target, another exclusive talent, another
+  // restricted one, another generic one. The same rules as rollS, as numbers.
+  function sRowChances(c, nonP, taken) {
+    const o = sOdds(c, nonP, taken);
+    const share = { e: 0, restr: 0, gen: 0 };
+    let own = 0;                                        // the target's part of the usual roll
+    if (o.total > 0) {
+      for (const k of KINDS) share[k] = (1 - o.forced) * o.w[k] / o.total;
+      if (o.open) { const k = srcCat(target); own = share[k] / o.n[k]; share[k] -= own; }
+    } else if (o.open) {
+      own = 1 - o.forced;
+    } else {
+      const left = o.n.e + o.n.restr + o.n.gen;
+      if (left) for (const k of KINDS) share[k] = o.n[k] / left;
+    }
+    return { target: o.forced + own, excl: share.e, restr: share.restr, gen: share.gen, pityActive: o.forced > 0, open: o.open };
+  }
+
+  // One open row of a reroll: null when no talent appears, else a talent from the unit's pool,
+  // whose name joins `taken`. `odds` are the tier chances fixed when the reroll starts.
+  function rollRow(c, rate, odds, nonP, taken) {
+    if (Math.random() >= rate) return null;
+    const r = Math.random();
+    const t = r < odds.s ? rollS(c, nonP, taken)
+      : pickFree(r < odds.s + odds.a ? pools.A : r < odds.s + odds.a + odds.b ? pools.B : pools.C, taken);
+    if (t) taken.push(t.name);
+    return t;
+  }
+
+  function newState() {
+    return {
+      rows: [null, null, null, null],
+      locks: [false, false, false, false],
+      pity: { dry: 0, nonP: 0 },
+      totals: { clicks: 0, fruits: 0, hits: 0, rowRolls: 0, tierCounts: { S: 0, A: 0, B: 0, C: 0, X: 0 } },
+      history: [],
+      expected: { S: 0, A: 0, B: 0, C: 0, X: 0 },   // rows the base rates would have given, without pity
+      seen: new Map(),                              // S talent ID -> rerolls that rolled it
+    };
+  }
+
+  function appearanceRates(c, locks) {
+    const queue = [...c.rowRates];
+    return locks.map((L) => (L ? 1.0 : (queue.shift() ?? 0)));
+  }
+
+  function lockedCount() { return state.locks.filter(Boolean).length; }
+  function nextCost() { return 1 + lockedCount(); }
+  function canRoll() { return target && lockedCount() < 4; }
+  // Names on the locked rows: a reroll cannot give them again.
+  const lockedNames = () => state.rows.filter((r, i) => r && state.locks[i]).map((r) => talentName(r.talentId));
+  const targetBlocked = () => Boolean(target) && lockedNames().includes(talentName(target));
+
+  function doClick(c) {
+    if (!canRoll()) return null;
+    const cost = nextCost();
+    state.totals.clicks++;
+    state.totals.fruits += cost;
+
+    // Both pity chances are fixed when the reroll starts.
+    const odds = tierOdds(c, state.pity.dry), nonP = state.pity.nonP;
+    const rates = appearanceRates(c, state.locks);
+    const taken = lockedNames();
+    const newRows = [];
+    let hadOrange = false;
+    let hadTarget = false;
+
+    for (let i = 0; i < 4; i++) {
+      if (state.locks[i]) {
+        newRows.push(state.rows[i]);
+        continue;
       }
+      const t = rollRow(c, rates[i], odds, nonP, taken);
+      const result = t ? { tier: t.tier, talentId: t.id, isTarget: t.id === target, forced: t.forced === true } : null;
       newRows.push(result);
-      state.totals.tierCounts[result.tier]++;
+      state.totals.tierCounts[result ? result.tier : "X"]++;
       state.totals.rowRolls++;
-      if (result.tier === 'S') hadOrange = true;
-      if (result.isTarget) hadTarget = true;
+      if (result && result.tier === "S") hadOrange = true;
+      if (result && result.isTarget) hadTarget = true;
+    }
+    state.rows = newRows;
+
+    // Pity per-click (locked rows excluded since they didn't roll)
+    if (hadOrange) state.pity.dry = 0;
+    else state.pity.dry++;
+    if (hadTarget) state.pity.nonP = 0;
+    else if (hadOrange) state.pity.nonP++;
+
+    if (hadTarget) state.totals.hits++;
+    state.history.push({ rows: newRows, cost, locks: [...state.locks] });
+    if (state.history.length > LAST_KEPT) state.history.shift();
+    return { hadTarget, hadOrange };
+  }
+
+  // ---- bookkeeping around a reroll
+  function noteExpected(c) {
+    const sum = c.base.A + c.base.B + c.base.C, rest = Math.max(0, 1 - c.base.S);
+    appearanceRates(c, state.locks).forEach((rate, i) => {
+      if (state.locks[i]) return;
+      state.expected.X += 1 - rate;
+      state.expected.S += rate * Math.min(1, c.base.S);
+      // With A, B and C all at 0 the roll falls through to C.
+      for (const t of ["A", "B", "C"]) state.expected[t] += rate * rest * (sum > 0 ? c.base[t] / sum : +(t === "C"));
+    });
+  }
+  function noteSeen() {
+    const ids = new Set(state.rows.filter((r, i) => r && r.tier === "S" && !state.locks[i]).map((r) => r.talentId));
+    ids.forEach((id) => state.seen.set(id, (state.seen.get(id) || 0) + 1));
+  }
+
+  function rollN(n, stopWhen) {
+    if (stopWhen === "target" && targetBlocked()) {
+      $("runStatus").textContent = "A locked row has a talent with the target's name, so the target cannot come up. Unlock that row first.";
+      return;
+    }
+    const c = cfg();
+    const before = { clicks: state.totals.clicks, fruits: state.totals.fruits };
+    let sRolls = 0, targetRolls = 0, last = null;
+    for (let i = 0; i < n; i++) {
+      if (!canRoll()) break;
+      noteExpected(c);
+      last = doClick(c);
+      if (!last) break;
+      noteSeen();
+      if (last.hadOrange) sRolls++;
+      if (last.hadTarget) targetRolls++;
+      if (stopWhen === "target" && last.hadTarget) break;
+      if (stopWhen === "orange" && last.hadOrange) break;
+    }
+    const did = state.totals.clicks - before.clicks;
+    const spent = `${plural(did, "reroll")}, ${fmt(state.totals.fruits - before.fruits)} Talent Fruit`;
+    let msg = "";
+    if (!did) msg = "";
+    else if (stopWhen) {
+      const what = stopWhen === "target" ? "the target" : "an S talent";
+      msg = (stopWhen === "target" ? last.hadTarget : last.hadOrange)
+        ? `Got ${what} after ${spent}.`
+        : `Stopped without ${what} after ${spent}.`;
+    } else if (did === 1) {
+      msg = `Reroll ${fmt(state.totals.clicks)}: ${last.hadTarget ? "the target appeared." : last.hadOrange ? "an S talent, but not the target." : "no S talent."}`;
     } else {
-      newRows.push(null);
-      state.totals.tierCounts.X++;
-      state.totals.rowRolls++;
+      msg = `${spent}. ${fmt(sRolls)} gave an S talent, ${fmt(targetRolls)} gave the target.`;
     }
+    $("runStatus").textContent = msg;
+    renderRun();
   }
-  state.rows = newRows;
 
-  // Pity per-click (locked rows excluded since they didn't roll)
-  if (hadOrange) state.pity.dry = 0;
-  else state.pity.dry++;
-  if (hadTarget) state.pity.nonP = 0;
-  else if (hadOrange) state.pity.nonP++;
-
-  if (hadTarget) state.totals.hits++;
-  state.history.push({ rows: newRows, cost, locks: [...state.locks] });
-  if (state.history.length > 1000) state.history.shift();
-  return { hadTarget, hadOrange };
-}
-
-function rollN(n, stopWhen) {
-  const c = cfg();
-  for (let i = 0; i < n; i++) {
-    if (!canRoll()) break;
-    const r = doClick(c);
-    if (!r) break;
-    if (stopWhen === 'target' && r.hadTarget) break;
-    if (stopWhen === 'orange' && r.hadOrange) break;
-  }
-  flashRows();
-  render();
-}
-
-function flashRows() {
-  const els = document.querySelectorAll('.roll-row');
-  els.forEach((e, i) => {
-    if (state.rows[i] && !state.locks[i]) {
-      e.classList.add('flash');
-      setTimeout(() => e.classList.remove('flash'), 360);
-    }
-  });
-}
-
-function toggleLock(i) {
-  if (!state.rows[i]) return;
-  state.locks[i] = !state.locks[i];
-  render();
-}
-
-function tierLabel(t) { return { S: 'S/ORG', A: 'A/PUR', B: 'B/BLU', C: 'C/GRN' }[t] || t; }
-
-function render() {
-  const c = cfg();
-
-  const html = [];
-  for (let i = 0; i < 4; i++) {
-    const r = state.rows[i];
-    const locked = state.locks[i];
-    if (!r) {
-      html.push(`
-        <div class="roll-row empty">
-          <div class="slot">${i + 1}</div>
-          <div class="empty-msg">— didn't appear —</div>
-          <button class="lock-btn" disabled>🔓</button>
-        </div>`);
-    } else {
-      const t = window.TALENT_POOL.talents[r.talentId] || { name: r.talentId, effect: '' };
-      const isCurTarget = r.talentId === target;
-      const targetMark = isCurTarget ? '<span class="target-star">★</span>' : '';
-      const effectShort = (t.effect || '').replace(/<[^>]*>/g, '').substring(0, 110);
-      const pityTag = (r.forced && isCurTarget) ? '<span style="color:var(--picked);font-size:10px;margin-left:6px">★PITY</span>' : '';
-      html.push(`
-        <div class="roll-row tier-${r.tier} ${locked ? 'locked' : ''} ${isCurTarget ? 'is-target' : ''}">
-          <div class="slot">${i + 1}</div>
-          <div class="tier-tag">${tierLabel(r.tier)}</div>
-          <div class="talent-cell">
-            <div class="talent-name">${targetMark}${escapeHtml(t.name)} ${pityTag}</div>
-            <div class="talent-effect">${escapeHtml(effectShort)}</div>
-          </div>
-          <button class="lock-btn" onclick="toggleLock(${i})" title="${locked ? 'Unlock' : 'Lock'} this row">${locked ? '🔒' : '🔓'}</button>
-        </div>`);
-    }
-  }
-  $('rolls').innerHTML = html.join('');
-
-  const lc = lockedCount();
-  $('cLocked').textContent = `${lc}/4`;
-  const cn = $('cNext');
-  if (!canRoll()) { cn.textContent = lc === 4 ? 'ALL LOCKED' : 'pick target'; cn.className = 'v bad'; }
-  else { cn.textContent = `${nextCost()} fruit${nextCost() > 1 ? 's' : ''}`; cn.className = 'v warn'; }
-
-  const noRoll = !canRoll();
-  ['btn1', 'btn10', 'btn50', 'btn100', 'btn1k', 'btnUntil', 'btnUntilOrange'].forEach(id => { $(id).disabled = noRoll; });
-
-  $('sDry').textContent = `${state.pity.dry} / ${c.p1Thr}`;
-  const sRate = Math.min(1, c.base.S + Math.max(0, state.pity.dry - (c.p1Thr - 1)) * c.p1Step);
-  $('sOrange').textContent = (sRate * 100).toFixed(2) + '%';
-  $('sNonP').textContent = `${state.pity.nonP} / ${c.p2Thr}`;
-  const pity2 = Math.max(0, state.pity.nonP - (c.p2Thr - 1)) * c.p2Step;
-  const pct = p => (p * 100).toFixed(2) + '%';
-  if (unit && target) {
-    const r4 = withinOrangeRates(c, pity2);
-    $('rMode').textContent = r4.pityActive ? 'pity active' : 'natural';
-    $('rTarget').textContent = pct(r4.target);
-    $('rExcl').textContent = pct(r4.excl);
-    $('rRestr').textContent = pct(r4.restr);
-    $('rGen').textContent = pct(r4.gen);
-  } else {
-    $('rMode').textContent = '';
-    $('rTarget').textContent = '—';
-    $('rExcl').textContent = '—';
-    $('rRestr').textContent = '—';
-    $('rGen').textContent = '—';
-  }
-  $('sHits').textContent = `${state.totals.hits} / ${state.totals.clicks}`;
-  $('sFruits').textContent = state.totals.fruits.toLocaleString();
-
-  $('rollMeta').textContent = state.totals.clicks ? `Click #${state.totals.clicks}` : 'no rolls';
-
-  const tCounts = state.totals.tierCounts;
-  const avgAppear = (c.rowRates[0] + c.rowRates[1] + c.rowRates[2] + c.rowRates[3]) / 4;
-  const expected = {};
-  for (const k of ['S', 'A', 'B', 'C']) expected[k] = state.totals.rowRolls * c.base[k] * avgAppear;
-  const tiers = [
-    { k: 'S', name: 'S/ORG', color: '#ff9933' },
-    { k: 'A', name: 'A/PUR', color: '#b66dff' },
-    { k: 'B', name: 'B/BLU', color: '#4ea3ff' },
-    { k: 'C', name: 'C/GRN', color: '#5fcf6b' },
-    { k: 'X', name: 'EMPTY', color: '#444' },
+  // ---- the unit and its target
+  const unitName = (u) => (u.alter ? u.alter + " " : "") + u.name;
+  const SOURCES = [
+    ["e", () => "Exclusive to " + unitName(unit)],
+    ["r", () => "Race: " + unit.race],
+    ["c", () => "Class: " + unit.cls],
+    ["m", () => "Element: " + unit.elem],
+    ["g", () => "Generic"],
   ];
-  const maxC = Math.max(1, ...tiers.map(t => tCounts[t.k]));
-  $('tierBars').innerHTML = tiers.map(t => {
-    const cnt = tCounts[t.k];
-    const pct = state.totals.rowRolls ? (cnt / state.totals.rowRolls * 100).toFixed(2) : '0.00';
-    const w = cnt / maxC * 100;
-    const exp = expected[t.k];
-    const expStr = (state.totals.rowRolls && exp !== undefined) ? ` <span class="ex">(exp ${Math.round(exp)})</span>` : '';
-    return `<div class="tier-bar"><span class="name" style="color:${t.color}">${t.name}</span><div class="bar"><div class="fill" style="width:${w}%;background:${t.color}"></div></div><span class="count">${cnt} (${pct}%)${expStr}</span></div>`;
-  }).join('');
+  const talentName = (tid) => (TALENTS[tid] && TALENTS[tid].name) || tid;
 
-  if (state.history.length === 0) {
-    $('history').innerHTML = '<div style="padding:14px;text-align:center;color:var(--dim);font-size:11px">No rolls yet</div>';
-  } else {
-    const items = [...state.history].reverse();
-    const start = state.totals.clicks;
-    $('history').innerHTML = items.map((h, i) => {
-      const num = start - i;
-      const rs = h.rows.map(r => {
-        if (!r) return '<span class="pip t-X">·</span>';
-        const tgt = r.isTarget ? ' target' : '';
-        return `<span class="pip t-${r.tier}${tgt ? ' target' : ''}">${r.tier}${r.forced ? '★' : ''}</span>`;
-      }).join('');
-      const has = h.rows.some(r => r && r.isTarget);
-      return `<div class="h-click ${has ? 'has-target' : ''}"><span class="num">#${num}</span><div class="rows-strip">${rs}</div><span class="cost">${h.cost}f</span></div>`;
-    }).join('');
+  function selectUnit(u, wantedTarget) {
+    unit = u;
+    buildPools();
+    $("uName").textContent = unitName(u);
+    $("uArt").innerHTML = u.icon ? `<img src="${esc(u.icon)}" alt="" data-px="2" data-optional>` : "";
+    $("uFacts").innerHTML = `${GMG.badge(u.step)}<span>${esc(u.cls)}</span><span>${esc(u.race)}</span>${GMG.element(u.elem)}<span class="id">${esc(u.id)}</span>`;
+    $("uPool").innerHTML = `<span>Talent pool</span>` + TIERS.map((t) => `<span class="nowrap">${GMG.badge(t)} <span class="num">${u.pool[t].length}</span></span>`).join("");
+
+    const order = [];
+    $("targetSel").innerHTML = SOURCES.map(([code, label]) => {
+      const ids = u.pool.S.filter((tid) => (u.src[tid] || "g") === code)
+        .sort((a, b) => GMG.byName(talentName(a), talentName(b)) || a.localeCompare(b));
+      order.push(...ids);
+      return ids.length ? `<optgroup label="${esc(label())}">` +
+        ids.map((tid) => `<option value="${esc(tid)}">${esc(talentName(tid))} (${esc(tid)})</option>`).join("") + "</optgroup>" : "";
+    }).join("") || '<option value="">No S talent in this pool</option>';
+    $("targetSel").disabled = !order.length;
+    target = order.includes(wantedTarget) ? wantedTarget : order[0] || null;
+    $("targetSel").value = target || "";
+    resetRun();
+    inputsChanged();
   }
-}
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
+  function resetRun() {
+    state = newState();
+    $("runStatus").textContent = "";
+    renderRun();
+  }
 
-function runMC(N) {
-  if (!unit || !target) return;
-  const c = cfg();
-  $('mcStatus').textContent = 'Running...';
-  $('btnMC').disabled = true;
-  $('btnMC100k').disabled = true;
-  setTimeout(() => {
-    const trials = new Array(N);
-    const SAFETY = 200000;
-    // Pre-compute pool sizes (full = target included; without = target excluded for pity-active path)
-    const sPool = unit.pool.S;
-    const tCat = srcCat(target);
-    let nE_full = 0, nR_full = 0, nG_full = 0;
-    for (const tid of sPool) {
-      const cat = srcCat(tid);
-      if (cat === 'e') nE_full++;
-      else if (cat === 'restr') nR_full++;
-      else nG_full++;
-    }
-    const nE_w = nE_full - (tCat === 'e' ? 1 : 0);
-    const nR_w = nR_full - (tCat === 'restr' ? 1 : 0);
-    const nG_w = nG_full - (tCat === 'gen' ? 1 : 0);
-    // P(target | Orange) when pity NOT active — natural rate inside its category
-    const wE_full = nE_full > 0 ? c.wExcl : 0;
-    const wR_full = nR_full > 0 ? c.wRestr : 0;
-    const wG_full = nG_full > 0 ? c.wGen : 0;
-    const totW_full = wE_full + wR_full + wG_full;
-    let pTargetNatural = 0;
-    if (totW_full > 0) {
-      if (tCat === 'e') pTargetNatural = (wE_full / totW_full) / Math.max(1, nE_full);
-      else if (tCat === 'restr') pTargetNatural = (wR_full / totW_full) / Math.max(1, nR_full);
-      else pTargetNatural = (wG_full / totW_full) / Math.max(1, nG_full);
-    } else { pTargetNatural = 1; }
-    // P(target | Orange) when pity active — pity bonus directly
-    for (let i = 0; i < N; i++) {
-      let dry = 0, nonP = 0, clicks = 0;
-      let found = false;
-      while (!found && clicks < SAFETY) {
-        clicks++;
-        const sRate = Math.min(1, c.base.S + Math.max(0, dry - (c.p1Thr - 1)) * c.p1Step);
-        const pity2 = Math.max(0, nonP - (c.p2Thr - 1)) * c.p2Step;
-        const pT = pity2 > 0 ? Math.min(1, pity2) : pTargetNatural;
-        let hadOrange = false, hadTarget = false;
-        for (let row = 0; row < 4; row++) {
-          if (Math.random() >= c.rowRates[row]) continue;
-          if (Math.random() < sRate) {
-            hadOrange = true;
-            if (Math.random() < pT) hadTarget = true;
-          }
-        }
-        if (hadTarget) { found = true; break; }
-        if (hadOrange) { dry = 0; nonP++; }
-        else { dry++; }
+  // ---- the four rows: built once, so a lock button keeps the keyboard focus
+  const LOCK_ICONS = '<svg class="ts-open" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V4.5a3 3 0 0 1 5.8-1"/></svg>'
+    + '<svg class="ts-shut" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1" fill="currentColor"/><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/></svg>';
+  const rowEls = [0, 1, 2, 3].map((i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="ts-tier"></span><div class="ts-talent"></div><button class="btn btn--sm ts-lock" type="button" aria-pressed="false">${LOCK_ICONS}<span><span class="ts-word">Lock</span><span class="visually-hidden"> row ${i + 1}</span></span></button>`;
+    const lock = li.querySelector("button");
+    lock.addEventListener("click", () => {
+      if (!state.rows[i]) return;
+      state.locks[i] = !state.locks[i];
+      renderRun();
+    });
+    $("rolls").appendChild(li);
+    return { li, lock, tier: li.children[0], talent: li.children[1], word: li.querySelector(".ts-word") };
+  });
+
+  function renderRows() {
+    rowEls.forEach((el, i) => {
+      const r = state.rows[i], locked = state.locks[i];
+      el.li.className = "ts-row" + (r ? "" : " is-empty") + (locked ? " is-locked" : "");
+      el.lock.disabled = !r;
+      el.lock.setAttribute("aria-pressed", String(locked));
+      el.word.textContent = locked ? "Locked" : "Lock";
+      if (!r) {
+        el.tier.innerHTML = "";
+        el.talent.textContent = state.totals.clicks ? "This row did not appear." : `Row ${i + 1}`;
+        return;
       }
-      trials[i] = clicks;
+      const t = TALENTS[r.talentId];
+      const isTarget = r.talentId === target;
+      el.tier.innerHTML = GMG.badge(r.tier);
+      el.talent.innerHTML = `<div class="ts-name">${esc(talentName(r.talentId))}`
+        + (isTarget ? '<span class="badge badge--gold">Target</span>' : "")
+        + (isTarget && r.forced ? '<span class="tag">From pity</span>' : "")
+        + `</div><div class="ts-effect">${esc(t ? t.effect : "")}</div>`;
+    });
+  }
+
+  function renderHistory() {
+    const items = state.history, n = state.totals.clicks;
+    $("historyEmpty").hidden = items.length > 0;
+    $("historyBox").hidden = items.length === 0;
+    $("historyNote").textContent = `A dashed badge was kept by a lock. A ringed badge is the target.${n > items.length ? ` Only the last ${fmt(LAST_KEPT)} rerolls are listed.` : ""}`;
+    let html = "";
+    for (let k = items.length - 1; k >= 0; k--) {
+      const h = items[k];
+      html += `<tr><td class="num">${fmt(n - (items.length - 1 - k))}</td>` + h.rows.map((r, i) => {
+        if (!r) return '<td><span class="ts-none" aria-hidden="true">—</span><span class="visually-hidden">none</span></td>';
+        const hit = r.talentId === target, held = h.locks[i];
+        return `<td><span class="badge ${GMG.rarityClass(r.tier)}${hit ? " ts-hit" : ""}${held ? " ts-held" : ""}">${r.tier}</span>`
+          + (hit || held ? `<span class="visually-hidden">${hit ? " target" : ""}${held ? " locked" : ""}</span>` : "") + "</td>";
+      }).join("") + `<td class="num">${h.cost}</td></tr>`;
     }
+    $("history").innerHTML = html;
+  }
+
+  function renderTiers() {
+    const n = state.totals.rowRolls, counts = state.totals.tierCounts;
+    const most = Math.max(1, ...Object.values(counts));
+    $("tierBody").innerHTML = [...TIERS, "X"].map((k) => `<tr>
+<td>${k === "X" ? "No talent" : GMG.badge(k)}</td>
+<td class="num">${fmt(counts[k])}</td>
+<td class="num">${n ? pct(counts[k] / n) : "—"}</td>
+<td class="num">${n ? fmt(Math.round(state.expected[k])) : "—"}</td>
+<td class="ts-bar"><div class="meter" aria-hidden="true"><i style="--v: ${counts[k] / most * 100}"></i></div></td></tr>`).join("");
+  }
+
+  // Everything that depends on the settings as well as on the run.
+  function renderOdds() {
+    const c = cfg();
+    $("sDry").textContent = `${fmt(state.pity.dry)} of ${fmt(c.p1Thr)}`;
+    $("sNonP").textContent = `${fmt(state.pity.nonP)} of ${fmt(c.p2Thr)}`;
+    $("sOrange").textContent = pct(tierOdds(c, state.pity.dry).s);
+    const r4 = target ? sRowChances(c, state.pity.nonP, lockedNames()) : null;
+    $("rTarget").textContent = r4 ? pct(r4.target) : "—";
+    $("rExcl").textContent = r4 ? pct(r4.excl) : "—";
+    $("rRestr").textContent = r4 ? pct(r4.restr) : "—";
+    $("rGen").textContent = r4 ? pct(r4.gen) : "—";
+    $("rMode").textContent = !r4 ? ""
+      : !r4.open ? "A locked row has a talent with the target's name, so the target cannot come up until that row is unlocked."
+        : r4.pityActive ? "Target pity is active." : "Target pity is not active yet.";
+    const sum = (c.base.S + c.base.A + c.base.B + c.base.C) * 100;
+    const off = Math.abs(sum - 100) > 0.001;
+    $("sumNote").hidden = !off;
+    $("sumNote").textContent = off ? `The four rarities add up to ${+sum.toFixed(2)}%. S keeps its value, and A, B and C share the rest in proportion.` : "";
+  }
+
+  function renderRun() {
+    const n = state.totals.clicks;
+    renderRows();
+    renderHistory();
+    renderTiers();
+    renderOdds();
+    $("sClicks").textContent = fmt(n);
+    $("sFruits").textContent = fmt(state.totals.fruits);
+    $("sHits").textContent = fmt(state.seen.get(target) || 0);
+    $("btnReset").hidden = n === 0;
+    const locked = lockedCount();
+    $("nextCost").textContent = locked === 4
+      ? "All four rows are locked. Unlock one to roll again."
+      : !target ? "This unit has no S talent to aim for."
+        : `The next reroll costs ${nextCost()} Talent Fruit${locked ? `: 1, plus ${locked} for the locked ${locked === 1 ? "row" : "rows"}` : ". Each locked row adds 1"}.`;
+    $("rollButtons").querySelectorAll("button").forEach((b) => { b.disabled = !canRoll(); });
+  }
+
+  // ---- trials: rerolls until the target first appears
+  const SAFETY = 200000;
+  // One trial: nothing locked, both counters from 0, rolled with the same rows as a real reroll.
+  function oneTrial(c) {
+    const base = tierOdds(c, 0), taken = [];
+    let dry = 0, nonP = 0, clicks = 0;
+    while (clicks < SAFETY) {
+      clicks++;
+      const odds = dry > c.p1Thr ? tierOdds(c, dry) : base;
+      taken.length = 0;
+      let hadOrange = false;
+      for (let row = 0; row < 4; row++) {
+        const t = rollRow(c, c.rowRates[row], odds, nonP, taken);
+        if (!t || t.tier !== "S") continue;
+        if (t.id === target) return { clicks, found: true };
+        hadOrange = true;
+      }
+      if (hadOrange) { dry = 0; nonP++; }
+      else { dry++; }
+    }
+    return { clicks, found: false };
+  }
+
+  let mcTimer = 0;
+  function mcIdle(message) {
+    clearTimeout(mcTimer);
+    mcTimer = 0;
+    $("btnMC").disabled = $("btnMC100k").disabled = !target;
+    $("btnStop").hidden = true;
+    $("mcStatus").textContent = message;
+  }
+  // The unit, the target or a setting changed: an old result no longer describes what is on the page.
+  function inputsChanged() {
+    const had = mcTimer || !$("mcResult").hidden;
+    $("mcResult").hidden = true;
+    mcIdle(had ? "The unit, target or settings changed. Run the trials again."
+      : "Each trial rerolls with no locks until the target appears.");
+    $("targetEffect").textContent = target && TALENTS[target] ? TALENTS[target].effect : "";
+  }
+
+  function runMC(N) {
+    if (!unit || !target) return;
+    const c = cfg();
+    const pTargetNatural = sRowChances(c, 0, []).target;     // without pity, nothing taken
+    $("mcResult").hidden = true;
+    if (!c.rowRates.some((r) => r > 0) || !(c.base.S > 0 || c.p1Step > 0) || !(pTargetNatural > 0 || c.p2Step > 0)) {
+      mcIdle("With these settings the target can never appear. Raise its rate, or restore the defaults.");
+      return;
+    }
+    const trials = [];
+    let missed = 0;
+    $("btnMC").disabled = $("btnMC100k").disabled = true;
+    $("btnStop").hidden = false;
+    $("mcStatus").textContent = "Running…";
+    // Work in short slices so the page keeps responding.
+    (function slice() {
+      const until = performance.now() + 40;
+      while (trials.length < N && performance.now() < until) {
+        const t = oneTrial(c);
+        if (!t.found) missed++;
+        trials.push(t.clicks);
+      }
+      if (trials.length < N) { mcTimer = setTimeout(slice, 0); return; }
+      showTrials(trials, missed);
+    })();
+  }
+
+  function showTrials(trials, missed) {
+    const N = trials.length;
     trials.sort((a, b) => a - b);
     const mean = trials.reduce((a, b) => a + b, 0) / N;
-    const pct = p => trials[Math.min(N - 1, Math.floor(p * N))];
-    $('mcMean').textContent = mean.toFixed(1);
-    $('mcMeanF').textContent = mean.toFixed(1) + ' fruits';
-    $('mcQ').textContent = `${pct(0.25)} / ${pct(0.5)} / ${pct(0.75)}`;
-    $('mcP90P99').textContent = `${pct(0.9)} / ${pct(0.99)}`;
-    $('mcMinMax').textContent = `${trials[0]} / ${trials[N - 1]}`;
+    const at = (p) => trials[Math.min(N - 1, Math.floor(p * N))];
+    $("mcMean").textContent = mean.toLocaleString("en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    $("mcMedian").textContent = fmt(at(0.5));
+    $("mcP25").textContent = fmt(at(0.25));
+    $("mcP75").textContent = fmt(at(0.75));
+    $("mcP90").textContent = fmt(at(0.9));
+    $("mcP99").textContent = fmt(at(0.99));
+    $("mcMinMax").textContent = `${fmt(trials[0])} and ${fmt(trials[N - 1])}`;
 
-    const max = pct(0.99);
-    const bins = 40;
-    const binSize = Math.max(1, max / bins);
+    // Whole-number bars from 1 up to the 99th percentile, at most 40 of them.
+    const max = at(0.99);
+    const size = Math.ceil(max / 40), bins = Math.ceil(max / size), end = size * bins;
     const counts = new Array(bins).fill(0);
-    trials.forEach(t => {
-      const b = Math.min(bins - 1, Math.floor(t / binSize));
-      counts[b]++;
-    });
-    const maxBC = Math.max(...counts);
-    $('mcHist').innerHTML = counts.map(v => `<div class="b" style="height:${v / maxBC * 100}%" title="${v}"></div>`).join('');
-    $('histMid').textContent = Math.round(max / 2);
-    $('histMax').textContent = max;
+    let beyond = 0;
+    for (const t of trials) { if (t > end) beyond++; else counts[Math.ceil(t / size) - 1]++; }
+    const top = Math.max(...counts);
+    $("mcHist").innerHTML = counts.map((v, i) => {
+      const from = i * size + 1, to = (i + 1) * size;
+      return `<i style="--v: ${v / top * 100}" title="${from === to ? fmt(to) : `${fmt(from)} to ${fmt(to)}`} rerolls: ${plural(v, "trial")}"></i>`;
+    }).join("");
+    $("mcHist").setAttribute("aria-label", `Trials by number of rerolls, from 1 to ${fmt(end)}. Half of them took ${fmt(at(0.5))} or fewer.`);
+    $("histMid").textContent = end > 2 ? fmt(Math.round(end / 2)) : "";
+    $("histMax").textContent = end > 1 ? fmt(end) : "";
+    $("histNote").textContent = `Trials by number of rerolls.${beyond ? ` ${plural(beyond, "trial")} took longer than ${fmt(end)} and ${beyond === 1 ? "is" : "are"} not drawn.` : ""}`;
+    $("mcResult").hidden = false;
+    mcIdle(`${fmt(N)} trials for ${talentName(target)} on ${unitName(unit)}. Nothing is locked, so fruit spent equals rerolls.`
+      + (missed ? ` ${plural(missed, "trial")} gave up after ${fmt(SAFETY)} rerolls, so the real numbers are higher.` : ""));
+  }
 
-    $('mcResult').style.display = 'block';
-    $('mcStatus').textContent = `Done — ${N.toLocaleString()} trials`;
-    $('btnMC').disabled = false;
-    $('btnMC100k').disabled = false;
-  }, 30);
-}
+  // ---- choosing a unit
+  const RANK = { S: 0, A: 1, B: 2, C: 3 };
+  const SORTED = [...DATA.units].sort((a, b) => (RANK[a.step] ?? 9) - (RANK[b.step] ?? 9)
+    || a.cls.localeCompare(b.cls) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  const FILTERS = [
+    ["step", ["S", "A", "B", "C"]],
+    ["cls", ["Warrior", "Archer", "Mage", "Priest"]],
+    ["elem", ["Earth", "Wind", "Water", "Fire", "Light", "Dark"]],
+  ];
+  const sel = {}, pills = {};
+  for (const [key, order] of FILTERS) {
+    const present = [...new Set(DATA.units.map((u) => u[key]))].filter(Boolean);
+    const values = order.filter((v) => present.includes(v)).concat(present.filter((v) => !order.includes(v)).sort());
+    sel[key] = new Set();
+    pills[key] = GMG.pills($("pills-" + key), values, sel[key], renderPicker, key === "elem" ? (v) => GMG.element(v) : null);
+  }
+  function renderPicker() {
+    const q = GMG.fold($("pickQ").value.trim());
+    const list = SORTED.filter((u) => FILTERS.every(([key]) => !sel[key].size || sel[key].has(u[key]))
+      && (!q || GMG.fold(`${unitName(u)} ${u.name} ${u.id} ${u.race} ${u.elem} ${u.cls}`).includes(q)));
+    GMG.count($("pickCount"), list.length, SORTED.length, "units");
+    $("pickClear").hidden = !q && FILTERS.every(([key]) => !sel[key].size);
+    $("pickEmpty").hidden = list.length > 0;
+    $("pickList").hidden = list.length === 0;
+    $("pickList").innerHTML = list.map((u) => `<button class="ts-pick" type="button" data-id="${esc(u.id)}" aria-pressed="${u === unit}">
+<img class="avatar" src="assets/icons/Header/${esc(u.id)}.png" alt="" width="30" height="30" loading="lazy" data-optional>
+<span class="ts-nm">${esc(unitName(u))}<small>${esc(u.cls)}, ${esc(u.race)}, ${esc(u.elem)}</small></span>${GMG.badge(u.step)}</button>`).join("");
+  }
+  const dialog = $("picker");
+  $("changeUnit").addEventListener("click", () => {
+    renderPicker();
+    dialog.showModal();
+    $("pickQ").focus();
+    const now = $("pickList").querySelector('[aria-pressed="true"]');
+    if (now) $("pickList").scrollTop = now.offsetTop - $("pickList").offsetTop - 60;
+  });
+  $("pickClose").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  $("pickQ").addEventListener("input", renderPicker);
+  $("pickClear").addEventListener("click", () => {
+    $("pickQ").value = "";
+    for (const [key] of FILTERS) { sel[key].clear(); pills[key].sync(); }
+    renderPicker();
+    $("pickQ").focus();
+  });
+  const saveAddress = () => GMG.params.set({ unit: unit.id, target });
+  $("pickList").addEventListener("click", (e) => {
+    const b = e.target.closest(".ts-pick");
+    if (!b) return;
+    const u = DATA.units.find((x) => x.id === b.dataset.id);
+    if (u !== unit) { selectUnit(u); saveAddress(); }
+    dialog.close();
+  });
 
-window.toggleLock = toggleLock;
-init();
+  // ---- controls
+  $("targetSel").addEventListener("change", (e) => {
+    target = e.target.value;
+    $("runStatus").textContent = "";
+    renderRun();
+    inputsChanged();
+    saveAddress();
+  });
+  $("rollButtons").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.until) rollN(UNTIL_LIMIT, b.dataset.until);
+    else rollN(+b.dataset.n);
+  });
+  $("btnReset").addEventListener("click", () => {
+    resetRun();
+    $("rollButtons").querySelector("button").focus();   // this button is hidden now
+  });
+  $("btnMC").addEventListener("click", () => runMC(10000));
+  $("btnMC100k").addEventListener("click", () => runMC(100000));
+  $("btnStop").addEventListener("click", () => { mcIdle("Stopped."); $("btnMC").focus(); });
+  const settingsChanged = () => { renderOdds(); inputsChanged(); };
+  FIELDS.forEach((el) => el.addEventListener("input", settingsChanged));
+  $("btnDefaults").addEventListener("click", () => {
+    FIELDS.forEach((el) => { el.value = el.defaultValue; });
+    settingsChanged();
+  });
+
+  // Start on the unit in the address, else the usual example, else the first S unit.
+  const byId = (id) => DATA.units.find((u) => u.id === id);
+  selectUnit(byId(GMG.params.get("unit")[0]) || byId("M53301_001") || SORTED[0], GMG.params.get("target")[0]);
+  $("app").hidden = false;
+  GMG.markScrollable();
+})();
 </script>
 
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
+</main>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
+</footer>
 </div>
+</div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

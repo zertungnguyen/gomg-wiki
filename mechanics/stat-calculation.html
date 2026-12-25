@@ -3,56 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stat Calculation Pipeline — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="../style.css">
+<title>Stat Calculation Pipeline - GMG Wiki</title>
+<meta name="description" content="Stat Calculation Pipeline: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:title" content="Stat Calculation Pipeline - GMG Wiki">
+<meta property="og:description" content="Stat Calculation Pipeline: Guild of Monster Girls wiki, built from the game&#x27;s data files.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="../assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site/site.css?v=6ccb4b04">
+<script src="../assets/site/site.js?v=6ccb4b04"></script>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="../index.html">GMG Wiki</a>
-  <nav>
-    <a href="../units/index.html">Units</a>
-    <a href="../keywords/index.html">Keywords</a>
-    <a href="../gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="../talent-simulator.html">Talent Simulator</a>
-    <a href="../talent-manage.html">My Talents</a>
-    <a href="../build-team.html">Build Team</a>
-    <a href="../search-unit.html">Search &middot; Units</a>
-    <a href="../search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="../search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="../search-gear.html">Search &middot; Gear</a>
-    <a href="../gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="../search-runes.html">Search &middot; Runes</a>
-    <a href="../search-godstone.html">Search &middot; Jewels</a>
-    <a href="../search-blessing.html">Search &middot; Blessings</a>
-    <a href="../search-limes.html">Ryms (Limes)</a>
-    <a href="../search-vault.html">Shops &amp; Vaults</a>
-    <a href="../search-foretell.html">Prophecies</a>
-    <a href="../news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
-<script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
-  }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="../assets/js/nes-switcher.js"></script>
-<div class="page">
-<main class="content">
-<h1>Stat Calculation Pipeline</h1>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="../gacha-optimizer.html">Recruit optimizer</a></li><li><a href="../units/index.html">Unit list</a></li><li><a href="../search-unit.html">Unit search</a></li><li><a href="../build-team.html">Team builder</a></li><li><a href="../keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="../search-talent.html">Talent search</a></li><li><a href="../search-talent-new.html">Talent text search</a></li><li><a href="../talent-simulator.html">Reroll simulator</a></li><li><a href="../talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="../search-gear.html">Gear search</a></li><li><a href="../gear-drop-rates.html">Drop rates</a></li><li><a href="../search-runes.html">Runes</a></li><li><a href="../search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="../search-blessing.html">Blessings</a></li><li><a href="../search-limes.html">Ryms</a></li><li><a href="../search-vault.html">Shops and vaults</a></li><li><a href="../search-foretell.html">Prophecies</a></li><li><a href="../mechanics/index.html" aria-current="page">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="../news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="../index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--prose" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Stat Calculation Pipeline</span></nav>
+<div class="prose">
+<h1 id="stat-calculation-pipeline">Stat Calculation Pipeline</h1>
 <p><strong>How a unit's displayed stat (HP / STR / INT / DEX / SPD / Tough / Luck / Mana) is computed at runtime.</strong></p>
 <p>Reverse-engineered from <code>RoleHelper.GetRoleAttr</code> (decompile line 88725-88828) and verified end-to-end against captured game runtime via a Mono.Cecil-injected logger that dumps stats at 6 stages of the pipeline.</p>
-<h2>TL;DR — 7-layer additive pipeline</h2>
+<h2 id="tldr-7-layer-additive-pipeline">TL;DR — 7-layer additive pipeline</h2>
 <pre><code>FINAL = LegalTrim(
     BASE                                         # 5-axis sum at level 1
     + InitialMagic_MageBonus                     # +10 if Class=Mage
@@ -74,7 +58,7 @@
 - <code>WorldMap.GetEffects(isChallenge)</code> — map-effect modifiers
 - ParagonChallengePanel selected modifiers (Paragon mode, enemy only)</p>
 <p>Each modifier is called <strong>3 times</strong> per stat-compute: <code>ChangeAttrFirst</code> → <code>ChangeAttrSecond</code> → <code>ChangeAttrFinal</code>. Different modifier types use different passes (e.g., percentage buffs typically use Final to apply on accumulated value).</p>
-<h2>Stage 1 — BASE (<code>role.data.GetInitialAttr()</code>)</h2>
+<h2 id="stage-1-base-roledatagetinitialattr">Stage 1 — BASE (<code>role.data.GetInitialAttr()</code>)</h2>
 <p>Formula (decompile line 37444-37464):</p>
 <pre><code>For each of the 5 axes in BasicAttrDataTable[ role.&lt;axis&gt; ]:
     axes = [BasicAttr[Step], BasicAttr[Class], BasicAttr[Element],
@@ -92,7 +76,7 @@ INT = same pattern with 精神
 DEX = same pattern with 敏捷
 </code></pre>
 <p>The combat-stat dispatch uses <code>BattleHelper.GetAttackingAttr(Class)</code> / <code>GetDefendingAttr</code> / <code>GetWeaknessAttr</code>:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Class</th>
@@ -127,13 +111,13 @@ DEX = same pattern with 敏捷
 <td>敏捷 DEX</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Gotcha</strong>: the 5th axis is <strong>Type</strong> (race-family — 生灵/魔灵/器灵/亡灵/神灵), NOT the <code>Race</code> column (which holds the species name like 神族/龙族 in compound <code>BD20015,神族</code> form). <code>BasicAttrDataTable</code> only has entries for the 5 race-family categories.</p>
-<h2>Stage 2 — InitialMagic Mage bonus</h2>
+<h2 id="stage-2-initialmagic-mage-bonus">Stage 2 — InitialMagic Mage bonus</h2>
 <pre><code class="language-csharp">if (role.data.isMage) attr.InitialMagic += 10;
 </code></pre>
 <p>A flat +10 starting mana hardcoded for Mages, applied right after BASE assignment. NOT included in <code>GetInitialAttr</code> itself — it's added by <code>GetRoleAttr</code> to the accumulator after the base is loaded.</p>
-<h2>Stage 3 — LevelScaling (<code>role.data.GetLevelAttr(level)</code>)</h2>
+<h2 id="stage-3-levelscaling-roledatagetlevelattrlevel">Stage 3 — LevelScaling (<code>role.data.GetLevelAttr(level)</code>)</h2>
 <p>For each level <code>i</code> from 1 to <code>role.level</code>:
 - index = <code>i % 10</code>
 - For each of the 5 axes, look up <code>axis.GrowthType{index+1}</code> (CN stat name)
@@ -148,7 +132,7 @@ DEX = same pattern with 敏捷
 - ...</p>
 <p>→ Over 10 levels: +5 HP, +3 STR, +1 INT, +1 Tough from the Class axis alone. Multiply by 5 axes for the full level-scaling rate.</p>
 <p>This is the "soft" stat growth — at level 100, a unit's CONS modifier is roughly <code>50</code> from level alone.</p>
-<h2>Stage 4 — GearSum (<code>Σ EquipHelper.GetEquipAttr(equip)</code>)</h2>
+<h2 id="stage-4-gearsum-equiphelpergetequipattrequip">Stage 4 — GearSum (<code>Σ EquipHelper.GetEquipAttr(equip)</code>)</h2>
 <p>For each gear slot (10 total — Main / Off / Head / Body / Gloves / Belt / Shoes / Necklace / Ring / Badge):</p>
 <pre><code>attr.CONS  = equip.data.CONS
 attr.STR   = equip.data.STR
@@ -173,9 +157,9 @@ for i in range(equip.star * n):
 - S gear: +12 points
 - SS gear: +24 points</p>
 <p>Detailed example in <a href="../mechanics/starup.html">starup</a>.</p>
-<h2>Stage 5 — Modifier passes 1/2/3</h2>
+<h2 id="stage-5-modifier-passes-123">Stage 5 — Modifier passes 1/2/3</h2>
 <p>Modifiers (bonds, subskills, talents, runes, prefixes, map effects, paragon modifiers) collectively form a <code>List&lt;BattleModifier&gt;</code>. The whole list is iterated <strong>3 times</strong> per stat compute, with different methods called each pass:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Pass</th>
@@ -216,9 +200,9 @@ for i in range(equip.star * n):
 <td>Percentage scaling (<code>× 1.5</code>) on near-final value</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Why 3 passes? <strong>Order matters for stacking</strong> — e.g., a "+50% HP" talent (Final) should multiply on top of "+100 HP from bond" (First), not the other way. The pass system gives the team designer explicit ordering control without requiring runtime priority resolution.</p>
-<h2>Stage 6 — LegalTrim (<code>attr4.LegalTrim()</code>)</h2>
+<h2 id="stage-6-legaltrim-attr4legaltrim">Stage 6 — LegalTrim (<code>attr4.LegalTrim()</code>)</h2>
 <p>Decompiled exactly (Attr.cs line 83376-83394):</p>
 <pre><code class="language-csharp">public void LegalTrim() {
     if (CONS &lt;= 0)        CONS = 1;          // HP floor 1 (NOT 0)
@@ -235,9 +219,9 @@ for i in range(equip.star * n):
 <li><strong>InitialMagic = 0 floor</strong> means a unit can never start a battle with negative mana, but can end up with 0 (already does for non-Mages).</li>
 </ul>
 <p>This explains the M21204 boss case in our capture — its SPD-84 modifier wasn't clamped because SPD isn't in the LegalTrim list.</p>
-<h2>Verification — captured runtime vs computed</h2>
+<h2 id="verification-captured-runtime-vs-computed">Verification — captured runtime vs computed</h2>
 <p>Patched <code>MainScripts.dll</code> via Mono.Cecil to inject IL log calls at 6 points in <code>GetRoleAttr</code>:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Stage</th>
@@ -284,7 +268,7 @@ for i in range(equip.star * n):
 <td><code>STAT_FINAL</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Output format per line:</p>
 <pre><code>STAT_&lt;STAGE&gt; &lt;role.IDs&gt; {&quot;CONS&quot;:N,&quot;STR&quot;:N,&quot;INT&quot;:N,...}
 </code></pre>
@@ -295,7 +279,7 @@ for i in range(equip.star * n):
   STAT_FINAL  : CONS=207,STR=137,INT=121,DEX=105, SPD=30, Tough=53, Luck=4,  InitialMagic=5
 </code></pre>
 <p>Cross-validated <code>STAT_FINAL</code> against the in-game <code>battleLog.txt</code> ("生命:207, 力量:137, ...") — exact match.</p>
-<h3>Python re-compute (BASE only)</h3>
+<h3 id="python-re-compute-base-only">Python re-compute (BASE only)</h3>
 <p><code>data-session/tools/replay_stats.py</code> re-implements <code>GetInitialAttr</code> in pure Python and verifies against captured BASE for every unit in the log.</p>
 <p><strong>Result on captured 8 units (3 player + 3 enemy + 2 misc):</strong></p>
 <pre><code>M00000  Dummy           ✅ MATCH   (16/24/8/2/12/22/0/0)
@@ -308,8 +292,8 @@ M54301  Forest Nymph     ✅ MATCH  (16/4/24/2/18/20/0/0)
 M13305_000 Grand Magician ✅ MATCH (11/0/29/8/16/20/0/0)
 </code></pre>
 <p>8/8 unit exact match → formula re-implementation is correct.</p>
-<h2>Insights from the data</h2>
-<h3>General</h3>
+<h2 id="insights-from-the-data">Insights from the data</h2>
+<h3 id="general">General</h3>
 <ol>
 <li>
 <p><strong>Modifier system dominates at mid/late game.</strong> Shadow Dragoness gear contributes +17 STR / +13 INT — the modifier system adds +98 STR / +102 INT (5-7× more). Talents + bonds matter more than gear ★ when you're past mid-game.</p>
@@ -323,7 +307,7 @@ M13305_000 Grand Magician ✅ MATCH (11/0/29/8/16/20/0/0)
    - Notable: Luck/SPD/Tough are stats poorly served by bonds/talents — Insight is the main player-side source for these.</p>
 </li>
 </ol>
-<h3>Verified at runtime — Pass 1 / 2 / 3 separation (<code>stat_breakdown_run5.log</code>)</h3>
+<h3 id="verified-at-runtime-pass-1-2-3-separation-stat_breakdown_run5log">Verified at runtime — Pass 1 / 2 / 3 separation (<code>stat_breakdown_run5.log</code>)</h3>
 <p>Captured 6 units across player + enemy after extending the patcher to 6 stages. Key proven mechanics:</p>
 <p><strong><code>BossConsBuff</code> from DifficultySpec lộ ra cụ thể.</strong> Enemy unit M21204 had <code>Pass3+Trim</code> adding <strong>+2772 CONS</strong> on top of accumulated 924 CONS. Ratio = exactly 3.0 → <code>BossConsBuff = 4.0×</code> (formula <code>attr2.CONS += accumulated × (bossConsBuff - 1)</code>). Confirms decompile line 88816-88820 + <code>DifficultySpecDataTable.BossConsBuff</code> column.</p>
 <p><strong><code>DifficultySpec.Extra*</code> fields applied between gear-add and Pass2</strong> for enemies:
@@ -335,10 +319,10 @@ M13305_000 Grand Magician ✅ MATCH (11/0/29/8/16/20/0/0)
 <p><strong>Map/Prefix debuff visible</strong> — both captured enemies show identical <code>-84 SPD</code> in Pass1, regardless of unit type. Likely a map-effect modifier applied to all enemies on this map (or a shared <code>Sluggish</code>-type prefix).</p>
 <p><strong>LegalTrim is selective.</strong> M21204 ended with <code>SPD = -52</code> (negative!) despite the call to LegalTrim — clamping seems to apply only to CONS/Tough/MaxMagic, not SPD/STR/INT/DEX. M23201 ended <code>SPD = 0</code> (clamped from -24) suggesting context-dependent floor application. Worth deeper investigation.</p>
 <p><strong>Pass 3 (<code>ChangeAttrFinal</code>) modifiers are rare but strong.</strong> Only 1 of 4 captured player units had any Pass3 contribution (<code>Luck +24</code>). Most talents/bonds register in Pass 1 or 2. For enemies, Pass 3 is dominated by <code>BossConsBuff</code>.</p>
-<h3>Edge cases</h3>
+<h3 id="edge-cases">Edge cases</h3>
 <p><strong>Dummy tutorial unit has +1002 CONS modifier from somewhere.</strong> Captured Dummy showed BASE=16 CONS but FINAL=1018. Some hidden tutorial-only bond/relic gives Dummy effectively infinite HP — "tutorial scaling", not a normal modifier source.</p>
 <p><strong>Enemy unit max-mana cap exceeds the 30 hardcoded limit.</strong> Stellar Archer (M52301 as enemy at difficulty 190) showed MaxMagic 270 — this is set by DifficultySpec scaling, not the per-unit hardcoded cap (which only applies to player roles).</p>
-<h2>Tools</h2>
+<h2 id="tools">Tools</h2>
 <ul>
 <li><strong>Patcher</strong>: <code>data-session/tools/patch_stat_logger.py</code> — Mono.Cecil IL injection on <code>RoleHelper.GetRoleAttr</code>. Outputs to <code>MainScripts_patched.dll</code> (padded to original 4,174,848 bytes for YooAsset Middle-level verify).</li>
 <li><strong>Replay</strong>: <code>data-session/tools/replay_stats.py</code> — verifies BASE formula against captured logs.</li>
@@ -350,8 +334,8 @@ M13305_000 Grand Magician ✅ MATCH (11/0/29/8/16/20/0/0)
 <li><code>battlelog_run4.json</code> — structured BattleLog (54 actions × 6 fighters × 5 phases)</li>
 <li><code>battleLog_run4.txt</code> — CN verbose battle narrative</li>
 </ul>
-<h2>Open questions (future research)</h2>
-<h3>A. Per-modifier attribution (<code>STAT_AFTER_FIRST</code> shows SUM, not per-modifier)</h3>
+<h2 id="open-questions-future-research">Open questions (future research)</h2>
+<h3 id="a-per-modifier-attribution-stat_after_first-shows-sum-not-per-modifier">A. Per-modifier attribution (<code>STAT_AFTER_FIRST</code> shows SUM, not per-modifier)</h3>
 <p>Currently <code>STAT_AFTER_FIRST</code> captures L2 after ALL First-pass modifiers applied. To know which bond/talent/relic contributed how much, inject log INSIDE the foreach loop.</p>
 <p><strong>Methodology</strong> (designed, not yet executed):</p>
 <p>In <code>RoleHelper.GetRoleAttr</code> at IL_0280 (the <code>callvirt ChangeAttrFirst</code>), inject AFTER the call:</p>
@@ -367,10 +351,10 @@ callvirt instance string BattleModifier::get_IDs()              ;; -&gt; &quot;B
 <pre><code>MOD_FIRST &lt;role.IDs&gt; &lt;modifier.IDs&gt; {attr after this single modifier's First pass}
 </code></pre>
 <p>Diff between consecutive MOD_FIRST lines = that specific modifier's First-pass contribution. With ~10-30 modifiers per unit per battle, log ~6-fold larger than current STAT_BASE/AFTER_* breakdown — manageable.</p>
-<h3>B. <code>attr2</code> (L3) standalone capture</h3>
+<h3 id="b-attr2-l3-standalone-capture">B. <code>attr2</code> (L3) standalone capture</h3>
 <p>ChangeAttrSecond signature is <code>(role, attr, attr2)</code> — mutates both L2 and L3. We currently capture L2 post-loop but not L3. Adding a 7th inject point right after the foreach completion to log L3 would expose: which modifiers add to attr2 vs attr (and thus what gets the BossConsBuff multiplier).</p>
 <p>Trivial extension to <code>patch_stat_logger.py</code>: same pattern as STAT_AFTER_SECOND but loading L3 instead of L2. ~13 IL instructions, no new method references needed.</p>
-<h3>C. Per-rune resonance contribution isolation</h3>
+<h3 id="c-per-rune-resonance-contribution-isolation">C. Per-rune resonance contribution isolation</h3>
 <p>Rune modifiers route through <code>GetRoleRuneModifiers(role)</code> (decompile line 88830-88904). Each equipped rune contributes:
 - Its own <code>RuneBase</code> modifier (based on <code>RuneDataTable[runeId].IDs.Split('_')[0]</code> class name)
 - Plus the material's <code>RuneMaterialBase</code> modifier (resonance bonus)</p>
@@ -384,9 +368,9 @@ callvirt instance string BattleModifier::get_IDs()              ;; -&gt; &quot;B
 6. ... repeat for level 3
 7. Repeat per material × per star → ~36 captures (12 materials × 3 stars)</p>
 <p>Total time-cost: 30-60 min user interaction. Defer for a focused session dedicated to rune mechanics.</p>
-<h3>D. Modifier ordering within passes</h3>
+<h3 id="d-modifier-ordering-within-passes">D. Modifier ordering within passes</h3>
 <p>Each pass iterates modifiers in a sorted order (<code>list.Sort</code> at line 88777). The comparer is <code>string.CompareOrdinal(a.IDs, b.IDs)</code> — pure alphabetical by ID string. Implication: same modifier set ALWAYS applies in same order regardless of equip-order, so the breakdown is deterministic. No combinatorial ordering issues to worry about.</p>
-<h3>E. Replay tool: modifier contribution</h3>
+<h3 id="e-replay-tool-modifier-contribution">E. Replay tool: modifier contribution</h3>
 <p><code>replay_stats.py</code> currently implements BASE + GEAR + LEVEL accurately. To implement MODIFIER contribution in pure Python would require:
 - Parsing 805 BondDataTable rows × <code>Effect</code>/<code>Value0..5</code> for piece-count thresholds
 - Parsing 619 TalentDataTable rows × ditto
@@ -394,7 +378,7 @@ callvirt instance string BattleModifier::get_IDs()              ;; -&gt; &quot;B
 - Implementing the 3-pass execution order
 - Implementing conditional effects (e.g., "+20 INT IF teammate has Frostbound element")</p>
 <p>This is essentially reimplementing the game's combat math in Python. Scope: 1-2 weeks of focused dev work. For now, easier to capture FINAL stats live via the patcher rather than predict them analytically.</p>
-<h2>References</h2>
+<h2 id="references">References</h2>
 <ul>
 <li>Decompile source: <code>data-session/intermediate/decompiled_full_mainscripts.cs</code></li>
 <li><code>RoleHelper.GetRoleAttr</code> at line 88725</li>
@@ -406,14 +390,13 @@ callvirt instance string BattleModifier::get_IDs()              ;; -&gt; &quot;B
 <li>Source data: <code>data-session/mgg_datamine/{Role,BasicAttr,Equip}DataTable.md</code></li>
 <li>Related mechanics: <a href="../mechanics/starup.html">starup</a>, <a href="../mechanics/legacy.html">legacy</a></li>
 </ul>
+</div>
 </main>
-<footer>
-  <p>Static export from Obsidian vault · datamine version 1.1.1.0 · stat-calculation.md</p>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="../news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
 </footer>
 </div>
-<style>.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{position:fixed!important;bottom:18px!important;right:18px!important;left:auto!important;top:auto!important;z-index:9999!important;transform-origin:bottom right;}@media(max-width:720px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.62)!important;bottom:8px!important;right:8px!important;}}@media(max-width:480px){.bmc-host,#bmc-wbtn,[id^="bmc-"],iframe[src*="buymeacoffee"]{transform:scale(.5)!important;}}</style>
-<div class="bmc-host">
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="zergpt" data-color="#FF5F5F" data-emoji="" data-font="Poppins" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
 </div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>

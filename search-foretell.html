@@ -3,209 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prophecies (Foretell) Codex — Guild of Monster Girls Wiki</title>
-<link rel="stylesheet" href="style.css">
+<title>Prophecies - GMG Wiki</title>
+<meta name="description" content="Prophecies (Oracles) in Guild of Monster Girls: what each one does to your next maps, how many maps it lasts and the map level it needs.">
+<meta property="og:title" content="Prophecies - GMG Wiki">
+<meta property="og:description" content="Prophecies (Oracles) in Guild of Monster Girls: what each one does to your next maps, how many maps it lasts and the map level it needs.">
+<meta property="og:site_name" content="GMG Wiki">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("gmg-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(localStorage.getItem("gmg-nav")==="collapsed")d.setAttribute("data-nav","collapsed")}catch(e){}})();</script>
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css?v=6ccb4b04">
+<script src="assets/site/site.js?v=6ccb4b04"></script>
 <style>
-:root{
-  --card:#1d2025; --card2:#0f1114;
-  --text:#e3e3e3; --dim:#a8a8a8;
-  --SS:#ff4757; --S:#f5b342; --A:#c290e8; --B:#4ea1ff; --C:#6cc090;
-  --accent:#c290e8;
+#q { max-width: 24rem; }
+/* Phones: tier and name share the first line, then the effect, then duration, level and weight, then the ID. */
+@media (max-width: 40rem) {
+  table.data--stack td.pf-tier { order: -2; }
+  table.data--stack td.title.pf-name { flex: 1 1 0; }
+  table.data--stack td.pf-id { flex: 0 0 100%; }
 }
-.wrap{max-width:1200px;margin:0 auto;padding:0 0 40px}
-h1{font-family:'Chakra Petch',sans-serif;font-size:26px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
-.sub{color:var(--dim);font-size:13px;margin-bottom:18px;line-height:1.5}
-
-.filter-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px;align-items:flex-start}
-.filter-col h4{font-family:'Chakra Petch',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin:0 0 6px 0;font-weight:600}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{padding:5px 12px;border-radius:4px;border:1.5px solid var(--border);background:transparent;color:var(--dim);font-size:12px;cursor:pointer;user-select:none;transition:all .15s;font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.5px}
-.pill:hover{border-color:#555}
-.pill.on{color:#fff;border-color:currentColor}
-.pill.on.step-SS{color:var(--SS);background:rgba(255,71,87,.15);border-color:var(--SS)}
-.pill.on.step-S{color:var(--S);background:rgba(245,179,66,.15);border-color:var(--S)}
-.pill.on.step-A{color:var(--A);background:rgba(194,144,232,.15);border-color:var(--A)}
-.pill.on.step-B{color:var(--B);background:rgba(78,161,255,.15);border-color:var(--B)}
-
-.controls-row{display:flex;align-items:center;gap:12px;margin:16px 0 14px 0;flex-wrap:wrap}
-#searchInput{padding:8px 14px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:4px;font-size:13px;width:320px;max-width:100%}
-#searchInput:focus{outline:none;border-color:var(--accent)}
-.btn-clear{padding:7px 14px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-size:12px;font-family:'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:1px}
-.btn-clear:hover{border-color:var(--accent)}
-.results-meta{color:var(--dim);font-size:12px;font-family:'Chakra Petch',sans-serif;letter-spacing:.5px;margin-left:auto}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:14px}
-.card{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:transform .15s, border-color .15s}
-.card:hover{border-color:#444;transform:translateY(-2px)}
-.card-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.3}
-.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.3px;font-family:'Chakra Petch',sans-serif}
-.badge-SS{background:rgba(255,71,87,.2);color:var(--SS)}
-.badge-S{background:rgba(245,179,66,.2);color:var(--S)}
-.badge-A{background:rgba(194,144,232,.2);color:var(--A)}
-.badge-B{background:rgba(78,161,255,.2);color:var(--B)}
-
-.card-effect{font-size:13px;color:var(--text);line-height:1.5;background:rgba(255,255,255,.02);padding:8px 10px;border-radius:4px;border:1px dashed var(--border)}
-.card-stats{display:flex;flex-direction:column;gap:4px;margin-top:auto;font-size:11.5px}
-.stat-line{display:flex;justify-content:space-between}
-.stat-label{color:var(--dim)}
-.stat-val{font-weight:600;font-family:'Consolas',monospace;color:var(--text)}
-
-.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--dim);font-style:italic}
 </style>
 </head>
 <body>
-<aside class="sidenav">
-  <button class="sn-collapse-btn" onclick="toggleSidenav()" title="Hide menu" aria-label="Hide menu">&#8249;</button>
-  <a class="brand" href="index.html">GMG Wiki</a>
-  <nav>
-    <a href="units/index.html">Units</a>
-    <a href="keywords/index.html">Keywords</a>
-    <a href="gacha-optimizer.html">Gacha Optimizer</a>
-    <a href="talent-simulator.html">Talent Simulator</a>
-    <a href="talent-manage.html">My Talents</a>
-    <a href="build-team.html">Build Team</a>
-    <a href="search-unit.html">Search &middot; Units</a>
-    <a href="search-talent.html">Search &middot; Talents (facet)</a>
-    <a href="search-talent-new.html">Search &middot; Talents (fulltext)</a>
-    <a href="search-gear.html">Search &middot; Gear</a>
-    <a href="gear-drop-rates.html">Gear Drop Rates</a>
-    <a href="search-runes.html">Search &middot; Runes</a>
-    <a href="search-godstone.html">Search &middot; Jewels</a>
-    <a href="search-blessing.html">Search &middot; Blessings</a>
-    <a href="search-limes.html">Ryms (Limes)</a>
-    <a href="search-vault.html">Shops &amp; Vaults</a>
-    <a href="search-foretell.html" class="current">Prophecies</a>
-    <a href="news.html">News</a>
-  </nav>
-</aside>
-<button class="sn-expand-btn" onclick="toggleSidenav()" title="Show menu" aria-label="Show menu">&#9776;</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+<nav class="sidenav" id="sitenav" aria-label="Site">
+<div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html" aria-current="page">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
+</nav>
+<div class="main-col">
+<header class="topbar">
+<button class="icon-btn" id="navOpen" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a>
+</header>
+<main id="main" class="content content--tool" tabindex="-1">
+<h1>Prophecies</h1>
+<p class="lede">Prophecies are the Oracles offered at a Prophecy Stele on the map. A chosen one changes the next maps you open: it lasts for the number of maps shown and only counts maps at or above its level. A higher weight is offered more often.</p>
+
+<div id="loadError" class="callout callout--bad" hidden>The prophecy data did not load. Reload the page to try again.</div>
+
+<div id="tool">
+<details class="filter-box" open data-narrow-closed>
+<summary>Filters <span class="n" id="filterCount"></span></summary>
+<div class="filters">
+<div class="filter-group">
+<span class="filter-label" id="fl-tier">Tier</span>
+<div class="pills" id="pills-tier" role="group" aria-labelledby="fl-tier"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="fl-level">Map level</span>
+<div class="pills" id="pills-level" role="group" aria-labelledby="fl-level"></div>
+</div>
+<div class="filter-group">
+<label class="filter-label" for="q">Text</label>
+<input id="q" type="search" autocomplete="off" placeholder="Name, ID or effect, such as Chest">
+</div>
+</div>
+</details>
+
+<div class="results-bar">
+<p class="count" id="count"></p>
+<button class="btn btn--quiet btn--sm" type="button" id="clearBtn" hidden>Clear filters</button>
+</div>
+<div class="table-wrap table-wrap--long" id="tableWrap">
+<table class="data data--stack">
+<thead><tr><th>Tier</th><th>Name</th><th>Effect</th><th>Lasts</th><th class="num">Map level</th><th class="num">Weight</th><th>ID</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<div class="empty" id="empty" hidden><strong>No prophecy matches.</strong>Remove a filter or shorten the search text.<br><button class="btn" type="button" id="emptyClear">Clear filters</button></div>
+</div>
+
+<script src="foretell-data.js?v=bac55190"></script>
 <script>
-(function(){
-  var KEY='mgg-sidenav-collapsed';
-  function apply(){
-    var c=localStorage.getItem(KEY)==='1';
-    document.body.classList.toggle('sn-collapsed',c);
-  }
-  window.toggleSidenav=function(){
-    var now=document.body.classList.toggle('sn-collapsed');
-    try{localStorage.setItem(KEY,now?'1':'0');}catch(e){}
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-})();
-</script>
-<script src="assets/js/nes-switcher.js"></script>
-
-
-<main class="wrap">
-  <h1>Prophecies (Foretell) Codex</h1>
-  <div class="sub">Explore all 54 map prophecies, durations (map charges), minimum difficulty thresholds, and tile buff effects.</div>
-
-  <div class="controls-row">
-    <div style="flex:1">
-      <input type="text" id="searchInput" placeholder="Search prophecy name, effect, or ID..." oninput="render()">
-    </div>
-    <button class="btn-clear" onclick="clearFilters()">Reset Filters</button>
-    <div class="results-meta" id="resultsMeta">Loading...</div>
-  </div>
-
-  <div class="filter-row">
-    <div class="filter-col">
-      <h4>Rarity (Tier)</h4>
-      <div class="pills" id="stepPills"></div>
-    </div>
-    <div class="filter-col">
-      <h4>Min Difficulty</h4>
-      <div class="pills" id="diffPills"></div>
-    </div>
-  </div>
-
-  <div class="grid" id="foretellGrid"></div>
-</main>
-
-<script src="foretell-data.js"></script>
-<script>
-var selStep = null;
-var selDiff = null;
-
-var STEPS = ['SS', 'S', 'A', 'B'];
-var DIFFS = [1, 21, 41, 51, 61];
-
-function init() {
-  buildPills('stepPills', STEPS, function(s){ return 'step-' + s; }, function(s){ return s; }, selStep, function(s){ selStep = (selStep === s) ? null : s; render(); });
-  buildPills('diffPills', DIFFS, function(){ return ''; }, function(d){ return 'Diff ≥ ' + d; }, selDiff, function(d){ selDiff = (selDiff === d) ? null : d; render(); });
-  render();
-}
-
-function buildPills(containerId, items, clsFunc, labelFunc, selected, onClick) {
-  var el = document.getElementById(containerId);
-  el.innerHTML = items.map(function(it){
-    var on = (selected === it) ? ' on ' + clsFunc(it) : '';
-    return '<button class="pill' + on + '" onclick="(' + onClick.toString() + ')(\'' + it + '\')">' + labelFunc(it) + '</button>';
-  }).join('');
-}
-
-function clearFilters() {
-  selStep = null; selDiff = null;
-  document.getElementById('searchInput').value = '';
-  init();
-}
-
-function render() {
-  if (!window.FORETELL_DATA || !window.FORETELL_DATA.prophecies) return;
-  var items = window.FORETELL_DATA.prophecies;
-  var query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-
-  var filtered = items.filter(function(it){
-    if (selStep && it.step !== selStep) return false;
-    if (selDiff && it.min_diff !== parseInt(selDiff)) return false;
-    if (query) {
-      var mName = (it.name || '').toLowerCase().indexOf(query) !== -1;
-      var mCn = (it.name_cn || '').toLowerCase().indexOf(query) !== -1;
-      var mEffect = (it.effect || '').toLowerCase().indexOf(query) !== -1;
-      var mId = (it.id || '').toLowerCase().indexOf(query) !== -1;
-      if (!mName && !mCn && !mEffect && !mId) return false;
-    }
-    return true;
-  });
-
-  document.getElementById('resultsMeta').textContent = filtered.length + ' of ' + items.length + ' prophecies shown';
-
-  var grid = document.getElementById('foretellGrid');
-  if (filtered.length === 0) {
-    grid.innerHTML = '<div class="empty">No prophecies match your search.</div>';
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = GMG.esc;
+  const data = window.FORETELL_DATA;
+  if (!data || !Array.isArray(data.prophecies) || data.prophecies.length === 0) {
+    $("loadError").hidden = false;
+    $("tool").hidden = true;
     return;
   }
+  const ALL = data.prophecies;   // shown in the order the data file lists them
 
-  grid.innerHTML = filtered.map(function(it){
-    var stepBadge = '<span class="badge badge-' + it.step + '">' + it.step + '</span>';
+  const TIER_ORDER = ["SS", "S", "A", "B", "C"];
+  const rank = (t) => { const i = TIER_ORDER.indexOf(t); return i < 0 ? TIER_ORDER.length : i; };
+  const tiers = [...new Set(ALL.map((p) => String(p.step)))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  const levels = [...new Set(ALL.map((p) => p.min_diff))].sort((a, b) => a - b).map(String);
 
-    return '<div class="card">' +
-      '<div class="card-header">' +
-        stepBadge +
-        '<span style="font-family:monospace;font-size:11px;color:var(--dim)">' + it.id + '</span>' +
-      '</div>' +
-      '<div class="card-title">' + it.name + ' <span style="font-size:12px;color:var(--dim);font-weight:400">(' + it.name_cn + ')</span></div>' +
-      '<div class="card-effect">' + it.effect + '</div>' +
-      '<div class="card-stats">' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Duration (Charges)</span>' +
-          '<span class="stat-val" style="color:var(--accent)">' + it.duration + ' Maps</span>' +
-        '</div>' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Min Difficulty</span>' +
-          '<span class="stat-val">Diff ' + it.min_diff + '</span>' +
-        '</div>' +
-        '<div class="stat-line">' +
-          '<span class="stat-label">Weight</span>' +
-          '<span class="stat-val">' + it.weight.toLocaleString() + '</span>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-}
+  const selTier = new Set(GMG.params.get("tier").filter((v) => tiers.includes(v)));
+  const selLevel = new Set(GMG.params.get("level").filter((v) => levels.includes(v)));
+  const pillLabel = (text) => `${esc(text)} <span class="n"></span>`;
+  const tierPills = GMG.pills($("pills-tier"), tiers, selTier, render, pillLabel);
+  const levelPills = GMG.pills($("pills-level"), levels, selLevel, render, (v) => pillLabel(v + "+"));
+  $("q").value = GMG.params.get("q")[0] || "";
 
-document.addEventListener('DOMContentLoaded', init);
+  // The search text has to sit inside one field: the name, the Chinese name, the effect or the ID.
+  const fields = new Map(ALL.map((p) => [p, [p.name, p.name_cn, p.effect, p.id].map(GMG.fold)]));
+
+  // "1-3" reads "1 to 3 maps"; "1-1" reads "1 map".
+  function lasts(duration) {
+    const m = /^(\d+)-(\d+)$/.exec(String(duration == null ? "" : duration));
+    if (!m) return String(duration == null ? "" : duration);
+    if (m[1] !== m[2]) return `${m[1]} to ${m[2]} maps`;
+    return m[1] === "1" ? "1 map" : `${m[1]} maps`;
+  }
+  const number = (n) => (Number.isFinite(n) ? n.toLocaleString("en") : "");
+
+  function render() {
+    const q = GMG.fold($("q").value.trim());
+    const byText = ALL.filter((p) => !q || fields.get(p).some((f) => f.includes(q)));
+    const okTier = (p) => selTier.size === 0 || selTier.has(String(p.step));
+    const okLevel = (p) => selLevel.size === 0 || selLevel.has(String(p.min_diff));
+    const shown = byText.filter((p) => okTier(p) && okLevel(p));
+
+    tierPills.each((v, button) => {
+      const n = byText.filter((p) => okLevel(p) && String(p.step) === v).length;
+      button.querySelector(".n").textContent = n;
+      button.classList.toggle("is-empty", n === 0);
+    });
+    levelPills.each((v, button) => {
+      const n = byText.filter((p) => okTier(p) && String(p.min_diff) === v).length;
+      button.querySelector(".n").textContent = n;
+      button.classList.toggle("is-empty", n === 0);
+    });
+
+    const picked = selTier.size + selLevel.size + (q ? 1 : 0);
+    $("filterCount").textContent = picked ? `${picked} active` : "";
+    $("clearBtn").hidden = picked === 0;
+    GMG.count($("count"), shown.length, ALL.length, "prophecies");
+    $("empty").hidden = shown.length > 0;
+    $("tableWrap").hidden = shown.length === 0;
+    $("tbody").innerHTML = shown.map((p) => `<tr><td class="pf-tier">${GMG.badge(p.step)}</td>
+<td class="title pf-name"><strong>${esc(p.name)}</strong></td>
+<td class="wrap">${esc(p.effect)}</td>
+<td data-label="Lasts">${esc(lasts(p.duration))}</td>
+<td class="num" data-label="Map level">${Number.isFinite(p.min_diff) ? esc(p.min_diff) + "+" : ""}</td>
+<td class="num" data-label="Weight">${esc(number(p.weight))}</td>
+<td class="pf-id"><span class="id">${esc(p.id)}</span></td></tr>`).join("");
+    GMG.params.set({ tier: selTier, level: selLevel, q: $("q").value.trim() });
+    GMG.markScrollable();
+  }
+  function clearAll() {
+    selTier.clear(); selLevel.clear(); $("q").value = "";
+    tierPills.sync(); levelPills.sync();
+    render();
+  }
+  $("q").addEventListener("input", GMG.debounce(render, 150));
+  $("clearBtn").addEventListener("click", clearAll);
+  $("emptyClear").addEventListener("click", clearAll);
+  render();
+})();
 </script>
+
+</main>
+<footer class="site-foot">
+<p>Unofficial fan wiki for Guild of Monster Girls. Game data from version 1.0.4.0. Game text and art belong to ChillyRoom. <a href="news.html">What changed</a> · <a href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></p>
+</footer>
+</div>
+</div>
+<div class="scrim" id="navScrim" hidden></div>
 </body>
 </html>
