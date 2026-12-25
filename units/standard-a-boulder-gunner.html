@@ -304,9 +304,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):
-- Raw: HP 8 · STR 4 · SPI 4 · AGI 0 · SPD 14 · Toughness 18 · LUK 0 · Mana 10/30
-- <em>(Combat pools — Attack: 16, Defence: 4, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></p>
+<p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
+<ul>
+<li>Raw: HP 8 · STR 4 · SPI 4 · AGI 0 · SPD 14 · Toughness 18 · LUK 0 · Mana 10/30</li>
+<li><em>(Combat pools — Attack: 16, Defence: 4, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+</ul>
 <blockquote>
 <p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
 </blockquote>
@@ -411,8 +413,10 @@
 <p><strong>Format:</strong> Effect column = canonical <code>TalentDataTable.Effect_EN</code> with <strong>highest-tier values filled</strong> (bold). <code>Tiers</code> column lists which tiers the talent has (e.g. <code>CBAS</code>, <code>AS</code>, <code>S</code>). Per-tier values in italic at end as <code>Value0[/Value1[/Value2]]</code>. Talent names are canonical from <code>Name_EN</code> — do NOT paraphrase.</p>
 </blockquote>
 <h3 id="exclusive-1">Exclusive (1)</h3>
-<p><strong>TF00035 — Fixed Cannon</strong> (tiers: S)
-- <em>Gain 1 Mana after any target applies <a href="../keywords/debuff-vulnerable.html">Vulnerable</a> but cannot basic attack or heal.</em></p>
+<p><strong>TF00035 — Fixed Cannon</strong> (tiers: S)</p>
+<ul>
+<li><em>Gain 1 Mana after any target applies <a href="../keywords/debuff-vulnerable.html">Vulnerable</a> but cannot basic attack or heal.</em></li>
+</ul>
 <blockquote>
 <p><em>(per-tier values: S: 1)</em></p>
 </blockquote>

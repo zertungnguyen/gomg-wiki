@@ -76,11 +76,13 @@ Consumer: <code>web-session/publish-web/search-talent.html</code> (filter tab �
 <li><strong>Combined terms</strong> (e.g. <code>群体多段技能</code>) → union of matched flags.</li>
 <li><strong>Negation</strong> (<code>非多段技能</code> etc.) → opposite flag set. None found in current data.</li>
 </ol>
-<p><strong>Excluded patterns (all-false regardless of generic rule):</strong>
-- <code>受到技能攻击</code> / <code>受到技能伤害</code> — incoming skill damage on the caster.
-  These describe a <em>defensive reaction</em> to being hit, not the type of skill the caster uses.
-- <code>攻击技能</code> / <code>治疗技能</code> — skill purpose (attack vs heal) triggers the <strong>generic rule</strong>
-  (all-4-true) because no target-count / hit-count type is specified.</p>
+<p><strong>Excluded patterns (all-false regardless of generic rule):</strong></p>
+<ul>
+<li><code>受到技能攻击</code> / <code>受到技能伤害</code> — incoming skill damage on the caster.
+  These describe a <em>defensive reaction</em> to being hit, not the type of skill the caster uses.</li>
+<li><code>攻击技能</code> / <code>治疗技能</code> — skill purpose (attack vs heal) triggers the <strong>generic rule</strong>
+  (all-4-true) because no target-count / hit-count type is specified.</li>
+</ul>
 <h2 id="regex-patterns">Regex patterns</h2>
 <pre><code># Incoming-skill exclusion (strip before generic detection):
 RE_INCOMING_SKILL = r'受到(?:技能攻击|技能伤害|技能)'

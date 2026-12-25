@@ -141,9 +141,11 @@
 <p>So the Weight column on <code>RoleDataTable</code> is largely vestigial in the current build — it would only matter if devs ever ship a unit with a non-default Weight. Currently 0 such cases across all 166 entries.</p>
 </blockquote>
 <h3 id="pool-composition-current-data">Pool composition (current data)</h3>
-<p>The active pool depends on banner:
-- <strong>Standard Recruit</strong> (<code>SummonDataTable</code>, 128 entries) — bare-id units, no <code>_NNN</code> suffix.
-- <strong>Alter Recruit</strong> (<code>SkinSummonDataTable</code>, 34 entries) — alter units with <code>_NNN</code> suffix.</p>
+<p>The active pool depends on banner:</p>
+<ul>
+<li><strong>Standard Recruit</strong> (<code>SummonDataTable</code>, 128 entries) — bare-id units, no <code>_NNN</code> suffix.</li>
+<li><strong>Alter Recruit</strong> (<code>SkinSummonDataTable</code>, 34 entries) — alter units with <code>_NNN</code> suffix.</li>
+</ul>
 <p>Per-roll odds for any <strong>specific</strong> unit = (Step rate) × (1 / count of units of that Step in the active pool). Example, on Standard pool:</p>
 <ul>
 <li>If pool has 12 S-step units → odds of any one specific S = 2.0% / 12 ≈ <strong>0.167%</strong> per roll.</li>
@@ -153,8 +155,10 @@
 <h2 id="rate-up-windows">Rate-up windows</h2>
 <p>Each banner's <code>poolInfo.upRoles</code> list marks rate-up units. The mechanic differs slightly between pools:</p>
 <ul>
-<li><strong>Standard:</strong> if Stage-1 rolls the rate-up unit's Step, there's a <strong>50% chance</strong> the result is pinned to that specific rate-up unit, otherwise normal Stage-2 weighted pick (which still can land on the rate-up unit). So effective rate-up rate ≈ <code>step% × (50% + 50% × 1/poolSize)</code>.</li>
+<li><strong>Standard:</strong> if Stage-1 rolls the rate-up unit's Step, there's a <strong>50% chance</strong> the result is pinned to that specific rate-up unit, otherwise normal Stage-2 weighted pick (which still can land on the rate-up unit). So effective rate-up rate ≈ <code>step% × (50% + 50% × 1/poolSize)</code>.<ul>
 <li>Example: S-step rate-up on a pool with 12 S units → <code>2.0% × (0.5 + 0.5/12) = ~1.04%</code> for the up unit, vs <code>~0.083%</code> for any non-up S.</li>
+</ul>
+</li>
 <li><strong>Alter:</strong> multiple rate-ups supported (<code>list2</code>); when the rolled step matches an up unit, the result is biased toward an up unit via a similar 50% pin (see <code>SummonSkinAsync</code> lines 1300+ for the exact branch).</li>
 </ul>
 <p><code>StartTime</code> / <code>EndTime</code> columns on <code>SummonDataTable</code> / <code>SkinSummonDataTable</code> flag the active window per rate-up.</p>
