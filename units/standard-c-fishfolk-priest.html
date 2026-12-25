@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>0</strong> <em>(game default; only Mages start with 10)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -257,7 +257,7 @@
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
-<p><strong>Combat-stat mapping (<a href="../keywords/class-priest.html">Priest</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-priest.html">Priest</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← SPI · <a href="../keywords/stat-def.html">DEF</a> pool ← STR · <a href="../keywords/stat-weakness.html">Weakness</a> ← AGI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,7 +280,7 @@
 <td>2</td>
 <td>0</td>
 <td>14</td>
-<td><strong>TBD</strong></td>
+<td><strong>SPI</strong></td>
 </tr>
 <tr>
 <td>initialDefence</td>
@@ -290,7 +290,7 @@
 <td>0</td>
 <td>0</td>
 <td>2</td>
-<td><strong>TBD</strong></td>
+<td><strong>STR</strong></td>
 </tr>
 <tr>
 <td>initialWeak</td>
@@ -300,17 +300,16 @@
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>TBD</strong></td>
+<td><strong>AGI</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
 <ul>
-<li>Raw: HP 6 · STR 2 · SPI 4 · AGI 2 · SPD 10 · Toughness 12 · LUK 0 · Mana 10/30</li>
-<li><em>(Combat pools — Attack: 14, Defence: 2, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+<li>HP 6 · <strong>STR 2 + 2 = 4</strong> · <strong>SPI 4 + 14 = 18</strong> · AGI 2 · SPD 10 · Toughness 12 · LUK 0 · Mana 0/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Bloodlust Blessing</strong> (<code>UniqueDataTable.M13001</code>)</p>
@@ -717,149 +716,149 @@
 <h2 id="synergistic-talents-134-talents-kit-based-auto-generated">Synergistic Talents · 134 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="trigger-chain-3">Trigger chain · 3</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00012-elemental-reaction">TF00012 · Elemental Reaction</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF17103-cycle-strike">TF17103 · Cycle Strike</span> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF00012">TF00012 · Elemental Reaction</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF15402">TF15402 · Softened Ground</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF17103">TF17103 · Cycle Strike</a> — Shared trigger: after attack</li>
 </ul>
 <h3 id="action-type-chain-8">Action-type chain · 8</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00015-double-fortune">TF00015 · Double Fortune</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF00035-fixed-cannon">TF00035 · Fixed Cannon</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF00053-bloodlust-trigger">TF00053 · Bloodlust Trigger</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF01001-astral-light">TF01001 · Astral Light</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF01008-dual-arms">TF01008 · Dual Arms</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF11005-immovable">TF11005 · Immovable</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF15802-dazzling-light">TF15802 · Dazzling Light</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF16604-nectar-offering">TF16604 · Nectar Offering</span> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF00015">TF00015 · Double Fortune</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF00035">TF00035 · Fixed Cannon</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF00053">TF00053 · Bloodlust Trigger</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF01001">TF01001 · Astral Light</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF01008">TF01008 · Dual Arms</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF11005">TF11005 · Immovable</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF15802">TF15802 · Dazzling Light</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF16604">TF16604 · Nectar Offering</a> — Shared action type: heal</li>
 </ul>
 <h3 id="stat-chain-113">Stat chain · 113</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00003-execute">TF00003 · Execute</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00011-critical-moment">TF00011 · Critical Moment</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00014-fear-siphon">TF00014 · Fear Siphon</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00016-absorb-aura">TF00016 · Absorb Aura</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00020-chain-lightning">TF00020 · Chain Lightning</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00021-colossus">TF00021 · Colossus</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00034-flame-burst">TF00034 · Flame Burst</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00045-careful-nurture">TF00045 · Careful Nurture</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00047-blast-threshold">TF00047 · Blast Threshold</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00064-scorpion-venom">TF00064 · Scorpion Venom</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF00065-regen-thorns">TF00065 · Regen Thorns</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF01002-spirit-drain">TF01002 · Spirit Drain</span> — Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF01011-blade-echo">TF01011 · Blade Echo</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF01013-create-life">TF01013 · Create Life</span> — Shared stat: HP; Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF01019-dazzling">TF01019 · Dazzling</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF01021-life-water">TF01021 · Life Water</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF01022-reaper-blade">TF01022 · Reaper Blade</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF01041-titanic-form">TF01041 · Titanic Form</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF01050-starlight-focus">TF01050 · Starlight Focus</span> — Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF01051-life-burn">TF01051 · Life Burn</span> — Shared stat: HP; Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF01053-jade-essence">TF01053 · Jade Essence</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF01057-ruin-descends">TF01057 · Ruin Descends</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF01064-thorns-abound">TF01064 · Thorns Abound</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF01071-wild-growth">TF01071 · Wild Growth</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF10002-clear-mind">TF10002 · Clear Mind</span> — Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF10004-fit-body">TF10004 · Fit Body</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF10012-life-rebuild">TF10012 · Life Rebuild</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF10104-war-trample">TF10104 · War Trample</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF10110-stand-firm">TF10110 · Stand Firm</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF10401-inspiration">TF10401 · Inspiration</span> — Shared stat: HP; Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF10402-life-abundant">TF10402 · Life Abundant</span> — Shared stat: HP; Shared action type: heal; Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF10403-deny-death">TF10403 · Deny Death</span> — Shared stat: HP; Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF10404-holy-shock">TF10404 · Holy Shock</span> — Shared stat: HP; Shared action type: heal; Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF10406-selfless">TF10406 · Selfless</span> — Shared stat: HP; Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF10407-share-pain">TF10407 · Share Pain</span> — Shared stat: HP; Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF10410-holy-nova">TF10410 · Holy Nova</span> — Shared stat: HP, SPI; Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF11004-sharp-thorns">TF11004 · Sharp Thorns</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF11102-blood-drain">TF11102 · Blood Drain</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF11106-storm-eye">TF11106 · Storm Eye</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF11202-deep-freeze">TF11202 · Deep Freeze</span> — Shared stat: HP; Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11204-life-rain">TF11204 · Life Rain</span> — Shared stat: HP; Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11205-water-mirror">TF11205 · Water Mirror</span> — Shared stat: HP; Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11303-fierce-fire">TF11303 · Fierce Fire</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF11305-flame-control">TF11305 · Flame Control</span> — Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF11403-indomitable">TF11403 · Indomitable</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF11504-potion-craft">TF11504 · Potion Craft</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12102-life-merge">TF12102 · Life Merge</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12202-mutant-growth">TF12202 · Mutant Growth</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Shared stat: HP; Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF12205-dark-ambush">TF12205 · Dark Ambush</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12303-fungal-carpet">TF12303 · Fungal Carpet</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12304-explode-spore">TF12304 · Explode Spore</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12305-energy-absorb">TF12305 · Energy Absorb</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12401-mana-collapse">TF12401 · Mana Collapse</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12402-energy-chaos">TF12402 · Energy Chaos</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12504-nine-lives">TF12504 · Nine Lives</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12701-livings-bane">TF12701 · Living's Bane</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12702-soul-curse">TF12702 · Soul Curse</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12703-soul-drain">TF12703 · Soul Drain</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12704-desperate-frenzy">TF12704 · Desperate Frenzy</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12705-terror-ritual">TF12705 · Terror Ritual</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12801-wild-growth">TF12801 · Wild Growth</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12803-giant-tree">TF12803 · Giant Tree</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12804-endless-life">TF12804 · Endless Life</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF12805-sweet-scent">TF12805 · Sweet Scent</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13001-hive-mind">TF13001 · Hive Mind</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13002-swarm-control">TF13002 · Swarm Control</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13003-venom-fang">TF13003 · Venom Fang</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13004-molt-escape">TF13004 · Molt Escape</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13104-legend-creature">TF13104 · Legend Creature</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13201-deep-sea-beast">TF13201 · Deep Sea Beast</span> — Shared stat: HP; Same race lock: Aquatic</li>
-<li><span class="broken-link" title="No page for TF13301-limb-regrow">TF13301 · Limb Regrow</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13303-primal-body">TF13303 · Primal Body</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13304-rapid-regen">TF13304 · Rapid Regen</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13305-totem-worship">TF13305 · Totem Worship</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13402-gear-mastery">TF13402 · Gear Mastery</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13403-bloodless">TF13403 · Bloodless</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13505-delayed-start">TF13505 · Delayed Start</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13602-energy-reflect">TF13602 · Energy Reflect</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13801-strong-frame">TF13801 · Strong Frame</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF13802-berserk-rage">TF13802 · Berserk Rage</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF14102-unified-mind">TF14102 · Unified Mind</span> — Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF14201-eternal-life">TF14201 · Eternal Life</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF14202-emotion-drain">TF14202 · Emotion Drain</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF14301-life-siphon">TF14301 · Life Siphon</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF14305-abyss-call">TF14305 · Abyss Call</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF14401-ground-slam">TF14401 · Ground Slam</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF14403-size-scare">TF14403 · Size Scare</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF14404-earth-tap">TF14404 · Earth Tap</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF14405-thunder-body">TF14405 · Thunder Body</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF15903-tremor-body">TF15903 · Tremor Body</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16005-dark-shatter">TF16005 · Dark Shatter</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16201-infernal-being">TF16201 · Infernal Being</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16205-dread-roar">TF16205 · Dread Roar</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16301-undying">TF16301 · Undying</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16302-soul-release">TF16302 · Soul Release</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16303-supremacy">TF16303 · Supremacy</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16305-ascension">TF16305 · Ascension</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16401-blood-siphon">TF16401 · Blood Siphon</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16403-blood-frenzy">TF16403 · Blood Frenzy</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16404-hemomancy">TF16404 · Hemomancy</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16405-child-of-night">TF16405 · Child of Night</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16501-hardened-spines">TF16501 · Hardened Spines</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16503-spine-wound">TF16503 · Spine Wound</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16504-needle-sweep">TF16504 · Needle Sweep</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16701-ancient-blood">TF16701 · Ancient Blood</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16702-hyper-regen">TF16702 · Hyper Regen</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16705-elders-gift">TF16705 · Elder's Gift</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF16804-oceans-blessing">TF16804 · Ocean's Blessing</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF17101-damp-scales">TF17101 · Damp Scales</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF17102-tidal-sovereign">TF17102 · Tidal Sovereign</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF17305-hibernation">TF17305 · Hibernation</span> — Shared stat: HP</li>
-<li><span class="broken-link" title="No page for TF17502-self-diagnostics">TF17502 · Self-Diagnostics</span> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00003">TF00003 · Execute</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00011">TF00011 · Critical Moment</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00014">TF00014 · Fear Siphon</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00016">TF00016 · Absorb Aura</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00020">TF00020 · Chain Lightning</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00021">TF00021 · Colossus</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00034">TF00034 · Flame Burst</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00045">TF00045 · Careful Nurture</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00047">TF00047 · Blast Threshold</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00064">TF00064 · Scorpion Venom</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF00065">TF00065 · Regen Thorns</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF01002">TF01002 · Spirit Drain</a> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF01011">TF01011 · Blade Echo</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF01013">TF01013 · Create Life</a> — Shared stat: HP; Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF01019">TF01019 · Dazzling</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF01021">TF01021 · Life Water</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF01022">TF01022 · Reaper Blade</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF01041">TF01041 · Titanic Form</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF01050">TF01050 · Starlight Focus</a> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF01051">TF01051 · Life Burn</a> — Shared stat: HP; Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF01053">TF01053 · Jade Essence</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF01057">TF01057 · Ruin Descends</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF01064">TF01064 · Thorns Abound</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF01071">TF01071 · Wild Growth</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF10002">TF10002 · Clear Mind</a> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF10004">TF10004 · Fit Body</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF10012">TF10012 · Life Rebuild</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF10104">TF10104 · War Trample</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF10110">TF10110 · Stand Firm</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF10401">TF10401 · Inspiration</a> — Shared stat: HP; Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF10402">TF10402 · Life Abundant</a> — Shared stat: HP; Shared action type: heal; Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF10403">TF10403 · Deny Death</a> — Shared stat: HP; Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF10404">TF10404 · Holy Shock</a> — Shared stat: HP; Shared action type: heal; Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF10406">TF10406 · Selfless</a> — Shared stat: HP; Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF10407">TF10407 · Share Pain</a> — Shared stat: HP; Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF10410">TF10410 · Holy Nova</a> — Shared stat: HP, SPI; Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF11004">TF11004 · Sharp Thorns</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF11102">TF11102 · Blood Drain</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF11106">TF11106 · Storm Eye</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF11202">TF11202 · Deep Freeze</a> — Shared stat: HP; Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11204">TF11204 · Life Rain</a> — Shared stat: HP; Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11205">TF11205 · Water Mirror</a> — Shared stat: HP; Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11303">TF11303 · Fierce Fire</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF11305">TF11305 · Flame Control</a> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF11403">TF11403 · Indomitable</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF11504">TF11504 · Potion Craft</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12102">TF12102 · Life Merge</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12202">TF12202 · Mutant Growth</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12204">TF12204 · Bandit Nature</a> — Shared stat: HP; Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF12205">TF12205 · Dark Ambush</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12303">TF12303 · Fungal Carpet</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12304">TF12304 · Explode Spore</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12305">TF12305 · Energy Absorb</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12401">TF12401 · Mana Collapse</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12402">TF12402 · Energy Chaos</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12504">TF12504 · Nine Lives</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12701">TF12701 · Living's Bane</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12702">TF12702 · Soul Curse</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12703">TF12703 · Soul Drain</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12704">TF12704 · Desperate Frenzy</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12705">TF12705 · Terror Ritual</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12801">TF12801 · Wild Growth</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12803">TF12803 · Giant Tree</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12804">TF12804 · Endless Life</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF12805">TF12805 · Sweet Scent</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13001">TF13001 · Hive Mind</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13002">TF13002 · Swarm Control</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13003">TF13003 · Venom Fang</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13004">TF13004 · Molt Escape</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13104">TF13104 · Legend Creature</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13201">TF13201 · Deep Sea Beast</a> — Shared stat: HP; Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF13301">TF13301 · Limb Regrow</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13303">TF13303 · Primal Body</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13304">TF13304 · Rapid Regen</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13305">TF13305 · Totem Worship</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13402">TF13402 · Gear Mastery</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13403">TF13403 · Bloodless</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13505">TF13505 · Delayed Start</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13602">TF13602 · Energy Reflect</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13801">TF13801 · Strong Frame</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF13802">TF13802 · Berserk Rage</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF14102">TF14102 · Unified Mind</a> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF14201">TF14201 · Eternal Life</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF14202">TF14202 · Emotion Drain</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF14301">TF14301 · Life Siphon</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF14305">TF14305 · Abyss Call</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF14401">TF14401 · Ground Slam</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF14403">TF14403 · Size Scare</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF14404">TF14404 · Earth Tap</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF14405">TF14405 · Thunder Body</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF15903">TF15903 · Tremor Body</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16005">TF16005 · Dark Shatter</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16201">TF16201 · Infernal Being</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16205">TF16205 · Dread Roar</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16301">TF16301 · Undying</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16302">TF16302 · Soul Release</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16303">TF16303 · Supremacy</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16305">TF16305 · Ascension</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16401">TF16401 · Blood Siphon</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16403">TF16403 · Blood Frenzy</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16404">TF16404 · Hemomancy</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16405">TF16405 · Child of Night</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16501">TF16501 · Hardened Spines</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16503">TF16503 · Spine Wound</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16504">TF16504 · Needle Sweep</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16701">TF16701 · Ancient Blood</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16702">TF16702 · Hyper Regen</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16705">TF16705 · Elder's Gift</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF16804">TF16804 · Ocean's Blessing</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF17101">TF17101 · Damp Scales</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF17102">TF17102 · Tidal Sovereign</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF17305">TF17305 · Hibernation</a> — Shared stat: HP</li>
+<li><a href="../search-talent-new.html?q=TF17502">TF17502 · Self-Diagnostics</a> — Shared stat: HP</li>
 </ul>
 <h3 id="same-restriction-pool-weak-10">Same restriction pool (weak) · 10</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10405-pure-barrier">TF10405 · Pure Barrier</span> — Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF10408-uplifting-song">TF10408 · Uplifting Song</span> — Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF10409-emblem-master">TF10409 · Emblem Master</span> — Same class lock: Priest</li>
-<li><span class="broken-link" title="No page for TF11201-humid-breath">TF11201 · Humid Breath</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11203-spotless">TF11203 · Spotless</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11206-water-absorb">TF11206 · Water Absorb</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF13202-moist-skin">TF13202 · Moist Skin</span> — Same race lock: Aquatic</li>
-<li><span class="broken-link" title="No page for TF13203-school-control">TF13203 · School Control</span> — Same race lock: Aquatic</li>
-<li><span class="broken-link" title="No page for TF13204-siren-voice">TF13204 · Siren Voice</span> — Same race lock: Aquatic</li>
-<li><span class="broken-link" title="No page for TF13205-tidal-shift">TF13205 · Tidal Shift</span> — Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF10405">TF10405 · Pure Barrier</a> — Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF10408">TF10408 · Uplifting Song</a> — Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF10409">TF10409 · Emblem Master</a> — Same class lock: Priest</li>
+<li><a href="../search-talent-new.html?q=TF11201">TF11201 · Humid Breath</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11203">TF11203 · Spotless</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11206">TF11206 · Water Absorb</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF13202">TF13202 · Moist Skin</a> — Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF13203">TF13203 · School Control</a> — Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF13204">TF13204 · Siren Voice</a> — Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF13205">TF13205 · Tidal Shift</a> — Same race lock: Aquatic</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

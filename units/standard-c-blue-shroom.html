@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>10</strong> <em>(Mage class bonus; other classes start at 0)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -309,7 +309,7 @@
 <li>HP 3 · STR 4 · <strong>SPI 2 + 17 = 19</strong> · <strong>AGI 2 + 4 = 6</strong> · SPD 6 · Toughness 14 · LUK 0 · Mana 10/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Chilling Spore</strong> (<code>UniqueDataTable.M13002</code>)</p>
@@ -716,66 +716,66 @@
 <h2 id="synergistic-talents-54-talents-kit-based-auto-generated">Synergistic Talents · 54 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="status-chain-29">Status chain · 29</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00002-frost-backlash">TF00002 · Frost Backlash</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00027-ice-shatter">TF00027 · Ice Shatter</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00029-frost-hunt">TF00029 · Frost Hunt</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00031-chill-aura">TF00031 · Chill Aura</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00034-flame-burst">TF00034 · Flame Burst</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF00042-flame-core">TF00042 · Flame Core</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF00060-sunshine">TF00060 · Sunshine</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF01003-hypothermia">TF01003 · Hypothermia</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01012-frost-echo">TF01012 · Frost Echo</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01015-frost-wind">TF01015 · Frost Wind</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01017-chill-formula">TF01017 · Chill Formula</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01032-frost-resist">TF01032 · Frost Resist</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01033-frostweb-bind">TF01033 · Frostweb Bind</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01051-life-burn">TF01051 · Life Burn</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF01056-fireproof-scales">TF01056 · Fireproof Scales</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF01060-flame-ward">TF01060 · Flame Ward</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF01066-eternal-sun">TF01066 · Eternal Sun</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF11202-deep-freeze">TF11202 · Deep Freeze</span> — Shared status: Chill; Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11301-flame-body">TF11301 · Flame Body</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF11305-flame-control">TF11305 · Flame Control</span> — Shared status: Burn; Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF14601-blast-core">TF14601 · Blast Core</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF14602-cooled-crust">TF14602 · Cooled Crust</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF14603-flame-aegis">TF14603 · Flame Aegis</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF14604-scorched-domain">TF14604 · Scorched Domain</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF14605-dynamo-forge">TF14605 · Dynamo Forge</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF16201-infernal-being">TF16201 · Infernal Being</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF16202-ember-pearl">TF16202 · Ember Pearl</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF16203-searing-purgatory">TF16203 · Searing Purgatory</span> — Shared status: Burn</li>
-<li><span class="broken-link" title="No page for TF16204-wrath-scale">TF16204 · Wrath Scale</span> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF00002">TF00002 · Frost Backlash</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00027">TF00027 · Ice Shatter</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00029">TF00029 · Frost Hunt</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00031">TF00031 · Chill Aura</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00034">TF00034 · Flame Burst</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF00042">TF00042 · Flame Core</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF00060">TF00060 · Sunshine</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF01003">TF01003 · Hypothermia</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01012">TF01012 · Frost Echo</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01015">TF01015 · Frost Wind</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01017">TF01017 · Chill Formula</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01032">TF01032 · Frost Resist</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01033">TF01033 · Frostweb Bind</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01051">TF01051 · Life Burn</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF01056">TF01056 · Fireproof Scales</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF01060">TF01060 · Flame Ward</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF01066">TF01066 · Eternal Sun</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF11202">TF11202 · Deep Freeze</a> — Shared status: Chill; Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11301">TF11301 · Flame Body</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF11305">TF11305 · Flame Control</a> — Shared status: Burn; Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF14601">TF14601 · Blast Core</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF14602">TF14602 · Cooled Crust</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF14603">TF14603 · Flame Aegis</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF14604">TF14604 · Scorched Domain</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF14605">TF14605 · Dynamo Forge</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF16201">TF16201 · Infernal Being</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF16202">TF16202 · Ember Pearl</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF16203">TF16203 · Searing Purgatory</a> — Shared status: Burn</li>
+<li><a href="../search-talent-new.html?q=TF16204">TF16204 · Wrath Scale</a> — Shared status: Burn</li>
 </ul>
 <h3 id="stat-chain-5">Stat chain · 5</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF01002-spirit-drain">TF01002 · Spirit Drain</span> — Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF01050-starlight-focus">TF01050 · Starlight Focus</span> — Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF10002-clear-mind">TF10002 · Clear Mind</span> — Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF10410-holy-nova">TF10410 · Holy Nova</span> — Shared stat: SPI</li>
-<li><span class="broken-link" title="No page for TF14102-unified-mind">TF14102 · Unified Mind</span> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF01002">TF01002 · Spirit Drain</a> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF01050">TF01050 · Starlight Focus</a> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF10002">TF10002 · Clear Mind</a> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF10410">TF10410 · Holy Nova</a> — Shared stat: SPI</li>
+<li><a href="../search-talent-new.html?q=TF14102">TF14102 · Unified Mind</a> — Shared stat: SPI</li>
 </ul>
 <h3 id="same-restriction-pool-weak-20">Same restriction pool (weak) · 20</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10201-gifted">TF10201 · Gifted</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10202-spell-demo">TF10202 · Spell Demo</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10203-mage-guild">TF10203 · Mage Guild</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10204-spell-pierce">TF10204 · Spell Pierce</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10205-multicast">TF10205 · Multicast</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10206-curse-focus">TF10206 · Curse Focus</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10207-tool-master">TF10207 · Tool Master</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10208-mana-resonate">TF10208 · Mana Resonate</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10209-ruin-storm">TF10209 · Ruin Storm</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10210-mana-lock">TF10210 · Mana Lock</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF11201-humid-breath">TF11201 · Humid Breath</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11203-spotless">TF11203 · Spotless</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11204-life-rain">TF11204 · Life Rain</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11205-water-mirror">TF11205 · Water Mirror</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11206-water-absorb">TF11206 · Water Absorb</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF12301-flexible-body">TF12301 · Flexible Body</span> — Same race lock: Fungal</li>
-<li><span class="broken-link" title="No page for TF12302-rapid-breed">TF12302 · Rapid Breed</span> — Same race lock: Fungal</li>
-<li><span class="broken-link" title="No page for TF12303-fungal-carpet">TF12303 · Fungal Carpet</span> — Same race lock: Fungal</li>
-<li><span class="broken-link" title="No page for TF12304-explode-spore">TF12304 · Explode Spore</span> — Same race lock: Fungal</li>
-<li><span class="broken-link" title="No page for TF12305-energy-absorb">TF12305 · Energy Absorb</span> — Same race lock: Fungal</li>
+<li><a href="../search-talent-new.html?q=TF10201">TF10201 · Gifted</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10202">TF10202 · Spell Demo</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10203">TF10203 · Mage Guild</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10204">TF10204 · Spell Pierce</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10205">TF10205 · Multicast</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10206">TF10206 · Curse Focus</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10207">TF10207 · Tool Master</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10208">TF10208 · Mana Resonate</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10209">TF10209 · Ruin Storm</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10210">TF10210 · Mana Lock</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF11201">TF11201 · Humid Breath</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11203">TF11203 · Spotless</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11204">TF11204 · Life Rain</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11205">TF11205 · Water Mirror</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11206">TF11206 · Water Absorb</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF12301">TF12301 · Flexible Body</a> — Same race lock: Fungal</li>
+<li><a href="../search-talent-new.html?q=TF12302">TF12302 · Rapid Breed</a> — Same race lock: Fungal</li>
+<li><a href="../search-talent-new.html?q=TF12303">TF12303 · Fungal Carpet</a> — Same race lock: Fungal</li>
+<li><a href="../search-talent-new.html?q=TF12304">TF12304 · Explode Spore</a> — Same race lock: Fungal</li>
+<li><a href="../search-talent-new.html?q=TF12305">TF12305 · Energy Absorb</a> — Same race lock: Fungal</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

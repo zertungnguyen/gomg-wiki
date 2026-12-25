@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>0</strong> <em>(game default; only Mages start with 10)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -257,7 +257,7 @@
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
-<p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← STR · <a href="../keywords/stat-def.html">DEF</a> pool ← SPI · <a href="../keywords/stat-weakness.html">Weakness</a> ← AGI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,7 +280,7 @@
 <td>0</td>
 <td>8</td>
 <td>16</td>
-<td><strong>TBD</strong></td>
+<td><strong>STR</strong></td>
 </tr>
 <tr>
 <td>initialDefence</td>
@@ -290,7 +290,7 @@
 <td>2</td>
 <td>0</td>
 <td>8</td>
-<td><strong>TBD</strong></td>
+<td><strong>SPI</strong></td>
 </tr>
 <tr>
 <td>initialWeak</td>
@@ -300,17 +300,16 @@
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>TBD</strong></td>
+<td><strong>AGI</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
 <ul>
-<li>Raw: HP 18 · STR 6 · SPI 2 · AGI 0 · SPD 10 · Toughness 24 · LUK 0 · Mana 10/30</li>
-<li><em>(Combat pools — Attack: 16, Defence: 8, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+<li>HP 18 · <strong>STR 6 + 16 = 22</strong> · <strong>SPI 2 + 8 = 10</strong> · AGI 0 · SPD 10 · Toughness 24 · LUK 0 · Mana 0/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Vengeance Smash</strong> (<code>UniqueDataTable.M31302</code>)</p>
@@ -719,91 +718,91 @@
 <h2 id="synergistic-talents-76-talents-kit-based-auto-generated">Synergistic Talents · 76 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="trigger-chain-21">Trigger chain · 21</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00004-nightmare-eve">TF00004 · Nightmare Eve</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF00045-careful-nurture">TF00045 · Careful Nurture</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF01011-blade-echo">TF01011 · Blade Echo</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF01054-water-infuse">TF01054 · Water Infuse</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF01064-thorns-abound">TF01064 · Thorns Abound</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF10104-war-trample">TF10104 · War Trample</span> — Shared trigger: action end; Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF11106-storm-eye">TF11106 · Storm Eye</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF11201-humid-breath">TF11201 · Humid Breath</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF12101-slime-corrode">TF12101 · Slime Corrode</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF12505-burst-speed">TF12505 · Burst Speed</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF12804-endless-life">TF12804 · Endless Life</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF13702-long-march">TF13702 · Long March</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF13704-high-morale">TF13704 · High Morale</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF14005-hoarder">TF14005 · Hoarder</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF14602-cooled-crust">TF14602 · Cooled Crust</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF15801-tranquil-glow">TF15801 · Tranquil Glow</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF16301-undying">TF16301 · Undying</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF16505-rolling-strike">TF16505 · Rolling Strike</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF16601-pollen-haze">TF16601 · Pollen Haze</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF17004-pristine-wings">TF17004 · Pristine Wings</span> — Shared trigger: action end</li>
-<li><span class="broken-link" title="No page for TF17502-self-diagnostics">TF17502 · Self-Diagnostics</span> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF00004">TF00004 · Nightmare Eve</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF00045">TF00045 · Careful Nurture</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF01011">TF01011 · Blade Echo</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF01054">TF01054 · Water Infuse</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF01064">TF01064 · Thorns Abound</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF10104">TF10104 · War Trample</a> — Shared trigger: action end; Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF11106">TF11106 · Storm Eye</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF11201">TF11201 · Humid Breath</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF12101">TF12101 · Slime Corrode</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF12505">TF12505 · Burst Speed</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF12804">TF12804 · Endless Life</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF13702">TF13702 · Long March</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF13704">TF13704 · High Morale</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF14005">TF14005 · Hoarder</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF14602">TF14602 · Cooled Crust</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF15801">TF15801 · Tranquil Glow</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF16301">TF16301 · Undying</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF16505">TF16505 · Rolling Strike</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF16601">TF16601 · Pollen Haze</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF17004">TF17004 · Pristine Wings</a> — Shared trigger: action end</li>
+<li><a href="../search-talent-new.html?q=TF17502">TF17502 · Self-Diagnostics</a> — Shared trigger: action end</li>
 </ul>
 <h3 id="action-type-chain-16">Action-type chain · 16</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00001-astral-backlash">TF00001 · Astral Backlash</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF01028-know-enemy">TF01028 · Know Enemy</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF01030-counter-storm">TF01030 · Counter Storm</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF01031-ancestors-ward">TF01031 · Ancestor's Ward</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF01033-frostweb-bind">TF01033 · Frostweb Bind</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF10103-anger-counter">TF10103 · Anger Counter</span> — Shared action type: counter; Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10107-pommel-strike">TF10107 · Pommel Strike</span> — Shared action type: counter; Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10109-focus-defense">TF10109 · Focus Defense</span> — Shared action type: counter; Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF12501-vengeful">TF12501 · Vengeful</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF12503-act-cute">TF12503 · Act Cute</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF13101-rebels-wrath">TF13101 · Rebel's Wrath</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF13504-flexible-joint">TF13504 · Flexible Joint</span> — Shared action type: counter; Same race lock: Construct</li>
-<li><span class="broken-link" title="No page for TF13705-rear-kick">TF13705 · Rear Kick</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF13805-rage-counter">TF13805 · Rage Counter</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF15902-patient-counter">TF15902 · Patient Counter</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF16204-wrath-scale">TF16204 · Wrath Scale</span> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF00001">TF00001 · Astral Backlash</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF01028">TF01028 · Know Enemy</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF01030">TF01030 · Counter Storm</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF01031">TF01031 · Ancestor's Ward</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF01033">TF01033 · Frostweb Bind</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF10103">TF10103 · Anger Counter</a> — Shared action type: counter; Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10107">TF10107 · Pommel Strike</a> — Shared action type: counter; Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10109">TF10109 · Focus Defense</a> — Shared action type: counter; Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF12501">TF12501 · Vengeful</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF12503">TF12503 · Act Cute</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF13101">TF13101 · Rebel's Wrath</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF13504">TF13504 · Flexible Joint</a> — Shared action type: counter; Same race lock: Construct</li>
+<li><a href="../search-talent-new.html?q=TF13705">TF13705 · Rear Kick</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF13805">TF13805 · Rage Counter</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF15902">TF15902 · Patient Counter</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF16204">TF16204 · Wrath Scale</a> — Shared action type: counter</li>
 </ul>
 <h3 id="stat-chain-23">Stat chain · 23</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00007-endless-blades">TF00007 · Endless Blades</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF00017-air-pressure">TF00017 · Air Pressure</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF00026-unending">TF00026 · Unending</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF00050-kinetic-use">TF00050 · Kinetic Use</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF00062-quicksand-trap">TF00062 · Quicksand Trap</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF00063-choking-bind">TF00063 · Choking Bind</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF01029-natural-leader">TF01029 · Natural Leader</span> — Shared stat: ATK</li>
-<li><span class="broken-link" title="No page for TF01044-born-warrior">TF01044 · Born Warrior</span> — Shared stat: ATK</li>
-<li><span class="broken-link" title="No page for TF01049-endless-sands">TF01049 · Endless Sands</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF10006-nimble-limbs">TF10006 · Nimble Limbs</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF10306-kite-master">TF10306 · Kite Master</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF11406-weaken-hostility">TF11406 · Weaken Hostility</span> — Shared stat: ATK</li>
-<li><span class="broken-link" title="No page for TF12201-group-action">TF12201 · Group Action</span> — Shared stat: ATK</li>
-<li><span class="broken-link" title="No page for TF12502-toy-prey">TF12502 · Toy Prey</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF12901-swift-pounce">TF12901 · Swift Pounce</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF13402-gear-mastery">TF13402 · Gear Mastery</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF13701-high-speed">TF13701 · High Speed</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF13901-hyperactive">TF13901 · Hyperactive</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF15802-dazzling-light">TF15802 · Dazzling Light</span> — Shared stat: ATK</li>
-<li><span class="broken-link" title="No page for TF16105-stance-shift">TF16105 · Stance Shift</span> — Shared stat: ATK</li>
-<li><span class="broken-link" title="No page for TF17302-motion-vision">TF17302 · Motion Vision</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF17404-ancient-will">TF17404 · Ancient Will</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF17504-kinetic-conversion">TF17504 · Kinetic Conversion</span> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00007">TF00007 · Endless Blades</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00017">TF00017 · Air Pressure</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00026">TF00026 · Unending</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00050">TF00050 · Kinetic Use</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00062">TF00062 · Quicksand Trap</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00063">TF00063 · Choking Bind</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF01029">TF01029 · Natural Leader</a> — Shared stat: ATK</li>
+<li><a href="../search-talent-new.html?q=TF01044">TF01044 · Born Warrior</a> — Shared stat: ATK</li>
+<li><a href="../search-talent-new.html?q=TF01049">TF01049 · Endless Sands</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF10006">TF10006 · Nimble Limbs</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF10306">TF10306 · Kite Master</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF11406">TF11406 · Weaken Hostility</a> — Shared stat: ATK</li>
+<li><a href="../search-talent-new.html?q=TF12201">TF12201 · Group Action</a> — Shared stat: ATK</li>
+<li><a href="../search-talent-new.html?q=TF12502">TF12502 · Toy Prey</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF12901">TF12901 · Swift Pounce</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF13402">TF13402 · Gear Mastery</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF13701">TF13701 · High Speed</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF13901">TF13901 · Hyperactive</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF15802">TF15802 · Dazzling Light</a> — Shared stat: ATK</li>
+<li><a href="../search-talent-new.html?q=TF16105">TF16105 · Stance Shift</a> — Shared stat: ATK</li>
+<li><a href="../search-talent-new.html?q=TF17302">TF17302 · Motion Vision</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF17404">TF17404 · Ancient Will</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF17504">TF17504 · Kinetic Conversion</a> — Shared stat: SPD</li>
 </ul>
 <h3 id="same-restriction-pool-weak-16">Same restriction pool (weak) · 16</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10101-guard-master">TF10101 · Guard Master</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10102-unbreakable-defense">TF10102 · Unbreakable Defense</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10105-shield-taunt">TF10105 · Shield Taunt</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10106-aura-pressure">TF10106 · Aura Pressure</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10108-armor-expert">TF10108 · Armor Expert</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10110-stand-firm">TF10110 · Stand Firm</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF11001-land-herald">TF11001 · Land Herald</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF11002-defense-break">TF11002 · Defense Break</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF11003-tangle-bind">TF11003 · Tangle Bind</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF11004-sharp-thorns">TF11004 · Sharp Thorns</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF11005-immovable">TF11005 · Immovable</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF11006-aftershock">TF11006 · Aftershock</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF13501-soulless-puppet">TF13501 · Soulless Puppet</span> — Same race lock: Construct</li>
-<li><span class="broken-link" title="No page for TF13502-mana-driven">TF13502 · Mana Driven</span> — Same race lock: Construct</li>
-<li><span class="broken-link" title="No page for TF13503-complex-code">TF13503 · Complex Code</span> — Same race lock: Construct</li>
-<li><span class="broken-link" title="No page for TF13505-delayed-start">TF13505 · Delayed Start</span> — Same race lock: Construct</li>
+<li><a href="../search-talent-new.html?q=TF10101">TF10101 · Guard Master</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10102">TF10102 · Unbreakable Defense</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10105">TF10105 · Shield Taunt</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10106">TF10106 · Aura Pressure</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10108">TF10108 · Armor Expert</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10110">TF10110 · Stand Firm</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF11001">TF11001 · Land Herald</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF11002">TF11002 · Defense Break</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF11003">TF11003 · Tangle Bind</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF11004">TF11004 · Sharp Thorns</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF11005">TF11005 · Immovable</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF11006">TF11006 · Aftershock</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF13501">TF13501 · Soulless Puppet</a> — Same race lock: Construct</li>
+<li><a href="../search-talent-new.html?q=TF13502">TF13502 · Mana Driven</a> — Same race lock: Construct</li>
+<li><a href="../search-talent-new.html?q=TF13503">TF13503 · Complex Code</a> — Same race lock: Construct</li>
+<li><a href="../search-talent-new.html?q=TF13505">TF13505 · Delayed Start</a> — Same race lock: Construct</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>10</strong> <em>(Mage class bonus; other classes start at 0)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -309,7 +309,7 @@
 <li>HP 5 · STR 2 · <strong>SPI 2 + 23 = 25</strong> · <strong>AGI 4 + 2 = 6</strong> · SPD 12 · Toughness 18 · LUK 0 · Mana 10/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Deep Moonlight</strong> (<code>UniqueDataTable.M14213</code>)</p>
@@ -722,126 +722,126 @@
 <h2 id="synergistic-talents-108-talents-kit-based-auto-generated">Synergistic Talents · 108 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="status-chain-25">Status chain · 25</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00039-total-removal">TF00039 · Total Removal</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF00041-soul-decay">TF00041 · Soul Decay</span> — Shared status: Decay</li>
-<li><span class="broken-link" title="No page for TF00049-energy-drain">TF00049 · Energy Drain</span> — Shared status: Decay</li>
-<li><span class="broken-link" title="No page for TF00060-sunshine">TF00060 · Sunshine</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF00061-moonwash">TF00061 · Moonwash</span> — Shared status: Cleanse, Decay</li>
-<li><span class="broken-link" title="No page for TF01009-mana-swell">TF01009 · Mana Swell</span> — Shared status: Cleanse; Shared stat: Mana; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01010-mana-gather">TF01010 · Mana Gather</span> — Shared status: Decay; Shared stat: Mana; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01045-pure-silver">TF01045 · Pure Silver</span> — Shared status: Cleanse; Shared stat: Mana; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01055-soul-purge">TF01055 · Soul Purge</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF01057-ruin-descends">TF01057 · Ruin Descends</span> — Shared status: Cleanse; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01069-silent-dive">TF01069 · Silent Dive</span> — Shared status: Decay</li>
-<li><span class="broken-link" title="No page for TF11203-spotless">TF11203 · Spotless</span> — Shared status: Cleanse; Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF11401-purify-light">TF11401 · Purify Light</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF11501-dark-shroud">TF11501 · Dark Shroud</span> — Shared status: Decay; Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF14304-evil-decay">TF14304 · Evil Decay</span> — Shared status: Decay</li>
-<li><span class="broken-link" title="No page for TF15803-fading-spark">TF15803 · Fading Spark</span> — Shared status: Decay</li>
-<li><span class="broken-link" title="No page for TF16003-insatiable">TF16003 · Insatiable</span> — Shared status: Decay</li>
-<li><span class="broken-link" title="No page for TF16101-silver-purge">TF16101 · Silver Purge</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF16102-spellbreaker">TF16102 · Spellbreaker</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF16103-purifying-echo">TF16103 · Purifying Echo</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF16104-flawless-hide">TF16104 · Flawless Hide</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF17001-fearless-mind">TF17001 · Fearless Mind</span> — Shared status: Cleanse; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF17003-purging-light">TF17003 · Purging Light</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF17004-pristine-wings">TF17004 · Pristine Wings</span> — Shared status: Cleanse</li>
-<li><span class="broken-link" title="No page for TF17502-self-diagnostics">TF17502 · Self-Diagnostics</span> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF00039">TF00039 · Total Removal</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF00041">TF00041 · Soul Decay</a> — Shared status: Decay</li>
+<li><a href="../search-talent-new.html?q=TF00049">TF00049 · Energy Drain</a> — Shared status: Decay</li>
+<li><a href="../search-talent-new.html?q=TF00060">TF00060 · Sunshine</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF00061">TF00061 · Moonwash</a> — Shared status: Cleanse, Decay</li>
+<li><a href="../search-talent-new.html?q=TF01009">TF01009 · Mana Swell</a> — Shared status: Cleanse; Shared stat: Mana; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01010">TF01010 · Mana Gather</a> — Shared status: Decay; Shared stat: Mana; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01045">TF01045 · Pure Silver</a> — Shared status: Cleanse; Shared stat: Mana; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01055">TF01055 · Soul Purge</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF01057">TF01057 · Ruin Descends</a> — Shared status: Cleanse; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01069">TF01069 · Silent Dive</a> — Shared status: Decay</li>
+<li><a href="../search-talent-new.html?q=TF11203">TF11203 · Spotless</a> — Shared status: Cleanse; Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF11401">TF11401 · Purify Light</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF11501">TF11501 · Dark Shroud</a> — Shared status: Decay; Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF14304">TF14304 · Evil Decay</a> — Shared status: Decay</li>
+<li><a href="../search-talent-new.html?q=TF15803">TF15803 · Fading Spark</a> — Shared status: Decay</li>
+<li><a href="../search-talent-new.html?q=TF16003">TF16003 · Insatiable</a> — Shared status: Decay</li>
+<li><a href="../search-talent-new.html?q=TF16101">TF16101 · Silver Purge</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF16102">TF16102 · Spellbreaker</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF16103">TF16103 · Purifying Echo</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF16104">TF16104 · Flawless Hide</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF17001">TF17001 · Fearless Mind</a> — Shared status: Cleanse; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF17003">TF17003 · Purging Light</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF17004">TF17004 · Pristine Wings</a> — Shared status: Cleanse</li>
+<li><a href="../search-talent-new.html?q=TF17502">TF17502 · Self-Diagnostics</a> — Shared status: Cleanse</li>
 </ul>
 <h3 id="trigger-chain-8">Trigger chain · 8</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF01003-hypothermia">TF01003 · Hypothermia</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01017-chill-formula">TF01017 · Chill Formula</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01021-life-water">TF01021 · Life Water</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01029-natural-leader">TF01029 · Natural Leader</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01059-cool-splash">TF01059 · Cool Splash</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01061-deadly-trap">TF01061 · Deadly Trap</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF16203-searing-purgatory">TF16203 · Searing Purgatory</span> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01003">TF01003 · Hypothermia</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01017">TF01017 · Chill Formula</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01021">TF01021 · Life Water</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01029">TF01029 · Natural Leader</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01059">TF01059 · Cool Splash</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01061">TF01061 · Deadly Trap</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF15402">TF15402 · Softened Ground</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF16203">TF16203 · Searing Purgatory</a> — Shared trigger: on status</li>
 </ul>
 <h3 id="action-type-chain-11">Action-type chain · 11</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00015-double-fortune">TF00015 · Double Fortune</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF00053-bloodlust-trigger">TF00053 · Bloodlust Trigger</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF01001-astral-light">TF01001 · Astral Light</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF01008-dual-arms">TF01008 · Dual Arms</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF01013-create-life">TF01013 · Create Life</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF01051-life-burn">TF01051 · Life Burn</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF10402-life-abundant">TF10402 · Life Abundant</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF10404-holy-shock">TF10404 · Holy Shock</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF11005-immovable">TF11005 · Immovable</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF15802-dazzling-light">TF15802 · Dazzling Light</span> — Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF16604-nectar-offering">TF16604 · Nectar Offering</span> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF00015">TF00015 · Double Fortune</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF00053">TF00053 · Bloodlust Trigger</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF01001">TF01001 · Astral Light</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF01008">TF01008 · Dual Arms</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF01013">TF01013 · Create Life</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF01051">TF01051 · Life Burn</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF10402">TF10402 · Life Abundant</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF10404">TF10404 · Holy Shock</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF11005">TF11005 · Immovable</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF15802">TF15802 · Dazzling Light</a> — Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF16604">TF16604 · Nectar Offering</a> — Shared action type: heal</li>
 </ul>
 <h3 id="stat-chain-48">Stat chain · 48</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00012-elemental-reaction">TF00012 · Elemental Reaction</span> — Shared stat: Mana; Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF00032-talent-scout">TF00032 · Talent Scout</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF00035-fixed-cannon">TF00035 · Fixed Cannon</span> — Shared stat: Mana; Shared action type: heal</li>
-<li><span class="broken-link" title="No page for TF00059-ammo-reload">TF00059 · Ammo Reload</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01027-crystal-disguise">TF01027 · Crystal Disguise</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01036-energized">TF01036 · Energized</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01037-nightmare-eater">TF01037 · Nightmare Eater</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01043-abyss-gaze">TF01043 · Abyss Gaze</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01048-prayers-of-all">TF01048 · Prayers of All</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01050-starlight-focus">TF01050 · Starlight Focus</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01063-cozy-quilt">TF01063 · Cozy Quilt</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01065-mana-rampage">TF01065 · Mana Rampage</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01067-deep-sea-sneak">TF01067 · Deep Sea Sneak</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01070-rally">TF01070 · Rally</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10011-mana-surge">TF10011 · Mana Surge</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10014-think-first">TF10014 · Think First</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10015-mood-control">TF10015 · Mood Control</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10201-gifted">TF10201 · Gifted</span> — Shared stat: Mana; Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10203-mage-guild">TF10203 · Mage Guild</span> — Shared stat: Mana; Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10210-mana-lock">TF10210 · Mana Lock</span> — Shared stat: Mana; Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF11103-power-decay">TF11103 · Power Decay</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF11105-mana-void">TF11105 · Mana Void</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF11306-endless-rage">TF11306 · Endless Rage</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12103-liquid-mana">TF12103 · Liquid Mana</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12105-endless-multiply">TF12105 · Endless Multiply</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Shared stat: Mana; Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF12401-mana-collapse">TF12401 · Mana Collapse</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12402-energy-chaos">TF12402 · Energy Chaos</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12404-mana-affinity">TF12404 · Mana Affinity</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12405-element-curse">TF12405 · Element Curse</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12603-moon-rage">TF12603 · Moon Rage</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF13205-tidal-shift">TF13205 · Tidal Shift</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF13502-mana-driven">TF13502 · Mana Driven</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF13503-complex-code">TF13503 · Complex Code</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF13802-berserk-rage">TF13802 · Berserk Rage</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF14005-hoarder">TF14005 · Hoarder</span> — Shared stat: Mana; Same race lock: Rodent</li>
-<li><span class="broken-link" title="No page for TF14103-mana-drain">TF14103 · Mana Drain</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF14501-crystal-core">TF14501 · Crystal Core</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF14502-mana-capture">TF14502 · Mana Capture</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16004-mana-absorption">TF16004 · Mana Absorption</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16005-dark-shatter">TF16005 · Dark Shatter</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16304-soul-forge">TF16304 · Soul Forge</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16704-mana-surge">TF16704 · Mana Surge</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16803-tidal-bond">TF16803 · Tidal Bond</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16903-ocean-force">TF16903 · Ocean Force</span> — Shared stat: Mana; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF17103-cycle-strike">TF17103 · Cycle Strike</span> — Shared stat: Mana; Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF17105-tidal-foresight">TF17105 · Tidal Foresight</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF17301-powerful-hind-legs">TF17301 · Powerful Hind Legs</span> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF00012">TF00012 · Elemental Reaction</a> — Shared stat: Mana; Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF00032">TF00032 · Talent Scout</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF00035">TF00035 · Fixed Cannon</a> — Shared stat: Mana; Shared action type: heal</li>
+<li><a href="../search-talent-new.html?q=TF00059">TF00059 · Ammo Reload</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01027">TF01027 · Crystal Disguise</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01036">TF01036 · Energized</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01037">TF01037 · Nightmare Eater</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01043">TF01043 · Abyss Gaze</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01048">TF01048 · Prayers of All</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01050">TF01050 · Starlight Focus</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01063">TF01063 · Cozy Quilt</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01065">TF01065 · Mana Rampage</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01067">TF01067 · Deep Sea Sneak</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01070">TF01070 · Rally</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10011">TF10011 · Mana Surge</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10014">TF10014 · Think First</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10015">TF10015 · Mood Control</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10201">TF10201 · Gifted</a> — Shared stat: Mana; Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10203">TF10203 · Mage Guild</a> — Shared stat: Mana; Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10210">TF10210 · Mana Lock</a> — Shared stat: Mana; Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF11103">TF11103 · Power Decay</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF11105">TF11105 · Mana Void</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF11306">TF11306 · Endless Rage</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12103">TF12103 · Liquid Mana</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12105">TF12105 · Endless Multiply</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12204">TF12204 · Bandit Nature</a> — Shared stat: Mana; Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF12401">TF12401 · Mana Collapse</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12402">TF12402 · Energy Chaos</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12404">TF12404 · Mana Affinity</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12405">TF12405 · Element Curse</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12603">TF12603 · Moon Rage</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF13205">TF13205 · Tidal Shift</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF13502">TF13502 · Mana Driven</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF13503">TF13503 · Complex Code</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF13802">TF13802 · Berserk Rage</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF14005">TF14005 · Hoarder</a> — Shared stat: Mana; Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF14103">TF14103 · Mana Drain</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF14501">TF14501 · Crystal Core</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF14502">TF14502 · Mana Capture</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16004">TF16004 · Mana Absorption</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16005">TF16005 · Dark Shatter</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16304">TF16304 · Soul Forge</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16704">TF16704 · Mana Surge</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16803">TF16803 · Tidal Bond</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16903">TF16903 · Ocean Force</a> — Shared stat: Mana; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF17103">TF17103 · Cycle Strike</a> — Shared stat: Mana; Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF17105">TF17105 · Tidal Foresight</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF17301">TF17301 · Powerful Hind Legs</a> — Shared stat: Mana</li>
 </ul>
 <h3 id="same-restriction-pool-weak-16">Same restriction pool (weak) · 16</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10202-spell-demo">TF10202 · Spell Demo</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10204-spell-pierce">TF10204 · Spell Pierce</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10205-multicast">TF10205 · Multicast</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10206-curse-focus">TF10206 · Curse Focus</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10207-tool-master">TF10207 · Tool Master</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10208-mana-resonate">TF10208 · Mana Resonate</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10209-ruin-storm">TF10209 · Ruin Storm</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF11502-terror-aura">TF11502 · Terror Aura</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11503-endless-cycle">TF11503 · Endless Cycle</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11504-potion-craft">TF11504 · Potion Craft</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11505-shadow-follow">TF11505 · Shadow Follow</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11506-shadow-lurk">TF11506 · Shadow Lurk</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF14001-wreck-master">TF14001 · Wreck Master</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="No page for TF14002-toxin-resist">TF14002 · Toxin Resist</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="No page for TF14003-dig-expert">TF14003 · Dig Expert</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="No page for TF14004-swarm-wreck">TF14004 · Swarm Wreck</span> — Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF10202">TF10202 · Spell Demo</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10204">TF10204 · Spell Pierce</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10205">TF10205 · Multicast</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10206">TF10206 · Curse Focus</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10207">TF10207 · Tool Master</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10208">TF10208 · Mana Resonate</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10209">TF10209 · Ruin Storm</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF11502">TF11502 · Terror Aura</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11503">TF11503 · Endless Cycle</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11504">TF11504 · Potion Craft</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11505">TF11505 · Shadow Follow</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11506">TF11506 · Shadow Lurk</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF14001">TF14001 · Wreck Master</a> — Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF14002">TF14002 · Toxin Resist</a> — Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF14003">TF14003 · Dig Expert</a> — Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF14004">TF14004 · Swarm Wreck</a> — Same race lock: Rodent</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

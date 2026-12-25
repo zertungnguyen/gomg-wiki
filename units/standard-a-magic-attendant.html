@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>0</strong> <em>(game default; only Mages start with 10)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -257,7 +257,7 @@
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
-<p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← AGI · <a href="../keywords/stat-def.html">DEF</a> pool ← STR · <a href="../keywords/stat-weakness.html">Weakness</a> ← SPI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,7 +280,7 @@
 <td>0</td>
 <td>4</td>
 <td>18</td>
-<td><strong>TBD</strong></td>
+<td><strong>AGI</strong></td>
 </tr>
 <tr>
 <td>initialDefence</td>
@@ -290,7 +290,7 @@
 <td>2</td>
 <td>0</td>
 <td>2</td>
-<td><strong>TBD</strong></td>
+<td><strong>STR</strong></td>
 </tr>
 <tr>
 <td>initialWeak</td>
@@ -300,17 +300,16 @@
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>TBD</strong></td>
+<td><strong>SPI</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
 <ul>
-<li>Raw: HP 8 · STR 2 · SPI 2 · AGI 2 · SPD 16 · Toughness 18 · LUK 0 · Mana 10/30</li>
-<li><em>(Combat pools — Attack: 18, Defence: 2, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+<li>HP 8 · <strong>STR 2 + 2 = 4</strong> · SPI 2 · <strong>AGI 2 + 18 = 20</strong> · SPD 16 · Toughness 18 · LUK 0 · Mana 0/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Card Scatter</strong> (<code>UniqueDataTable.M13204</code>)</p>
@@ -723,27 +722,27 @@
 <h2 id="synergistic-talents-21-talents-kit-based-auto-generated">Synergistic Talents · 21 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="same-restriction-pool-weak-21">Same restriction pool (weak) · 21</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10301-fixed-turret">TF10301 · Fixed Turret</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10302-precise-track">TF10302 · Precise Track</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10303-opportunist">TF10303 · Opportunist</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10304-burst-combo">TF10304 · Burst Combo</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10305-never-miss">TF10305 · Never Miss</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10306-kite-master">TF10306 · Kite Master</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10307-long-range">TF10307 · Long Range</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10308-take-cover">TF10308 · Take Cover</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10309-boot-master">TF10309 · Boot Master</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10310-bullet-screen">TF10310 · Bullet Screen</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF11501-dark-shroud">TF11501 · Dark Shroud</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11502-terror-aura">TF11502 · Terror Aura</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11503-endless-cycle">TF11503 · Endless Cycle</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11504-potion-craft">TF11504 · Potion Craft</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11505-shadow-follow">TF11505 · Shadow Follow</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11506-shadow-lurk">TF11506 · Shadow Lurk</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF13901-hyperactive">TF13901 · Hyperactive</span> — Same race lock: Leporine</li>
-<li><span class="broken-link" title="No page for TF13902-harmless-look">TF13902 · Harmless Look</span> — Same race lock: Leporine</li>
-<li><span class="broken-link" title="No page for TF13903-early-warning">TF13903 · Early Warning</span> — Same race lock: Leporine</li>
-<li><span class="broken-link" title="No page for TF13904-pacifist">TF13904 · Pacifist</span> — Same race lock: Leporine</li>
-<li><span class="broken-link" title="No page for TF13905-long-reach">TF13905 · Long Reach</span> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF10301">TF10301 · Fixed Turret</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10302">TF10302 · Precise Track</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10303">TF10303 · Opportunist</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10304">TF10304 · Burst Combo</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10305">TF10305 · Never Miss</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10306">TF10306 · Kite Master</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10307">TF10307 · Long Range</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10308">TF10308 · Take Cover</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10309">TF10309 · Boot Master</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10310">TF10310 · Bullet Screen</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF11501">TF11501 · Dark Shroud</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11502">TF11502 · Terror Aura</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11503">TF11503 · Endless Cycle</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11504">TF11504 · Potion Craft</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11505">TF11505 · Shadow Follow</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11506">TF11506 · Shadow Lurk</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF13901">TF13901 · Hyperactive</a> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF13902">TF13902 · Harmless Look</a> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF13903">TF13903 · Early Warning</a> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF13904">TF13904 · Pacifist</a> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF13905">TF13905 · Long Reach</a> — Same race lock: Leporine</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

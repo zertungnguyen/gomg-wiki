@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>0</strong> <em>(game default; only Mages start with 10)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -257,7 +257,7 @@
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
-<p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← STR · <a href="../keywords/stat-def.html">DEF</a> pool ← SPI · <a href="../keywords/stat-weakness.html">Weakness</a> ← AGI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,7 +280,7 @@
 <td>0</td>
 <td>8</td>
 <td>16</td>
-<td><strong>TBD</strong></td>
+<td><strong>STR</strong></td>
 </tr>
 <tr>
 <td>initialDefence</td>
@@ -290,7 +290,7 @@
 <td>2</td>
 <td>0</td>
 <td>8</td>
-<td><strong>TBD</strong></td>
+<td><strong>SPI</strong></td>
 </tr>
 <tr>
 <td>initialWeak</td>
@@ -300,17 +300,16 @@
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>TBD</strong></td>
+<td><strong>AGI</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
 <ul>
-<li>Raw: HP 16 · STR 6 · SPI 4 · AGI 0 · SPD 12 · Toughness 22 · LUK 0 · Mana 10/30</li>
-<li><em>(Combat pools — Attack: 16, Defence: 8, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+<li>HP 16 · <strong>STR 6 + 16 = 22</strong> · <strong>SPI 4 + 8 = 12</strong> · AGI 0 · SPD 12 · Toughness 22 · LUK 0 · Mana 0/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Popsicle Strike</strong> (<code>UniqueDataTable.M31301_000</code>)</p>
@@ -728,120 +727,120 @@
 <h2 id="synergistic-talents-105-talents-kit-based-auto-generated">Synergistic Talents · 105 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="status-chain-34">Status chain · 34</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00002-frost-backlash">TF00002 · Frost Backlash</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00027-ice-shatter">TF00027 · Ice Shatter</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00029-frost-hunt">TF00029 · Frost Hunt</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00031-chill-aura">TF00031 · Chill Aura</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01003-hypothermia">TF01003 · Hypothermia</span> — Shared status: Chill; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01012-frost-echo">TF01012 · Frost Echo</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01015-frost-wind">TF01015 · Frost Wind</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01017-chill-formula">TF01017 · Chill Formula</span> — Shared status: Chill; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01021-life-water">TF01021 · Life Water</span> — Shared status: Soothe; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01032-frost-resist">TF01032 · Frost Resist</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01033-frostweb-bind">TF01033 · Frostweb Bind</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01035-storm-call">TF01035 · Storm Call</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF01054-water-infuse">TF01054 · Water Infuse</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF01059-cool-splash">TF01059 · Cool Splash</span> — Shared status: Soothe; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF11201-humid-breath">TF11201 · Humid Breath</span> — Shared status: Soothe; Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11202-deep-freeze">TF11202 · Deep Freeze</span> — Shared status: Chill; Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11204-life-rain">TF11204 · Life Rain</span> — Shared status: Soothe; Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11206-water-absorb">TF11206 · Water Absorb</span> — Shared status: Soothe; Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF13202-moist-skin">TF13202 · Moist Skin</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF13203-school-control">TF13203 · School Control</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF16801-deep-command">TF16801 · Deep Command</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF16802-foam-shield">TF16802 · Foam Shield</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF16803-tidal-bond">TF16803 · Tidal Bond</span> — Shared status: Soothe; Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16804-oceans-blessing">TF16804 · Ocean's Blessing</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF16805-abyssal-blessing">TF16805 · Abyssal Blessing</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF16901-eternal-tide">TF16901 · Eternal Tide</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF16902-flow-mastery">TF16902 · Flow Mastery</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF16903-ocean-force">TF16903 · Ocean Force</span> — Shared status: Soothe; Shared stat: Mana; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF16904-sea-conjure">TF16904 · Sea Conjure</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF16905-seagod-decree">TF16905 · Seagod Decree</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF17101-damp-scales">TF17101 · Damp Scales</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF17102-tidal-sovereign">TF17102 · Tidal Sovereign</span> — Shared status: Soothe</li>
-<li><span class="broken-link" title="No page for TF17105-tidal-foresight">TF17105 · Tidal Foresight</span> — Shared status: Soothe; Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF17303-absorbent-skin">TF17303 · Absorbent Skin</span> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF00002">TF00002 · Frost Backlash</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00027">TF00027 · Ice Shatter</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00029">TF00029 · Frost Hunt</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00031">TF00031 · Chill Aura</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01003">TF01003 · Hypothermia</a> — Shared status: Chill; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01012">TF01012 · Frost Echo</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01015">TF01015 · Frost Wind</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01017">TF01017 · Chill Formula</a> — Shared status: Chill; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01021">TF01021 · Life Water</a> — Shared status: Soothe; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01032">TF01032 · Frost Resist</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01033">TF01033 · Frostweb Bind</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01035">TF01035 · Storm Call</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF01054">TF01054 · Water Infuse</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF01059">TF01059 · Cool Splash</a> — Shared status: Soothe; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF11201">TF11201 · Humid Breath</a> — Shared status: Soothe; Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11202">TF11202 · Deep Freeze</a> — Shared status: Chill; Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11204">TF11204 · Life Rain</a> — Shared status: Soothe; Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11206">TF11206 · Water Absorb</a> — Shared status: Soothe; Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF13202">TF13202 · Moist Skin</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF13203">TF13203 · School Control</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF16801">TF16801 · Deep Command</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF16802">TF16802 · Foam Shield</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF16803">TF16803 · Tidal Bond</a> — Shared status: Soothe; Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16804">TF16804 · Ocean's Blessing</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF16805">TF16805 · Abyssal Blessing</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF16901">TF16901 · Eternal Tide</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF16902">TF16902 · Flow Mastery</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF16903">TF16903 · Ocean Force</a> — Shared status: Soothe; Shared stat: Mana; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF16904">TF16904 · Sea Conjure</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF16905">TF16905 · Seagod Decree</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF17101">TF17101 · Damp Scales</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF17102">TF17102 · Tidal Sovereign</a> — Shared status: Soothe</li>
+<li><a href="../search-talent-new.html?q=TF17105">TF17105 · Tidal Foresight</a> — Shared status: Soothe; Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF17303">TF17303 · Absorbent Skin</a> — Shared status: Soothe</li>
 </ul>
 <h3 id="trigger-chain-6">Trigger chain · 6</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF01029-natural-leader">TF01029 · Natural Leader</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01057-ruin-descends">TF01057 · Ruin Descends</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01061-deadly-trap">TF01061 · Deadly Trap</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF16203-searing-purgatory">TF16203 · Searing Purgatory</span> — Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF17001-fearless-mind">TF17001 · Fearless Mind</span> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01029">TF01029 · Natural Leader</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01057">TF01057 · Ruin Descends</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01061">TF01061 · Deadly Trap</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF15402">TF15402 · Softened Ground</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF16203">TF16203 · Searing Purgatory</a> — Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF17001">TF17001 · Fearless Mind</a> — Shared trigger: on status</li>
 </ul>
 <h3 id="stat-chain-49">Stat chain · 49</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00012-elemental-reaction">TF00012 · Elemental Reaction</span> — Shared stat: Mana; Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF00032-talent-scout">TF00032 · Talent Scout</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF00035-fixed-cannon">TF00035 · Fixed Cannon</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF00059-ammo-reload">TF00059 · Ammo Reload</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01009-mana-swell">TF01009 · Mana Swell</span> — Shared stat: Mana; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01010-mana-gather">TF01010 · Mana Gather</span> — Shared stat: Mana; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01027-crystal-disguise">TF01027 · Crystal Disguise</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01036-energized">TF01036 · Energized</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01037-nightmare-eater">TF01037 · Nightmare Eater</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01043-abyss-gaze">TF01043 · Abyss Gaze</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01045-pure-silver">TF01045 · Pure Silver</span> — Shared stat: Mana; Shared trigger: on status</li>
-<li><span class="broken-link" title="No page for TF01048-prayers-of-all">TF01048 · Prayers of All</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01050-starlight-focus">TF01050 · Starlight Focus</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01063-cozy-quilt">TF01063 · Cozy Quilt</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01065-mana-rampage">TF01065 · Mana Rampage</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01067-deep-sea-sneak">TF01067 · Deep Sea Sneak</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF01070-rally">TF01070 · Rally</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10011-mana-surge">TF10011 · Mana Surge</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10014-think-first">TF10014 · Think First</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10015-mood-control">TF10015 · Mood Control</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10201-gifted">TF10201 · Gifted</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10203-mage-guild">TF10203 · Mage Guild</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF10210-mana-lock">TF10210 · Mana Lock</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF11103-power-decay">TF11103 · Power Decay</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF11105-mana-void">TF11105 · Mana Void</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF11203-spotless">TF11203 · Spotless</span> — Shared stat: Mana; Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11306-endless-rage">TF11306 · Endless Rage</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12103-liquid-mana">TF12103 · Liquid Mana</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12105-endless-multiply">TF12105 · Endless Multiply</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Shared stat: Mana; Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF12401-mana-collapse">TF12401 · Mana Collapse</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12402-energy-chaos">TF12402 · Energy Chaos</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12404-mana-affinity">TF12404 · Mana Affinity</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12405-element-curse">TF12405 · Element Curse</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF12603-moon-rage">TF12603 · Moon Rage</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF13205-tidal-shift">TF13205 · Tidal Shift</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF13502-mana-driven">TF13502 · Mana Driven</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF13503-complex-code">TF13503 · Complex Code</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF13802-berserk-rage">TF13802 · Berserk Rage</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF14005-hoarder">TF14005 · Hoarder</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF14103-mana-drain">TF14103 · Mana Drain</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF14501-crystal-core">TF14501 · Crystal Core</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF14502-mana-capture">TF14502 · Mana Capture</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16004-mana-absorption">TF16004 · Mana Absorption</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16005-dark-shatter">TF16005 · Dark Shatter</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16304-soul-forge">TF16304 · Soul Forge</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF16704-mana-surge">TF16704 · Mana Surge</span> — Shared stat: Mana</li>
-<li><span class="broken-link" title="No page for TF17103-cycle-strike">TF17103 · Cycle Strike</span> — Shared stat: Mana; Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF17301-powerful-hind-legs">TF17301 · Powerful Hind Legs</span> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF00012">TF00012 · Elemental Reaction</a> — Shared stat: Mana; Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF00032">TF00032 · Talent Scout</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF00035">TF00035 · Fixed Cannon</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF00059">TF00059 · Ammo Reload</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01009">TF01009 · Mana Swell</a> — Shared stat: Mana; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01010">TF01010 · Mana Gather</a> — Shared stat: Mana; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01027">TF01027 · Crystal Disguise</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01036">TF01036 · Energized</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01037">TF01037 · Nightmare Eater</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01043">TF01043 · Abyss Gaze</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01045">TF01045 · Pure Silver</a> — Shared stat: Mana; Shared trigger: on status</li>
+<li><a href="../search-talent-new.html?q=TF01048">TF01048 · Prayers of All</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01050">TF01050 · Starlight Focus</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01063">TF01063 · Cozy Quilt</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01065">TF01065 · Mana Rampage</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01067">TF01067 · Deep Sea Sneak</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF01070">TF01070 · Rally</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10011">TF10011 · Mana Surge</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10014">TF10014 · Think First</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10015">TF10015 · Mood Control</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10201">TF10201 · Gifted</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10203">TF10203 · Mage Guild</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF10210">TF10210 · Mana Lock</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF11103">TF11103 · Power Decay</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF11105">TF11105 · Mana Void</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF11203">TF11203 · Spotless</a> — Shared stat: Mana; Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11306">TF11306 · Endless Rage</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12103">TF12103 · Liquid Mana</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12105">TF12105 · Endless Multiply</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12204">TF12204 · Bandit Nature</a> — Shared stat: Mana; Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF12401">TF12401 · Mana Collapse</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12402">TF12402 · Energy Chaos</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12404">TF12404 · Mana Affinity</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12405">TF12405 · Element Curse</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF12603">TF12603 · Moon Rage</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF13205">TF13205 · Tidal Shift</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF13502">TF13502 · Mana Driven</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF13503">TF13503 · Complex Code</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF13802">TF13802 · Berserk Rage</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF14005">TF14005 · Hoarder</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF14103">TF14103 · Mana Drain</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF14501">TF14501 · Crystal Core</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF14502">TF14502 · Mana Capture</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16004">TF16004 · Mana Absorption</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16005">TF16005 · Dark Shatter</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16304">TF16304 · Soul Forge</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF16704">TF16704 · Mana Surge</a> — Shared stat: Mana</li>
+<li><a href="../search-talent-new.html?q=TF17103">TF17103 · Cycle Strike</a> — Shared stat: Mana; Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF17301">TF17301 · Powerful Hind Legs</a> — Shared stat: Mana</li>
 </ul>
 <h3 id="same-restriction-pool-weak-16">Same restriction pool (weak) · 16</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10101-guard-master">TF10101 · Guard Master</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10102-unbreakable-defense">TF10102 · Unbreakable Defense</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10103-anger-counter">TF10103 · Anger Counter</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10104-war-trample">TF10104 · War Trample</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10105-shield-taunt">TF10105 · Shield Taunt</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10106-aura-pressure">TF10106 · Aura Pressure</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10107-pommel-strike">TF10107 · Pommel Strike</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10108-armor-expert">TF10108 · Armor Expert</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10109-focus-defense">TF10109 · Focus Defense</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10110-stand-firm">TF10110 · Stand Firm</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF11205-water-mirror">TF11205 · Water Mirror</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF13401-eternal-will">TF13401 · Eternal Will</span> — Same race lock: Relic Soul</li>
-<li><span class="broken-link" title="No page for TF13402-gear-mastery">TF13402 · Gear Mastery</span> — Same race lock: Relic Soul</li>
-<li><span class="broken-link" title="No page for TF13403-bloodless">TF13403 · Bloodless</span> — Same race lock: Relic Soul</li>
-<li><span class="broken-link" title="No page for TF13404-ring-master">TF13404 · Ring Master</span> — Same race lock: Relic Soul</li>
-<li><span class="broken-link" title="No page for TF13405-fearless-weak">TF13405 · Fearless Weak</span> — Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF10101">TF10101 · Guard Master</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10102">TF10102 · Unbreakable Defense</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10103">TF10103 · Anger Counter</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10104">TF10104 · War Trample</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10105">TF10105 · Shield Taunt</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10106">TF10106 · Aura Pressure</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10107">TF10107 · Pommel Strike</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10108">TF10108 · Armor Expert</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10109">TF10109 · Focus Defense</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10110">TF10110 · Stand Firm</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF11205">TF11205 · Water Mirror</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF13401">TF13401 · Eternal Will</a> — Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF13402">TF13402 · Gear Mastery</a> — Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF13403">TF13403 · Bloodless</a> — Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF13404">TF13404 · Ring Master</a> — Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF13405">TF13405 · Fearless Weak</a> — Same race lock: Relic Soul</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

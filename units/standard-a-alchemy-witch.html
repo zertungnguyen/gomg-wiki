@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>10</strong> <em>(Mage class bonus; other classes start at 0)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -309,7 +309,7 @@
 <li>HP 7 · STR 2 · <strong>SPI 4 + 21 = 25</strong> · <strong>AGI 2 + 4 = 6</strong> · SPD 10 · Toughness 18 · LUK 0 · Mana 10/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Decompose</strong> (<code>UniqueDataTable.M13210</code>)</p>
@@ -726,43 +726,43 @@
 <h2 id="synergistic-talents-31-talents-kit-based-auto-generated">Synergistic Talents · 31 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="status-chain-8">Status chain · 8</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00006-fully-armed">TF00006 · Fully Armed</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF00033-stone-armor">TF00033 · Stone Armor</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF00069-matter-reshape">TF00069 · Matter Reshape</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF11001-land-herald">TF11001 · Land Herald</span> — Shared status: Shield; Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF14404-earth-tap">TF14404 · Earth Tap</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF14505-crystal-amp">TF14505 · Crystal Amp</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF14602-cooled-crust">TF14602 · Cooled Crust</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared status: Shield; Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF00006">TF00006 · Fully Armed</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF00033">TF00033 · Stone Armor</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF00069">TF00069 · Matter Reshape</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF11001">TF11001 · Land Herald</a> — Shared status: Shield; Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF14404">TF14404 · Earth Tap</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF14505">TF14505 · Crystal Amp</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF14602">TF14602 · Cooled Crust</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF15402">TF15402 · Softened Ground</a> — Shared status: Shield; Shared trigger: after attack</li>
 </ul>
 <h3 id="trigger-chain-3">Trigger chain · 3</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00012-elemental-reaction">TF00012 · Elemental Reaction</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF17103-cycle-strike">TF17103 · Cycle Strike</span> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF00012">TF00012 · Elemental Reaction</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF12204">TF12204 · Bandit Nature</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF17103">TF17103 · Cycle Strike</a> — Shared trigger: after attack</li>
 </ul>
 <h3 id="same-restriction-pool-weak-20">Same restriction pool (weak) · 20</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10201-gifted">TF10201 · Gifted</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10202-spell-demo">TF10202 · Spell Demo</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10203-mage-guild">TF10203 · Mage Guild</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10204-spell-pierce">TF10204 · Spell Pierce</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10205-multicast">TF10205 · Multicast</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10206-curse-focus">TF10206 · Curse Focus</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10207-tool-master">TF10207 · Tool Master</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10208-mana-resonate">TF10208 · Mana Resonate</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10209-ruin-storm">TF10209 · Ruin Storm</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10210-mana-lock">TF10210 · Mana Lock</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF11002-defense-break">TF11002 · Defense Break</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF11003-tangle-bind">TF11003 · Tangle Bind</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF11004-sharp-thorns">TF11004 · Sharp Thorns</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF11005-immovable">TF11005 · Immovable</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF11006-aftershock">TF11006 · Aftershock</span> — Same element lock: Earth</li>
-<li><span class="broken-link" title="No page for TF14001-wreck-master">TF14001 · Wreck Master</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="No page for TF14002-toxin-resist">TF14002 · Toxin Resist</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="No page for TF14003-dig-expert">TF14003 · Dig Expert</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="No page for TF14004-swarm-wreck">TF14004 · Swarm Wreck</span> — Same race lock: Rodent</li>
-<li><span class="broken-link" title="No page for TF14005-hoarder">TF14005 · Hoarder</span> — Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF10201">TF10201 · Gifted</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10202">TF10202 · Spell Demo</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10203">TF10203 · Mage Guild</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10204">TF10204 · Spell Pierce</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10205">TF10205 · Multicast</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10206">TF10206 · Curse Focus</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10207">TF10207 · Tool Master</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10208">TF10208 · Mana Resonate</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10209">TF10209 · Ruin Storm</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10210">TF10210 · Mana Lock</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF11002">TF11002 · Defense Break</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF11003">TF11003 · Tangle Bind</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF11004">TF11004 · Sharp Thorns</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF11005">TF11005 · Immovable</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF11006">TF11006 · Aftershock</a> — Same element lock: Earth</li>
+<li><a href="../search-talent-new.html?q=TF14001">TF14001 · Wreck Master</a> — Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF14002">TF14002 · Toxin Resist</a> — Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF14003">TF14003 · Dig Expert</a> — Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF14004">TF14004 · Swarm Wreck</a> — Same race lock: Rodent</li>
+<li><a href="../search-talent-new.html?q=TF14005">TF14005 · Hoarder</a> — Same race lock: Rodent</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

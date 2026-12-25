@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>0</strong> <em>(game default; only Mages start with 10)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -257,7 +257,7 @@
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
-<p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← AGI · <a href="../keywords/stat-def.html">DEF</a> pool ← STR · <a href="../keywords/stat-weakness.html">Weakness</a> ← SPI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,7 +280,7 @@
 <td>2</td>
 <td>4</td>
 <td>18</td>
-<td><strong>TBD</strong></td>
+<td><strong>AGI</strong></td>
 </tr>
 <tr>
 <td>initialDefence</td>
@@ -290,7 +290,7 @@
 <td>0</td>
 <td>0</td>
 <td>2</td>
-<td><strong>TBD</strong></td>
+<td><strong>STR</strong></td>
 </tr>
 <tr>
 <td>initialWeak</td>
@@ -300,17 +300,16 @@
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>TBD</strong></td>
+<td><strong>SPI</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
 <ul>
-<li>Raw: HP 6 · STR 2 · SPI 2 · AGI 6 · SPD 18 · Toughness 14 · LUK 0 · Mana 10/30</li>
-<li><em>(Combat pools — Attack: 18, Defence: 2, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+<li>HP 6 · <strong>STR 2 + 2 = 4</strong> · SPI 2 · <strong>AGI 6 + 18 = 24</strong> · SPD 18 · Toughness 14 · LUK 0 · Mana 0/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Infinite Cards</strong> (<code>UniqueDataTable.M12201_000</code>)</p>
@@ -718,73 +717,73 @@
 <h2 id="synergistic-talents-61-talents-kit-based-auto-generated">Synergistic Talents · 61 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="trigger-chain-34">Trigger chain · 34</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00033-stone-armor">TF00033 · Stone Armor</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF00041-soul-decay">TF00041 · Soul Decay</span> — Shared trigger: after defeat</li>
-<li><span class="broken-link" title="No page for TF00051-won-already">TF00051 · Won Already</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF00059-ammo-reload">TF00059 · Ammo Reload</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF01001-astral-light">TF01001 · Astral Light</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF01012-frost-echo">TF01012 · Frost Echo</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF01062-inner-balance">TF01062 · Inner Balance</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF11001-land-herald">TF11001 · Land Herald</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF11204-life-rain">TF11204 · Life Rain</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF11402-inspire-light">TF11402 · Inspire Light</span> — Shared trigger: turn start; Same element lock: Light</li>
-<li><span class="broken-link" title="No page for TF11501-dark-shroud">TF11501 · Dark Shroud</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF11503-endless-cycle">TF11503 · Endless Cycle</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF12302-rapid-breed">TF12302 · Rapid Breed</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF12304-explode-spore">TF12304 · Explode Spore</span> — Shared trigger: after defeat</li>
-<li><span class="broken-link" title="No page for TF12405-element-curse">TF12405 · Element Curse</span> — Shared trigger: after defeat</li>
-<li><span class="broken-link" title="No page for TF12802-tough-regen">TF12802 · Tough Regen</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF12805-sweet-scent">TF12805 · Sweet Scent</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF13205-tidal-shift">TF13205 · Tidal Shift</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF14305-abyss-call">TF14305 · Abyss Call</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF14404-earth-tap">TF14404 · Earth Tap</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF14601-blast-core">TF14601 · Blast Core</span> — Shared trigger: after defeat</li>
-<li><span class="broken-link" title="No page for TF15401-weathering-erosion">TF15401 · Weathering Erosion</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF15405-sandstorm-domain">TF15405 · Sandstorm Domain</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF15803-fading-spark">TF15803 · Fading Spark</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF15805-last-ember">TF15805 · Last Ember</span> — Shared trigger: after defeat</li>
-<li><span class="broken-link" title="No page for TF16002-dark-surge">TF16002 · Dark Surge</span> — Shared trigger: after defeat</li>
-<li><span class="broken-link" title="No page for TF16003-insatiable">TF16003 · Insatiable</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF16005-dark-shatter">TF16005 · Dark Shatter</span> — Shared trigger: after defeat</li>
-<li><span class="broken-link" title="No page for TF16202-ember-pearl">TF16202 · Ember Pearl</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF16302-soul-release">TF16302 · Soul Release</span> — Shared trigger: after defeat</li>
-<li><span class="broken-link" title="No page for TF16304-soul-forge">TF16304 · Soul Forge</span> — Shared trigger: after defeat</li>
-<li><span class="broken-link" title="No page for TF16605-bud-burst">TF16605 · Bud Burst</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF17105-tidal-foresight">TF17105 · Tidal Foresight</span> — Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF17501-core-meltdown">TF17501 · Core Meltdown</span> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF00033">TF00033 · Stone Armor</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF00041">TF00041 · Soul Decay</a> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF00051">TF00051 · Won Already</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF00059">TF00059 · Ammo Reload</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF01001">TF01001 · Astral Light</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF01012">TF01012 · Frost Echo</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF01062">TF01062 · Inner Balance</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF11001">TF11001 · Land Herald</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF11204">TF11204 · Life Rain</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF11402">TF11402 · Inspire Light</a> — Shared trigger: turn start; Same element lock: Light</li>
+<li><a href="../search-talent-new.html?q=TF11501">TF11501 · Dark Shroud</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF11503">TF11503 · Endless Cycle</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF12302">TF12302 · Rapid Breed</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF12304">TF12304 · Explode Spore</a> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF12405">TF12405 · Element Curse</a> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF12802">TF12802 · Tough Regen</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF12805">TF12805 · Sweet Scent</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF13205">TF13205 · Tidal Shift</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF14305">TF14305 · Abyss Call</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF14404">TF14404 · Earth Tap</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF14601">TF14601 · Blast Core</a> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF15401">TF15401 · Weathering Erosion</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF15405">TF15405 · Sandstorm Domain</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF15803">TF15803 · Fading Spark</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF15805">TF15805 · Last Ember</a> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF16002">TF16002 · Dark Surge</a> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF16003">TF16003 · Insatiable</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF16005">TF16005 · Dark Shatter</a> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF16202">TF16202 · Ember Pearl</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF16302">TF16302 · Soul Release</a> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF16304">TF16304 · Soul Forge</a> — Shared trigger: after defeat</li>
+<li><a href="../search-talent-new.html?q=TF16605">TF16605 · Bud Burst</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF17105">TF17105 · Tidal Foresight</a> — Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF17501">TF17501 · Core Meltdown</a> — Shared trigger: after defeat</li>
 </ul>
 <h3 id="stat-chain-7">Stat chain · 7</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00008-born-lucky">TF00008 · Born Lucky</span> — Shared stat: Luck</li>
-<li><span class="broken-link" title="No page for TF00068-lucky-aura">TF00068 · Lucky Aura</span> — Shared stat: Luck; Shared trigger: turn start</li>
-<li><span class="broken-link" title="No page for TF01005-bullseye">TF01005 · Bullseye</span> — Shared stat: Luck</li>
-<li><span class="broken-link" title="No page for TF01026-lucky-strike">TF01026 · Lucky Strike</span> — Shared stat: Luck</li>
-<li><span class="broken-link" title="No page for TF01048-prayers-of-all">TF01048 · Prayers of All</span> — Shared stat: Luck</li>
-<li><span class="broken-link" title="No page for TF10008-lucky-streak">TF10008 · Lucky Streak</span> — Shared stat: Luck</li>
-<li><span class="broken-link" title="No page for TF15804-flame-of-hope">TF15804 · Flame of Hope</span> — Shared stat: Luck</li>
+<li><a href="../search-talent-new.html?q=TF00008">TF00008 · Born Lucky</a> — Shared stat: Luck</li>
+<li><a href="../search-talent-new.html?q=TF00068">TF00068 · Lucky Aura</a> — Shared stat: Luck; Shared trigger: turn start</li>
+<li><a href="../search-talent-new.html?q=TF01005">TF01005 · Bullseye</a> — Shared stat: Luck</li>
+<li><a href="../search-talent-new.html?q=TF01026">TF01026 · Lucky Strike</a> — Shared stat: Luck</li>
+<li><a href="../search-talent-new.html?q=TF01048">TF01048 · Prayers of All</a> — Shared stat: Luck</li>
+<li><a href="../search-talent-new.html?q=TF10008">TF10008 · Lucky Streak</a> — Shared stat: Luck</li>
+<li><a href="../search-talent-new.html?q=TF15804">TF15804 · Flame of Hope</a> — Shared stat: Luck</li>
 </ul>
 <h3 id="same-restriction-pool-weak-20">Same restriction pool (weak) · 20</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10301-fixed-turret">TF10301 · Fixed Turret</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10302-precise-track">TF10302 · Precise Track</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10303-opportunist">TF10303 · Opportunist</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10304-burst-combo">TF10304 · Burst Combo</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10305-never-miss">TF10305 · Never Miss</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10306-kite-master">TF10306 · Kite Master</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10307-long-range">TF10307 · Long Range</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10308-take-cover">TF10308 · Take Cover</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10309-boot-master">TF10309 · Boot Master</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10310-bullet-screen">TF10310 · Bullet Screen</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF11401-purify-light">TF11401 · Purify Light</span> — Same element lock: Light</li>
-<li><span class="broken-link" title="No page for TF11403-indomitable">TF11403 · Indomitable</span> — Same element lock: Light</li>
-<li><span class="broken-link" title="No page for TF11404-firm-faith">TF11404 · Firm Faith</span> — Same element lock: Light</li>
-<li><span class="broken-link" title="No page for TF11405-flawless-form">TF11405 · Flawless Form</span> — Same element lock: Light</li>
-<li><span class="broken-link" title="No page for TF11406-weaken-hostility">TF11406 · Weaken Hostility</span> — Same element lock: Light</li>
-<li><span class="broken-link" title="No page for TF13901-hyperactive">TF13901 · Hyperactive</span> — Same race lock: Leporine</li>
-<li><span class="broken-link" title="No page for TF13902-harmless-look">TF13902 · Harmless Look</span> — Same race lock: Leporine</li>
-<li><span class="broken-link" title="No page for TF13903-early-warning">TF13903 · Early Warning</span> — Same race lock: Leporine</li>
-<li><span class="broken-link" title="No page for TF13904-pacifist">TF13904 · Pacifist</span> — Same race lock: Leporine</li>
-<li><span class="broken-link" title="No page for TF13905-long-reach">TF13905 · Long Reach</span> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF10301">TF10301 · Fixed Turret</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10302">TF10302 · Precise Track</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10303">TF10303 · Opportunist</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10304">TF10304 · Burst Combo</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10305">TF10305 · Never Miss</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10306">TF10306 · Kite Master</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10307">TF10307 · Long Range</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10308">TF10308 · Take Cover</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10309">TF10309 · Boot Master</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10310">TF10310 · Bullet Screen</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF11401">TF11401 · Purify Light</a> — Same element lock: Light</li>
+<li><a href="../search-talent-new.html?q=TF11403">TF11403 · Indomitable</a> — Same element lock: Light</li>
+<li><a href="../search-talent-new.html?q=TF11404">TF11404 · Firm Faith</a> — Same element lock: Light</li>
+<li><a href="../search-talent-new.html?q=TF11405">TF11405 · Flawless Form</a> — Same element lock: Light</li>
+<li><a href="../search-talent-new.html?q=TF11406">TF11406 · Weaken Hostility</a> — Same element lock: Light</li>
+<li><a href="../search-talent-new.html?q=TF13901">TF13901 · Hyperactive</a> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF13902">TF13902 · Harmless Look</a> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF13903">TF13903 · Early Warning</a> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF13904">TF13904 · Pacifist</a> — Same race lock: Leporine</li>
+<li><a href="../search-talent-new.html?q=TF13905">TF13905 · Long Reach</a> — Same race lock: Leporine</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

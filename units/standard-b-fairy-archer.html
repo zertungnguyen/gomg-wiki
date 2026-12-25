@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>0</strong> <em>(game default; only Mages start with 10)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -257,7 +257,7 @@
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
-<p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← AGI · <a href="../keywords/stat-def.html">DEF</a> pool ← STR · <a href="../keywords/stat-weakness.html">Weakness</a> ← SPI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,7 +280,7 @@
 <td>0</td>
 <td>2</td>
 <td>14</td>
-<td><strong>TBD</strong></td>
+<td><strong>AGI</strong></td>
 </tr>
 <tr>
 <td>initialDefence</td>
@@ -290,7 +290,7 @@
 <td>2</td>
 <td>0</td>
 <td>4</td>
-<td><strong>TBD</strong></td>
+<td><strong>STR</strong></td>
 </tr>
 <tr>
 <td>initialWeak</td>
@@ -300,17 +300,16 @@
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>TBD</strong></td>
+<td><strong>SPI</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
 <ul>
-<li>Raw: HP 6 · STR 2 · SPI 2 · AGI 2 · SPD 12 · Toughness 18 · LUK 0 · Mana 10/30</li>
-<li><em>(Combat pools — Attack: 14, Defence: 4, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+<li>HP 6 · <strong>STR 2 + 4 = 6</strong> · SPI 2 · <strong>AGI 2 + 14 = 16</strong> · SPD 12 · Toughness 18 · LUK 0 · Mana 0/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Precise Arrow</strong> (<code>UniqueDataTable.M32101</code>)</p>
@@ -712,55 +711,55 @@
 <h2 id="synergistic-talents-43-talents-kit-based-auto-generated">Synergistic Talents · 43 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="status-chain-9">Status chain · 9</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00023-thorn-vines">TF00023 · Thorn Vines</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="No page for TF00062-quicksand-trap">TF00062 · Quicksand Trap</span> — Shared status: Slow; Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF01049-endless-sands">TF01049 · Endless Sands</span> — Shared status: Slow; Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF11003-tangle-bind">TF11003 · Tangle Bind</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="No page for TF12104-slime-prey">TF12104 · Slime Prey</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="No page for TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="No page for TF15403-sand-prison">TF15403 · Sand Prison</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="No page for TF15404-guardian-sands">TF15404 · Guardian Sands</span> — Shared status: Slow</li>
-<li><span class="broken-link" title="No page for TF15405-sandstorm-domain">TF15405 · Sandstorm Domain</span> — Shared status: Slow</li>
+<li><a href="../search-talent-new.html?q=TF00023">TF00023 · Thorn Vines</a> — Shared status: Slow</li>
+<li><a href="../search-talent-new.html?q=TF00062">TF00062 · Quicksand Trap</a> — Shared status: Slow; Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF01049">TF01049 · Endless Sands</a> — Shared status: Slow; Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF11003">TF11003 · Tangle Bind</a> — Shared status: Slow</li>
+<li><a href="../search-talent-new.html?q=TF12104">TF12104 · Slime Prey</a> — Shared status: Slow</li>
+<li><a href="../search-talent-new.html?q=TF15402">TF15402 · Softened Ground</a> — Shared status: Slow</li>
+<li><a href="../search-talent-new.html?q=TF15403">TF15403 · Sand Prison</a> — Shared status: Slow</li>
+<li><a href="../search-talent-new.html?q=TF15404">TF15404 · Guardian Sands</a> — Shared status: Slow</li>
+<li><a href="../search-talent-new.html?q=TF15405">TF15405 · Sandstorm Domain</a> — Shared status: Slow</li>
 </ul>
 <h3 id="stat-chain-15">Stat chain · 15</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00007-endless-blades">TF00007 · Endless Blades</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF00017-air-pressure">TF00017 · Air Pressure</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF00026-unending">TF00026 · Unending</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF00050-kinetic-use">TF00050 · Kinetic Use</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF00063-choking-bind">TF00063 · Choking Bind</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF10006-nimble-limbs">TF10006 · Nimble Limbs</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF10306-kite-master">TF10306 · Kite Master</span> — Shared stat: SPD; Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF12502-toy-prey">TF12502 · Toy Prey</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF12901-swift-pounce">TF12901 · Swift Pounce</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF13402-gear-mastery">TF13402 · Gear Mastery</span> — Shared stat: SPD; Same race lock: Relic Soul</li>
-<li><span class="broken-link" title="No page for TF13701-high-speed">TF13701 · High Speed</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF13901-hyperactive">TF13901 · Hyperactive</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF17302-motion-vision">TF17302 · Motion Vision</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF17404-ancient-will">TF17404 · Ancient Will</span> — Shared stat: SPD</li>
-<li><span class="broken-link" title="No page for TF17504-kinetic-conversion">TF17504 · Kinetic Conversion</span> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00007">TF00007 · Endless Blades</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00017">TF00017 · Air Pressure</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00026">TF00026 · Unending</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00050">TF00050 · Kinetic Use</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF00063">TF00063 · Choking Bind</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF10006">TF10006 · Nimble Limbs</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF10306">TF10306 · Kite Master</a> — Shared stat: SPD; Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF12502">TF12502 · Toy Prey</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF12901">TF12901 · Swift Pounce</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF13402">TF13402 · Gear Mastery</a> — Shared stat: SPD; Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF13701">TF13701 · High Speed</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF13901">TF13901 · Hyperactive</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF17302">TF17302 · Motion Vision</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF17404">TF17404 · Ancient Will</a> — Shared stat: SPD</li>
+<li><a href="../search-talent-new.html?q=TF17504">TF17504 · Kinetic Conversion</a> — Shared stat: SPD</li>
 </ul>
 <h3 id="same-restriction-pool-weak-19">Same restriction pool (weak) · 19</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10301-fixed-turret">TF10301 · Fixed Turret</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10302-precise-track">TF10302 · Precise Track</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10303-opportunist">TF10303 · Opportunist</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10304-burst-combo">TF10304 · Burst Combo</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10305-never-miss">TF10305 · Never Miss</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10307-long-range">TF10307 · Long Range</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10308-take-cover">TF10308 · Take Cover</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10309-boot-master">TF10309 · Boot Master</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10310-bullet-screen">TF10310 · Bullet Screen</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF11101-berserk-wind">TF11101 · Berserk Wind</span> — Same element lock: Wind</li>
-<li><span class="broken-link" title="No page for TF11102-blood-drain">TF11102 · Blood Drain</span> — Same element lock: Wind</li>
-<li><span class="broken-link" title="No page for TF11103-power-decay">TF11103 · Power Decay</span> — Same element lock: Wind</li>
-<li><span class="broken-link" title="No page for TF11104-wind-dance">TF11104 · Wind Dance</span> — Same element lock: Wind</li>
-<li><span class="broken-link" title="No page for TF11105-mana-void">TF11105 · Mana Void</span> — Same element lock: Wind</li>
-<li><span class="broken-link" title="No page for TF11106-storm-eye">TF11106 · Storm Eye</span> — Same element lock: Wind</li>
-<li><span class="broken-link" title="No page for TF13401-eternal-will">TF13401 · Eternal Will</span> — Same race lock: Relic Soul</li>
-<li><span class="broken-link" title="No page for TF13403-bloodless">TF13403 · Bloodless</span> — Same race lock: Relic Soul</li>
-<li><span class="broken-link" title="No page for TF13404-ring-master">TF13404 · Ring Master</span> — Same race lock: Relic Soul</li>
-<li><span class="broken-link" title="No page for TF13405-fearless-weak">TF13405 · Fearless Weak</span> — Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF10301">TF10301 · Fixed Turret</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10302">TF10302 · Precise Track</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10303">TF10303 · Opportunist</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10304">TF10304 · Burst Combo</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10305">TF10305 · Never Miss</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10307">TF10307 · Long Range</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10308">TF10308 · Take Cover</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10309">TF10309 · Boot Master</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10310">TF10310 · Bullet Screen</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF11101">TF11101 · Berserk Wind</a> — Same element lock: Wind</li>
+<li><a href="../search-talent-new.html?q=TF11102">TF11102 · Blood Drain</a> — Same element lock: Wind</li>
+<li><a href="../search-talent-new.html?q=TF11103">TF11103 · Power Decay</a> — Same element lock: Wind</li>
+<li><a href="../search-talent-new.html?q=TF11104">TF11104 · Wind Dance</a> — Same element lock: Wind</li>
+<li><a href="../search-talent-new.html?q=TF11105">TF11105 · Mana Void</a> — Same element lock: Wind</li>
+<li><a href="../search-talent-new.html?q=TF11106">TF11106 · Storm Eye</a> — Same element lock: Wind</li>
+<li><a href="../search-talent-new.html?q=TF13401">TF13401 · Eternal Will</a> — Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF13403">TF13403 · Bloodless</a> — Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF13404">TF13404 · Ring Master</a> — Same race lock: Relic Soul</li>
+<li><a href="../search-talent-new.html?q=TF13405">TF13405 · Fearless Weak</a> — Same race lock: Relic Soul</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

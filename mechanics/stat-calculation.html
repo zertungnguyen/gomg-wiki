@@ -123,21 +123,21 @@ DEX = same pattern with 敏捷
 <p>For each level <code>i</code> from 1 to <code>role.level</code>:</p>
 <ul>
 <li>index = <code>i % 10</code></li>
-<li>For each of the 5 axes, look up <code>axis.GrowthType{index+1}</code> (CN stat name)</li>
-<li>Add 1 to that stat in the level-attr accumulator</li>
+<li>For each of the 5 axes, look up <code>axis.UpgAttrName[index]</code> (CN stat name). The list is <code>[GrowthType10, GrowthType1, GrowthType2 … GrowthType9]</code>, so level 1 reads <code>GrowthType1</code>, level 9 reads <code>GrowthType9</code> and level 10 reads <code>GrowthType10</code></li>
+<li>Add 1 to that stat in the level-attr accumulator (an empty cell adds nothing)</li>
 </ul>
-<p>So at level N, each axis has contributed <code>N</code> stat points distributed across its 10-position growth cycle.</p>
+<p>So at level N, each axis has contributed up to <code>N</code> stat points distributed across its 10-position growth cycle. Only the Tier axis has empty cells: C adds nothing, B adds HP on 5 of every 10 levels, A and S add HP on every level.</p>
 <p>Example for a Warrior (axis.GrowthType1..10 = HP, STR, HP, STR, HP, INT, HP, STR, Tough, INT):</p>
 <ul>
-<li>Level 1: +STR (idx 1 → GrowthType2)</li>
-<li>Level 2: +HP (idx 2 → GrowthType3)</li>
+<li>Level 1: +HP (idx 1 → GrowthType1)</li>
+<li>Level 2: +STR (idx 2 → GrowthType2)</li>
 <li>...</li>
-<li>Level 10: +HP (idx 0 → GrowthType1)</li>
-<li>Level 11: +STR (idx 1 → GrowthType2)</li>
+<li>Level 10: +INT (idx 0 → GrowthType10)</li>
+<li>Level 11: +HP (idx 1 → GrowthType1)</li>
 <li>...</li>
 </ul>
-<p>→ Over 10 levels: +5 HP, +3 STR, +1 INT, +1 Tough from the Class axis alone. Multiply by 5 axes for the full level-scaling rate.</p>
-<p>This is the "soft" stat growth — at level 100, a unit's CONS modifier is roughly <code>50</code> from level alone.</p>
+<p>→ Over 10 levels: +4 HP, +3 STR, +2 INT, +1 Tough from the Class axis alone. The other 4 axes add their own points on top.</p>
+<p>This is the "soft" stat growth. At level 100 an A or S unit has +100 CONS from the Tier axis alone (HP on every level), plus what its other four axes put into HP.</p>
 <h2 id="stage-4-gearsum-equiphelpergetequipattrequip">Stage 4 — GearSum (<code>Σ EquipHelper.GetEquipAttr(equip)</code>)</h2>
 <p>For each gear slot (10 total — Main / Off / Head / Body / Gloves / Belt / Shoes / Necklace / Ring / Badge):</p>
 <pre><code>attr.CONS  = equip.data.CONS

@@ -38,7 +38,7 @@
 <p><strong>Source tables:</strong> <code>data-session/mgg_datamine/GodstoneDataTable.md</code> (8 Jewels), <code>data-session/mgg_datamine/GodstoneEffectDataTable.md</code> (88 effects), <code>data-session/mgg_datamine/GoldenVaultDataTable.md</code> (25 vault entries). Shipped in manifest <code>Main_2026-05-27-1013</code>. <code>MainScripts.dll</code> byte-identical to prior pull — no new gameplay-logic classes. New content runs via DataTable additions only (existing infra).</p>
 </blockquote>
 <h2 id="tldr">TL;DR</h2>
-<p><strong>Jewels</strong> (神石, in-game EN: "Jewel") are crafting currencies used to roll affixes onto gear — a Path-of-Exile-style orb system where each Jewel type biases results toward a specific effect category (stat buffs, offensive modifiers, debuff-application, etc.). <strong>GoldenVault</strong> (黄金宝库) is a weighted loot box that drops Jewels (among gear, runes, and consumables), with higher Vault Levels unlocking higher-rarity Jewels and loot. Together they extend gear progression beyond the base <a href="../mechanics/starup.html">star-up</a> system: star-up amplifies fixed base stats, while Jewels add rolled free-form affixes layered on top.</p>
+<p><strong>Jewels</strong> (神石, in-game EN: "Jewel") are crafting currencies used to roll affixes onto gear — a Path-of-Exile-style orb system where each Jewel type biases results toward a specific effect category (stat buffs, offensive modifiers, debuff-application, etc.). <strong>GoldenVault</strong> (黄金宝库) is a vault of 25 weighted-random treasures in three layers (outer, inner, core) that holds Jewels among gear, runes and consumables; each layer is unlocked with Gold and gives one treasure, and the layers nearer the core hold the higher-rarity Jewels and loot. Together they extend gear progression beyond the base <a href="../mechanics/starup.html">star-up</a> system: star-up amplifies fixed base stats, while Jewels add rolled free-form affixes layered on top.</p>
 <hr>
 <h2 id="jewel-catalog">Jewel catalog</h2>
 <p>All 8 Jewels from <code>GodstoneDataTable</code>. <code>Weight</code> is the drop weight inside GoldenVault (lower = rarer). <code>Pool size</code> = count of effects in <code>GodstoneEffectDataTable</code> that share the same <code>Type</code> as the Jewel's <code>Tag</code>.</p>
@@ -254,8 +254,8 @@
 <p>The Value bucket merits attention: it covers single-stat flat bonuses (STR / SPI / AGI / HP / SPD / Toughness at C-rarity), dual-stat combos (all 6 pairings of the 3 combat stats + secondary stats at B-rarity), and the mana-family stats (Starting Mana, Max Mana, Action Mana, Hit Mana, Luck) at A/S-rarity. <strong>Mana stats are only reachable via White Jewel or Clear Jewel</strong> — no other targeted Jewel covers the Value bucket.</p>
 <hr>
 <h2 id="goldenvault">GoldenVault</h2>
-<p><code>GoldenVaultDataTable</code> defines the weighted-random loot pool for the GoldenVault (黄金宝库) loot box. It has <strong>25 entries</strong> across <strong>5 rarity sets</strong>, each set containing 6 drop categories (Jewels / Gear-normal / Runes / Gear-Legacy / Clover / Items):</p>
-<p>The <code>Level</code> field on each row lists which Vault Level(s) can produce that entry. Think of it as "rarity gate": lower-rarity sets appear in more Vault Levels, higher-rarity sets are gated to higher Levels.</p>
+<p><code>GoldenVaultDataTable</code> defines the weighted-random loot pool of the GoldenVault (黄金宝库). It has <strong>25 entries</strong> across <strong>5 rarity sets</strong>, each set containing 6 drop categories (Jewels / Gear-normal / Runes / Gear-Legacy / Clover / Items):</p>
+<p>The <code>Level</code> field on each row lists which layer(s) of a vault can hold that entry: <code>1</code> is the outer layer, <code>2</code> the inner layer, <code>3</code> the core. Lower-rarity sets sit in the outer layers, higher-rarity sets nearer the core.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -323,7 +323,7 @@
 </tbody>
 </table></div>
 <p>The SS-tier set has only 1 entry (<code>BK00001_041</code>): a random SS Legacy gear, Weight=1. No SS Jewel entry exists — the highest Jewel rarity is S (Violet Jewel).</p>
-<p><strong>Vault Level</strong> appears to control which rarity sets the player can draw from on a single pull. Vault Level 1 can land on C/B/A rows; Level 2 adds S rows; Level 3 adds the SS row. How the player advances Vault Level (spending currency, completing stages, etc.) is not encoded in the DataTable — see <a href="#open-questions">Open questions</a>.</p>
+<p><strong><code>Level</code> is a layer of one vault, not a level the player advances.</strong> The game's own text (<code>Divine_Stone_UI_Map_Text01..03</code>) says: spend Gold to unlock the vault's outer, inner and core layers, then take one treasure from each layer. The save format lays a vault's 25 treasures on a 5×5 grid: the 16 on the edge are the outer layer, the 8 inside them the inner layer, the middle one the core. The outer layer holds C/B/A rows, the inner layer B/A/S rows, the core A/S/SS rows. The Gold price of a layer is not in the game files — see <a href="#open-questions">Open questions</a>.</p>
 <p><strong>Weight structure per category within each set</strong> (from <code>Weight</code> column):</p>
 <div class="table-wrap"><table>
 <thead>
@@ -395,8 +395,8 @@ How many Jewel-rolled affixes can a single gear piece carry simultaneously? Data
 <pre><code class="language-json">&quot;更容易出现{0}相关的词缀。&quot;: &quot;More likely to roll {0}-related affixes.&quot;
 </code></pre>
 <p>Then re-run <code>py data-session/tools/translate.py</code> to refresh all MDs. <strong>Deferred</strong> — not blocking for wiki or web use; Clear Jewel's description already translates correctly.</p>
-<p><strong>5. GoldenVault Level advancement</strong>
-The mechanic by which the player advances from Vault Level 1 → 2 → 3 is not in any DataTable. Not yet verified in-game.</p>
+<p><strong>5. GoldenVault layer prices</strong>
+The Gold it costs to unlock each layer is not in any DataTable or decompiled file. Community data gives 10,000 / 20,000 / 40,000 Gold for the outer layer, inner layer and core; not confirmed in the game. How the 25 treasures of a vault are rolled is server-side.</p>
 <hr>
 <h2 id="source-references">Source references</h2>
 <ul>

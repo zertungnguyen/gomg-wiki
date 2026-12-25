@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>10</strong> <em>(Mage class bonus; other classes start at 0)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -309,7 +309,7 @@
 <li>HP 5 · STR 4 · <strong>SPI 4 + 21 = 25</strong> · <strong>AGI 2 + 4 = 6</strong> · SPD 12 · Toughness 16 · LUK 0 · Mana 10/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>School Rush</strong> (<code>UniqueDataTable.M13105</code>)</p>
@@ -717,27 +717,27 @@
 <h2 id="synergistic-talents-21-talents-kit-based-auto-generated">Synergistic Talents · 21 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="same-restriction-pool-weak-21">Same restriction pool (weak) · 21</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10201-gifted">TF10201 · Gifted</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10202-spell-demo">TF10202 · Spell Demo</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10203-mage-guild">TF10203 · Mage Guild</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10204-spell-pierce">TF10204 · Spell Pierce</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10205-multicast">TF10205 · Multicast</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10206-curse-focus">TF10206 · Curse Focus</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10207-tool-master">TF10207 · Tool Master</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10208-mana-resonate">TF10208 · Mana Resonate</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10209-ruin-storm">TF10209 · Ruin Storm</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10210-mana-lock">TF10210 · Mana Lock</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF11201-humid-breath">TF11201 · Humid Breath</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11202-deep-freeze">TF11202 · Deep Freeze</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11203-spotless">TF11203 · Spotless</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11204-life-rain">TF11204 · Life Rain</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11205-water-mirror">TF11205 · Water Mirror</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11206-water-absorb">TF11206 · Water Absorb</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF13101-rebels-wrath">TF13101 · Rebel's Wrath</span> — Same race lock: Draconic</li>
-<li><span class="broken-link" title="No page for TF13102-spellbreak-scale">TF13102 · Spellbreak Scale</span> — Same race lock: Draconic</li>
-<li><span class="broken-link" title="No page for TF13103-dragon-awe">TF13103 · Dragon Awe</span> — Same race lock: Draconic</li>
-<li><span class="broken-link" title="No page for TF13104-legend-creature">TF13104 · Legend Creature</span> — Same race lock: Draconic</li>
-<li><span class="broken-link" title="No page for TF13105-grand-entrance">TF13105 · Grand Entrance</span> — Same race lock: Draconic</li>
+<li><a href="../search-talent-new.html?q=TF10201">TF10201 · Gifted</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10202">TF10202 · Spell Demo</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10203">TF10203 · Mage Guild</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10204">TF10204 · Spell Pierce</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10205">TF10205 · Multicast</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10206">TF10206 · Curse Focus</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10207">TF10207 · Tool Master</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10208">TF10208 · Mana Resonate</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10209">TF10209 · Ruin Storm</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10210">TF10210 · Mana Lock</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF11201">TF11201 · Humid Breath</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11202">TF11202 · Deep Freeze</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11203">TF11203 · Spotless</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11204">TF11204 · Life Rain</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11205">TF11205 · Water Mirror</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11206">TF11206 · Water Absorb</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF13101">TF13101 · Rebel's Wrath</a> — Same race lock: Draconic</li>
+<li><a href="../search-talent-new.html?q=TF13102">TF13102 · Spellbreak Scale</a> — Same race lock: Draconic</li>
+<li><a href="../search-talent-new.html?q=TF13103">TF13103 · Dragon Awe</a> — Same race lock: Draconic</li>
+<li><a href="../search-talent-new.html?q=TF13104">TF13104 · Legend Creature</a> — Same race lock: Draconic</li>
+<li><a href="../search-talent-new.html?q=TF13105">TF13105 · Grand Entrance</a> — Same race lock: Draconic</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

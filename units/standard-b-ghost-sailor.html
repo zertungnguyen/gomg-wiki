@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>0</strong> <em>(game default; only Mages start with 10)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -257,7 +257,7 @@
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
-<p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← STR · <a href="../keywords/stat-def.html">DEF</a> pool ← SPI · <a href="../keywords/stat-weakness.html">Weakness</a> ← AGI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,7 +280,7 @@
 <td>2</td>
 <td>2</td>
 <td>16</td>
-<td><strong>TBD</strong></td>
+<td><strong>STR</strong></td>
 </tr>
 <tr>
 <td>initialDefence</td>
@@ -290,7 +290,7 @@
 <td>0</td>
 <td>0</td>
 <td>2</td>
-<td><strong>TBD</strong></td>
+<td><strong>SPI</strong></td>
 </tr>
 <tr>
 <td>initialWeak</td>
@@ -300,17 +300,16 @@
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>TBD</strong></td>
+<td><strong>AGI</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
 <ul>
-<li>Raw: HP 12 · STR 4 · SPI 2 · AGI 0 · SPD 8 · Toughness 16 · LUK 0 · Mana 10/30</li>
-<li><em>(Combat pools — Attack: 16, Defence: 2, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+<li>HP 12 · <strong>STR 4 + 16 = 20</strong> · <strong>SPI 2 + 2 = 4</strong> · AGI 0 · SPD 8 · Toughness 16 · LUK 0 · Mana 0/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Lifesteal Strike</strong> (<code>UniqueDataTable.M41101</code>)</p>
@@ -717,68 +716,68 @@
 <h2 id="synergistic-talents-53-talents-kit-based-auto-generated">Synergistic Talents · 53 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="trigger-chain-4">Trigger chain · 4</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00012-elemental-reaction">TF00012 · Elemental Reaction</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF17103-cycle-strike">TF17103 · Cycle Strike</span> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF00012">TF00012 · Elemental Reaction</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF12204">TF12204 · Bandit Nature</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF15402">TF15402 · Softened Ground</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF17103">TF17103 · Cycle Strike</a> — Shared trigger: after attack</li>
 </ul>
 <h3 id="action-type-chain-27">Action-type chain · 27</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00007-endless-blades">TF00007 · Endless Blades</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF00013-spell-boost">TF00013 · Spell Boost</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF00028-perfect-aim">TF00028 · Perfect Aim</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF00029-frost-hunt">TF00029 · Frost Hunt</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF01014-sharp-feathers">TF01014 · Sharp Feathers</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF01015-frost-wind">TF01015 · Frost Wind</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF01047-target-lock">TF01047 · Target Lock</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF01052-astral-double">TF01052 · Astral Double</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF01068-deep-wounds">TF01068 · Deep Wounds</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF10301-fixed-turret">TF10301 · Fixed Turret</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF10302-precise-track">TF10302 · Precise Track</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF10304-burst-combo">TF10304 · Burst Combo</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF10307-long-range">TF10307 · Long Range</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF10310-bullet-screen">TF10310 · Bullet Screen</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF11003-tangle-bind">TF11003 · Tangle Bind</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF11101-berserk-wind">TF11101 · Berserk Wind</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF11104-wind-dance">TF11104 · Wind Dance</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF11505-shadow-follow">TF11505 · Shadow Follow</span> — Shared action type: follow; Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF12301-flexible-body">TF12301 · Flexible Body</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF12502-toy-prey">TF12502 · Toy Prey</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF12602-pack-hunt">TF12602 · Pack Hunt</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF12605-blood-hunt">TF12605 · Blood Hunt</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF12704-desperate-frenzy">TF12704 · Desperate Frenzy</span> — Shared action type: follow; Same race lock: Undead</li>
-<li><span class="broken-link" title="No page for TF12901-swift-pounce">TF12901 · Swift Pounce</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF13702-long-march">TF13702 · Long March</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF14402-hurl-object">TF14402 · Hurl Object</span> — Shared action type: follow</li>
-<li><span class="broken-link" title="No page for TF15901-tough-hide">TF15901 · Tough Hide</span> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF00007">TF00007 · Endless Blades</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF00013">TF00013 · Spell Boost</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF00028">TF00028 · Perfect Aim</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF00029">TF00029 · Frost Hunt</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF01014">TF01014 · Sharp Feathers</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF01015">TF01015 · Frost Wind</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF01047">TF01047 · Target Lock</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF01052">TF01052 · Astral Double</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF01068">TF01068 · Deep Wounds</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF10301">TF10301 · Fixed Turret</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF10302">TF10302 · Precise Track</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF10304">TF10304 · Burst Combo</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF10307">TF10307 · Long Range</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF10310">TF10310 · Bullet Screen</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF11003">TF11003 · Tangle Bind</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF11101">TF11101 · Berserk Wind</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF11104">TF11104 · Wind Dance</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF11505">TF11505 · Shadow Follow</a> — Shared action type: follow; Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF12301">TF12301 · Flexible Body</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF12502">TF12502 · Toy Prey</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF12602">TF12602 · Pack Hunt</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF12605">TF12605 · Blood Hunt</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF12704">TF12704 · Desperate Frenzy</a> — Shared action type: follow; Same race lock: Undead</li>
+<li><a href="../search-talent-new.html?q=TF12901">TF12901 · Swift Pounce</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF13702">TF13702 · Long March</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF14402">TF14402 · Hurl Object</a> — Shared action type: follow</li>
+<li><a href="../search-talent-new.html?q=TF15901">TF15901 · Tough Hide</a> — Shared action type: follow</li>
 </ul>
 <h3 id="stat-chain-4">Stat chain · 4</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10001-strong">TF10001 · Strong</span> — Shared stat: STR</li>
-<li><span class="broken-link" title="No page for TF10104-war-trample">TF10104 · War Trample</span> — Shared stat: STR; Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF13703-divine-strength">TF13703 · Divine Strength</span> — Shared stat: STR</li>
-<li><span class="broken-link" title="No page for TF17301-powerful-hind-legs">TF17301 · Powerful Hind Legs</span> — Shared stat: STR</li>
+<li><a href="../search-talent-new.html?q=TF10001">TF10001 · Strong</a> — Shared stat: STR</li>
+<li><a href="../search-talent-new.html?q=TF10104">TF10104 · War Trample</a> — Shared stat: STR; Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF13703">TF13703 · Divine Strength</a> — Shared stat: STR</li>
+<li><a href="../search-talent-new.html?q=TF17301">TF17301 · Powerful Hind Legs</a> — Shared stat: STR</li>
 </ul>
 <h3 id="same-restriction-pool-weak-18">Same restriction pool (weak) · 18</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10101-guard-master">TF10101 · Guard Master</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10102-unbreakable-defense">TF10102 · Unbreakable Defense</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10103-anger-counter">TF10103 · Anger Counter</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10105-shield-taunt">TF10105 · Shield Taunt</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10106-aura-pressure">TF10106 · Aura Pressure</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10107-pommel-strike">TF10107 · Pommel Strike</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10108-armor-expert">TF10108 · Armor Expert</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10109-focus-defense">TF10109 · Focus Defense</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10110-stand-firm">TF10110 · Stand Firm</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF11501-dark-shroud">TF11501 · Dark Shroud</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11502-terror-aura">TF11502 · Terror Aura</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11503-endless-cycle">TF11503 · Endless Cycle</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11504-potion-craft">TF11504 · Potion Craft</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11506-shadow-lurk">TF11506 · Shadow Lurk</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF12701-livings-bane">TF12701 · Living's Bane</span> — Same race lock: Undead</li>
-<li><span class="broken-link" title="No page for TF12702-soul-curse">TF12702 · Soul Curse</span> — Same race lock: Undead</li>
-<li><span class="broken-link" title="No page for TF12703-soul-drain">TF12703 · Soul Drain</span> — Same race lock: Undead</li>
-<li><span class="broken-link" title="No page for TF12705-terror-ritual">TF12705 · Terror Ritual</span> — Same race lock: Undead</li>
+<li><a href="../search-talent-new.html?q=TF10101">TF10101 · Guard Master</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10102">TF10102 · Unbreakable Defense</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10103">TF10103 · Anger Counter</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10105">TF10105 · Shield Taunt</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10106">TF10106 · Aura Pressure</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10107">TF10107 · Pommel Strike</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10108">TF10108 · Armor Expert</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10109">TF10109 · Focus Defense</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10110">TF10110 · Stand Firm</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF11501">TF11501 · Dark Shroud</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11502">TF11502 · Terror Aura</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11503">TF11503 · Endless Cycle</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11504">TF11504 · Potion Craft</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11506">TF11506 · Shadow Lurk</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF12701">TF12701 · Living's Bane</a> — Same race lock: Undead</li>
+<li><a href="../search-talent-new.html?q=TF12702">TF12702 · Soul Curse</a> — Same race lock: Undead</li>
+<li><a href="../search-talent-new.html?q=TF12703">TF12703 · Soul Drain</a> — Same race lock: Undead</li>
+<li><a href="../search-talent-new.html?q=TF12705">TF12705 · Terror Ritual</a> — Same race lock: Undead</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>0</strong> <em>(game default; only Mages start with 10)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -257,7 +257,7 @@
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
-<p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← STR · <a href="../keywords/stat-def.html">DEF</a> pool ← SPI · <a href="../keywords/stat-weakness.html">Weakness</a> ← AGI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,7 +280,7 @@
 <td>2</td>
 <td>2</td>
 <td>16</td>
-<td><strong>TBD</strong></td>
+<td><strong>STR</strong></td>
 </tr>
 <tr>
 <td>initialDefence</td>
@@ -290,7 +290,7 @@
 <td>0</td>
 <td>0</td>
 <td>2</td>
-<td><strong>TBD</strong></td>
+<td><strong>SPI</strong></td>
 </tr>
 <tr>
 <td>initialWeak</td>
@@ -300,17 +300,16 @@
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>TBD</strong></td>
+<td><strong>AGI</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
 <ul>
-<li>Raw: HP 10 · STR 4 · SPI 0 · AGI 6 · SPD 10 · Toughness 12 · LUK 0 · Mana 10/30</li>
-<li><em>(Combat pools — Attack: 16, Defence: 2, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+<li>HP 10 · <strong>STR 4 + 16 = 20</strong> · <strong>SPI 0 + 2 = 2</strong> · AGI 6 · SPD 10 · Toughness 12 · LUK 0 · Mana 0/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Greatsword Sweep</strong> (<code>UniqueDataTable.M11105</code>)</p>
@@ -708,47 +707,47 @@
 <h2 id="synergistic-talents-35-talents-kit-based-auto-generated">Synergistic Talents · 35 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="status-chain-11">Status chain · 11</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00002-frost-backlash">TF00002 · Frost Backlash</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00027-ice-shatter">TF00027 · Ice Shatter</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00029-frost-hunt">TF00029 · Frost Hunt</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF00031-chill-aura">TF00031 · Chill Aura</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01003-hypothermia">TF01003 · Hypothermia</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01012-frost-echo">TF01012 · Frost Echo</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01015-frost-wind">TF01015 · Frost Wind</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01017-chill-formula">TF01017 · Chill Formula</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01032-frost-resist">TF01032 · Frost Resist</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF01033-frostweb-bind">TF01033 · Frostweb Bind</span> — Shared status: Chill</li>
-<li><span class="broken-link" title="No page for TF11202-deep-freeze">TF11202 · Deep Freeze</span> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00002">TF00002 · Frost Backlash</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00027">TF00027 · Ice Shatter</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00029">TF00029 · Frost Hunt</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF00031">TF00031 · Chill Aura</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01003">TF01003 · Hypothermia</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01012">TF01012 · Frost Echo</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01015">TF01015 · Frost Wind</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01017">TF01017 · Chill Formula</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01032">TF01032 · Frost Resist</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF01033">TF01033 · Frostweb Bind</a> — Shared status: Chill</li>
+<li><a href="../search-talent-new.html?q=TF11202">TF11202 · Deep Freeze</a> — Shared status: Chill</li>
 </ul>
 <h3 id="stat-chain-4">Stat chain · 4</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10001-strong">TF10001 · Strong</span> — Shared stat: STR</li>
-<li><span class="broken-link" title="No page for TF10104-war-trample">TF10104 · War Trample</span> — Shared stat: STR; Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF13703-divine-strength">TF13703 · Divine Strength</span> — Shared stat: STR</li>
-<li><span class="broken-link" title="No page for TF17301-powerful-hind-legs">TF17301 · Powerful Hind Legs</span> — Shared stat: STR</li>
+<li><a href="../search-talent-new.html?q=TF10001">TF10001 · Strong</a> — Shared stat: STR</li>
+<li><a href="../search-talent-new.html?q=TF10104">TF10104 · War Trample</a> — Shared stat: STR; Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF13703">TF13703 · Divine Strength</a> — Shared stat: STR</li>
+<li><a href="../search-talent-new.html?q=TF17301">TF17301 · Powerful Hind Legs</a> — Shared stat: STR</li>
 </ul>
 <h3 id="same-restriction-pool-weak-20">Same restriction pool (weak) · 20</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10101-guard-master">TF10101 · Guard Master</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10102-unbreakable-defense">TF10102 · Unbreakable Defense</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10103-anger-counter">TF10103 · Anger Counter</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10105-shield-taunt">TF10105 · Shield Taunt</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10106-aura-pressure">TF10106 · Aura Pressure</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10107-pommel-strike">TF10107 · Pommel Strike</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10108-armor-expert">TF10108 · Armor Expert</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10109-focus-defense">TF10109 · Focus Defense</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF10110-stand-firm">TF10110 · Stand Firm</span> — Same class lock: Warrior</li>
-<li><span class="broken-link" title="No page for TF11301-flame-body">TF11301 · Flame Body</span> — Same element lock: Fire</li>
-<li><span class="broken-link" title="No page for TF11302-vein-flow">TF11302 · Vein Flow</span> — Same element lock: Fire</li>
-<li><span class="broken-link" title="No page for TF11303-fierce-fire">TF11303 · Fierce Fire</span> — Same element lock: Fire</li>
-<li><span class="broken-link" title="No page for TF11304-high-spirit">TF11304 · High Spirit</span> — Same element lock: Fire</li>
-<li><span class="broken-link" title="No page for TF11305-flame-control">TF11305 · Flame Control</span> — Same element lock: Fire</li>
-<li><span class="broken-link" title="No page for TF11306-endless-rage">TF11306 · Endless Rage</span> — Same element lock: Fire</li>
-<li><span class="broken-link" title="No page for TF12201-group-action">TF12201 · Group Action</span> — Same race lock: Goblinoid</li>
-<li><span class="broken-link" title="No page for TF12202-mutant-growth">TF12202 · Mutant Growth</span> — Same race lock: Goblinoid</li>
-<li><span class="broken-link" title="No page for TF12203-observe-mimic">TF12203 · Observe Mimic</span> — Same race lock: Goblinoid</li>
-<li><span class="broken-link" title="No page for TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Same race lock: Goblinoid</li>
-<li><span class="broken-link" title="No page for TF12205-dark-ambush">TF12205 · Dark Ambush</span> — Same race lock: Goblinoid</li>
+<li><a href="../search-talent-new.html?q=TF10101">TF10101 · Guard Master</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10102">TF10102 · Unbreakable Defense</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10103">TF10103 · Anger Counter</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10105">TF10105 · Shield Taunt</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10106">TF10106 · Aura Pressure</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10107">TF10107 · Pommel Strike</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10108">TF10108 · Armor Expert</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10109">TF10109 · Focus Defense</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF10110">TF10110 · Stand Firm</a> — Same class lock: Warrior</li>
+<li><a href="../search-talent-new.html?q=TF11301">TF11301 · Flame Body</a> — Same element lock: Fire</li>
+<li><a href="../search-talent-new.html?q=TF11302">TF11302 · Vein Flow</a> — Same element lock: Fire</li>
+<li><a href="../search-talent-new.html?q=TF11303">TF11303 · Fierce Fire</a> — Same element lock: Fire</li>
+<li><a href="../search-talent-new.html?q=TF11304">TF11304 · High Spirit</a> — Same element lock: Fire</li>
+<li><a href="../search-talent-new.html?q=TF11305">TF11305 · Flame Control</a> — Same element lock: Fire</li>
+<li><a href="../search-talent-new.html?q=TF11306">TF11306 · Endless Rage</a> — Same element lock: Fire</li>
+<li><a href="../search-talent-new.html?q=TF12201">TF12201 · Group Action</a> — Same race lock: Goblinoid</li>
+<li><a href="../search-talent-new.html?q=TF12202">TF12202 · Mutant Growth</a> — Same race lock: Goblinoid</li>
+<li><a href="../search-talent-new.html?q=TF12203">TF12203 · Observe Mimic</a> — Same race lock: Goblinoid</li>
+<li><a href="../search-talent-new.html?q=TF12204">TF12204 · Bandit Nature</a> — Same race lock: Goblinoid</li>
+<li><a href="../search-talent-new.html?q=TF12205">TF12205 · Dark Ambush</a> — Same race lock: Goblinoid</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

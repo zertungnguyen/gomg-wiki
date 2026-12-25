@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>10</strong> <em>(Mage class bonus; other classes start at 0)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -309,7 +309,7 @@
 <li>HP 11 · STR 2 · <strong>SPI 0 + 27 = 27</strong> · <strong>AGI 4 + 2 = 6</strong> · SPD 18 · Toughness 20 · LUK 0 · Mana 10/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Prism Burst</strong> (<code>UniqueDataTable.M11305_000</code>)</p>
@@ -763,109 +763,109 @@
 <h2 id="synergistic-talents-94-talents-kit-based-auto-generated">Synergistic Talents · 94 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="status-chain-10">Status chain · 10</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00046-spore-aura">TF00046 · Spore Aura</span> — Shared status: Hinder</li>
-<li><span class="broken-link" title="No page for TF00064-scorpion-venom">TF00064 · Scorpion Venom</span> — Shared status: Hinder</li>
-<li><span class="broken-link" title="No page for TF01016-frail-formula">TF01016 · Frail Formula</span> — Shared status: Hinder</li>
-<li><span class="broken-link" title="No page for TF01068-deep-wounds">TF01068 · Deep Wounds</span> — Shared status: Hinder</li>
-<li><span class="broken-link" title="No page for TF01072-trick-blowpipe">TF01072 · Trick Blowpipe</span> — Shared status: Hinder; Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF11504-potion-craft">TF11504 · Potion Craft</span> — Shared status: Hinder; Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF12302-rapid-breed">TF12302 · Rapid Breed</span> — Shared status: Hinder</li>
-<li><span class="broken-link" title="No page for TF12304-explode-spore">TF12304 · Explode Spore</span> — Shared status: Hinder</li>
-<li><span class="broken-link" title="No page for TF14002-toxin-resist">TF14002 · Toxin Resist</span> — Shared status: Hinder</li>
-<li><span class="broken-link" title="No page for TF17202-venom-spit">TF17202 · Venom Spit</span> — Shared status: Hinder</li>
+<li><a href="../search-talent-new.html?q=TF00046">TF00046 · Spore Aura</a> — Shared status: Hinder</li>
+<li><a href="../search-talent-new.html?q=TF00064">TF00064 · Scorpion Venom</a> — Shared status: Hinder</li>
+<li><a href="../search-talent-new.html?q=TF01016">TF01016 · Frail Formula</a> — Shared status: Hinder</li>
+<li><a href="../search-talent-new.html?q=TF01068">TF01068 · Deep Wounds</a> — Shared status: Hinder</li>
+<li><a href="../search-talent-new.html?q=TF01072">TF01072 · Trick Blowpipe</a> — Shared status: Hinder; Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF11504">TF11504 · Potion Craft</a> — Shared status: Hinder; Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF12302">TF12302 · Rapid Breed</a> — Shared status: Hinder</li>
+<li><a href="../search-talent-new.html?q=TF12304">TF12304 · Explode Spore</a> — Shared status: Hinder</li>
+<li><a href="../search-talent-new.html?q=TF14002">TF14002 · Toxin Resist</a> — Shared status: Hinder</li>
+<li><a href="../search-talent-new.html?q=TF17202">TF17202 · Venom Spit</a> — Shared status: Hinder</li>
 </ul>
 <h3 id="trigger-chain-4">Trigger chain · 4</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00012-elemental-reaction">TF00012 · Elemental Reaction</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF12204-bandit-nature">TF12204 · Bandit Nature</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared trigger: after attack</li>
-<li><span class="broken-link" title="No page for TF17103-cycle-strike">TF17103 · Cycle Strike</span> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF00012">TF00012 · Elemental Reaction</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF12204">TF12204 · Bandit Nature</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF15402">TF15402 · Softened Ground</a> — Shared trigger: after attack</li>
+<li><a href="../search-talent-new.html?q=TF17103">TF17103 · Cycle Strike</a> — Shared trigger: after attack</li>
 </ul>
 <h3 id="action-type-chain-65">Action-type chain · 65</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00001-astral-backlash">TF00001 · Astral Backlash</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF00009-charged-strike">TF00009 · Charged Strike</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00013-spell-boost">TF00013 · Spell Boost</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00014-fear-siphon">TF00014 · Fear Siphon</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00015-double-fortune">TF00015 · Double Fortune</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00019-hurricane-split">TF00019 · Hurricane Split</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00026-unending">TF00026 · Unending</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00032-talent-scout">TF00032 · Talent Scout</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00034-flame-burst">TF00034 · Flame Burst</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00036-backline-killer">TF00036 · Backline Killer</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00042-flame-core">TF00042 · Flame Core</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00052-desperate-surge">TF00052 · Desperate Surge</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00053-bloodlust-trigger">TF00053 · Bloodlust Trigger</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00055-lance-charge">TF00055 · Lance Charge</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00056-midline-killer">TF00056 · Midline Killer</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00057-school-summon">TF00057 · School Summon</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF00058-blood-surge">TF00058 · Blood Surge</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF01001-astral-light">TF01001 · Astral Light</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF01002-spirit-drain">TF01002 · Spirit Drain</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF01006-defense-void">TF01006 · Defense Void</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF01008-dual-arms">TF01008 · Dual Arms</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF01018-oversized">TF01018 · Oversized</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF01023-perfect-show">TF01023 · Perfect Show</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF01028-know-enemy">TF01028 · Know Enemy</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF01030-counter-storm">TF01030 · Counter Storm</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF01031-ancestors-ward">TF01031 · Ancestor's Ward</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF01033-frostweb-bind">TF01033 · Frostweb Bind</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF01036-energized">TF01036 · Energized</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF01039-twin-moons">TF01039 · Twin Moons</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF01073-sadistic-strike">TF01073 · Sadistic Strike</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF10103-anger-counter">TF10103 · Anger Counter</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF10107-pommel-strike">TF10107 · Pommel Strike</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF10109-focus-defense">TF10109 · Focus Defense</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF10202-spell-demo">TF10202 · Spell Demo</span> — Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10204-spell-pierce">TF10204 · Spell Pierce</span> — Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10205-multicast">TF10205 · Multicast</span> — Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10208-mana-resonate">TF10208 · Mana Resonate</span> — Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10209-ruin-storm">TF10209 · Ruin Storm</span> — Shared action type: skill; Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10301-fixed-turret">TF10301 · Fixed Turret</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF10310-bullet-screen">TF10310 · Bullet Screen</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF10401-inspiration">TF10401 · Inspiration</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF10410-holy-nova">TF10410 · Holy Nova</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF11006-aftershock">TF11006 · Aftershock</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF12501-vengeful">TF12501 · Vengeful</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF12503-act-cute">TF12503 · Act Cute</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF12904-rapid-ascent">TF12904 · Rapid Ascent</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF13101-rebels-wrath">TF13101 · Rebel's Wrath</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF13204-siren-voice">TF13204 · Siren Voice</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF13503-complex-code">TF13503 · Complex Code</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF13504-flexible-joint">TF13504 · Flexible Joint</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF13705-rear-kick">TF13705 · Rear Kick</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF13805-rage-counter">TF13805 · Rage Counter</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF14005-hoarder">TF14005 · Hoarder</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF14101-charm-illusion">TF14101 · Charm Illusion</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF14205-divine-law">TF14205 · Divine Law</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF14502-mana-capture">TF14502 · Mana Capture</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF14504-charge-crystal">TF14504 · Charge Crystal</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF15802-dazzling-light">TF15802 · Dazzling Light</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF15902-patient-counter">TF15902 · Patient Counter</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF16204-wrath-scale">TF16204 · Wrath Scale</span> — Shared action type: counter</li>
-<li><span class="broken-link" title="No page for TF16401-blood-siphon">TF16401 · Blood Siphon</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF16801-deep-command">TF16801 · Deep Command</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF17104-multi-arm-sync">TF17104 · Multi-Arm Sync</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF17405-death-roll">TF17405 · Death Roll</span> — Shared action type: skill</li>
-<li><span class="broken-link" title="No page for TF17505-overdrive">TF17505 · Overdrive</span> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00001">TF00001 · Astral Backlash</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF00009">TF00009 · Charged Strike</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00013">TF00013 · Spell Boost</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00014">TF00014 · Fear Siphon</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00015">TF00015 · Double Fortune</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00019">TF00019 · Hurricane Split</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00026">TF00026 · Unending</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00032">TF00032 · Talent Scout</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00034">TF00034 · Flame Burst</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00036">TF00036 · Backline Killer</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00042">TF00042 · Flame Core</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00052">TF00052 · Desperate Surge</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00053">TF00053 · Bloodlust Trigger</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00055">TF00055 · Lance Charge</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00056">TF00056 · Midline Killer</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00057">TF00057 · School Summon</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF00058">TF00058 · Blood Surge</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF01001">TF01001 · Astral Light</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF01002">TF01002 · Spirit Drain</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF01006">TF01006 · Defense Void</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF01008">TF01008 · Dual Arms</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF01018">TF01018 · Oversized</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF01023">TF01023 · Perfect Show</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF01028">TF01028 · Know Enemy</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF01030">TF01030 · Counter Storm</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF01031">TF01031 · Ancestor's Ward</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF01033">TF01033 · Frostweb Bind</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF01036">TF01036 · Energized</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF01039">TF01039 · Twin Moons</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF01073">TF01073 · Sadistic Strike</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF10103">TF10103 · Anger Counter</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF10107">TF10107 · Pommel Strike</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF10109">TF10109 · Focus Defense</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF10202">TF10202 · Spell Demo</a> — Shared action type: skill; Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10204">TF10204 · Spell Pierce</a> — Shared action type: skill; Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10205">TF10205 · Multicast</a> — Shared action type: skill; Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10208">TF10208 · Mana Resonate</a> — Shared action type: skill; Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10209">TF10209 · Ruin Storm</a> — Shared action type: skill; Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10301">TF10301 · Fixed Turret</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF10310">TF10310 · Bullet Screen</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF10401">TF10401 · Inspiration</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF10410">TF10410 · Holy Nova</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF11006">TF11006 · Aftershock</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF12501">TF12501 · Vengeful</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF12503">TF12503 · Act Cute</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF12904">TF12904 · Rapid Ascent</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF13101">TF13101 · Rebel's Wrath</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF13204">TF13204 · Siren Voice</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF13503">TF13503 · Complex Code</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF13504">TF13504 · Flexible Joint</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF13705">TF13705 · Rear Kick</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF13805">TF13805 · Rage Counter</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF14005">TF14005 · Hoarder</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF14101">TF14101 · Charm Illusion</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF14205">TF14205 · Divine Law</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF14502">TF14502 · Mana Capture</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF14504">TF14504 · Charge Crystal</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF15802">TF15802 · Dazzling Light</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF15902">TF15902 · Patient Counter</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF16204">TF16204 · Wrath Scale</a> — Shared action type: counter</li>
+<li><a href="../search-talent-new.html?q=TF16401">TF16401 · Blood Siphon</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF16801">TF16801 · Deep Command</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF17104">TF17104 · Multi-Arm Sync</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF17405">TF17405 · Death Roll</a> — Shared action type: skill</li>
+<li><a href="../search-talent-new.html?q=TF17505">TF17505 · Overdrive</a> — Shared action type: skill</li>
 </ul>
 <h3 id="same-restriction-pool-weak-15">Same restriction pool (weak) · 15</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10201-gifted">TF10201 · Gifted</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10203-mage-guild">TF10203 · Mage Guild</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10206-curse-focus">TF10206 · Curse Focus</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10207-tool-master">TF10207 · Tool Master</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF10210-mana-lock">TF10210 · Mana Lock</span> — Same class lock: Mage</li>
-<li><span class="broken-link" title="No page for TF11501-dark-shroud">TF11501 · Dark Shroud</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11502-terror-aura">TF11502 · Terror Aura</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11503-endless-cycle">TF11503 · Endless Cycle</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11505-shadow-follow">TF11505 · Shadow Follow</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF11506-shadow-lurk">TF11506 · Shadow Lurk</span> — Same element lock: Dark</li>
-<li><span class="broken-link" title="No page for TF16701-ancient-blood">TF16701 · Ancient Blood</span> — Same race lock: High Troll</li>
-<li><span class="broken-link" title="No page for TF16702-hyper-regen">TF16702 · Hyper Regen</span> — Same race lock: High Troll</li>
-<li><span class="broken-link" title="No page for TF16703-rune-insight">TF16703 · Rune Insight</span> — Same race lock: High Troll</li>
-<li><span class="broken-link" title="No page for TF16704-mana-surge">TF16704 · Mana Surge</span> — Same race lock: High Troll</li>
-<li><span class="broken-link" title="No page for TF16705-elders-gift">TF16705 · Elder's Gift</span> — Same race lock: High Troll</li>
+<li><a href="../search-talent-new.html?q=TF10201">TF10201 · Gifted</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10203">TF10203 · Mage Guild</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10206">TF10206 · Curse Focus</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10207">TF10207 · Tool Master</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF10210">TF10210 · Mana Lock</a> — Same class lock: Mage</li>
+<li><a href="../search-talent-new.html?q=TF11501">TF11501 · Dark Shroud</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11502">TF11502 · Terror Aura</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11503">TF11503 · Endless Cycle</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11505">TF11505 · Shadow Follow</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF11506">TF11506 · Shadow Lurk</a> — Same element lock: Dark</li>
+<li><a href="../search-talent-new.html?q=TF16701">TF16701 · Ancient Blood</a> — Same race lock: High Troll</li>
+<li><a href="../search-talent-new.html?q=TF16702">TF16702 · Hyper Regen</a> — Same race lock: High Troll</li>
+<li><a href="../search-talent-new.html?q=TF16703">TF16703 · Rune Insight</a> — Same race lock: High Troll</li>
+<li><a href="../search-talent-new.html?q=TF16704">TF16704 · Mana Surge</a> — Same race lock: High Troll</li>
+<li><a href="../search-talent-new.html?q=TF16705">TF16705 · Elder's Gift</a> — Same race lock: High Troll</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>

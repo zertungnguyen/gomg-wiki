@@ -241,7 +241,7 @@
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td><strong>10</strong> <em>(game default)</em></td>
+<td><strong>0</strong> <em>(game default; only Mages start with 10)</em></td>
 </tr>
 <tr>
 <td><strong><a href="../keywords/mechanic-max-mana.html">Max Mana</a></strong></td>
@@ -257,7 +257,7 @@
 <blockquote>
 <p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
 </blockquote>
-<p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> TBD — only Mage mapping (ATK←SPI · DEF←AGI · Weakness←STR) is verified. For other classes, the in-game ATK/DEF/Weakness columns map onto raw stats but the exact triple needs in-game datapoint verification.</p>
+<p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← AGI · <a href="../keywords/stat-def.html">DEF</a> pool ← STR · <a href="../keywords/stat-weakness.html">Weakness</a> ← SPI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -280,7 +280,7 @@
 <td>0</td>
 <td>2</td>
 <td>14</td>
-<td><strong>TBD</strong></td>
+<td><strong>AGI</strong></td>
 </tr>
 <tr>
 <td>initialDefence</td>
@@ -290,7 +290,7 @@
 <td>2</td>
 <td>0</td>
 <td>4</td>
-<td><strong>TBD</strong></td>
+<td><strong>STR</strong></td>
 </tr>
 <tr>
 <td>initialWeak</td>
@@ -300,17 +300,16 @@
 <td>0</td>
 <td>0</td>
 <td>0</td>
-<td><strong>TBD</strong></td>
+<td><strong>SPI</strong></td>
 </tr>
 </tbody>
 </table></div>
 <p>→ <strong>L1 displayed stats</strong> (raw + class combat-mapping):</p>
 <ul>
-<li>Raw: HP 4 · STR 4 · SPI 4 · AGI 2 · SPD 14 · Toughness 14 · LUK 0 · Mana 10/30</li>
-<li><em>(Combat pools — Attack: 14, Defence: 4, Weak: 0 — fold into the mapped raw stat once class mapping is verified.)</em></li>
+<li>HP 4 · <strong>STR 4 + 4 = 8</strong> · SPI 4 · <strong>AGI 2 + 14 = 16</strong> · SPD 14 · Toughness 14 · LUK 0 · Mana 0/30</li>
 </ul>
 <blockquote>
-<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Growth formula per <code>BasicAttrDataTable.GrowthType1..10</code> (cycle of 10) — exact application rule TBD pending in-game datapoint verification.</p>
+<p>Higher-level stats = base + level growth + Insight + passive/talent modifiers + gear. Level growth follows the 10-step cycle in <code>BasicAttrDataTable.GrowthType1..10</code>: at each level every axis adds +1 to the stat its cycle names for that step (an empty step adds nothing). Details: <a href="../mechanics/stat-calculation.html">Stat calculation</a>.</p>
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Hit &amp; Run</strong> (<code>UniqueDataTable.M12103</code>)</p>
@@ -717,42 +716,42 @@
 <h2 id="synergistic-talents-30-talents-kit-based-auto-generated">Synergistic Talents · 30 talent(s) (kit-based, auto-generated)</h2>
 <h3 id="status-chain-8">Status chain · 8</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF00006-fully-armed">TF00006 · Fully Armed</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF00033-stone-armor">TF00033 · Stone Armor</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF00069-matter-reshape">TF00069 · Matter Reshape</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF11001-land-herald">TF11001 · Land Herald</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF14404-earth-tap">TF14404 · Earth Tap</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF14505-crystal-amp">TF14505 · Crystal Amp</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF14602-cooled-crust">TF14602 · Cooled Crust</span> — Shared status: Shield</li>
-<li><span class="broken-link" title="No page for TF15402-softened-ground">TF15402 · Softened Ground</span> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF00006">TF00006 · Fully Armed</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF00033">TF00033 · Stone Armor</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF00069">TF00069 · Matter Reshape</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF11001">TF11001 · Land Herald</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF14404">TF14404 · Earth Tap</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF14505">TF14505 · Crystal Amp</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF14602">TF14602 · Cooled Crust</a> — Shared status: Shield</li>
+<li><a href="../search-talent-new.html?q=TF15402">TF15402 · Softened Ground</a> — Shared status: Shield</li>
 </ul>
 <h3 id="stat-chain-1">Stat chain · 1</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10003-quick-reflexes">TF10003 · Quick Reflexes</span> — Shared stat: AGI</li>
+<li><a href="../search-talent-new.html?q=TF10003">TF10003 · Quick Reflexes</a> — Shared stat: AGI</li>
 </ul>
 <h3 id="same-restriction-pool-weak-21">Same restriction pool (weak) · 21</h3>
 <ul>
-<li><span class="broken-link" title="No page for TF10301-fixed-turret">TF10301 · Fixed Turret</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10302-precise-track">TF10302 · Precise Track</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10303-opportunist">TF10303 · Opportunist</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10304-burst-combo">TF10304 · Burst Combo</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10305-never-miss">TF10305 · Never Miss</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10306-kite-master">TF10306 · Kite Master</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10307-long-range">TF10307 · Long Range</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10308-take-cover">TF10308 · Take Cover</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10309-boot-master">TF10309 · Boot Master</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF10310-bullet-screen">TF10310 · Bullet Screen</span> — Same class lock: Archer</li>
-<li><span class="broken-link" title="No page for TF11201-humid-breath">TF11201 · Humid Breath</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11202-deep-freeze">TF11202 · Deep Freeze</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11203-spotless">TF11203 · Spotless</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11204-life-rain">TF11204 · Life Rain</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11205-water-mirror">TF11205 · Water Mirror</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF11206-water-absorb">TF11206 · Water Absorb</span> — Same element lock: Water</li>
-<li><span class="broken-link" title="No page for TF13201-deep-sea-beast">TF13201 · Deep Sea Beast</span> — Same race lock: Aquatic</li>
-<li><span class="broken-link" title="No page for TF13202-moist-skin">TF13202 · Moist Skin</span> — Same race lock: Aquatic</li>
-<li><span class="broken-link" title="No page for TF13203-school-control">TF13203 · School Control</span> — Same race lock: Aquatic</li>
-<li><span class="broken-link" title="No page for TF13204-siren-voice">TF13204 · Siren Voice</span> — Same race lock: Aquatic</li>
-<li><span class="broken-link" title="No page for TF13205-tidal-shift">TF13205 · Tidal Shift</span> — Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF10301">TF10301 · Fixed Turret</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10302">TF10302 · Precise Track</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10303">TF10303 · Opportunist</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10304">TF10304 · Burst Combo</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10305">TF10305 · Never Miss</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10306">TF10306 · Kite Master</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10307">TF10307 · Long Range</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10308">TF10308 · Take Cover</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10309">TF10309 · Boot Master</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF10310">TF10310 · Bullet Screen</a> — Same class lock: Archer</li>
+<li><a href="../search-talent-new.html?q=TF11201">TF11201 · Humid Breath</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11202">TF11202 · Deep Freeze</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11203">TF11203 · Spotless</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11204">TF11204 · Life Rain</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11205">TF11205 · Water Mirror</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF11206">TF11206 · Water Absorb</a> — Same element lock: Water</li>
+<li><a href="../search-talent-new.html?q=TF13201">TF13201 · Deep Sea Beast</a> — Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF13202">TF13202 · Moist Skin</a> — Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF13203">TF13203 · School Control</a> — Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF13204">TF13204 · Siren Voice</a> — Same race lock: Aquatic</li>
+<li><a href="../search-talent-new.html?q=TF13205">TF13205 · Tidal Shift</a> — Same race lock: Aquatic</li>
 </ul>
 <!-- SYNERGY-END -->
 </div>
