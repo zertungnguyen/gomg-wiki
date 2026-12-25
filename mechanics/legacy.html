@@ -167,7 +167,7 @@
 <h2 id="implementation-notes">Implementation notes</h2>
 <ul>
 <li>Legacy state is on the player's gear instance (<code>SaveData.Equip.Heritage</code> field), NOT on <code>EquipDataTable</code> rows. The gear DataTable describes the template; whether a specific copy is Legacy depends on the player's drop history.</li>
-<li>This means the wiki gear catalog (<code>gear/&lt;area&gt;.md</code>, <code>&lt;span class="broken-link" title="No page for starup-gear-info"&gt;starup-gear-info&lt;/span&gt;</code>) shows base + star-up only — Legacy adds a uniform <code>+1 to all 3 bonds, capped per MaxLevel</code> on top, easy to apply mentally.</li>
+<li>This means the wiki gear catalog (<code>gear/&lt;area&gt;.md</code>, <code>starup-gear-info</code>) shows base + star-up only — Legacy adds a uniform <code>+1 to all 3 bonds, capped per MaxLevel</code> on top, easy to apply mentally.</li>
 <li>Code path for the "Legacy Stone" use-case (UI-driven conversion) is not in the current decompile output — <code>data-session/tools/decompile_equip.py</code> only pulls <code>Equip*</code> types. To investigate: extend the script's <code>TARGETS</code> to include <code>LegacyStone</code> / item-handler types and re-decompile.</li>
 </ul>
 <h2 id="cross-refs">Cross-refs</h2>
