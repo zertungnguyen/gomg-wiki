@@ -967,6 +967,9 @@ dialog.dialog::backdrop { background: var(--scrim); }
 
 .prose .table-wrap { margin-top: var(--sp-3); }
 .prose td { overflow-wrap: break-word; }
+/* A code chip in a cell keeps its column at least as wide as itself. With `anywhere` (base.css)
+   the column could shrink to one character and break a short tag such as ST letter by letter. */
+.prose td code, .prose th code { overflow-wrap: break-word; }
 .prose td:has(> img:only-child), .prose td:has(> a > img:only-child) { width: 1%; white-space: nowrap; }
 .prose td img { margin: 2px 0; }
 
