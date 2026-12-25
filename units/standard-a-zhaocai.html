@@ -116,7 +116,7 @@
 </tr>
 <tr>
 <td>SpecifyRoleIDs</td>
-<td><code>M14203</code></td>
+<td><code class="nowrap">M14203</code></td>
 </tr>
 <tr>
 <td>Description</td>
@@ -255,7 +255,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
+<p>Base L1 is the sum of the five columns before it: the unit's class, element, type, terrain and tier.</p>
 </blockquote>
 <p><strong>Combat-stat mapping (<a href="../keywords/class-priest.html">Priest</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← SPI · <a href="../keywords/stat-def.html">DEF</a> pool ← STR · <a href="../keywords/stat-weakness.html">Weakness</a> ← AGI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
@@ -331,7 +331,7 @@
 <td>Cast Skill</td>
 <td>Skill — Fortune Beckon</td>
 <td>1 Ally</td>
-<td>—</td>
+<td>the ally with least DMG taken</td>
 <td>1.1</td>
 <td><strong>+10 HP</strong></td>
 </tr>
@@ -346,10 +346,6 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
-<ul>
-<li>Targets the ally with least DMG taken.</li>
-</ul>
 <blockquote>
 <p><strong>Filled description:</strong> Converts life energy into fortune. Targets the ally with least DMG taken. Restores 10 HP and grants 10 stacks of Inspire.</p>
 </blockquote>

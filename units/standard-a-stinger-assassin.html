@@ -115,7 +115,7 @@
 </tr>
 <tr>
 <td>SpecifyRoleIDs</td>
-<td><code>M11210</code></td>
+<td><code class="nowrap">M11210</code></td>
 </tr>
 <tr>
 <td>Description</td>
@@ -254,7 +254,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
+<p>Base L1 is the sum of the five columns before it: the unit's class, element, type, terrain and tier.</p>
 </blockquote>
 <p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← STR · <a href="../keywords/stat-def.html">DEF</a> pool ← SPI · <a href="../keywords/stat-weakness.html">Weakness</a> ← AGI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
@@ -312,7 +312,34 @@
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Ambush Sting</strong> (<code>UniqueDataTable.M11210</code>)</p>
-<p><em>(Effect parser found no atomic effects in this skill — see filled description below.)</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Trigger Timing</th>
+<th>Trigger</th>
+<th>Target</th>
+<th>Target Condition</th>
+<th>Effect #</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>#1</strong></td>
+<td>Cast Skill</td>
+<td>Skill — Ambush Sting</td>
+<td>1 Enemy</td>
+<td>the enemy with most Hinder stacks</td>
+<td>1.1</td>
+<td><strong>12 DMG</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
+<ul>
+<li>Target loses 1 HP per 3 stacks of Hinder.</li>
+</ul>
 <blockquote>
 <p><strong>Filled description:</strong> Launches her tail stinger at blinding speed. Targets the enemy with most Hinder stacks first, dealing 12 DMG. Target loses 1 HP per 3 stacks of Hinder.</p>
 </blockquote>

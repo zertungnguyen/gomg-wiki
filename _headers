@@ -1,16 +1,14 @@
 # Cloudflare Pages — per-path response headers
 # Format: https://developers.cloudflare.com/pages/configuration/headers/
 
-# Long-cache static assets (icons, generated data blobs)
+# Long-cache static assets (icons, theme files)
 /assets/*
   Cache-Control: public, max-age=604800, immutable
 
-# Talent / team-planner data — embedded in HTML, but if loaded standalone keep cacheable
+# Reroll simulator data. The page loads it with a ?v=<hash> stamp, so a changed file is a new
+# address and this one-day cache never hands an old copy to the page.
 /talent-simulator-data.*
   Cache-Control: public, max-age=86400
-/team-planner-data.*
-  Cache-Control: public, max-age=86400
 
-# HTML pages — short cache so news/build updates show up promptly
-/*.html
-  Cache-Control: public, max-age=300, must-revalidate
+# Pages have no rule here: Cloudflare serves them at addresses without ".html" and answers
+# max-age=0, must-revalidate, so a new build shows at once.

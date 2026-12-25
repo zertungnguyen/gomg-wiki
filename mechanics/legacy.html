@@ -34,12 +34,9 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Legacy (传承 / Heritage) — Bond Tier Boost</span></nav>
 <div class="prose">
 <h1 id="legacy-heritage-bond-tier-boost">Legacy (传承 / Heritage) — Bond Tier Boost</h1>
-<p>How equipment Legacy works: when a piece of gear has the <strong>Legacy</strong> flag set (in-game UI: <code>[传承]</code> / <code>[Legacy]</code> prefix on the gear name + gold border sprite), every one of its 3 bond slots gains an additional <code>+1</code> to its level.</p>
-<blockquote>
-<p><strong>Source:</strong> decompiled <code>EquipHelper.GetEquipBond</code> and <code>EquipHelper.SetEquipHeritage</code> in <code>data-session/intermediate/decompiled_equip.cs</code>. The math is in <code>MainScripts.dll</code> (HybridCLR HotUpdate), not in any DataTable.</p>
-</blockquote>
+<p>How equipment Legacy works: when a piece of gear has the <strong>Legacy</strong> flag set (in-game UI: <code>【Legacy】</code> before the gear name and a different border), every one of its 3 bond slots gains an additional <code>+1</code> to its level.</p>
 <h2 id="what-legacy-does">What Legacy DOES</h2>
-<p><strong>Bond level +1 for all 3 slots</strong> (Pure / Title / Enhance), capped per-bond by the bond's max tier (= number of comma-separated entries in <code>BondDataTable.Value1</code>, e.g. Sharp/Sturdy = 6 tiers max, Fair Trade = 2 tiers max).</p>
+<p><strong>Bond level +1 for all 3 slots</strong> (Pure / Title / Enhance), capped at the highest level the bond's effect asks for (12 for Sharp and Sturdy, 3 for Fair Trade). No current gear reaches a level above its cap, so Legacy always gives the full +1.</p>
 <p>The bonus stacks on top of the <a href="../mechanics/starup.html">star-up</a> bonus:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -77,69 +74,23 @@
 </tr>
 </tbody>
 </table></div>
-<p>(MaxLevel cap applies at every step.)</p>
+<p>Every bond on current gear has base level 1, so ★3 + Legacy means level 3 in all three slots.</p>
 <h2 id="what-legacy-does-not-do">What Legacy does NOT do</h2>
-<p><strong>Legacy does NOT modify raw stats.</strong> Verified by full grep of <code>Heritage</code> references in decompiled C# — 8 references total, none inside <code>GetEquipAttr</code> (the function that computes raw STR/INT/DEX/CONS/SPD/Luck/Tough/Mana). All 8 references:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Line</th>
-<th>Where</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>557, 645</td>
-<td>UI init</td>
-<td>Set/clear flag</td>
-</tr>
-<tr>
-<td>656</td>
-<td>UI title</td>
-<td>Show "[Legacy]" prefix on gear name</td>
-</tr>
-<tr>
-<td>1209</td>
-<td>UI preview</td>
-<td>Display "+1" or "+2" in bond text</td>
-</tr>
-<tr>
-<td><strong>1568</strong></td>
-<td><strong><code>GetEquipBond</code></strong></td>
-<td><strong>+1 every bond level (capped by MaxLevel)</strong></td>
-</tr>
-<tr>
-<td>1582</td>
-<td><code>SetEquipHeritage(step)</code></td>
-<td>RNG roll on drop</td>
-</tr>
-<tr>
-<td>1906</td>
-<td>UI sprite</td>
-<td>Border sprite (gold vs default)</td>
-</tr>
-<tr>
-<td>2642</td>
-<td>Serialization</td>
-<td>JSON property declaration</td>
-</tr>
-</tbody>
-</table></div>
-<p>The localization text <strong>"Legacy adds one more stat"</strong> (<code>Battle_Option_Travel_09</code>) is misleading — it's a translation of CN <code>传承会使装备拥有的词条数+1</code> ("Legacy makes gear's 词条 count +1"). <code>词条</code> here refers to <strong>bond entries</strong>, not raw stat lines. The EN translator picked "stat" because <code>词条</code> is ambiguous, but the code path only modifies bond levels.</p>
+<p><strong>Legacy does NOT modify raw stats.</strong> The game's stat calculation for gear (STR, SPI, AGI, HP, SPD, LUK, Toughness, Starting Mana) never looks at the Legacy flag. Only the bond calculation does.</p>
+<p>One in-game line is misleading: "Legacy Gear has more stats than regular Gear." The Chinese original says 词条 (entries on the gear), and the code only raises bond levels. The help text has it right: "Obtaining Legacy gear raises all Bond levels for that gear by +1."</p>
 <h2 id="how-gear-becomes-legacy">How gear becomes Legacy</h2>
-<p><code>EquipHelper.SetEquipHeritage(string step)</code> rolls RNG when gear drops. Drop probability scales with rarity:</p>
+<p><strong>1. A random roll when gear is generated.</strong> The chance depends on rarity:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Step</th>
+<th>Rarity</th>
 <th>Legacy roll chance</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>C</td>
-<td>1/160 ≈ 0.625%</td>
+<td>0.625% (1/160)</td>
 </tr>
 <tr>
 <td>B</td>
@@ -155,25 +106,24 @@
 </tr>
 <tr>
 <td>SS</td>
-<td>not implemented in this code path <em>(SS items use a separate flow; verify in-game)</em></td>
+<td>0% (this roll never gives SS gear Legacy)</td>
 </tr>
 </tbody>
 </table></div>
-<p>(Constants from <code>EquipHelper.SetEquipHeritage</code> switch.)</p>
-<p>So Legacy is purely a <strong>drop modifier</strong> — there's no in-game upgrade UI to convert a non-Legacy piece into a Legacy piece. You either roll Legacy at drop time or you don't.</p>
-<blockquote>
-<p>Note: <code>Items_Des_D00007_*</code> loc keys describe a "Legacy Stone" item that "allows gear of the corresponding tier to gain Legacy", which would be a UI-driven legacy upgrade. The corresponding code path was not located in the current decompile dump — likely in a service handler not in <code>EquipHelper</code>. Treat the RNG drop chance as the primary path for now; if the user reports gaining Legacy via Stone, re-check after next decompile.</p>
-</blockquote>
-<h2 id="implementation-notes">Implementation notes</h2>
-<ul>
-<li>Legacy state is on the player's gear instance (<code>SaveData.Equip.Heritage</code> field), NOT on <code>EquipDataTable</code> rows. The gear DataTable describes the template; whether a specific copy is Legacy depends on the player's drop history.</li>
-<li>This means the wiki gear catalog (<code>gear/&lt;area&gt;.md</code>, <code>starup-gear-info</code>) shows base + star-up only — Legacy adds a uniform <code>+1 to all 3 bonds, capped per MaxLevel</code> on top, easy to apply mentally.</li>
-<li>Code path for the "Legacy Stone" use-case (UI-driven conversion) is not in the current decompile output — <code>data-session/tools/decompile_equip.py</code> only pulls <code>Equip*</code> types. To investigate: extend the script's <code>TARGETS</code> to include <code>LegacyStone</code> / item-handler types and re-decompile.</li>
-</ul>
+<p>These are the numbers in the game client. Not confirmed in the game files: whether the server uses the same ones for every drop.</p>
+<p><strong>2. Sources that always give Legacy.</strong> Chests and rewards named "Legacy Gear", and SS gear exchanged in the Codex. The SS reward of the Golden Vault is also Legacy gear.</p>
+<p><strong>3. Legacy Stone.</strong> Gives Legacy to a gear you own of the same tier as the stone. Stones exist for C, B, A and S, not for SS. They come from Alchemy and event exchanges; A and S stones also come from the Legacy Pack.</p>
+<p><strong>4. Legacy Altar.</strong> A tile on the map that gives Legacy to one gear you own for Gold, then closes. SS gear cannot be chosen. Prices in the May 2026 client: C 1,000 / B 2,000 / A 6,000 / S 30,000 Gold.</p>
+<p>If you already own a gear without Legacy and get a Legacy copy of it, the gear you own becomes Legacy and keeps its stars.</p>
 <h2 id="cross-refs">Cross-refs</h2>
 <ul>
 <li><a href="../mechanics/starup.html">starup</a> — gear star-up math (this page references it heavily)</li>
-<li><span class="broken-link" title="No page for starup-gear-info">starup-gear-info</span> — per-gear progression table at ★0/★1/★2/★3 (Legacy NOT applied; add +1 to each bond mentally)</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Game code: <code>EquipHelper.GetEquipBond</code> (+1 to bonds), <code>EquipHelper.GetEquipAttr</code> (stats, no Legacy check), <code>EquipHelper.SetEquipHeritage</code> (roll chances), <code>EquipInfo.ExchangeEquip</code> (SS from the Codex), <code>HeritageBlockPanel</code> (Legacy Altar), <code>SaveData.AddEquip</code> (Legacy duplicates)</li>
+<li>Tables: <code>BondDataTable</code>, <code>SpecialItemDataTable</code> (Legacy Stones), <code>GoldenVaultDataTable</code></li>
+<li>In-game help and item text</li>
 </ul>
 </div>
 </main>

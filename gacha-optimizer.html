@@ -42,6 +42,8 @@
 }
 .ro-units[open] > summary::after { transform: rotate(45deg); }
 .ro-names { display: grid; gap: var(--sp-1); margin: var(--sp-2) 0 var(--sp-1); color: var(--text-2); }
+/* Four tier labels with their star hint are wider than a 320px screen: each may wrap inside its button. */
+.ro-tiers > button { min-width: 0; padding: var(--sp-1); line-height: 1.2; white-space: normal; text-align: center; }
 .ro-names > div { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: var(--sp-2); align-items: start; }
 </style>
 </head>
@@ -107,11 +109,13 @@
       <div class="filters filters--stacked">
         <div class="filter-group">
           <span class="filter-label" id="l-target">Rarity you want</span>
-          <div class="seg seg--block" role="group" aria-labelledby="l-target" id="segTarget">
-            <button type="button" data-v="3">3-star</button>
-            <button type="button" data-v="2">2-star</button>
-            <button type="button" data-v="1">1-star</button>
-            <button type="button" data-v="0">0-star</button>
+          <div class="seg seg--block ro-tiers" role="group" aria-labelledby="l-target" id="segTarget">
+            <!-- The stars are those a new unit starts with: S 3, A 2, B and C 1 (RoleInitialStar in the game client).
+                 data-v is the page's own number for the tier; it stays as it was so shared addresses still open. -->
+            <button type="button" data-v="3">S (3-star)</button>
+            <button type="button" data-v="2">A (2-star)</button>
+            <button type="button" data-v="1">B (1-star)</button>
+            <button type="button" data-v="0">C (1-star)</button>
           </div>
         </div>
         <div class="filter-group">
@@ -165,7 +169,7 @@
 
   const FIELD = { Class: "cls", Type: "type", Element: "elem", Terrain: "terrain" };
   const CATS = Object.keys(FIELD);
-  const STEP = ["C", "B", "A", "S"];            // index = stars
+  const STEP = ["C", "B", "A", "S"];            // index = the page's number for the tier (u.star, data-v)
   const FALLBACK_WEIGHT = [10000, 1000, 100, 10]; // used only for a unit that carries no weight of its own
   const MAX_TAGS = 3;                           // the game refuses a fourth tag
   const OFFERED = 7;                            // tags the game shows each day
@@ -193,7 +197,8 @@
   const weightOf = (u) => (u.w > 0 ? u.w : FALLBACK_WEIGHT[u.star]);
 
   // tags: [[category, value], ...]. share = units of the wanted rarity / units in the pool.
-  // chance = their summed weight / the pool's summed weight, which is how the game draws.
+  // chance = their summed weight / the pool's summed weight, which is how the recruit code in the game client
+  // draws (GetResultRole). The live roll is made on the game's server, so the page says the odds are not confirmed.
   function analyse(tags) {
     const pool = UNITS.filter((u) => tags.every((t) => u[FIELD[t[0]]] === t[1]));
     const n = [0, 0, 0, 0], w = [0, 0, 0, 0], names = [[], [], [], []];
@@ -232,7 +237,9 @@
   }
 
   // ---- rendering
-  const star = () => target + "-star";
+  // The wanted rarity is named by its tier. Stars cannot name it: a new B unit and a new C unit both have 1 star.
+  const tier = () => STEP[target] + " tier";
+  const aTier = () => (target >= 2 ? "an " : "a ") + tier();
   const chips = (tags, cls) => (tags.length
     ? tags.map((t) => `<span class="${cls}">${esc(t[1])}</span>`).join("")
     : '<span class="muted">No tags</span>');
@@ -249,14 +256,14 @@
     const key = by, other = by === "chance" ? "share" : "chance";
     const best = rows[0];
     if (!best || best[key] === 0) {
-      $("bestPick").innerHTML = `<span class="muted">None of the marked tags can give a ${star()} unit.</span>`;
+      $("bestPick").innerHTML = `<span class="muted">None of the marked tags can give ${aTier()} unit.</span>`;
       $("bestStats").innerHTML = "";
       $("bestOther").hidden = true;
       return;
     }
     $("bestPick").innerHTML = chips(best.tags, "ro-chip");
-    const share = `<div class="stat"><b>${pct(best.share, 1)}</b><span>of the pool is ${star()}: ${num(best.n[target])} of ${num(best.size)} unit${best.size === 1 ? "" : "s"}</span></div>`;
-    const chance = `<div class="stat"><b>${pct(best.chance, 2)}</b><span>chance that the roll is ${star()}</span></div>`;
+    const share = `<div class="stat"><b>${pct(best.share, 1)}</b><span>of the pool is ${tier()}: ${num(best.n[target])} of ${num(best.size)} unit${best.size === 1 ? "" : "s"}</span></div>`;
+    const chance = `<div class="stat"><b>${pct(best.chance, 2)}</b><span>chance that the roll is ${tier()}</span></div>`;
     $("bestStats").innerHTML = key === "share" ? share + chance : chance + share;
     // Say so when the other way of ranking would pick something else.
     const rival = rows.reduce((a, b) => (b[other] > a[other] ? b : a), best);
@@ -275,8 +282,8 @@
       ? `${marked} marked (the game shows ${OFFERED})`
       : marked ? `${marked} of ${OFFERED} marked` : `The game shows ${OFFERED} a day`;
     $("clearBtn").hidden = marked === 0;
-    $("thShare").firstElementChild.textContent = star() + " share";
-    $("thChance").firstElementChild.textContent = star() + " chance";
+    $("thShare").firstElementChild.textContent = tier() + " share";
+    $("thChance").firstElementChild.textContent = tier() + " chance";
     $("thShare").setAttribute("aria-sort", by === "share" ? "descending" : "none");
     $("thChance").setAttribute("aria-sort", by === "chance" ? "descending" : "none");
     saveAddress();
@@ -296,8 +303,8 @@
     $("tbody").innerHTML = rows.map((r, i) => `<tr>
 <td class="num" data-label="Rank">${i + 1}</td>
 <td class="title wrap"><details class="ro-units"><summary>${chips(r.tags, "tag")}</summary><div class="ro-names">${namesHtml(r)}</div></details></td>
-<td class="num" data-label="${star()} share">${pct(r.share, 1)}</td>
-<td class="num" data-label="${star()} chance">${pct(r.chance, 2)}</td>
+<td class="num" data-label="${tier()} share">${pct(r.share, 1)}</td>
+<td class="num" data-label="${tier()} chance">${pct(r.chance, 2)}</td>
 ${tierCell(r, 3)}${tierCell(r, 2)}${tierCell(r, 1)}${tierCell(r, 0)}
 <td class="num" data-label="Units">${num(r.size)}</td></tr>`).join("");
     const none = all.length - rows.length;
@@ -353,12 +360,13 @@ ${tierCell(r, 3)}${tierCell(r, 2)}${tierCell(r, 1)}${tierCell(r, 0)}
   // ---- fixed text that depends on the data
   const weights = [3, 2, 1, 0].map((s) => {
     const seen = [...new Set(UNITS.filter((u) => u.star === s).map(weightOf))];
-    return seen.length === 1 ? `${s}-star ${num(seen[0])}` : null;
+    return seen.length === 1 ? `${STEP[s]} ${num(seen[0])}` : null;
   }).filter(Boolean);
   $("howNote").textContent = "Share of pool counts units: those of the rarity you want, out of all units the tags leave. "
-    + "Roll chance is the real odds, because the game draws by weight"
+    + "Roll chance counts each unit by its weight, as the recruit code in the game client does"
     + (weights.length ? ` (${weights.join(", ")})` : "")
-    + ". One common unit in the pool takes almost the whole roll, so a pool can be half 3-star and still give one very rarely.";
+    + ". The roll itself is made on the game's server, so these odds are not confirmed. "
+    + "By weight, one common unit in the pool takes almost the whole roll, so a pool can be half S tier and still give one very rarely.";
   $("poolNote").textContent = `The pool is the ${num(UNITS.length)} units the daily recruit can give. Limited rate-up units are not in it.`;
 
   render();

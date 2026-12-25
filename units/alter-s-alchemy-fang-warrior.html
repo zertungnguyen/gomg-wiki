@@ -116,7 +116,7 @@
 </tr>
 <tr>
 <td>SpecifyRoleIDs</td>
-<td><code>M11305_000</code></td>
+<td><code class="nowrap">M11305_000</code></td>
 </tr>
 <tr>
 <td>Description</td>
@@ -255,7 +255,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
+<p>Base L1 is the sum of the five columns before it: the unit's class, element, type, terrain and tier.</p>
 </blockquote>
 <p><strong>Combat-stat mapping (<a href="../keywords/class-mage.html">Mage</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← SPI · <a href="../keywords/stat-def.html">DEF</a> pool ← AGI · <a href="../keywords/stat-weakness.html">Weakness</a> ← STR. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
@@ -331,16 +331,21 @@
 <td>Cast Skill</td>
 <td>Skill — Prism Burst</td>
 <td>1 Enemy</td>
-<td>—</td>
+<td>the enemy with the least Hinder</td>
 <td>1.1</td>
+<td><strong>16 DMG</strong></td>
+</tr>
+<tr>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>1.2</td>
 <td><strong>+15</strong> <a href="../keywords/debuff-hinder.html">Hinder</a></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
-<ul>
-<li>Prioritizes the enemy with the least Hinder, dealing 16 DMG.</li>
-</ul>
 <blockquote>
 <p><strong>Filled description:</strong> Fang Warrior throws a spray can to mark the target. Prioritizes the enemy with the least Hinder, dealing 16 DMG. Each hit applies 15 stacks of Hinder to the target and increases the target's received Hinder stacks this turn by 20%, but causes the target to immediately perform 2 extra actions against herself.</p>
 </blockquote>

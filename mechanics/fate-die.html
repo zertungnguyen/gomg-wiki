@@ -34,12 +34,9 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Fate Die — Battle-End Loot Reroll System</span></nav>
 <div class="prose">
 <h1 id="fate-die-battle-end-loot-reroll-system">Fate Die — Battle-End Loot Reroll System</h1>
-<p>The "Fate Die" (定命骰子) is the post-battle loot-quality mechanic. After winning a fight, the game rolls a 1-20 dice that determines drop quantity + drop tier priority. <strong>Clover</strong> (item <code>D00002_000</code>) is the consumable to reroll the dice — each reroll forces a strictly higher number, capped at 20. Team <strong>Luck</strong> stat (non-combat total) reduces Clover cost via free rerolls.</p>
-<blockquote>
-<p><strong>Source:</strong> raw probability table at <code>data-session/intermediate/datatables_json/DiceDataTable.json</code> (also auto-generated as <code>data-session/mgg_datamine/DiceDataTable.md</code>). Mechanic decompiled from <code>MainScripts.dll</code> — see <code>data-session/intermediate/decompiled_dice.cs</code> for <code>DiceDataTable</code> schema + <code>BattleResultPanel.GenerateDroppingItemsByDice</code> + <code>BattleResultPanel.RollDice</code> + <code>BattleResultPanel.Reroll</code>. Server-authoritative reroll via <code>GameApi.Explore.DiceRerollAsync</code> (POST <code>/Explore/DiceReroll</code>).</p>
-</blockquote>
+<p>The "Fate Die" is the post-battle loot-quality mechanic. After winning a fight, the game rolls a 1-20 dice that determines drop quantity + drop tier priority. <strong>Clover</strong> is the consumable to reroll the dice — each reroll forces a strictly higher number, capped at 20. Team <strong>Luck</strong> (non-combat total) improves Clover rerolls.</p>
 <h2 id="probability-table">Probability table</h2>
-<p>20 entries (Point 1 → 20). Initial post-battle roll is weighted; total weight = <strong>390</strong>.</p>
+<p>20 entries (Point 1 → 20). Initial post-battle roll is weighted; total weight = <strong>390</strong>. In the client code, boss fights and Rare battle events start at 10 or higher, so <code>InitialRoll%</code> is for normal fights.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -277,14 +274,14 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>InitialRoll%</code> = <code>Weight / 390</code>. Probability of rolling 20 on a fresh battle = <strong>1 in 195</strong>.</p>
+<p><code>InitialRoll%</code> = <code>Weight / 390</code>. Probability of rolling 20 on a fresh normal battle = <strong>1 in 195</strong>.</p>
 <h2 id="column-meaning">Column meaning</h2>
 <ul>
 <li><strong>Point</strong> — face value (1-20). Higher = better loot.</li>
 <li><strong>Weight</strong> — gacha-pool weight for the <em>initial</em> roll. Larger weight = more likely on the first roll.</li>
-<li><strong>Gold</strong> — flat 100 per battle, dice-rank-independent.</li>
-<li><strong>IngreNum</strong> — ingredient drop count. <strong>All 0</strong> in current data → ingredients drop via a different mechanism (chest / map event), not via the dice.</li>
-<li><strong>DropPossi</strong> — per-rolling-slot success chance for extra drops (see <code>EquipNum</code> parse).</li>
+<li><strong>Gold</strong> — 100 on every face, so the die does not change it.</li>
+<li><strong>Ingredients</strong> — 0 on every face, so the die does not change them.</li>
+<li><strong>DropPossi</strong> — per-rolling-slot success chance for extra drops (see <code>EquipNum</code>). The 10% on faces 10–15 does nothing, because those faces have no extra slots.</li>
 <li><strong>EquipNum / RuneNum</strong> — <code>"X-Y"</code> where:<ul>
 <li><code>X</code> = guaranteed drops (always rolled)</li>
 <li><code>Y - X</code> = additional "rolling slots", each with <code>DropPossi</code> chance to succeed</li>
@@ -294,25 +291,24 @@
 <li><strong>E[equip] / E[rune]</strong> = <code>X + (Y-X) × DropPossi</code>. Point 20 special-cases this to a fixed 3 equip + 1 rune (no rolling slots — pure guarantee).</li>
 </ul>
 <h2 id="drop-tier-priority">Drop tier priority</h2>
-<p>From <code>BattleResultPanel.GenerateDroppingItemsByDice</code>:</p>
-<pre><code class="language-csharp">DroppingPriority priority = (dice &gt; 19) ? DroppingPriority.Highest : DroppingPriority.Random;
-</code></pre>
+<p>Gear and runes drop from what the defeated enemies were wearing. The rules below are from the client code. The live drops are rolled on the server.</p>
 <ul>
-<li><strong>Point ≤ 19</strong>: drops are picked at random from the stage's loot pool.</li>
-<li><strong>Point ≥ 20</strong>: drops are picked from the <strong>highest-tier</strong> item in the stage's pool (guaranteed top-rarity).</li>
-<li>Special branch: <code>dice == 20 &amp;&amp; rerollTime == 0</code> (rolled 20 on the very first try, no Clover spent) — also locked to highest tier.</li>
+<li><strong>Point ≤ 19</strong>: each drop is picked at random, and low tiers are far more likely (weights C 10000, B 1000, A 100, S 10). Legacy gear counts five times.</li>
+<li><strong>Point 20 on the first roll</strong> (no Clover spent): every drop is the <strong>highest tier</strong> still left among what the enemies were wearing. A piece can drop only once, so if they wore a single S piece, the next drops come from the tier below.</li>
+<li><strong>Point 20 after a reroll</strong>: the first gear and the first rune are the highest tier. The other drops are random.</li>
+<li>At Point 20, an SS piece worn by an enemy always drops.</li>
+<li>A reroll never lowers the tier or the number of the drops already shown.</li>
 </ul>
 <h2 id="reroll-mechanic">Reroll mechanic</h2>
 <p>Player taps the dice icon on the battle-result screen:</p>
 <ol>
-<li>If current Point ≥ 20 → button disabled (cannot reroll further).</li>
-<li>Else → confirm dialog (loc <code>Fight_Reward_Reset_Text01</code> / <code>Fight_Reward_Reset_Text02</code>), then send <code>DiceRerollArg</code> to server.</li>
-<li>Server validates Clover availability, picks a new value from <code>DiceDataTable</code> weighted-randomly <strong>AND</strong> loops until result &gt; current Point (forced strictly higher).</li>
-<li>Server returns <code>DiceRerollReply</code> with <code>EventDice</code> (new Point) + <code>EventRerollTime</code> (incremented counter) + <code>DropBundle</code> (re-rolled loot).</li>
-<li>Cost: 1 Clover per reroll, minus free rerolls from team LUK (every 15 LUK = +1 free).</li>
+<li>The game asks you to confirm. Below 20: "Each reroll guarantees a higher number, up to 20. Reroll anyway?"</li>
+<li>The reroll costs 1 Clover.</li>
+<li>The server rolls a new, strictly higher Point and new loot.</li>
+<li>At 20 you can still reroll, see below.</li>
 </ol>
 <h3 id="conditional-probability-per-reroll">Conditional probability per reroll</h3>
-<p>After rolling Point <code>P</code>, the chance one reroll lands on each higher value <code>Q &gt; P</code> is:</p>
+<p>Not confirmed in the game files: which weights the server uses for a reroll. If it uses the table above, with no Luck bonus, the chance that a reroll from Point <code>P</code> lands on each higher value <code>Q &gt; P</code> is:</p>
 <pre><code>P[Q | start=P] = Weight[Q] / Σ Weight[k]  for k in (P+1)..20
 </code></pre>
 <div class="table-wrap"><table>
@@ -369,41 +365,74 @@
 </tr>
 </tbody>
 </table></div>
-<p>So reaching Point 20 from a typical first roll of 7-10 needs roughly 3-4 rerolls on average. From 15 → 20 needs about 4-5 more rerolls; from 19 → 20 is guaranteed in 1.</p>
-<h3 id="free-rerolls-from-luk">Free rerolls from LUK</h3>
-<p><code>Role_AttDes_08</code> / <code>Noun_Des_32</code>: "Every <strong>15 Luck</strong> across the team (non-combat) grants <strong>+1 extra Clover reroll</strong> in battle results."</p>
-<p>The +1 reroll is free (doesn't consume Clover). Stacks: 30 LUK = 2 free, 45 LUK = 3 free, etc. Team LUK includes:</p>
+<p>Average number of rerolls to reach Point 20, on the same assumption:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>1–6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
+<th>17</th>
+<th>18</th>
+<th>19</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rerolls</td>
+<td>4.6–5.2</td>
+<td>4.5</td>
+<td>4.4</td>
+<td>4.2</td>
+<td>4.0</td>
+<td>3.9</td>
+<td>3.7</td>
+<td>3.4</td>
+<td>3.2</td>
+<td>2.9</td>
+<td>2.6</td>
+<td>2.2</td>
+<td>1.7</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="luck-and-rerolls">Luck and rerolls</h3>
+<p>In-game text: "Every 15 Luck across the team (non-combat) grants +1 to the minimum Clover reroll dice value in battle results." So 30 Luck gives +2, 45 Luck gives +3. Luck does not make rerolls free: each one costs 1 Clover.</p>
+<p>Another in-game text says 15 Luck "grants 1 extra Clover reroll". The Chinese original of both texts is the same and speaks of the dice value, not of extra rerolls. Not confirmed in the game files: how the server applies the bonus.</p>
+<p>Every unit has 0 base Luck. Team Luck is the sum over your fielded units, from:</p>
 <ul>
-<li>Base LUK from each fielded unit</li>
-<li>Gear LUK (<code>EquipDataTable.Luck</code>)</li>
-<li>Lucky-Streak talent family (<code>TF10008_*</code>)</li>
-<li>Insight relics that grant LUK</li>
+<li>Gear with Luck</li>
+<li>Talents that grant Luck, such as Lucky Streak and Born Lucky</li>
+<li>Traits, Titles and Perks that grant Luck</li>
+<li>Insights that grant Luck</li>
+<li>Runes and set bonds that grant Luck</li>
+<li>Jewels with a Luck affix</li>
 </ul>
-<h3 id="talent-mechanic-that-pushes-point-above-20">Talent / mechanic that pushes Point above 20</h3>
-<p>Loc <code>Fight_Reward_Reset_Text01</code>: "<strong>Rolling above 20</strong> increases Gear drops by 1." There's a talent/passive that allows Point to exceed 20 (e.g. reach 21). When that happens, the drop logic still treats it as Highest priority, but with <strong>+1 extra gear drop</strong> on top of the Point-20 baseline (so 4 guaranteed equip + 1 rune). Source talent ID not yet located in current decompile slice — flagged for future investigation.</p>
+<p>Luck gained during a battle does not count: the in-game text says "non-combat".</p>
+<h3 id="rerolling-at-point-20">Rerolling at Point 20</h3>
+<p>In-game text: "Rolling above 20 increases Gear drops by 1. Reroll anyway?" So a Clover spent when the die already shows 20 adds <strong>+1 gear drop</strong>. Not known: how many times this can be repeated in one battle.</p>
 <h2 id="strategy-implications">Strategy implications</h2>
 <ul>
-<li><strong>First reroll = best ROI.</strong> Even 1 Clover lifts you from random pool to typically Point 10+ (the threshold where DropPossi kicks in for rolling slots in later versions of the curve). Average first-reroll lands around Point 11 (median of weighted draw conditional on <code>&gt;P_initial</code>).</li>
-<li><strong>Saving for Point 20</strong> = expensive but worth it if the boss has tier-S exclusive drop in the loot pool. From a fresh battle, expected Clover cost = ~3-4 rerolls.</li>
-<li><strong>15 LUK threshold</strong> is a hard breakpoint — gear/talent investment is worth crossing each 15-LUK boundary to add a free reroll. After 30/45/60 LUK the free-reroll budget often eliminates Clover cost entirely for routine farming.</li>
-<li><strong>Skip rerolling</strong> on low-tier stages where the loot pool's "highest tier" is still mediocre — save Clover for boss / end-of-region stages where Point 20 unlocks tier-S exclusive drops.</li>
+<li><strong>The number of drops only grows from Point 16.</strong> Points 1–15 all give 1 gear and no rune. On the reroll assumption above, the first reroll lands at 12–13 on average and reaches 16 or more about 29% of the time.</li>
+<li><strong>Reaching Point 20</strong> costs about 4.2 Clovers on average from a fresh normal battle, on the same assumption. It is worth it when an enemy wears a piece you want and it is the highest tier in that team.</li>
+<li><strong>Team Luck counts in steps of 15.</strong> Points between two steps add nothing to rerolls.</li>
+<li><strong>Skip rerolling</strong> when the best gear the enemies wear is still low tier. Save Clover for fights where they wear S or SS gear.</li>
 </ul>
-<h2 id="related-loc-keys">Related loc keys</h2>
+<h2 id="sources">Sources</h2>
 <ul>
-<li><code>Help_Map_14</code> — "Use Clover to reroll the Fate Die. Your team's total Luck affects reroll efficiency."</li>
-<li><code>Help_Map_15</code> — "Higher rolls mean better rewards. Rolling 20 guarantees the highest-tier reward."</li>
-<li><code>Fight_Reward_Reset_Text01</code> — "Rolling above 20 increases Gear drops by 1."</li>
-<li><code>Fight_Reward_Reset_Text02</code> — "Each reroll guarantees a higher number, up to 20."</li>
-<li><code>Role_AttDes_08</code> / <code>Noun_Des_32</code> — LUK → free Clover reroll formula.</li>
-<li><code>Items_Name_D00002_000</code> — "Clover" item display name.</li>
-<li><code>Guide_Dialogue_82</code> / <code>Guide_Dialogue_84</code> — tutorial dialogue confirming Point 20 = guaranteed top-tier drop.</li>
-</ul>
-<h2 id="source-files">Source files</h2>
-<ul>
-<li><code>data-session/intermediate/datatables_json/DiceDataTable.json</code> — raw 20-entry probability table.</li>
-<li><code>data-session/mgg_datamine/DiceDataTable.md</code> — auto-generated bilingual rendering (no CN columns since table is pure numeric).</li>
-<li><code>data-session/intermediate/decompiled_dice.cs</code> — <code>DiceDataTable</code> class definition (line 1626+), <code>BattleResultPanel.GenerateDroppingItemsByDice</code> (line 837), <code>BattleResultPanel.RollDice</code> (line 1530), <code>BattleResultPanel.Reroll</code> (line 1397), <code>DiceEntry</code> / <code>DiceRerollArg</code> / <code>DiceRerollReply</code> server contracts.</li>
-<li>Regenerator: <code>data-session/tools/decompile_dice.py</code> — run after every patch if Fate Die mechanic suspected of change.</li>
+<li>Game code: <code>BattleResultPanel.GenerateDroppingItemsByDice</code>, <code>BattleResultPanel.Reroll</code>, <code>WeightTableHelper.GetBattleDice</code></li>
+<li>Table: <code>DiceDataTable</code></li>
+<li>In-game text: Luck description, Fate Die reroll prompts</li>
 </ul>
 </div>
 </main>

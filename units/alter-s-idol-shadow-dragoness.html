@@ -116,7 +116,7 @@
 </tr>
 <tr>
 <td>SpecifyRoleIDs</td>
-<td><code>M11302_001</code></td>
+<td><code class="nowrap">M11302_001</code></td>
 </tr>
 <tr>
 <td>Description</td>
@@ -255,7 +255,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
+<p>Base L1 is the sum of the five columns before it: the unit's class, element, type, terrain and tier.</p>
 </blockquote>
 <p><strong>Combat-stat mapping (<a href="../keywords/class-warrior.html">Warrior</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← STR · <a href="../keywords/stat-def.html">DEF</a> pool ← SPI · <a href="../keywords/stat-weakness.html">Weakness</a> ← AGI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
@@ -333,7 +333,7 @@
 <td>All Enemies</td>
 <td>—</td>
 <td>1.1</td>
-<td><strong>+2</strong> <a href="../keywords/instant-fortitude.html">Fortitude</a></td>
+<td><strong>2×2 DMG</strong> (4 total)</td>
 </tr>
 <tr>
 <td>↑</td>
@@ -342,14 +342,19 @@
 <td>↑</td>
 <td>↑</td>
 <td>1.2</td>
+<td><strong>+2</strong> <a href="../keywords/instant-fortitude.html">Fortitude</a></td>
+</tr>
+<tr>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>↑</td>
+<td>1.3</td>
 <td><strong>+1</strong> <a href="../keywords/instant-inspire.html">Inspire</a> <em>(only if all targets on both sides have max Toughness)</em></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
-<ul>
-<li>Gloom Dragon Girl sings a captivating high-pitched song, dealing 2 hits of 2 DMG to all enemies.</li>
-</ul>
 <blockquote>
 <p><strong>Filled description:</strong> Gloom Dragon Girl sings a captivating high-pitched song, dealing 2 hits of 2 DMG to all enemies. Each hit grants 2 stacks of Fortitude to all targets on both sides. If all targets on both sides have max Toughness, all allies additionally gain 1 stacks of Inspire each time.</p>
 </blockquote>

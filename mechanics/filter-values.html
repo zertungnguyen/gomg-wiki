@@ -34,16 +34,13 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Gear Filter — Option Reference</span></nav>
 <div class="prose">
 <h1 id="gear-filter-option-reference">Gear Filter — Option Reference</h1>
-<p>Catalogue of every option shown in the in-game <strong>Codex → Gear → Filter</strong> UI. Lifted from the game's localization data (<code>Sift_Option_*</code> key family in <code>mgg_loc.csv</code>). Multiple selections allowed within and across tabs.</p>
-<blockquote>
-<p><strong>Source / methodology:</strong> see <code>data-session/intermediate/gear_filter_research.md</code> (datamine-extractor research deliverable). 148 options across 5 tabs; all labels verbatim from <code>Sift_Option_Title_*</code> (tab names) and <code>Sift_Option_&lt;Tab&gt;_*</code> (per-tab options).</p>
-<p>Filter axes that are <strong>NOT</strong> exposed by the in-game UI (and thus not in this list): <code>Element</code>, <code>Source</code>, <code>AreaType</code>, <code>AreaName</code>. The wiki's gear-by-area page split (<code>gear/01-world.md</code> … <code>gear/12-ashland-wastes.md</code>) is purely organizational — there is no in-game equivalent.</p>
-</blockquote>
-<h2 id="tab-design-gear-column-vs-bond-effect-text">Tab design — gear-column vs bond-effect-text</h2>
-<p>The 5 tabs split into two filter tiers based on <strong>what</strong> they scan:</p>
+<p>Catalogue of every option shown in the in-game <strong>Codex → Gear → Filter</strong> UI. All labels are the game's own text: 143 options across 5 tabs. Multiple selections allowed within and across tabs; gear has to match all of them. All counts on this page are for game data 1.0.4.0.</p>
+<p>The in-game filter has no option for Element, Source or Area. The split of the gear pages by area is made by this wiki only.</p>
+<h2 id="tab-design-the-gear-itself-vs-its-bond-tags">Tab design — the gear itself vs its bond tags</h2>
+<p>The 5 tabs split into two filter tiers based on <strong>what</strong> they look at:</p>
 <ul>
-<li><strong>Tab 1 (Basic)</strong> — scans gear's <strong>own</strong> EquipDataTable columns: rarity = <code>Step</code>, class = <code>Class</code>, slot = <code>Type</code>, stat keyword = base stat columns + <code>UpgradeAttr</code>. Player intuition: <em>"the gear inherently is/has X."</em></li>
-<li><strong>Tabs 2–5 (Value / Mechanic / Timing / Status)</strong> — scan the <strong>bond effect text</strong> referenced by each gear's <code>Pure</code> / <code>Title</code> / <code>Enhance</code> slots, resolved through <code>BondDataTable.EffectDescription_EN</code>. Player intuition: <em>"once I farm the matching set bond, the gear will give me X."</em></li>
+<li><strong>Tab 1 (Basic)</strong> — looks at the gear's <strong>own</strong> properties: rarity, class, slot, and base stats. Player intuition: <em>"the gear inherently is/has X."</em></li>
+<li><strong>Tabs 2–5 (Value / Mechanic / Timing / Status)</strong> — look at the <strong>tags the game gives each bond</strong>, over the three bonds on each gear (Pure / Title / Enhance). The tags mostly follow the bond's effect text, but not always: a bond can mention a stat in its text without carrying that tag. Player intuition: <em>"once I farm the matching set bond, the gear will give me X."</em></li>
 </ul>
 <p>A few keyword names overlap between tiers (e.g. <code>STR</code> appears in both Basic 1C and Value 05) <strong>on purpose</strong> — they answer different questions:</p>
 <div class="table-wrap"><table>
@@ -55,137 +52,137 @@
 </thead>
 <tbody>
 <tr>
-<td>Basic 1C <code>STR</code></td>
-<td>Gear with <code>EquipDataTable.STR &gt; 0</code> OR <code>UpgradeAttr</code> includes 力量 (gear gives STR by itself)</td>
+<td>Basic 1C <code class="nowrap">STR</code></td>
+<td>Gear with STR as a base stat (gear gives STR by itself)</td>
 </tr>
 <tr>
-<td>Value 05 <code>STR</code></td>
-<td>Gear whose Pure/Title/Enhance bonds have effect text mentioning STR (gear eventually gives STR via set bond)</td>
+<td>Value 05 <code class="nowrap">STR</code></td>
+<td>Gear with a Pure/Title/Enhance bond tagged STR (gear eventually gives STR via set bond)</td>
 </tr>
 </tbody>
 </table></div>
-<p>Same overlap pattern for SPD / Luck / Toughness / Starting Mana / SPI / AGI / HP. Filtering both surfaces gear that hits the stat from any source.</p>
-<p>Mechanic / Timing / Status tabs have no Basic-tier counterpart because raw stat columns can't store mechanism semantics (triggers, conditions, status applications) — those live entirely in bond effect strings.</p>
+<p>Same overlap pattern for SPD / Luck / Toughness / Starting Mana / SPI / AGI / HP. Selecting both shows only gear that has the stat itself and also a bond tagged with it.</p>
+<p>Mechanic / Timing / Status tabs have no Basic-tier counterpart because triggers, conditions and statuses are not gear stats — they exist only as bond tags.</p>
 <h2 id="tab-1-basic">Tab 1 — Basic</h2>
-<p>Discrete categorical filter; maps to specific <code>EquipDataTable</code> columns.</p>
+<p>Filters by the gear's own rarity, class, stats and slot.</p>
 <h3 id="rarity-4-buttons">Rarity (4 buttons)</h3>
-<p>In-game uses <strong>4 rarity tiers</strong> (Common / Rare / Epic / Legendary) but <code>EquipDataTable.Step</code> has <strong>5</strong> values (SS / S / A / B / C). Best-inference mapping below — confirm in-game with a Filter screenshot if exact bucketing matters:</p>
+<p>In-game uses <strong>4 rarity tiers</strong> (Common / Rare / Epic / Legendary) but gear has <strong>5</strong> rarities (SS / S / A / B / C). The mapping below is from the client code:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
+<th>Filter</th>
 <th>Rarity</th>
-<th>Probable <code>Step</code></th>
-<th>Approx items</th>
+<th>Items</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Common</td>
 <td>C</td>
-<td>121</td>
+<td>172</td>
 </tr>
 <tr>
 <td>Rare</td>
 <td>B</td>
-<td>273</td>
+<td>390</td>
 </tr>
 <tr>
 <td>Epic</td>
 <td>A</td>
-<td>480</td>
+<td>714</td>
 </tr>
 <tr>
 <td>Legendary</td>
-<td>S + SS</td>
-<td>348 + 12</td>
+<td>S</td>
+<td>540</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p><em>Open question: SS may merge into Legendary, get its own implicit row, or be excluded — confirm with screenshot.</em></p>
+<p><em>SS gear (18 items) is left out: in the client code, Legendary matches S only.</em></p>
 </blockquote>
 <h3 id="class-4-buttons">Class (4 buttons)</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Filter</th>
-<th><code>EquipDataTable.Class</code> match</th>
+<th>Matching gear</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="../keywords/class-warrior.html">Warrior</a></td>
-<td>atomic <code>Warrior</code> (342) + any combo containing it</td>
+<td>Warrior only (448) + any combo containing it</td>
 </tr>
 <tr>
 <td><a href="../keywords/class-archer.html">Archer</a></td>
-<td>atomic <code>Archer</code> (149) + combos</td>
+<td>Archer only (204) + combos</td>
 </tr>
 <tr>
 <td><a href="../keywords/class-mage.html">Mage</a></td>
-<td>atomic <code>Mage</code> (154) + combos</td>
+<td>Mage only (211) + combos</td>
 </tr>
 <tr>
 <td><a href="../keywords/class-priest.html">Priest</a></td>
-<td>atomic <code>Priest</code> (118) + combos</td>
+<td>Priest only (170) + combos</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>All-Class</code> gear (116 items) has no dedicated button; likely surfaces under all 4 class filters when any is selected.</p>
+<p><code>All-Class</code> gear (287 items) has no button of its own. It shows under every class filter.</p>
 <h3 id="stat-keyword-8-buttons">Stat keyword (8 buttons)</h3>
-<p>Surfaces gear that grants the named raw stat. <strong>Best inference</strong> is the filter checks both the gear's base stat columns and its <code>UpgradeAttr</code> (the stats that scale on star-up) — the in-game UI is not yet decompiled for the exact predicate.</p>
+<p>Surfaces gear that grants the named raw stat. In the client code the filter checks base stats only. Gear that gains a stat only through star-up does not match.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Filter</th>
-<th>Source columns checked</th>
+<th>Matches</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>STR</td>
-<td><code>EquipDataTable.STR</code> &gt; 0 OR <code>UpgradeAttr</code> contains 力量</td>
+<td>STR as a base stat</td>
 </tr>
 <tr>
 <td>SPI</td>
-<td><code>INT</code> &gt; 0 OR <code>UpgradeAttr</code> contains 精神</td>
+<td>SPI as a base stat</td>
 </tr>
 <tr>
 <td>AGI</td>
-<td><code>DEX</code> &gt; 0 OR <code>UpgradeAttr</code> contains 敏捷</td>
+<td>AGI as a base stat</td>
 </tr>
 <tr>
 <td>HP</td>
-<td><code>CONS</code> &gt; 0 OR <code>UpgradeAttr</code> contains 生命</td>
+<td>HP as a base stat</td>
 </tr>
 <tr>
 <td><a href="../keywords/stat-spd.html">SPD</a></td>
-<td><code>SPD</code> &gt; 0 OR <code>UpgradeAttr</code> contains 速度</td>
+<td>SPD as a base stat</td>
 </tr>
 <tr>
 <td><a href="../keywords/stat-luck.html">Luck</a></td>
-<td><code>Luck</code> &gt; 0 <em>(no UpgradeAttr coverage; gear only)</em></td>
+<td>Luck as a base stat</td>
 </tr>
 <tr>
 <td><a href="../keywords/stat-toughness.html">Toughness</a></td>
-<td><code>Tough</code> &gt; 0 OR <code>UpgradeAttr</code> contains 韧性</td>
+<td>Toughness as a base stat</td>
 </tr>
 <tr>
 <td><a href="../keywords/mechanic-starting-mana.html">Starting Mana</a></td>
-<td><code>InitialMagic</code> &gt; 0 OR <code>UpgradeAttr</code> contains 初始魔力</td>
+<td>Starting Mana as a base stat</td>
 </tr>
 </tbody>
 </table></div>
 <p>(STR / SPI / AGI / HP do not have keyword pages — they are base attributes, not gameplay keywords.)</p>
 <h3 id="slot-10-buttons">Slot (10 buttons)</h3>
 <blockquote>
-<p>⚠ <strong>Three slot labels differ between the in-game UI and the wiki's <code>EquipDataTable.Type_EN</code> column.</strong> The right-hand column lists the wiki label currently emitted by the gear pages. The left column is what the in-game Filter shows.</p>
+<p>⚠ <strong>Two slot labels differ between the in-game Filter and this wiki.</strong> The left column is what the in-game Filter shows, the right column is the label on this wiki's gear pages.</p>
 </blockquote>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>In-game UI label</th>
-<th>Wiki / <code>Type_EN</code> label</th>
+<th>In-game Filter label</th>
+<th>Wiki label</th>
 </tr>
 </thead>
 <tbody>
@@ -215,15 +212,15 @@
 </tr>
 <tr>
 <td><strong>Feet</strong></td>
-<td>Shoes</td>
+<td>Boots</td>
 </tr>
 <tr>
 <td>Badge</td>
 <td>Badge</td>
 </tr>
 <tr>
-<td><strong>Amulet</strong></td>
-<td>Necklace</td>
+<td>Amulet</td>
+<td>Amulet</td>
 </tr>
 <tr>
 <td>Ring</td>
@@ -231,11 +228,8 @@
 </tr>
 </tbody>
 </table></div>
-<blockquote>
-<p><em>Recommend updating <code>data-session/tools/seed_dict.json</code> to align the wiki labels with the in-game Filter (Hands/Feet/Amulet) — owner: datamine-extractor (touches translator config). 3 entries to flip.</em></p>
-</blockquote>
 <h2 id="tab-2-value">Tab 2 — Value</h2>
-<p><strong>Content-text filter</strong> — surfaces gear whose effect strings (the <code>Pure</code> / <code>Title</code> / <code>Enhance</code> bond entries plus <code>BondDataTable</code> effects they reference) mention the named numeric stat or mechanism. Useful when hunting for <code>+ATK</code>, <code>+Action Mana</code>, <code>+Counter Range</code>, etc.</p>
+<p><strong>Bond-tag filter</strong> — shows gear with a bond (Pure / Title / Enhance) tagged with the named numeric stat or mechanism. Useful when hunting for <code>+ATK</code>, <code>+Action Mana</code>, <code>+Counter Range</code>, etc.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -367,28 +361,33 @@
 </tr>
 <tr>
 <td>25</td>
-<td>Counter Range</td>
+<td>Attack Range</td>
 <td>—</td>
 </tr>
 <tr>
 <td>26</td>
+<td>Counter Range</td>
+<td>—</td>
+</tr>
+<tr>
+<td>27</td>
 <td>Counters</td>
 <td><a href="../keywords/mechanic-counter.html">Counters</a></td>
 </tr>
 <tr>
-<td>27</td>
+<td>28</td>
 <td>Follow-Ups</td>
 <td><a href="../keywords/mechanic-follow-up.html">Follow-Ups</a></td>
 </tr>
 <tr>
-<td>28</td>
+<td>29</td>
 <td>Skill Uses</td>
 <td>—</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="tab-3-mechanic">Tab 3 — Mechanic</h2>
-<p>Same content-text filter pattern as Tab 2, but for higher-level mechanism names.</p>
+<p>Same bond-tag filter pattern as Tab 2, but for higher-level mechanism names.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -490,58 +489,68 @@
 </tr>
 <tr>
 <td>19</td>
+<td>Enemy Low HP</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Enemy High HP</td>
+<td>—</td>
+</tr>
+<tr>
+<td>21</td>
 <td>Increase Stacks</td>
 <td><a href="../keywords/mechanic-stacks.html">Stacks</a></td>
 </tr>
 <tr>
-<td>20</td>
+<td>22</td>
 <td>Reduce Stacks</td>
 <td><a href="../keywords/mechanic-stacks.html">Stacks</a></td>
 </tr>
 <tr>
-<td>21</td>
+<td>23</td>
 <td>Immune Status</td>
 <td>—</td>
 </tr>
 <tr>
-<td>22</td>
+<td>24</td>
 <td>Consume Status</td>
 <td>—</td>
 </tr>
 <tr>
-<td>23</td>
+<td>25</td>
 <td>Trigger Status</td>
 <td>—</td>
 </tr>
 <tr>
-<td>24</td>
+<td>26</td>
 <td>With Status</td>
 <td>—</td>
 </tr>
 <tr>
-<td>25</td>
+<td>27</td>
 <td>No Status</td>
 <td>—</td>
 </tr>
 <tr>
-<td>26</td>
+<td>28</td>
 <td>Absorb Effect</td>
 <td><a href="../keywords/mechanic-absorb.html">Absorb</a></td>
 </tr>
 <tr>
-<td>27</td>
+<td>29</td>
 <td>Change Target</td>
 <td>—</td>
 </tr>
 <tr>
-<td>28</td>
+<td>30</td>
 <td>Act First</td>
 <td><a href="../keywords/mechanic-act-first.html">Act First</a></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="tab-4-timing">Tab 4 — Timing</h2>
-<p>Trigger-window filter — surfaces gear whose effects fire on a specific event. 30 numbered options + 3 late-additions (<code>_New</code> keys) added in a later patch.</p>
+<p>Trigger-window filter — surfaces gear whose effects fire on a specific event. 30 options.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -643,12 +652,7 @@
 </tr>
 <tr>
 <td>19</td>
-<td>Heal <em>(duplicate label of #15 — likely a registration mistake)</em></td>
-<td></td>
-</tr>
-<tr>
-<td>19'</td>
-<td>HP Restored <em>(loc key <code>Timing_19_New</code> — probably the intended "received heal" semantics)</em></td>
+<td>HP Restored <em>(when the unit receives HP)</em></td>
 <td></td>
 </tr>
 <tr>
@@ -706,20 +710,10 @@
 <td>Defeat Target</td>
 <td></td>
 </tr>
-<tr>
-<td>–</td>
-<td>Enemy Low HP <em>(loc key <code>Timing_New01</code>)</em></td>
-<td></td>
-</tr>
-<tr>
-<td>–</td>
-<td>Enemy High HP <em>(loc key <code>Timing_New02</code>)</em></td>
-<td></td>
-</tr>
 </tbody>
 </table></div>
 <h2 id="tab-5-status">Tab 5 — Status</h2>
-<p>Filter by named status effect. Each entry corresponds to a status keyword already documented under <code>visualise-session/keywords/</code>.</p>
+<p>Filter by named status effect. Each single status has its own keyword page.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -871,19 +865,11 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="open-questions-todo">Open questions / TODO</h2>
-<ol>
-<li><strong>Step → Rarity mapping</strong> — assumed Legendary = SS+S; needs Filter screenshot to confirm SS bucketing.</li>
-<li><strong>Slot label rename</strong> — wiki currently emits <code>Gloves / Shoes / Necklace</code> (legacy translator output) but the in-game Filter shows <code>Hands / Feet / Amulet</code>. Recommend updating <code>data-session/tools/seed_dict.json</code> (3 entries) and re-running <code>translate.py</code> + the gear generators. Owner: datamine-extractor.</li>
-<li><strong>Stat keyword filter scope</strong> — does the Basic stat-keyword filter check base columns only, <code>UpgradeAttr</code> only, or both? Best inference is "both" — verify with a Filter test in-game.</li>
-</ol>
-<h2 id="source-data-files">Source data files</h2>
+<h2 id="sources">Sources</h2>
 <ul>
-<li>Filter labels: <code>data-session/intermediate/mgg_loc.csv</code>, key family <code>Sift_Option_*</code> (lines 14320–14468 + 740–742)</li>
-<li>Frame labels: <code>Equip_Button_01</code> "Filter", <code>Sift_Title_Text_01..04</code></li>
-<li>Source columns: <code>data-session/mgg_datamine/EquipDataTable.md</code> (Step / Type / Class / 8 stat columns / UpgradeAttr / Pure / Title / Enhance)</li>
-<li>Status keyword pages: <code>visualise-session/keywords/&lt;category&gt;-&lt;name&gt;.md</code> (<code>category</code> ∈ buff / debuff / instant)</li>
-<li>Full research deliverable: <code>data-session/intermediate/gear_filter_research.md</code></li>
+<li>In-game text: the option labels of the gear Filter</li>
+<li>Game code: <code>DexFilterPanel.FilterEquip</code> (matching rules, option list), <code>EquipDataItem.GetAttr</code> (stat filter)</li>
+<li>Tables: <code>EquipDataTable</code> (rarity, slot, class, stats, bonds), <code>BondDataTable</code> (bond tags)</li>
 </ul>
 </div>
 </main>

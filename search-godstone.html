@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jewels - GMG Wiki</title>
-<meta name="description" content="Jewels in Guild of Monster Girls: the gear affixes they roll, the value at each roll rank, and what the Golden Vault holds.">
+<meta name="description" content="Jewels in Guild of Monster Girls: the affixes a Jewel can carry, the four values each affix can roll, and what the Golden Vault holds.">
 <meta property="og:title" content="Jewels - GMG Wiki">
-<meta property="og:description" content="Jewels in Guild of Monster Girls: the gear affixes they roll, the value at each roll rank, and what the Golden Vault holds.">
+<meta property="og:description" content="Jewels in Guild of Monster Girls: the affixes a Jewel can carry, the four values each affix can roll, and what the Golden Vault holds.">
 <meta property="og:site_name" content="GMG Wiki">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
@@ -42,7 +42,7 @@ table.data.gs-affixes td { vertical-align: top; }
 </header>
 <main id="main" class="content content--tool" tabindex="-1">
 <h1>Jewels</h1>
-<p class="lede">Jewels roll affixes onto gear. Each Jewel has a tag that says which type of affix it favours; the All tag may roll any of them.</p>
+<p class="lede">A girl equips Jewels, and each Jewel carries its own affixes. A Jewel's tag says which type of affix it is more likely to get; the All tag favours none. Slots, affixes per Jewel and the stones that change them are on <a href="mechanics/godstone.html">Jewels and the Golden Vault</a>.</p>
 
 <div id="loadError" class="callout callout--bad" hidden>The Jewel data is missing from this page. Reload the page to try again.</div>
 
@@ -57,7 +57,7 @@ table.data.gs-affixes td { vertical-align: top; }
 <summary id="jewelSummary">Jewels</summary>
 <div class="table-wrap">
 <table class="data gs-jewels">
-<thead><tr><th>Jewel</th><th>Tier</th><th>Favours</th><th class="num">Affixes</th></tr></thead>
+<thead><tr><th>Jewel</th><th>Tier</th><th>Favours</th><th class="num">Favoured affixes</th></tr></thead>
 <tbody id="jewelBody"></tbody>
 </table>
 </div>
@@ -79,8 +79,8 @@ table.data.gs-affixes td { vertical-align: top; }
 <div class="pills" id="pills-loc" role="group" aria-labelledby="fl-loc"></div>
 </div>
 <div class="filter-group" id="group-stack">
-<span class="filter-label">Stacking</span>
-<label class="check"><input type="checkbox" id="stackOnly"> Only affixes that stack on the same gear</label>
+<span class="filter-label">Repeats</span>
+<label class="check"><input type="checkbox" id="stackOnly"> Only affixes a Jewel can carry more than once</label>
 </div>
 <div class="filter-group">
 <label class="filter-label" for="affixQ">Effect</label>
@@ -146,20 +146,22 @@ table.data.gs-affixes td { vertical-align: top; }
     return [...new Set(values)].filter(Boolean).sort((a, b) => rank(a) - rank(b) || String(a).localeCompare(String(b)));
   };
   const TIER_ORDER = ["S", "A", "B", "C"];
-  const RANKS = ["C", "B", "A", "S"];   // the four values of an affix, in this order
+  const VALUE_COLS = ["Value 1", "Value 2", "Value 3", "Value 4"];   // the four values an affix can roll, lowest first
   const tiers = ordered(AFFIXES.map((a) => a.step), TIER_ORDER);
   const types = ordered(AFFIXES.map((a) => a.type), ["Value", "Tank", "Healer", "Attack", "Resistant", "Buff", "Debuff"]);
   const locations = ordered(AFFIXES.map((a) => a.location), ["Prefix", "Suffix"]);
   const vaultTypes = ordered(VAULT.map((v) => v.type), []);
   const stackMixed = AFFIXES.some((a) => a.canRepeat) && AFFIXES.some((a) => !a.canRepeat);
 
-  const favours = (jewel, type) => jewel.tag === "All" || jewel.tag === type;
+  // A Jewel is more likely to get affixes of its own type. The All tag favours none: in the game's words that
+  // Jewel "may produce any effect".
+  const favours = (jewel, type) => jewel.tag === type;
   const split = (s) => String(s || "").split(",").map((v) => v.trim()).filter(Boolean);
 
   const ROWS = AFFIXES.map((a) => {
     const values = [split(a.value0), split(a.value1)];
     const text = String(a.effect || "").replace(/\{(\d+)\}/g, (m, i) => (values[i] && values[i].length ? values[i].join("/") : "—"));
-    const ranks = RANKS.map((_, i) => [...new Set(values.filter((v) => v.length).map((v) => v[i] ?? "—"))].join(", "));
+    const ranks = VALUE_COLS.map((_, i) => [...new Set(values.filter((v) => v.length).map((v) => v[i] ?? "—"))].join(", "));
     return { a, text, ranks, search: GMG.fold(a.effect + " " + text) };
   }).sort((x, y) =>
     tiers.indexOf(x.a.step) - tiers.indexOf(y.a.step)
@@ -170,17 +172,17 @@ table.data.gs-affixes td { vertical-align: top; }
   $("n-vault").textContent = VAULT.length;
   $("jewelSummary").textContent = `All ${JEWELS.length} Jewels and what each favours`;
   $("jewelBody").innerHTML = JEWELS.map((j) => `<tr><td><strong>${esc(j.name)}</strong></td><td>${GMG.badge(j.step)}</td>
-<td>${j.tag === "All" ? "Any type" : esc(j.tag)}</td><td class="num">${AFFIXES.filter((a) => favours(j, a.type)).length}</td></tr>`).join("");
+<td>${j.tag === "All" ? "No type" : esc(j.tag)}</td><td class="num">${j.tag === "All" ? "—" : AFFIXES.filter((a) => favours(j, a.type)).length}</td></tr>`).join("");
 
   const showLoc = locations.length > 1;
   $("group-loc").hidden = !showLoc;
   $("group-stack").hidden = !stackMixed;
-  const notes = ["C, B, A and S are the value at each of the four roll ranks."];
+  const notes = ["Value 1 to Value 4 are the four values an affix can roll, lowest first."];
   if (!showLoc) notes.push(`Every affix is a ${locations[0].toLowerCase()}.`);
-  if (!stackMixed) notes.push(AFFIXES[0].canRepeat ? "Every affix can stack on the same gear." : "No affix stacks on the same gear.");
+  if (!stackMixed) notes.push(AFFIXES[0].canRepeat ? "A Jewel can carry the same affix more than once." : "A Jewel cannot carry the same affix twice.");
   $("affixNote").textContent = notes.join(" ");
-  $("affixHead").innerHTML = "<th>Tier</th><th>Effect</th>" + RANKS.map((r) => `<th class="num">${r}</th>`).join("")
-    + "<th>Type</th>" + (showLoc ? "<th>Location</th>" : "") + (stackMixed ? "<th>Stacks</th>" : "") + "<th>Favoured by</th><th>ID</th>";
+  $("affixHead").innerHTML = "<th>Tier</th><th>Effect</th>" + VALUE_COLS.map((r) => `<th class="num">${r}</th>`).join("")
+    + "<th>Type</th>" + (showLoc ? "<th>Location</th>" : "") + (stackMixed ? "<th>Can repeat</th>" : "") + "<th>Favoured by</th><th>ID</th>";
 
   const pick = (key, values) => new Set(GMG.params.get(key).filter((v) => values.includes(v)));
   const sel = { tier: pick("tier", tiers), type: pick("type", types), loc: pick("loc", showLoc ? locations : []) };
@@ -229,10 +231,10 @@ table.data.gs-affixes td { vertical-align: top; }
     $("affixBody").innerHTML = rows.map(({ a, text, ranks }) => {
       const jewels = JEWELS.filter((j) => favours(j, a.type)).map((j) => `<span class="tag">${esc(j.name)}</span>`).join("");
       return `<tr><td>${GMG.badge(a.step)}</td><td class="title wrap">${esc(text)}</td>`
-        + ranks.map((v, i) => `<td class="num" data-label="${RANKS[i]}">${esc(v)}</td>`).join("")
+        + ranks.map((v, i) => `<td class="num" data-label="${VALUE_COLS[i]}">${esc(v)}</td>`).join("")
         + `<td data-label="Type">${esc(a.type)}</td>`
         + (showLoc ? `<td data-label="Location">${esc(a.location)}</td>` : "")
-        + (stackMixed ? `<td data-label="Stacks">${a.canRepeat ? "Yes" : "No"}</td>` : "")
+        + (stackMixed ? `<td data-label="Can repeat">${a.canRepeat ? "Yes" : "No"}</td>` : "")
         + `<td class="wrap gs-favour" data-label="Favoured by"><div class="tags">${jewels}</div></td>`
         + `<td><span class="id">${esc(a.id)}</span></td></tr>`;
     }).join("");

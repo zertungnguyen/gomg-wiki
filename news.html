@@ -33,7 +33,26 @@
 <main id="main" class="content content--prose" tabindex="-1">
 <div class="prose">
 <h1>News</h1>
-<article class="news-entry" id="n-2026-12-25">
+<article class="news-entry" id="n-2026-12-25-6">
+<time datetime="2026-12-25">25 December 2026</time><h2>Gear search matches the game's filter; Mechanics pages checked against the game code</h2>
+<ul>
+<li><strong>Gear search: the Value, Mechanic, Timing and Status tabs now match the way the game's Codex filter does.</strong> The game gives every bond a set of tags, and an option matches a piece when one of its bonds carries that tag. The page used to look for the option's words in the bond text, so it listed pieces the game does not: "Healing" gave 836 pieces where the game gives 45, "Basic Heal" 689 where the game gives 87. "Basic Attack" missed 39 pieces. The option lists follow the game data of version 1.0.4.0: "Attack Range" is new under Value, and "Enemy Low HP" and "Enemy High HP" sit under Mechanic, not Timing (an old link that has them under Timing still opens). Eight options match no gear at the moment and are drawn faint.</li>
+<li><strong>Gear search: the Stat filter counts base stats only</strong>, as the game does. A stat that a piece gains only from star-up no longer counts (3 pieces for Luck). The "Bond tags and text" box still searches the tags and the effect text.</li>
+<li><strong>Jewels:</strong> the page said that Jewels roll affixes onto gear. A girl equips Jewels, and each Jewel carries its own affixes. The value columns are now Value 1 to Value 4, lowest first, and the Clear Jewel (tag All) is no longer listed as favouring every affix: it favours none.</li>
+<li><strong>Recruit optimizer:</strong> "Roll chance" was called the real odds. It counts each unit by its weight, as the recruit code inside the game does, but the roll itself is made on the game's server, so the page now says these odds are not confirmed. The rarity buttons read S (3-star), A (2-star), B (1-star) and C (1-star): a new C unit starts with 1 star, like a B unit, not 0.</li>
+<li><strong>Mechanics pages, checked line by line against the game code and corrected.</strong> A bond's level on a piece of gear is capped at the bond's highest piece count, not at its number of tiers, so Fair Trade reaches level 3 (Star-up, Legacy). Jewels are equipped on a girl, six slots, one more every 20 levels (Jewels and the Golden Vault). A duplicate alter gives Alter Shards directly (Duplicate shards). The filter reference is recounted for 1,834 gear and says that the four bond tabs match bond tags (Filter values). On a first roll of 20 every drop is the highest tier still left among what the enemies wore, and a piece drops only once (Fate die). The weights of the daily free recruit are in the game's code but not confirmed for its server (Recruit rates). Jewel affixes are among the sources of a unit's stats (Stat calculation).</li>
+<li><strong>Mechanics pages no longer show working notes.</strong> File paths, script names and to-do notes were part of several pages. Each page now names the game class or table it was read from. Star-up and Legacy no longer point to pages that are not on this site.</li>
+<li><strong>Keywords:</strong> ATK, DEF and Weakness were each listed twice, under Stats and under Mechanics, with the same text. The second copies are gone. Four race pages (Dark Star Mushroom, Inferno Dragon, Lava Elemental, Silver Elemental) are gone as well: they were written for an older version, two of them under names the game has changed since (those races are Dark Shroom and Silver Core now). Every unit page shows the unit's race and what it does. The list has 86 keywords.</li>
+<li><strong>Unit pages:</strong> the note under the base stat table says what Base L1 is (the sum of the five columns before it). The skill tables of 15 units gained their damage row, and 14 units show the skill's own target rule, such as "the enemy with highest Mana". Frostbound Wasp Witch's active skill is in English.</li>
+<li><strong>Skill index:</strong> a tag with a hyphen (No-Damage, Mana-Gen) no longer breaks across two lines.</li>
+<li><strong>My talents:</strong> the saved file is named with your local date. Talents past the fourth slot of a page in a game save are counted and reported, not dropped without a word. A game save opens each unit on the talent page that is active in the game.</li>
+<li><strong>Team builder:</strong> Import can now read the exported file itself (Choose file), not only pasted text. An exported team keeps the slot of every rune and Jewel affix when there are empty slots between them. A file with no unit this wiki knows is refused with a message, and a file that holds more talents, gear, runes or affixes than a unit has slots for says how many entries were left out.</li>
+<li><strong>Runes:</strong> the tag "Normal Attack" is now "Basic Attack", the name the game's own rune filter gives it (10 runes). A link shared with the old name still opens.</li>
+<li><strong>Shops and vaults:</strong> after a press of "Buy 10 times" at the merchant, the sound and the list of rewards cover all ten purchases.</li>
+<li><strong>News:</strong> a link to a news entry keeps working when a newer entry of the same day is added.</li>
+</ul>
+</article>
+<article class="news-entry" id="n-2026-12-25-5">
 <time datetime="2026-12-25">25 December 2026</time><h2>Unit list links to Skill index and Support index</h2>
 <ul>
 <li><strong>Unit list now opens with links to Skill index and Support index.</strong> Skill index, which has the active skill of every unit, had no link from any page.</li>
@@ -41,7 +60,7 @@
 <li><strong>Talent skill-type flags is no longer a page.</strong> It was a working note on how talents are tagged by skill type, with no link from any page. The Skill type filter of Talent search is built from those tags and has not changed. The old address can still show a saved copy for up to a week.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-12-25-2">
+<article class="news-entry" id="n-2026-12-25-4">
 <time datetime="2026-12-25">25 December 2026</time><h2>Three overview pages removed</h2>
 <ul>
 <li><strong>Units MOC, Keywords MOC and Mechanics MOC are gone.</strong> They were navigation notes from the notes this wiki is built from. Nothing in the menu or on another page led to them, their counts were out of date (194 units, where the Unit list has 230), and some of their links pointed at notes that are not on this site. Use Unit list, Keywords and Mechanics in the menu instead. The three old addresses now show the not-found page, although a saved copy of the old page can still appear for up to a week.</li>
@@ -59,7 +78,7 @@
 <li><strong>Keywords:</strong> the list no longer shows a stray "Moc" group, and the links between the overview pages work.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-12-25-4">
+<article class="news-entry" id="n-2026-12-25-2">
 <time datetime="2026-12-25">25 December 2026</time><h2>Unit pages: race talents, exclusive talent tiers and skill numbers</h2>
 <ul>
 <li><strong>Four units were missing ten talents each.</strong> Crimson Dragoness, Alchemy Troll Sorceress, Alchemy Fang Warrior and Swimsuit Astral Fiend also roll the race talents of a second race: Draconic, Trollish (both Alchemy units) and Divine. The game checks that a unit's race name contains the talent's race name, and theirs do. Their pages now list both races: 110 rollable talents each, up from 100.</li>
@@ -71,7 +90,7 @@
 <li><strong>Lists on unit, mechanics and news pages:</strong> a list written right under a line of text was shown as one run-on paragraph with dashes (the level 1 stats and the exclusive talent on every unit page, and several older news entries), and nested bullets were shown flat. They now display as lists.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-12-25-5">
+<article class="news-entry" id="n-2026-12-25">
 <time datetime="2026-12-25">25 December 2026</time><h2>New design, light and dark themes, and a round of fixes</h2>
 <ul>
 <li><strong>New look on every page.</strong> The whole wiki now shares one layout and one menu, grouped into Units, Talents, Gear and Guild. Pick <strong>Light</strong>, <strong>Dark</strong> or <strong>Auto</strong> at the bottom of the menu. Auto follows your device, and your choice is remembered.</li>
@@ -87,7 +106,7 @@
 <li><strong>New not-found page</strong>, and old news entries no longer link to pages that were retired.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-12-17">
+<article class="news-entry" id="n-2026-12-17-2">
 <time datetime="2026-12-17">17 December 2026</time><h2>Gear Drop Rates fixes and missing English text</h2>
 <ul>
 <li><strong>Gear Drop Rates:</strong> the Hard filter, the gear-slot filter and dual-class filtering now work. Map names match the game, and each gear card shows its set bonds. Added <strong>Silent Marshes</strong> (40 items) and <strong>Sparkling Stage</strong> (34 items), for 17 maps in total.</li>
@@ -95,7 +114,7 @@
 <li><strong>Home page:</strong> unit, gear, rune and keyword counts are up to date, and the featured skill text shows real numbers.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-12-17-2">
+<article class="news-entry" id="n-2026-12-17">
 <time datetime="2026-12-17">17 December 2026</time><h2>Game v1.0.4.0: Sparkling Stage, Desert Dancer and 6 new units</h2>
 <ul>
 <li><strong>New map: Sparkling Stage</strong> — an idol-stage Forest region with 32 new map spots, 14 battle events and <strong>100 new gear pieces</strong> in 20+ new sets (Idol, Dancer, Electric, Rhythm, Cheer, Golden Dragon, Hope, Courage and more). New SS-tier badge: <strong>Emblem of the Eagle</strong>.</li>
@@ -193,11 +212,11 @@
 <li><strong>Preview:</strong> swamp-themed content (Lizardkin / Crocodilian / Frogkin races, ~31 talents, new Lava-area gear Z08001) is present in game text only, likely coming next patch.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-09-24">
+<article class="news-entry" id="n-2026-09-24-2">
 <time datetime="2026-09-24">24 September 2026</time><h2>Battle Logs page retired</h2>
 <p>The <strong>Battle Logs</strong> page has been removed from the site, along with its capture tooling. Everything else (Build Team, My Talents, Talent Simulator, search pages) is unaffected.</p>
 </article>
-<article class="news-entry" id="n-2026-09-24-2">
+<article class="news-entry" id="n-2026-09-24">
 <time datetime="2026-09-24">24 September 2026</time><h2>Patch 1.0.2.6: Swimsuit wave + Naga General</h2>
 <ul>
 <li><strong>9 new Swimsuit alters (all Water):</strong> Flawless Sage, Astral Fiend, Holy Blade, Windstrider, Imp (S-rank) · Goblin Priest, Magic Attendant, Minotaur Blade, Soul Mage (A-rank).</li>
@@ -206,7 +225,7 @@
 <li>Roster now <strong>214 units</strong>. Unit profiles, gear catalog, bonds, runes, talent search, Build Team and Talent Simulator are all updated.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-08-13">
+<article class="news-entry" id="n-2026-08-13-3">
 <time datetime="2026-08-13">13 August 2026</time><h2>Withered Timberland map + Rose Lord + 10 more units</h2>
 <p>Second update today. A tooling bug had our extractor stuck reading a stale content bundle three patches old — verified against the live game manifest, fixed, and re-scanned. The current patch actually ships <strong>27 new units total, not 17</strong>, plus a whole new map area:</p>
 <ul>
@@ -234,7 +253,7 @@
 <p>Also picked up in the same pass: dozens of new pieces of gear, new set bonds, new talents, new runes, new relics, and expanded achievements/battle events/chests tied to the new content. Wiki pages (unit profiles, gear catalog, bond list, rune catalog, talent synergy map) are being regenerated to include all of it.</p>
 <p>If you're still seeing content in-game that isn't reflected on the wiki yet, let us know — some of this data may still be rolling out server-side.</p>
 </article>
-<article class="news-entry" id="n-2026-08-13-3">
+<article class="news-entry" id="n-2026-08-13">
 <time datetime="2026-08-13">13 August 2026</time><h2>Datamine check: no new content this patch (superseded, see above)</h2>
 <p>Checked the latest game update. No new units, gear, talents, runes, or bonds this cycle — the game data itself didn't change (byte-identical DataTable bundle to the prior check). This was a background/backend patch only. Gear star-up math, bond scaling, and set bonuses are all unchanged and verified against the latest game code.</p>
 </article>
@@ -251,23 +270,23 @@
 </ul>
 <p>Star-up stat math (points per star, max stars, bond scaling) is unchanged.</p>
 </article>
-<article class="news-entry" id="n-2026-07-18">
+<article class="news-entry" id="n-2026-07-18-4">
 <time datetime="2026-07-18">18 July 2026</time><h2>New page: Build Team</h2>
 <p>Visual editor for setting up 3-character battle overrides — pick unit, talents (4 slots), supports (Perk/Trait/Title source, order-sensitive), gear (10 slots + Heritage), runes (10 slots), and jewel affixes (6 stones × 3 affixes each, tier defaults to max). All dropdowns show real names (not internal IDs). One click <strong>Export JSON</strong> produces <code>character_overrides.json</code> compatible with the <code>battle_modify.bat --character-override</code> patch. Import / save-to-browser / load-from-browser also supported.</p>
 </article>
-<article class="news-entry" id="n-2026-07-18-2">
+<article class="news-entry" id="n-2026-07-18-3">
 <time datetime="2026-07-18">18 July 2026</time><h2>Search Units: added Unit ID column</h2>
 <p>The unit-search results table (Search · Units) now shows a <strong>Unit ID</strong> column right before the Name column — e.g. <code>M53301</code>, <code>M53301_001</code> for alters.</p>
 </article>
-<article class="news-entry" id="n-2026-07-18-3">
+<article class="news-entry" id="n-2026-07-18-2">
 <time datetime="2026-07-18">18 July 2026</time><h2>Search Talents: added Talent ID column</h2>
 <p>The facet-search talent results table (Search · Talents (facet)) now shows a <strong>Talent ID</strong> column as the first column, right before Talent Name — e.g. <code>TF10008_001</code>. Each group displays the ID of its highest-tier row (the same row whose effect text is shown in the Effect column).</p>
 </article>
-<article class="news-entry" id="n-2026-07-18-4">
+<article class="news-entry" id="n-2026-07-18">
 <time datetime="2026-07-18">18 July 2026</time><h2>Translation gap fixes</h2>
 <p>Closed most of the remaining Chinese-text gaps across the wiki and search pages — bond effects, skill tags, and rune categories that used to show raw Chinese now display in English (overall CN→EN coverage rose from 93.64% to 98.08%).</p>
 </article>
-<article class="news-entry" id="n-2026-07-14">
+<article class="news-entry" id="n-2026-07-14-2">
 <time datetime="2026-07-14">14 July 2026</time><h2>New page: My Talents</h2>
 <p>Added <strong><a href="talent-manage.html">My Talents</a></strong> — a personal talent tracker, saved locally in your browser.</p>
 <ul>
@@ -279,7 +298,7 @@
 <li>Nothing is uploaded anywhere — all data lives in this browser's local storage.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-07-14-2">
+<article class="news-entry" id="n-2026-07-14">
 <time datetime="2026-07-14">14 July 2026</time><h2>New page: Search Talents (fulltext)</h2>
 <p>Added <strong><a href="search-talent-new.html">Search Talents (fulltext)</a></strong> — a keyword search sibling to the existing facet-pill talent search.</p>
 <ul>
@@ -526,7 +545,7 @@
 <li>Difficulty curve, gacha pools, and several other tables trimmed.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-05-08">
+<article class="news-entry" id="n-2026-05-08-2">
 <time datetime="2026-05-08">8 May 2026</time><h2>Team Planner: Insight × Activities live wire (and a hidden bug fix)</h2>
 <p>Two related changes to Team Planner:</p>
 <p><strong>1) Activities effects now read your Insight star and show the boost inline.</strong>
@@ -544,7 +563,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <p>The correction propagates everywhere <code>applyInsightStar</code> is called — Insight detail rows, the Activities modifier display above, and the team-aggregate stat totals. Per-unit Codex (Insight) wiki pages now also show the full L0/L1/L2/L3 ladder with the multiplier column instead of "L1 base value, scales linearly somehow".</p>
 <p>Decompile evidence + research deliverable: <code>data-session/intermediate/decompiled_relic.cs:240-258</code> (search for <code>GetDescription</code> in <code>RelicsDataItem</code>).</p>
 </article>
-<article class="news-entry" id="n-2026-05-08-2">
+<article class="news-entry" id="n-2026-05-08">
 <time datetime="2026-05-08">8 May 2026</time><h2>Search · Runes: full R1/R3/R5/R7 resonance ladder</h2>
 <p>Initial search-runes shipped with only the 3-cell DataTable resonance columns (R1/R2/R3) — the in-game Rune Detail panel actually shows <strong>4 tiers</strong> at stack thresholds 1 / 3 / 5 / 7. After decompiling <code>MainScripts.dll</code> (<code>RuneInfoResonanceItem.GetResonanceText</code>) the ladder is now correct:</p>
 <ul>
@@ -557,7 +576,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <p>The <code>Resonance2</code> placeholder column (always "Base effect +100%" for all 12 materials) is no longer surfaced — the engine throws that string away in favor of the per-rune doubled description, so the placeholder isn't useful as a display cell.</p>
 <p>Research file: <code>data-session/intermediate/rune_resonance_research.md</code> carries the full decompile evidence + line references. Wiki layer also updated (<code>visualise-session/runes/{materials,list}.md</code>).</p>
 </article>
-<article class="news-entry" id="n-2026-05-07">
+<article class="news-entry" id="n-2026-05-07-3">
 <time datetime="2026-05-07">7 May 2026</time><h2>Team Planner: Activities section (active skill breakdown)</h2>
 <p>Each main slot in Team Planner now shows an <strong>Activities</strong> block between the unit's Stats panel and Insight section. For every selected unit, the block surfaces the active skill (the "Cast Skill" trigger event) broken into atomic effects so you can see exactly what the skill does without re-reading the in-game tooltip:</p>
 <ul>
@@ -574,7 +593,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <time datetime="2026-05-07">7 May 2026</time><h2>Search · Talents fix (was silently empty)</h2>
 <p>The <a href="search-talent.html">Search · Talents</a> page was rendering "Filter 0 talent groups" with no rows shown — silent regression introduced when the markdown table renderer started padding header cells (<code>| IDs         | Icon    | …</code>). The legacy parser for <code>TalentDataTable.md</code> used a strict <code>line.startswith("| IDs |")</code> prefix that no longer matched the padded form. Fixed by routing through the same <code>_parse_md_table</code> helper every other table parser uses (whitespace-tolerant). Page now lists <strong>354 talent groups from 588 raw rows</strong>, 25 races represented, all filter dimensions (tier / restricted-by / exclusive flag) functional.</p>
 </article>
-<article class="news-entry" id="n-2026-05-07-3">
+<article class="news-entry" id="n-2026-05-07">
 <time datetime="2026-05-07">7 May 2026</time><h2>Search · Runes added</h2>
 <p>New page: <a href="search-runes.html">Search · Runes</a> — client-side filter over all 124 runes from <code>RuneDataTable</code>.</p>
 <ul>
@@ -595,7 +614,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <li><strong>Stats panel split into Showing / Hidden sections + Follow-Up DMG added</strong> — primary stat block now has a "Showing Stats" subheader (STR / SPI / AGI / HP / SPD / Tough / Luck / Start Mana / Max Mana) and a "Hidden Stats" subheader below for derived combat stats (Action Mana / Hit Mana / Follow-Up DMG). Follow-Up DMG is the first new derived stat parsed from kit text — patterns like <code>Deal +N Follow-Up DMG</code>, <code>Deal N more Follow-Up DMG</code> (bonds, insights), and <code>Take N less Follow-Up DMG</code> (mitigation) are summed into the unit's total and team aggregate. Percentage forms (<code>+N% Follow-Up DMG</code>) and Follow-Up COUNT (<code>+N Follow-Up attacks</code>) are out of scope for this batch — more Hidden Stats land incrementally.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-05-01">
+<article class="news-entry" id="n-2026-05-01-5">
 <time datetime="2026-05-01">1 May 2026</time><h2>Team Planner launched</h2>
 <p>New tool: Team Planner. 3-unit build sandbox for stacking-numbers comparison.</p>
 <ul>
@@ -616,7 +635,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <p>Use cases: comparing whether 4× same talent or 4× different talents wins on a single unit; checking if a Trio's combined Chill output crosses Hypothermia's 10-stack threshold; sanity-checking team Toughness vs DEF totals across comp candidates.</p>
 <p>Source-of-truth at <code>publish-web/team-planner.html</code> (direct — same pattern as Talent Simulator). Data sidecar <code>team-planner-data.js</code> is regenerated from <code>mgg_datamine/*.md</code> via <code>tools/build_team_planner_data.py</code> (run after each datamine pull).</p>
 </article>
-<article class="news-entry" id="n-2026-05-01-2">
+<article class="news-entry" id="n-2026-05-01-4">
 <time datetime="2026-05-01">1 May 2026</time><h2>Build Outlooks page retired</h2>
 <p>The Builds page and the per-unit build-outlook content have been removed from the wiki. Subjective build advice (synergy chains, 4-talent comps, Solo/Duo/Trio companion picks, support rosters) was getting stale and overlapped with what the game's own Suggest button + the new Talent Simulator already cover. Going forward the wiki stays focused on objective data + tooling.</p>
 <ul>
@@ -640,7 +659,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <p>Default rates and pity model are tuned to the in-game Talent Fruit screen (Orange 2 / Purple 6 / Blue 36 / Green 56 + 50-roll pity at +5%/roll). All values are editable on the page.</p>
 <p>Source-of-truth lives in <code>publish-web/talent-simulator.html</code> directly (no separate source folder). Pool data regenerated from <code>TalentDataTable.md</code> via <code>tools/build_talent_pool.py</code>.</p>
 </article>
-<article class="news-entry" id="n-2026-05-01-4">
+<article class="news-entry" id="n-2026-05-01-2">
 <time datetime="2026-05-01">1 May 2026</time><h2>Frostbound Astral Fiend outlook integrates community guide</h2>
 <p>The Frostbound Astral Fiend build outlook now folds in synthesis from the community Versailles guide:</p>
 <ul>
@@ -651,7 +670,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <li><strong>F2P progression path section</strong> — 8-step community-validated roadmap covering reroll → events → 4★ → exclusive → Malice 12/12 → 5★ → endgame; gear priority table (Frost Spider Mantle/Gloves, Malice via Evil Fiend set, Bone Chilling staff endgame).</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-05-01-5">
+<article class="news-entry" id="n-2026-05-01">
 <time datetime="2026-05-01">1 May 2026</time><h2>Support layer complete on all 45 S-tier outlooks</h2>
 <p>Every S-tier build outlook now ships with full Solo / Duo / Trio support rosters (3 slots × every fielded main, with effect text + values + uniqueness check + per-source forfeit notes when sources collide). The remaining <strong>39 outlooks</strong> were filled in batches of 6-7:</p>
 <ul>
@@ -661,7 +680,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <p>Recurring top-tier source picks across teams: <strong>Stellar Archer's <code>Astral Echo</code> Perk</strong> (extra action — universal action-economy), <strong>Crystal Shroom's <code>Crystal Rule</code> Perk</strong> (Starting Mana for skill-spam Mages), <strong>Hunter Brave's <code>Reaper</code> Title</strong> (low-HP finisher), <strong>Frost Spider's <code>Frostweb</code> Perk</strong> (HP loss per Chill stack), <strong>War Priest's <code>Warlike</code> Trait</strong> (Bloodlust source for Bloodlust-engine units), <strong>Minotaur Brave's <code>Avenger</code> Title</strong> (counter DMG amp), and <strong>Stone Guard's <code>Resolute</code> Trait</strong> (debuff resist while shielded for tank kits).</p>
 <p>Theme-locked source families emerged for tribal builds: Frostbound theme borrows Frost Spider/FB Wasp Witch/FB Harpy/Astral Guardian alter; Thunder theme borrows Tempest Herald alter/Gale Warrior alter/Titan Lancer alter; Demonic Fear theme borrows Imp alter/Earth Herald alter/Hunter Brave alter; Bunny LUK theme borrows Lurking Shadow alter/Windstrider alter/Grand Magician alter. Browse all 166 candidate passives in <a href="units/support-index.html">units/support-index.md</a>.</p>
 </article>
-<article class="news-entry" id="n-2026-04-30">
+<article class="news-entry" id="n-2026-04-30-11">
 <time datetime="2026-04-30">30 April 2026</time><h2>Support layer rolled out to 6 flagship S-tier outlooks</h2>
 <p>Five additional S-tier build outlooks now have full per-comp support rosters (3 slots × every main, with effect text + values + uniqueness check + per-source forfeit ledger). Combined with the Windstrider reference, <strong>6 of 45 S-tier outlooks</strong> now ship complete support recommendations:</p>
 <ul>
@@ -675,7 +694,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <p>Top-tier source picks recurring across teams: Stellar Archer's <code>Astral Echo</code> Perk (extra action), Crystal Shroom's <code>Crystal Rule</code> Perk (Starting Mana), Hunter Brave's <code>Reaper</code> Title (low-HP finisher), Frost Spider's <code>Frostweb</code> Perk (HP loss per Chill), War Priest's <code>Warlike</code> Trait (Bloodlust to allies), Sovereign Flawless Sage's <code>Rallier</code> Title (Inspire on heal). Browse all 166 candidates in <a href="units/support-index.html">units/support-index.md</a>.</p>
 <p>Remaining 39 S-tier outlooks will be filled iteratively. The format is locked at this point — see Windstrider as the reference layout.</p>
 </article>
-<article class="news-entry" id="n-2026-04-30-2">
+<article class="news-entry" id="n-2026-04-30-10">
 <time datetime="2026-04-30">30 April 2026</time><h2>Support layer mechanic corrected: 3 slots per main</h2>
 <ul>
 <li><strong>Mechanic clarification (user feedback)</strong>: every fielded main has <strong>THREE support slots</strong> — Trait slot, Title slot, Perk slot — each filled by a <em>different</em> non-fielded source unit. The earlier interpretation (1 borrowed slot per main) was wrong: the constraint "chỉ đc dùng 1 trong 3 của 1 unit" is per-source-unit (any one slot used → the other two of that source are forfeit team-wide), not a cap on how many slots the main has.</li>
@@ -684,7 +703,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <li><strong>Reference comp updated</strong>: build-outlook-standard-s-windstrider.md now shows <strong>3 support slots per main</strong> in Solo / Duo / Trio. Trio comp lists 8 distinct sources + 1 open slot for Forest Nymph's Title; includes a per-source forfeit ledger so the cost of borrowing each unit's whole passive set is explicit. Use this file as the format template; remaining 44 outlooks will be filled iteratively.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-04-30-3">
+<article class="news-entry" id="n-2026-04-30-9">
 <time datetime="2026-04-30">30 April 2026</time><h2>Support layer mechanic imported into build outlooks</h2>
 <ul>
 <li><strong>New mechanic captured</strong>: every fielded unit can borrow <strong>one</strong> of (Trait / Title / Perk) from a non-fielded <strong>support unit</strong>. Borrowed slot is purely additive — the main's own Trait+Title+Perk all stay active. Two hard rules:<ul>
@@ -698,7 +717,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <li><strong>Reference comp</strong>: build-outlook-standard-s-windstrider.md is the first outlook with full per-comp support picks worked out — Solo / Duo / Trio each list which unit's Trait/Title/Perk each main borrows + uniqueness check. Use it as the format template; remaining 44 outlooks will be filled iteratively.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-04-30-4">
+<article class="news-entry" id="n-2026-04-30-8">
 <time datetime="2026-04-30">30 April 2026</time><h2>Gacha optimizer pool refreshed against current SummonDataTable</h2>
 <ul>
 <li>Re-extracted the 128-unit standard recruit pool from <code>SummonDataTable</code> and merged unit attributes from <code>RoleDataTable</code> (game version 1.0.0.9). Step distribution now reflects the live pool: <strong>3★=26 · 2★=48 · 1★=34 · 0★=20</strong> (was 27 / 47 / 34 / 20).</li>
@@ -707,7 +726,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <li>Reminder: this pool is <strong>standard units only</strong> — alters draw from the separate <code>SkinSummonDataTable</code> banner and never appear in the daily 7-tag picker.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-04-30-5">
+<article class="news-entry" id="n-2026-04-30-7">
 <time datetime="2026-04-30">30 April 2026</time><h2>Mobile responsive layout fixes</h2>
 <ul>
 <li><strong>Sidebar collapses to a horizontal pill row on narrow screens</strong> (≤900px), with a tighter variant for phone-sized viewports (≤480px). Previously the sidebar stayed <code>position: fixed</code> on phones and pushed page content off-screen.</li>
@@ -724,7 +743,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <li>1,203 GIFs regenerated.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-04-30-7">
+<article class="news-entry" id="n-2026-04-30-5">
 <time datetime="2026-04-30">30 April 2026</time><h2>Imagery section refactor: two tables (Animated + Still) per profile</h2>
 <ul>
 <li><strong>Every unit profile now has two clean H2 sections</strong> for character imagery, placed right after the metadata line:<ul>
@@ -736,7 +755,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <li>1,203 GIFs (across 7 states) + 5 still types per unit. Pixel-perfect rendering (no browser bilinear blur) on all 1,891 image cells across 166 profiles.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-04-30-8">
+<article class="news-entry" id="n-2026-04-30-4">
 <time datetime="2026-04-30">30 April 2026</time><h2>Talent search drilldown + Effect column</h2>
 <ul>
 <li><strong>Search · Talents — Restricted filter is now drilldown</strong>: instead of a single "Race-restricted / Class-restricted / Element-restricted / Generic" pill, the Restricted block now exposes four sub-sections with multi-select on specific values:<ul>
@@ -750,7 +769,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <li><strong>New "Effect (highest tier)" column</strong> in talent results — pulls the S-tier (or highest available) row's <code>Effect_EN</code> and substitutes <code>{0}</code>/<code>{1}</code>/<code>{2}</code> placeholders with bolded <code>Value0/1/2</code>. Now searchable talents show what they actually do at peak tier without clicking through.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-04-30-9">
+<article class="news-entry" id="n-2026-04-30-3">
 <time datetime="2026-04-30">30 April 2026</time><h2>Sidebar nav, Talent search, Race filter</h2>
 <ul>
 <li><strong>Layout refactor</strong>: top horizontal nav replaced with <strong>left sidebar</strong> across every page (units, keywords, builds, optimizer, search, news). Sidebar collapses into a horizontal bar on screens narrower than 720px.</li>
@@ -771,7 +790,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 </li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-04-30-10">
+<article class="news-entry" id="n-2026-04-30-2">
 <time datetime="2026-04-30">30 April 2026</time><h2>Unit Search page</h2>
 <ul>
 <li>New <strong>Search</strong> page (<code>search.html</code>) with pill-style filters across 6 categories:<ul>
@@ -788,7 +807,7 @@ When the unit's Insight relic affects a status the active skill applies, the row
 <li>Fix: gacha optimizer's results-table sticky header alignment — table no longer uses inner scroll; thead now pins below the global nav correctly.</li>
 </ul>
 </article>
-<article class="news-entry" id="n-2026-04-30-11">
+<article class="news-entry" id="n-2026-04-30">
 <time datetime="2026-04-30">30 April 2026</time><h2>Initial publish</h2>
 <ul>
 <li>Static site built from Obsidian vault, deployed to Netlify-style folder <code>publish-web/</code>.</li>

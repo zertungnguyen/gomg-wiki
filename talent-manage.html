@@ -740,7 +740,8 @@ ${ch._expanded ? bodyHtml(ch, i) : ""}</li>`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const today = () => new Date().toISOString().slice(0, 10);
+  // The player's own date. toISOString would give the UTC one, which is yesterday on an Asian morning.
+  const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-"); };
   $("exportJsonBtn").addEventListener("click", () => {
     const data = state.characters.map((ch) => ({
       charId: ch.charId,
@@ -751,14 +752,15 @@ ${ch._expanded ? bodyHtml(ch, i) : ""}</li>`;
     toast(`Backup of ${say(data.length, "unit")} exported.`);
   });
 
-  function replaceList(built, what, extra) {
+  // `left`: what the file holds and the list cannot, as a sentence.
+  function replaceList(built, what, left) {
     const strangers = built.filter((ch) => !units.has(ch.charId)).length
       + built.flatMap(slotsOf).filter(({ s }) => !talents.has(s.id)).length;
     const go = () => {
       state.characters = built;
       deleting = false; marked = new Set();
       save(); render();
-      toast(`${say(built.length, "unit")} imported with ${say(talentCount(built), "talent")}.${strangers ? ` ${say(strangers, "entry", "entries")} not in the current game data, shown as unknown.` : ""}`);
+      toast(`${say(built.length, "unit")} imported with ${say(talentCount(built), "talent")}.${strangers ? ` ${say(strangers, "entry", "entries")} not in the current game data, shown as unknown.` : ""}${left || ""}`);
     };
     const old = state.characters;
     if (!old.length) { go(); return; }
@@ -768,7 +770,7 @@ ${ch._expanded ? bodyHtml(ch, i) : ""}</li>`;
     if (what === "backup" && old.some((ch) => ch._star)) lost.push("star and level");
     ask({
       title: "Replace your list?",
-      text: `The ${what} has ${say(built.length, "unit")} with ${say(talentCount(built), "talent")}. Importing it deletes what is in your list now: ${nameList(lost)}.${extra || ""} It cannot be undone.`,
+      text: `The ${what} has ${say(built.length, "unit")} with ${say(talentCount(built), "talent")}. Importing it deletes what is in your list now: ${nameList(lost)}.${left || ""} It cannot be undone.`,
       no: "Keep my list", yes: "Replace my list", then: go,
     });
   }
@@ -797,15 +799,18 @@ ${ch._expanded ? bodyHtml(ch, i) : ""}</li>`;
       if (!isObj(r) || !Array.isArray(pages) || pages.some((p) => p != null && !Array.isArray(p))) { tally.bad++; continue; }
       if (!r.iDs) continue;      // an empty record in the save
       if (pages.length > MAX_PAGES) { cut += pages.slice(MAX_PAGES).flat().filter(Boolean).length; pages = pages.slice(0, MAX_PAGES); }
+      cut += pages.reduce((n, p) => n + (p || []).slice(SLOTS).filter(Boolean).length, 0);
       const ch = readCharacter({
         charId: r.iDs, notes: "",
         talentPages: pages.map((p) => ({ slots: (p || []).slice(0, SLOTS).map((id) => (id ? { id } : null)) })),
       }, tally);
-      if (ch) built.push(Object.assign(ch, { _expanded: false, _activePageIdx: 0, _star: number(r.star), _level: number(r.level) }));
+      // Open on the page the unit uses in the game: only that page counts in battle.
+      const used = isObj(r.talent) && Number.isInteger(r.talent.talentPage) ? r.talent.talentPage : 0;
+      if (ch) built.push(Object.assign(ch, { _expanded: false, _activePageIdx: Math.max(0, Math.min(used, ch.talentPages.length - 1)), _star: number(r.star), _level: number(r.level) }));
     }
     if (tally.bad) { refuse(`This game save is damaged: ${say(tally.bad, "entry", "entries")} could not be read.`); return; }
     if (!built.some((ch) => units.has(ch.charId))) { refuse("This game save has no units that are in the game data."); return; }
-    replaceList(built, "game save", cut ? ` ${say(cut, "talent")} past page ${MAX_PAGES} will be left out.` : "");
+    replaceList(built, "game save", cut ? ` This page keeps ${MAX_PAGES} pages of ${SLOTS} talents per unit, so ${say(cut, "talent")} of the save ${cut === 1 ? "is" : "are"} left out.` : "");
   }
 
   function wireFile(button, input, use) {

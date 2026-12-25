@@ -33,7 +33,7 @@
 <main id="main" class="content content--prose" tabindex="-1">
 <div class="prose">
 <h1 id="mechanics">Mechanics</h1>
-<p>Catalogue of in-game mechanism explainer pages. Each page documents a single system with formulas, source-code references, and verified examples.</p>
+<p>Catalogue of in-game mechanism explainer pages. Each page documents a single system with its formulas, sources and examples.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -48,15 +48,15 @@
 </tr>
 <tr>
 <td><a href="../mechanics/legacy.html">legacy</a></td>
-<td>Legacy / Heritage flag — bond +1 boost (does NOT modify stats)</td>
+<td>Legacy — bond +1 boost (does NOT modify stats), and the four ways to get it</td>
 </tr>
 <tr>
 <td><a href="../mechanics/filter-values.html">filter-values</a></td>
-<td>Codex → Gear Filter — 5-tab option reference (Basic = gear columns; Value/Mechanic/Timing/Status = bond effect text scan)</td>
+<td>Codex → Gear Filter — 5-tab option reference (Basic = the gear itself; Value/Mechanic/Timing/Status = the tags of its bonds)</td>
 </tr>
 <tr>
 <td><a href="../mechanics/recruit-rates.html">recruit-rates</a></td>
-<td>Gacha rates — two-stage roll (Step bucket → unit pick), per-roll cost, rate-up math</td>
+<td>Recruit rates — tier roll, then the unit pick; cost per roll, pity, rate-up units and the daily free recruit</td>
 </tr>
 <tr>
 <td><a href="../mechanics/duplicate-shards.html">duplicate-shards</a></td>
@@ -64,37 +64,34 @@
 </tr>
 <tr>
 <td><a href="../mechanics/fate-die.html">fate-die</a></td>
-<td>Fate Die — post-battle 1-20 loot dice + Clover reroll + LUK free-reroll formula (Point 20 = guaranteed top-tier drop)</td>
+<td>Fate Die — the 1–20 roll after a battle that sets how many drops you get and how good they are. Each reroll costs 1 Clover and gives a higher number; team Luck raises the lowest number a reroll can give.</td>
 </tr>
 <tr>
 <td><a href="../mechanics/artifact.html">artifact</a></td>
-<td>Artifact system (v1.1.1.0) — 78 BS-prefix equippable modifiers: flat stat boosts, combat overrides, race-passive wraps. Acquisition UI TBD.</td>
+<td>Artifacts — the code name for Jewel affix effects: 78 effects (stat boosts, combat modifiers, race passives), 21 of them on Jewels now. You get them by equipping Jewels, up to 6 per girl.</td>
 </tr>
 <tr>
 <td><a href="../mechanics/seven-days-map.html">seven-days-map</a></td>
-<td>Seven Days Map event (v1.1.1.0) — 7-day campaign + IAP system. DataTable 0 entries; schema documented from decompile.</td>
+<td>Seven Days Map event (over; ran 2026-05-13 to 2026-07-01) — 28 daily quests and 5 point milestones.</td>
 </tr>
 <tr>
 <td><a href="../mechanics/battle-weight-correction.html">battle-weight-correction</a></td>
-<td>Drop-tier weighting (gear + rune drops). Server-staged rebalance pending — live client still uses hardcoded <code>WeightTableHelper</code> values. New table biases S-prefix monsters to drop S-loot only (boost doubled, A-leak removed); S-tier battles zero-out C-tier junk.</td>
+<td>How battle tier, enemy prefix tier and map difficulty shift the tier of the gear and runes that enemies wear, and so what can drop. Not confirmed in the game files: which of two sets of numbers the server uses.</td>
 </tr>
 <tr>
 <td><a href="../mechanics/stat-calculation.html">stat-calculation</a></td>
-<td>Unit stat aggregation pipeline (<code>RoleHelper.GetRoleAttr</code>). 7-layer additive: BASE → InitialMagic Mage bonus → ModFirst → InsightRelic → LevelScaling → GearSum → ModSecond → BossConsBuff → ModFinal → LegalTrim. Modifier system stacks 3 passes; verified end-to-end via Cecil-injected runtime logger.</td>
+<td>How a unit's final stats are added up: base, Mage Starting Mana bonus, passives, Insight, level, gear, boss HP bonus and limits, in order.</td>
 </tr>
 <tr>
 <td><a href="../mechanics/godstone.html">godstone</a></td>
-<td>Jewel (神石) gear-affix crafting + GoldenVault (黄金宝库), a three-layer vault of 25 treasures (manifest-1013). 8 Jewels biasing an 88-effect affix pool. Recycles dormant GambleShop pool.</td>
+<td>Jewels (神石): 8 types, 88 possible affixes. Golden Vault (黄金宝库): 25 treasures in three layers.</td>
 </tr>
 <tr>
 <td><a href="../mechanics/counter-damage.html">counter-damage</a></td>
-<td>Counter DMG formula (5 DEF above enemy ATK = +1) + raw Counter DMG from Jewels. Community-tested: the counter-stun rider (Rogue set) needs <em>actual</em> DEF &gt; enemy ATK, NOT merely dealing ≥1 Counter DMG — run green DEF Jewels, not Counter-DMG Jewels.</td>
+<td>Counter DMG — base 1, +1 for every 5 DEF above the enemy's ATK, plus raw Counter DMG from Jewels. The stun of the Pommel Strike talent needs your DEF to be higher than the enemy's ATK; Counter-DMG Jewels do not help with that.</td>
 </tr>
 </tbody>
 </table></div>
-<blockquote>
-<p>Folder will grow with additional mechanic pages as needed (mana, support layer, talents, drop-rate math, etc.). Source data + formulas are usually decompiled from <code>MainScripts.dll</code> HotUpdate (see <code>data-session/intermediate/decompiled_equip.cs</code> for the gear-related ones).</p>
-</blockquote>
 </div>
 </main>
 <footer class="site-foot">

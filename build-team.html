@@ -230,16 +230,17 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
 <dialog class="dialog" id="importDialog" aria-labelledby="importTitle">
   <div class="dialog-head"><h2 id="importTitle">Import team</h2></div>
   <div class="dialog-body stack-sm">
-    <p>Paste a team exported from this page. It replaces the team on screen.</p>
+    <p>Paste a team exported from this page, or choose its file. It replaces the team on screen.</p>
     <label class="label" for="importArea">Team as JSON</label>
     <textarea class="bt-code" id="importArea" spellcheck="false"></textarea>
+    <input type="file" id="importFile" accept=".json,application/json" aria-label="Team file" hidden>
     <div class="callout callout--bad" id="importError" role="alert" hidden></div>
   </div>
-  <div class="dialog-foot"><button class="btn" type="button" id="importCancel">Cancel</button><button class="btn" type="button" id="importOk">Replace team</button></div>
+  <div class="dialog-foot"><button class="btn" type="button" id="importCancel">Cancel</button><button class="btn" type="button" id="importPick">Choose file</button><button class="btn" type="button" id="importOk">Replace team</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="build-team-data.js?v=d532a112"></script>
+<script src="build-team-data.js?v=1d2a76d4"></script>
 <script>
 (function () {
   "use strict";
@@ -745,6 +746,17 @@ ${id ? `<button class="icon-btn" type="button" data-act="clear" data-kind="${kin
   });
 
   // ---- export and import: an object keyed by unit ID; keys that start with _ are notes ----
+  // The lists leave out empty slots. When there are gaps, _runeSlots and _affixSlots say which slot each item is in.
+  function filled(slots) {
+    const at = slots.map((s, i) => (s.IDs ? i : -1)).filter((i) => i >= 0);
+    return { at, gaps: at.some((slot, n) => slot !== n) };
+  }
+  // The places to read a list back into: the saved ones when they are usable, otherwise first come, first slot.
+  function placesFor(items, saved, count) {
+    const at = list(saved);
+    const usable = at.length === items.length && new Set(at).size === at.length && at.every((i) => Number.isInteger(i) && i >= 0 && i < count);
+    return usable ? at : items.map((_, i) => i);
+  }
   function buildExport() {
     const out = {};
     if (teamNotes.trim()) out._notes = teamNotes;
@@ -759,6 +771,8 @@ ${id ? `<button class="icon-btn" type="button" data-act="clear" data-kind="${kin
       if (equipList.length) entry.equipList = equipList;
       const runeList = c.runeList.filter((r) => r.IDs).map((r) => ({ IDs: r.IDs, star: r.star }));
       if (runeList.length) entry.runeList = runeList;
+      const runeAt = filled(c.runeList), affixAt = filled(affixesOf(c));
+      if (runeAt.gaps) entry._runeSlots = runeAt.at;
       const affixes = affixesOf(c).filter((a) => a.IDs).map((a) => {
         const d = AFFIX.get(a.IDs), tiers = [];
         if (!d || d.value0Count > 0) tiers.push(a.tier0);
@@ -766,6 +780,7 @@ ${id ? `<button class="icon-btn" type="button" data-act="clear" data-kind="${kin
         return { IDs: a.IDs, valueTiers: tiers.length ? tiers : [1] };
       });
       if (affixes.length) entry.godStoneAffixes = affixes;
+      if (affixAt.gaps) entry._affixSlots = affixAt.at;
       out[c.roleId] = entry;
     }
     return out;
@@ -798,11 +813,14 @@ ${id ? `<button class="icon-btn" type="button" data-act="clear" data-kind="${kin
     $("exportStatus").textContent = "Download started.";
   });
 
-  function readImport(roleId, raw) {
+  // A file written by hand can hold more than a unit has slots for. `cut` counts what is left out.
+  function readImport(roleId, raw, cut) {
     const e = raw && typeof raw === "object" ? raw : {};
     const c = emptyChar();
     c.roleId = roleId;
     c.comment = str(e._comment);
+    for (const [items, room] of [[e.talents, TALENTS], [e.supports, c.supports.length], [e.equipList, GEAR_SLOTS], [e.runeList, GEAR_SLOTS], [e.godStoneAffixes, JEWELS * AFFIXES]])
+      cut.n += Math.max(0, list(items).length - room);
     list(e.talents).slice(0, TALENTS).forEach((t, i) => { c.talents[i] = str(t); });
     list(e.supports).slice(0, c.supports.length).forEach((s, i) => { c.supports[i] = str(s); });
     // The export leaves out empty slots, so a piece's place in the list says nothing: its own type gives the slot.
@@ -812,8 +830,11 @@ ${id ? `<button class="icon-btn" type="button" data-act="clear" data-kind="${kin
       if (at >= 0 && !c.equipList[at].IDs) c.equipList[at] = g; else rest.push(g);
     }
     for (const g of rest) c.equipList[c.equipList.findIndex((x) => !x.IDs)] = g;
-    list(e.runeList).slice(0, GEAR_SLOTS).forEach((r, i) => { c.runeList[i] = readRune(r); });
-    list(e.godStoneAffixes).slice(0, JEWELS * AFFIXES).forEach((a, i) => {
+    const runes = list(e.runeList).slice(0, GEAR_SLOTS), runeAt = placesFor(runes, e._runeSlots, GEAR_SLOTS);
+    runes.forEach((r, n) => { c.runeList[runeAt[n]] = readRune(r); });
+    const affixes = list(e.godStoneAffixes).slice(0, JEWELS * AFFIXES), affixAt = placesFor(affixes, e._affixSlots, JEWELS * AFFIXES);
+    affixes.forEach((a, n) => {
+      const i = affixAt[n];
       const t = list(a && a.valueTiers);
       c.godStones[Math.floor(i / AFFIXES)].affixes[i % AFFIXES] = readAffix(a && { IDs: a.IDs, tier0: t[0], tier1: t[1] });
     });
@@ -822,18 +843,29 @@ ${id ? `<button class="icon-btn" type="button" data-act="clear" data-kind="${kin
   const importError = (text) => { $("importError").textContent = text; $("importError").hidden = !text; };
   $("importBtn").addEventListener("click", () => { importError(""); $("importDialog").showModal(); $("importArea").focus(); });
   $("importCancel").addEventListener("click", () => $("importDialog").close());
+  $("importPick").addEventListener("click", () => $("importFile").click());
+  $("importFile").addEventListener("change", async () => {
+    const file = $("importFile").files[0];
+    $("importFile").value = "";            // choosing the same file again must fire again
+    if (!file) return;
+    try { $("importArea").value = (await file.text()).replace(/^\ufeff/, ""); importError(""); }
+    catch (e) { importError("This file could not be read. Open it and paste its text instead."); }
+  });
   $("importOk").addEventListener("click", () => {
     const text = $("importArea").value.trim();
-    if (!text) { importError("Paste an exported team first."); return; }
+    if (!text) { importError("Paste an exported team or choose its file first."); return; }
     let obj;
-    try { obj = JSON.parse(text); } catch (e) { importError("This is not valid JSON. Copy the whole export and paste it again."); return; }
+    try { obj = JSON.parse(text); } catch (e) { importError("This is not valid JSON. Copy the whole export and paste it again, or choose the exported file."); return; }
     const ids = obj && typeof obj === "object" && !Array.isArray(obj) ? unitKeys(obj) : [];
     if (!ids.length) { importError("No unit was found in this text. Paste a team exported from this page."); return; }
-    const used = ids.slice(0, MAX_LOADED);
-    setTeam(used.map((id) => readImport(id, obj[id])), str(obj._notes));
+    // Any other JSON object, such as a My talents backup, would replace the team with units that do not exist.
+    if (!ids.some((id) => ROLES.has(id))) { importError("None of the units in this text are in the game data. Paste a team exported from this page."); return; }
+    const used = ids.slice(0, MAX_LOADED), cut = { n: 0 };
+    setTeam(used.map((id) => readImport(id, obj[id], cut)), str(obj._notes));
     $("importArea").value = "";
     $("importDialog").close();
-    toast(`Imported ${unitWord(used.length)}.` + (ids.length > used.length ? ` ${ids.length - used.length} more did not fit.` : ""));
+    toast(`Imported ${unitWord(used.length)}.` + (ids.length > used.length ? ` ${ids.length - used.length} more did not fit.` : "")
+      + (cut.n ? ` ${cut.n} ${cut.n === 1 ? "entry" : "entries"} beyond a unit's slots ${cut.n === 1 ? "was" : "were"} left out.` : ""));
   });
 
   $("app").hidden = false;

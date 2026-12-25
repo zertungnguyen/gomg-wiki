@@ -34,10 +34,8 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Seven Days Map Event</span></nav>
 <div class="prose">
 <h1 id="seven-days-map-event">Seven Days Map Event</h1>
-<p>New 7-day login campaign + quest system added in <strong>v1.1.1.0</strong>. Combines daily quest objectives and stage-based milestone rewards over a 7-day window. All rewards are quest-driven — no purchasable IAP packages in the current data.</p>
-<blockquote>
-<p><strong>Status (2026-05-15):</strong> <code>SevenDaysMapDataTable</code> has <strong>33 entries</strong> — fully active server-side as of v1.1.1.0 data pull. Source: <code>data-session/mgg_datamine/SevenDaysMapDataTable.md</code>.</p>
-</blockquote>
+<p>7-day login campaign + quest system. Combines daily quest objectives and stage-based milestone rewards over a 7-day window. All rewards are quest-driven — no purchasable packs in the current data.</p>
+<p><strong>The event is over.</strong> It ran from 2026-05-13 to 2026-07-01. This page describes how it worked.</p>
 <h2 id="structure">Structure</h2>
 <p>33 entries across 2 types:</p>
 <div class="table-wrap"><table>
@@ -50,9 +48,9 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Quests</code></td>
+<td><code class="nowrap">Quests</code></td>
 <td>28</td>
-<td>4 quests per day × 7 days. Each quest rewards Gems + Progress Points.</td>
+<td>4 quests per day × 7 days. Each quest rewards Gems + Points.</td>
 </tr>
 <tr>
 <td><code>Stage Reward</code></td>
@@ -88,14 +86,14 @@
 <td>7</td>
 </tr>
 <tr>
-<td>Clear Endless Desert (Easy→Abyss)</td>
-<td>10</td>
-<td>20</td>
-<td>30</td>
-<td>40</td>
-<td>50</td>
-<td>60</td>
-<td>70</td>
+<td>Clear Endless Desert</td>
+<td>Easy 10</td>
+<td>Normal 10</td>
+<td>Hard 10</td>
+<td>Nightmare 10</td>
+<td>Hell 10</td>
+<td>Abyss 10</td>
+<td>Abyss 20</td>
 </tr>
 <tr>
 <td>Total recruits</td>
@@ -119,10 +117,10 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Endless Desert difficulty progression by day:</strong> Easy (Day 1) → Normal (Day 2) → Hard (Day 3) → Insane (Day 4) → Hell (Day 5) → Abyss (Day 6) → Abyss floor 20 (Day 7).</p>
-<p><strong>Rewards per quest:</strong> Login quest = <strong>20 Gems + 10 Progress Points</strong>. Other 3 quests = <strong>20 Gems + 5 Progress Points</strong> each (except Stamina quest = <strong>40 Gems + 10 Points</strong>).</p>
-<p>Daily reward totals (completing all 4): <strong>100 Gems + 30 Points</strong> per day.
-Full 7-day total (all quests): <strong>700 Gems + 210 Points</strong>.</p>
+<p>The Endless Desert quest asks for stage 10 of each difficulty, one difficulty per day. Day 7 asks for Abyss 20. Standard and Alter recruits both count for the recruit quest. Progress on every day's quests counts from the start of the event.</p>
+<p><strong>Rewards per quest:</strong> Login quest = <strong>20 Gems + 10 Points</strong> on Days 1–2, <strong>20 Gems + 5 Points</strong> on Days 3–7. Endless Desert and recruit quests = <strong>20 Gems + 5 Points</strong> each. Stamina quest = <strong>40 Gems + 10 Points</strong>.</p>
+<p>Daily reward totals (completing all 4): <strong>100 Gems</strong>, and <strong>30 Points</strong> on Days 1–2 or <strong>25 Points</strong> on Days 3–7.
+Full 7-day total (all quests): <strong>700 Gems + 185 Points</strong>.</p>
 <h2 id="stage-rewards-cumulative-points-thresholds">Stage Rewards (cumulative Points thresholds)</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -156,17 +154,15 @@ Full 7-day total (all quests): <strong>700 Gems + 210 Points</strong>.</p>
 <tr>
 <td>Stage 5</td>
 <td>150 Points</td>
-<td><strong>1 × Earth Witch</strong> (<code>M13303_001</code>)</td>
+<td><strong>1 × Earth Witch</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>The Stage 5 reward is a guaranteed alter unit: <strong>Earth Witch</strong> (<code>M13303_001</code>). This is a "check in for 3 days to get limited-time Swimsuit girl" style reward — achieving 150 Points requires completing roughly 5 full days of quests.</p>
-<h2 id="notes">Notes</h2>
+<p>The Stage 5 reward is a guaranteed alter unit: <strong>Earth Witch</strong>. Five full days of quests give 135 Points, so 150 Points needs part of Day 6 as well.</p>
+<h2 id="sources">Sources</h2>
 <ul>
-<li>All reward currencies: Gems (<code>D00001_000</code>) and Progress Points (<code>D00005_004</code>). No premium currency IAP in current entries — <code>Cost</code> and <code>Currency</code> fields are all blank/0.</li>
-<li><code>DiscountRate</code> field is 0 for all entries (no discount mechanic active).</li>
-<li><code>CreditRequirement</code> is 0 for all quest entries; Stage Reward entries use it as the Point threshold (30/60/90/120/150).</li>
-<li>The decompiled schema note (server RPCs) remains valid — the <code>ClaimMapHeaderRewardAsync</code> and <code>PurchaseSevenDaysMapItemAsync</code> endpoints are still registered in client code, even if the purchase flow isn't exercised by current data.</li>
+<li>Game code: <code>SevenDaysMapDataItem.isTimeLegal</code></li>
+<li>Tables: <code>SevenDaysMapDataTable</code>, <code>ActivityDataTable</code></li>
 </ul>
 </div>
 </main>

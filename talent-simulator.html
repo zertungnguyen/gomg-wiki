@@ -466,10 +466,12 @@
       rows: [null, null, null, null],
       locks: [false, false, false, false],
       pity: { dry: 0, nonP: 0 },
-      totals: { clicks: 0, fruits: 0, hits: 0, rowRolls: 0, tierCounts: { S: 0, A: 0, B: 0, C: 0, X: 0 } },
+      totals: { clicks: 0, fruits: 0, rowRolls: 0, tierCounts: { S: 0, A: 0, B: 0, C: 0, X: 0 } },
       history: [],
       expected: { S: 0, A: 0, B: 0, C: 0, X: 0 },   // rows the base rates would have given, without pity
-      seen: new Map(),                              // S talent ID -> rerolls that rolled it
+      // S talent ID -> rerolls that rolled it. "Rerolls with the target" is read from here for the target
+      // now chosen, so the count stays right when the target is changed in the middle of a run.
+      seen: new Map(),
     };
   }
 
@@ -520,7 +522,6 @@
     if (hadTarget) state.pity.nonP = 0;
     else if (hadOrange) state.pity.nonP++;
 
-    if (hadTarget) state.totals.hits++;
     state.history.push({ rows: newRows, cost, locks: [...state.locks] });
     if (state.history.length > LAST_KEPT) state.history.shift();
     return { hadTarget, hadOrange };

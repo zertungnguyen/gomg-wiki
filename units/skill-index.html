@@ -49,99 +49,99 @@
 </thead>
 <tbody>
 <tr>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Targets a single enemy (front/back/mid/lowest-HP/highest-ATK/etc.).</td>
-<td>Targets the front enemy first | Targets the back enemy first | Targets the mid enemy first | Targets the nearest <code>{0}</code> enemies first | Targets the enemy with [the] (lowest|highest|most)</td>
+<td>Targets the front enemy first | Targets the back enemy first | Targets the mid enemy first | Targets the nearest <code class="nowrap">{0}</code> enemies first | Targets the enemy with [the] (lowest|highest|most)</td>
 </tr>
 <tr>
-<td><code>AoE</code></td>
+<td><code class="nowrap">AoE</code></td>
 <td>Hits or debuffs all enemies simultaneously ("all enemies"), or a fixed group.</td>
 <td>all enemies | DMG to all enemies | applies … to all enemies</td>
 </tr>
 <tr>
-<td><code>Ally-Target</code></td>
+<td><code class="nowrap">Ally-Target</code></td>
 <td>Targets one or more allies (heals, buffs, or supports a specific ally or all allies).</td>
 <td>to all allies | to other allies | the most injured ally | the ally with | Targets the front ally</td>
 </tr>
 <tr>
-<td><code>Self</code></td>
+<td><code class="nowrap">Self</code></td>
 <td>Effect is solely on the caster (self-heal or self-buff, no ally/enemy targeting).</td>
-<td>Restores <code>{2}</code> HP [no ally qualifier] | herself <code>{2}</code> HP | gains <code>{N}</code> stacks of X (caster only)</td>
+<td>Restores <code class="nowrap">{2}</code> HP [no ally qualifier] | herself <code class="nowrap">{2}</code> HP | gains <code class="nowrap">{N}</code> stacks of X (caster only)</td>
 </tr>
 <tr>
-<td><code>Multi-Hit</code></td>
+<td><code class="nowrap">Multi-Hit</code></td>
 <td>Deals several hits in one cast, each a separate damage instance.</td>
-<td>Deals <code>{1}</code> hits of <code>{2}</code> DMG | dealing <code>{1}</code> hits of <code>{2}</code> DMG</td>
+<td>Deals <code class="nowrap">{1}</code> hits of <code class="nowrap">{2}</code> DMG | dealing <code class="nowrap">{1}</code> hits of <code class="nowrap">{2}</code> DMG</td>
 </tr>
 <tr>
-<td><code>No-Damage</code></td>
+<td><code class="nowrap">No-Damage</code></td>
 <td>Skill deals no direct DMG — pure heal, buff, or self-only effect.</td>
 <td>no 'DMG' keyword anywhere in the description</td>
 </tr>
 <tr>
-<td><code>Heal</code></td>
+<td><code class="nowrap">Heal</code></td>
 <td>Restores HP to any target (self, single ally, or all allies).</td>
-<td>Restores <code>{2}</code> HP | restoring <code>{2}</code> HP | restores <code>{2}</code> HP <code>{1}</code> times | restoring <code>{1}</code> times <code>{2}</code> HP</td>
+<td>Restores <code class="nowrap">{2}</code> HP | restoring <code class="nowrap">{2}</code> HP | restores <code class="nowrap">{2}</code> HP <code class="nowrap">{1}</code> times | restoring <code class="nowrap">{1}</code> times <code class="nowrap">{2}</code> HP</td>
 </tr>
 <tr>
-<td><code>Shield</code></td>
+<td><code class="nowrap">Shield</code></td>
 <td>Grants Shield stacks or converts HP/excess-HP to Shield.</td>
 <td>stacks of Shield | gains Shield equal | converts to … Shield</td>
 </tr>
 <tr>
-<td><code>Buff</code></td>
+<td><code class="nowrap">Buff</code></td>
 <td>Grants offensive or sustain buff stacks: Bloodlust, Haste, Precision, Inspire, Regen, Faith, Growth, Thorns, Reversal, Soothe, or stat bonuses.</td>
 <td>stacks of Bloodlust/Haste/Precision/Inspire/Regen/Faith/Growth/Thorns/Reversal/Soothe/Burn-res/HP Gain | +N STR/SPI/AGI</td>
 </tr>
 <tr>
-<td><code>Mana-Gen</code></td>
+<td><code class="nowrap">Mana-Gen</code></td>
 <td>Grants Mana, increases Max Mana, reduces Action Mana, or grants extra actions.</td>
 <td>grants Mana | Max Mana | reduces Action Mana | Extra Actions | extra actions</td>
 </tr>
 <tr>
-<td><code>Follow-Up</code></td>
+<td><code class="nowrap">Follow-Up</code></td>
 <td>Grants Follow-Up attacks or buffs Follow-Up damage.</td>
-<td>Follow-Up attacks | Follow-Up DMG | instances for the next <code>{N}</code> Follow-Ups</td>
+<td>Follow-Up attacks | Follow-Up DMG | instances for the next <code class="nowrap">{N}</code> Follow-Ups</td>
 </tr>
 <tr>
-<td><code>Counter</code></td>
+<td><code class="nowrap">Counter</code></td>
 <td>Grants Counter attacks or extends Counter range.</td>
 <td>Counter attacks | Counter range</td>
 </tr>
 <tr>
-<td><code>Cleanse</code></td>
+<td><code class="nowrap">Cleanse</code></td>
 <td>Applies Cleanse stacks (debuff removal) to self or allies.</td>
-<td>stacks of Cleanse | applying <code>{N}</code> stacks of Cleanse</td>
+<td>stacks of Cleanse | applying <code class="nowrap">{N}</code> stacks of Cleanse</td>
 </tr>
 <tr>
-<td><code>Debuff</code></td>
+<td><code class="nowrap">Debuff</code></td>
 <td>Applies any negative status stack to enemies: Expose, Hinder, Vulnerable, Nullify, Lure, Shock, Burn, Chill, Fear, Taunt, Slow, Stun.</td>
-<td>applies <code>{N}</code> stacks of <debuff> | applying <code>{N}</code> stacks of <debuff></td>
+<td>applies <code class="nowrap">{N}</code> stacks of <debuff> | applying <code class="nowrap">{N}</code> stacks of <debuff></td>
 </tr>
 <tr>
-<td><code>Control</code></td>
+<td><code class="nowrap">Control</code></td>
 <td>Applies hard-control: Stun (lose action), Taunt (forced retarget), Fear (flee/reduced), Lure (misdirect), or Slow (speed reduction).</td>
 <td>stacks of Stun | stacks of Taunt | stacks of Fear | stacks of Lure | stacks of Slow</td>
 </tr>
 <tr>
-<td><code>DoT</code></td>
+<td><code class="nowrap">DoT</code></td>
 <td>Causes ongoing HP loss (target loses HP per Hinder stacks, HP drain per hit, Burn HP loss at max stacks, etc.).</td>
-<td>loses <code>{N}</code> HP per | loses HP equal | loses <code>{5}</code> HP | HP equal to <code>{4}</code>% of Hinder</td>
+<td>loses <code class="nowrap">{N}</code> HP per | loses HP equal | loses <code class="nowrap">{5}</code> HP | HP equal to <code class="nowrap">{4}</code>% of Hinder</td>
 </tr>
 <tr>
-<td><code>Conditional</code></td>
+<td><code class="nowrap">Conditional</code></td>
 <td>Has a conditional bonus: 'if' clause (HP%, shield, exposed weakness), or 'For every X' scaling rider that gates a bonus damage/effect.</td>
-<td>If the target has | If her | Deals + DMG if | For every <code>{N}</code> stacks | Deals double DMG to | at low HP</td>
+<td>If the target has | If her | Deals + DMG if | For every <code class="nowrap">{N}</code> stacks | Deals double DMG to | at low HP</td>
 </tr>
 <tr>
-<td><code>Summon</code></td>
+<td><code class="nowrap">Summon</code></td>
 <td>Calls or spawns an entity by name, or modifies ally-count mid-battle.</td>
 <td>increases ally count | Calls legion spirits | spawns named entity</td>
 </tr>
 <tr>
-<td><code>Self-Buff</code></td>
+<td><code class="nowrap">Self-Buff</code></td>
 <td>Grants stacks or stats only to the caster (increases basic attack, gains stacks with no ally qualifier, buff applies to self not the team).</td>
-<td>increases basic attack targets | increases own | gains <code>{N}</code> stacks of X (self, no ally)</td>
+<td>increases basic attack targets | increases own | gains <code class="nowrap">{N}</code> stacks of X (self, no ally)</td>
 </tr>
 </tbody>
 </table></div>
@@ -162,231 +162,231 @@
 <tbody>
 <tr>
 <td>Astral Fiend</td>
-<td><code>M53301</code></td>
+<td><code class="nowrap">M53301</code></td>
 <td>S</td>
 <td>Domination Gaze</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code>, <code>DoT</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code>, <code class="nowrap">DoT</code>, <code class="nowrap">Conditional</code></td>
 <td>Gazes upon those who dare to look. Targets the enemy with lowest SPI first. Deals <strong>3</strong> hits of <strong>4</strong> DMG, applying <strong>5</strong> stacks of Fear and draining <strong>5</strong> Mana per hit. If the target's Weakness is exposed, doubles Mana gained.</td>
 </tr>
 <tr>
 <td>Astral Fiend</td>
-<td><code>M53301_000</code></td>
+<td><code class="nowrap">M53301_000</code></td>
 <td>S</td>
 <td>Let's Play</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Buff</code>, <code>Conditional</code>, <code>Summon</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code>, <code class="nowrap">Summon</code></td>
 <td>Tosses out Lil' Cthulhu to spray water. Targets the enemy with the most Soothe stacks first. Deals <strong>3</strong> hits of <strong>4</strong> DMG. Each hit grants <strong>2</strong> stacks of Soothe to targets of both sides. If the target has at least <strong>499</strong> stacks of Soothe, they lose 3 Mana per hit. Deals +1 hit per <strong>499</strong> stacks of Soothe on the target.</td>
 </tr>
 <tr>
 <td>Astral Fiend</td>
-<td><code>M53301_001</code></td>
+<td><code class="nowrap">M53301_001</code></td>
 <td>S</td>
 <td>Frostbound Gaze</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Conditional</code></td>
 <td>Gazes upon those who entered the tundra. Deals <strong>2</strong> hits of <strong>2</strong> DMG to all enemies and applies <strong>5</strong> stacks of Chill. Drains <strong>2</strong> Mana per hit. If the target has Chill, drains double Mana.</td>
 </tr>
 <tr>
 <td>Astral Fiend</td>
-<td><code>M53301_002</code></td>
+<td><code class="nowrap">M53301_002</code></td>
 <td>S</td>
 <td>Come At Me</td>
-<td><code>AoE</code>, <code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Mana-Gen</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Mana-Gen</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Unleashes a brazen Astral Fiendaunt. Restores <strong>16</strong> HP and gains <strong>16</strong> stacks of Thorns. Forces all enemies to immediately take <strong>1</strong> Extra Actions against her. Neither side gains Mana from these actions.</td>
 </tr>
 <tr>
 <td>Core Golem</td>
-<td><code>M31302</code></td>
+<td><code class="nowrap">M31302</code></td>
 <td>S</td>
 <td>Vengeance Smash</td>
-<td><code>ST</code>, <code>Counter</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Counter</code>, <code class="nowrap">Conditional</code></td>
 <td>Slams the ground with her fists. Targets the enemy with highest ATK first. Deals <strong>14</strong> DMG. For every counter this battle, deals +<strong>1</strong> DMG. For every point of Counter range, deals +<strong>50</strong>% DMG.</td>
 </tr>
 <tr>
 <td>Core Golem</td>
-<td><code>M31302_000</code></td>
+<td><code class="nowrap">M31302_000</code></td>
 <td>S</td>
 <td>Total Domination</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Follow-Up</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Follow-Up</code>, <code class="nowrap">Conditional</code></td>
 <td>Removes restrictions to go all out. Deals <strong>3</strong> hits of <strong>1</strong> DMG to all enemies. For every action taken by any target this battle, deals +<strong>2</strong> DMG. For every <strong>2</strong> Follow-Up attack, deals +<strong>1</strong> hits.</td>
 </tr>
 <tr>
 <td>Crimson Dragoness</td>
-<td><code>M13310</code></td>
+<td><code class="nowrap">M13310</code></td>
 <td>S</td>
 <td>Crimson Breath</td>
-<td><code>AoE</code>, <code>Debuff</code>, <code>DoT</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">DoT</code>, <code class="nowrap">Conditional</code></td>
 <td>Breathes deadly scorching dragonfire. Deals <strong>4</strong> DMG and applies <strong>10</strong> stacks of Burn to all enemies. If the target's Burn is at max stacks, the target loses HP equal to <strong>100</strong>% of their Burn stacks.</td>
 </tr>
 <tr>
 <td>Crystal Shroom</td>
-<td><code>M13306</code></td>
+<td><code class="nowrap">M13306</code></td>
 <td>S</td>
 <td>Mana Crystal</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Shield</code>, <code>Mana-Gen</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Shield</code>, <code class="nowrap">Mana-Gen</code></td>
 <td>Creates a crystal that releases Mana. Restores <strong>10</strong> HP to other allies and grants Mana equal to <strong>50</strong>% of their max Mana to the target. Excess Mana converts to Shield.</td>
 </tr>
 <tr>
 <td>Crystal Shroom</td>
-<td><code>M13306_000</code></td>
+<td><code class="nowrap">M13306_000</code></td>
 <td>S</td>
 <td>Dark Fall</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>No-Damage</code>, <code>Mana-Gen</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Mana-Gen</code></td>
 <td>Summons a massive black hole that deals <strong>4</strong> hits of <strong>1</strong> damage to all enemies. Applies <strong>3</strong> stacks of Decay per hit to the target. Increases the enemy target's max mana by <strong>1</strong> per hit.</td>
 </tr>
 <tr>
 <td>Dawn Dragoness</td>
-<td><code>M51302</code></td>
+<td><code class="nowrap">M51302</code></td>
 <td>S</td>
 <td>Lightning Flash</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Buff</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Conditional</code></td>
 <td>Calls down thunder with the dragon pearl. Deals <strong>2</strong> hits of <strong>2</strong> DMG to all enemies, applying <strong>3</strong> stacks of Shock per hit. For every <strong>5</strong> stacks of Soothe, deals +<strong>1</strong> DMG. At max Soothe stacks, deals +<strong>2</strong> hits.</td>
 </tr>
 <tr>
 <td>Dawn Dragoness</td>
-<td><code>M51302_001</code></td>
+<td><code class="nowrap">M51302_001</code></td>
 <td>S</td>
 <td>Tidal Surge</td>
-<td><code>AoE</code>, <code>Cleanse</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Cleanse</code>, <code class="nowrap">Conditional</code></td>
 <td>Summons a massive tidal wave. Deals <strong>7</strong> DMG to all enemies and applies <strong>7</strong> stacks of Cleanse. For every <strong>15</strong> stacks of Cleanse applied, deals +1 skill DMG. For every <strong>3</strong> buffs removed, gains 1 stack of Regen.</td>
 </tr>
 <tr>
 <td>Desert Dancer</td>
-<td><code>M12211</code></td>
+<td><code class="nowrap">M12211</code></td>
 <td>S</td>
 <td>Spinning Blade</td>
-<td><code>AoE</code>, <code>Buff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code></td>
 <td>Throws a spinning giant shuriken. Deals <strong>7</strong> DMG to all enemies. For each enemy hit, gains <strong>5</strong> stacks of Inspire. Each cast increases skill DMG by <strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Desert Dancer</td>
-<td><code>M12211_000</code></td>
+<td><code class="nowrap">M12211_000</code></td>
 <td>S</td>
 <td>Lunar Spin</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Spins moon blades to cut. Targets the enemy with highest Mana first. Deals <strong>3</strong> hits of <strong>4</strong> DMG, applying <strong>5</strong> stacks of Decay per hit. For every <strong>10</strong> stacks of Decay applied, increases skill DMG by <strong>1</strong>.</td>
 </tr>
 <tr>
 <td>Desert Dancer</td>
-<td><code>M12211_001</code></td>
+<td><code class="nowrap">M12211_001</code></td>
 <td>S</td>
 <td>Secret Cheer</td>
-<td><code>No-Damage</code>, <code>Heal</code>, <code>Mana-Gen</code>, <code>Follow-Up</code></td>
+<td><code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Mana-Gen</code>, <code class="nowrap">Follow-Up</code></td>
 <td>Desert Dancer secretly cheers herself on, restoring <strong>16</strong> HP and gaining <strong>16</strong> stacks of Fortitude. She also immediately performs <strong>1</strong> extra actions. The first time this skill is cast each turn, her Follow-Up damage +<strong>50</strong>%.</td>
 </tr>
 <tr>
 <td>Dummy</td>
-<td><code>M00000</code></td>
+<td><code class="nowrap">M00000</code></td>
 <td>S</td>
 <td>Feint</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Pretends to attack. Targets the front enemy first. Deals <strong>16</strong> DMG.</td>
 </tr>
 <tr>
 <td>Earth Herald</td>
-<td><code>M13302</code></td>
+<td><code class="nowrap">M13302</code></td>
 <td>S</td>
 <td>Earthsurge</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Conditional</code></td>
 <td>Guides earth spirits to sweep the ground. Deals <strong>2</strong> hits of <strong>2</strong> DMG to all enemies, applying <strong>3</strong> stacks of Vulnerable per hit. If the target has no Shield, deals +<strong>1</strong> hits.</td>
 </tr>
 <tr>
 <td>Earth Herald</td>
-<td><code>M13302_000</code></td>
+<td><code class="nowrap">M13302_000</code></td>
 <td>S</td>
 <td>Nightmare Descends</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Drags prey into endless nightmares. Targets the enemy with lowest Toughness first. Deals <strong>3</strong> hits of <strong>4</strong> DMG. For every <strong>4</strong> Toughness lost, deals +<strong>1</strong> DMG. Deals double DMG if the target's Weakness is exposed.</td>
 </tr>
 <tr>
 <td>Earth Witch</td>
-<td><code>M13303</code></td>
+<td><code class="nowrap">M13303</code></td>
 <td>S</td>
 <td>Earthrend</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Forms countless stone pillars with earth power. Deals <strong>8</strong> DMG and applies <strong>5</strong> stacks of Vulnerable to all enemies. For each skill target, deals +<strong>50</strong>% DMG. Each point of DMG consumes <strong>2</strong> stacks of Vulnerable.</td>
 </tr>
 <tr>
 <td>Earth Witch</td>
-<td><code>M13303_001</code></td>
+<td><code class="nowrap">M13303_001</code></td>
 <td>S</td>
 <td>Sand Tempest</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code></td>
 <td>Commands endless sand to crush her foes. Deals <strong>2</strong> hits of <strong>2</strong> DMG and applies <strong>2</strong> stacks of Slow per hit to all enemies. For each skill target, deals +<strong>1</strong> hits. Deals +<strong>1</strong> DMG per <strong>10</strong> stacks of Slow on the target.</td>
 </tr>
 <tr>
 <td>Earth Witch</td>
-<td><code>M13303_002</code></td>
+<td><code class="nowrap">M13303_002</code></td>
 <td>S</td>
 <td>Blazing Sun</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Shapes flames into a blazing sun. Deals <strong>2</strong> hits of <strong>1</strong> DMG and applies <strong>4</strong> stacks of Burn per hit to all enemies. For each skill target, increases Burn stacks applied by <strong>100</strong>%.</td>
 </tr>
 <tr>
 <td>Fang Warrior</td>
-<td><code>M11305</code></td>
+<td><code class="nowrap">M11305</code></td>
 <td>S</td>
 <td>Fangrend</td>
-<td><code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code>, <code class="nowrap">Conditional</code></td>
 <td>Unleashes a flurry of greatsword slashes. Targets the enemy with the least Expose first. Deals <strong>3</strong> hits of <strong>4</strong> DMG. Each hit applies <strong>5</strong> stacks of Expose. For every <strong>10</strong> stacks of Expose on the target, each hit also applies <strong>1</strong> stacks of Stun.</td>
 </tr>
 <tr>
 <td>Fang Warrior</td>
-<td><code>M11305_000</code></td>
+<td><code class="nowrap">M11305_000</code></td>
 <td>S</td>
 <td>Prism Burst</td>
-<td><code>Mana-Gen</code>, <code>Debuff</code></td>
+<td><code class="nowrap">Mana-Gen</code>, <code class="nowrap">Debuff</code></td>
 <td>Fang Warrior throws a spray can to mark the target. Prioritizes the enemy with the least Hinder, dealing <strong>16</strong> DMG. Each hit applies <strong>15</strong> stacks of Hinder to the target and increases the target's received Hinder stacks this turn by <strong>20</strong>%, but causes the target to immediately perform <strong>2</strong> extra actions against herself.</td>
 </tr>
 <tr>
 <td>Flawless Sage</td>
-<td><code>M14301</code></td>
+<td><code class="nowrap">M14301</code></td>
 <td>S</td>
 <td>Shelter Light</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Cleanse</code></td>
 <td>Opens a protective barrier. Restores <strong>8</strong> HP to all allies and applies <strong>3</strong> stacks of Cleanse. Restores double HP to targets without debuffs.</td>
 </tr>
 <tr>
 <td>Flawless Sage</td>
-<td><code>M14301_000</code></td>
+<td><code class="nowrap">M14301_000</code></td>
 <td>S</td>
 <td>Command Light</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Rallies teammates' morale. Restores <strong>4</strong> HP <strong>2</strong> times to all allies and grants <strong>2</strong> stacks of Inspire and Bloodlust to others. This healing increases by <strong>1</strong> per <strong>20</strong> Bloodlust stacks the unit has.</td>
 </tr>
 <tr>
 <td>Flawless Sage</td>
-<td><code>M14301_001</code></td>
+<td><code class="nowrap">M14301_001</code></td>
 <td>S</td>
 <td>Radiant Joy</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Soothes away allies' weariness. Restores <strong>8</strong> HP to all allies and grants <strong>4</strong> stacks of Inspire and Soothe. At max Soothe stacks, applies +<strong>100</strong>% Soothe stacks.</td>
 </tr>
 <tr>
 <td>Forest Nymph</td>
-<td><code>M54301</code></td>
+<td><code class="nowrap">M54301</code></td>
 <td>S</td>
 <td>Lifegiving</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code></td>
 <td>Commands life energy like no other. Restores <strong>8</strong> HP to all allies, plus <strong>2</strong> for each ally count. Restores double HP to low HP targets.</td>
 </tr>
 <tr>
 <td>Forest Nymph</td>
-<td><code>M54301_000</code></td>
+<td><code class="nowrap">M54301_000</code></td>
 <td>S</td>
 <td>Flame of Life</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Conditional</code></td>
 <td>Transforms eternal fire into life energy. Restores <strong>2</strong> hits of <strong>2</strong> HP to all allies, and targets take -<strong>2</strong> Burn stacks. For every ally count, restores +<strong>2</strong> HP.</td>
 </tr>
 <tr>
 <td>Frost Spider Queen</td>
-<td><code>M22301</code></td>
+<td><code class="nowrap">M22301</code></td>
 <td>S</td>
 <td>Frozen Cocoon</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>DoT</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">DoT</code></td>
 <td>Wraps enemies in layers of webs. Targets the enemy with highest ATK first. Deals <strong>3</strong> hits of <strong>4</strong> DMG. Each hit causes the target to lose <strong>5</strong> HP and applies Chill equal to HP lost.</td>
 </tr>
 <tr>
 <td>Frost Spider Queen</td>
-<td><code>M22301_000</code></td>
+<td><code class="nowrap">M22301_000</code></td>
 <td>S</td>
 <td>Predator's Ambush</td>
 <td>—</td>
@@ -394,1616 +394,1616 @@
 </tr>
 <tr>
 <td>Ghost Captain</td>
-<td><code>M41301</code></td>
+<td><code class="nowrap">M41301</code></td>
 <td>S</td>
 <td>Health Drain</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Controls spirit blades to cut those who dare offend her. Targets the enemy with highest HP first. Deals <strong>4</strong> hits of <strong>2</strong> DMG, applying <strong>4</strong> stacks of Expose per hit. Gains HP equal to stacks applied.</td>
 </tr>
 <tr>
 <td>Ghost Captain</td>
-<td><code>M41301_000</code></td>
+<td><code class="nowrap">M41301_000</code></td>
 <td>S</td>
 <td>Fatal Performance</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code></td>
 <td>Controls flying blades to pierce confused enemies. Targets the enemy with highest ATK first. Deals <strong>4</strong> hits of <strong>2</strong> DMG, applying <strong>4</strong> stacks of Taunt per hit. Gains HP equal to stacks applied.</td>
 </tr>
 <tr>
 <td>Golden Maiden</td>
-<td><code>M21301</code></td>
+<td><code class="nowrap">M21301</code></td>
 <td>S</td>
 <td>Self-Repair</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Shield</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Shield</code></td>
 <td>Repairs herself with gold. Restores <strong>16</strong> HP. Excess HP converts to double Shield.</td>
 </tr>
 <tr>
 <td>Golden Maiden</td>
-<td><code>M21301_000</code></td>
+<td><code class="nowrap">M21301_000</code></td>
 <td>S</td>
 <td>Magma Burst</td>
-<td><code>AoE</code></td>
+<td><code class="nowrap">AoE</code></td>
 <td>Shatters molten rock everywhere. Deals <strong>8</strong> DMG to all enemies. Gains +<strong>10</strong> Max Toughness and applies Burn stacks equal to own current Toughness stacks to targets.</td>
 </tr>
 <tr>
 <td>Grand Magician</td>
-<td><code>M13305</code></td>
+<td><code class="nowrap">M13305</code></td>
 <td>S</td>
 <td>Grand Finale</td>
-<td><code>AoE</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Conditional</code></td>
 <td>Takes a final bow for the performance. Deals <strong>8</strong> DMG to all enemies. For every <strong>1</strong> fewer enemies, deals +<strong>100</strong>% DMG. Deals an extra +<strong>100</strong>% DMG to the sole survivor.</td>
 </tr>
 <tr>
 <td>Grand Magician</td>
-<td><code>M13305_000</code></td>
+<td><code class="nowrap">M13305_000</code></td>
 <td>S</td>
 <td>Wild Party</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Holds a grand carnival party. Deals <strong>2</strong> hits of <strong>2</strong> DMG to all enemies. For every <strong>25</strong> Luck, deals +<strong>1</strong> hits. Deals double DMG to the sole survivor.</td>
 </tr>
 <tr>
 <td>Grand Magician</td>
-<td><code>M13305_001</code></td>
+<td><code class="nowrap">M13305_001</code></td>
 <td>S</td>
 <td>Heart Bombardment</td>
-<td><code>AoE</code></td>
+<td><code class="nowrap">AoE</code></td>
 <td>Magician throws a giant heart, dealing <strong>16</strong> DMG to all enemies and granting <strong>16</strong> stacks of Fortitude to all targets on both sides. When all allied or all enemy targets have high Toughness, this attack's damage +<strong>100</strong>% respectively, and attack count against the last remaining target +<strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Harpy Princess</td>
-<td><code>M12301</code></td>
+<td><code class="nowrap">M12301</code></td>
 <td>S</td>
 <td>Feather Storm</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Follow-Up</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Follow-Up</code></td>
 <td>Shoots blade-sharp feathers. Targets the enemy with lowest HP first and deals <strong>2</strong> hits of <strong>6</strong> DMG. Each hit grants +<strong>1</strong> instances for the next <strong>1</strong> Follow-Ups.</td>
 </tr>
 <tr>
 <td>Harpy Princess</td>
-<td><code>M12301_001</code></td>
+<td><code class="nowrap">M12301_001</code></td>
 <td>S</td>
 <td>Frozen Feather</td>
-<td><code>AoE</code>, <code>Follow-Up</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Follow-Up</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Conditional</code></td>
 <td>Shoots sharp ice feathers. Deals <strong>8</strong> DMG to all enemies and applies <strong>5</strong> stacks of Chill. For every <strong>50</strong> stacks of Chill on all enemies, increases next Follow-Up DMG by <strong>1</strong>.</td>
 </tr>
 <tr>
 <td>Heartstring Messenger</td>
-<td><code>M52302</code></td>
+<td><code class="nowrap">M52302</code></td>
 <td>S</td>
 <td>Heartstring Sense</td>
-<td><code>Heal</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Heal</code>, <code class="nowrap">Conditional</code></td>
 <td>Heartstring Messenger fires shining heart arrows, restoring <strong>3</strong> times <strong>4</strong> HP to self and consuming all current Toughness. For every <strong>1</strong> Toughness lost this time, Basic DMG dealt this turn +1. If at least <strong>100</strong> Toughness is lost this time, next Basic Attack targets +<strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Holy Blade</td>
-<td><code>M31301</code></td>
+<td><code class="nowrap">M31301</code></td>
 <td>S</td>
 <td>Fearless Blade</td>
-<td><code>AoE</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Conditional</code></td>
 <td>Turns courage to protect allies into power. Deals <strong>8</strong> DMG to all enemies. For every ally count, deals +<strong>2</strong> DMG. Deals double DMG at low HP.</td>
 </tr>
 <tr>
 <td>Holy Blade</td>
-<td><code>M31301_000</code></td>
+<td><code class="nowrap">M31301_000</code></td>
 <td>S</td>
 <td>Popsicle Strike</td>
-<td><code>AoE</code>, <code>Buff</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Debuff</code></td>
 <td>Summons a giant popsicle to beat the heat. Deals <strong>8</strong> DMG to all enemies. Applies <strong>2</strong> stacks of Chill per ally count. All allies gain Soothe equal to <strong>50</strong>% of Chill stacks applied. If the enemy has at least <strong>500</strong> stacks of Soothe, doubles Chill stacks applied.</td>
 </tr>
 <tr>
 <td>Holy Blade</td>
-<td><code>M31301_001</code></td>
+<td><code class="nowrap">M31301_001</code></td>
 <td>S</td>
 <td>Frostbound Sword</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Converts frost magic into her power. Deals <strong>2</strong> hits of <strong>2</strong> DMG to all enemies. For every ally count, deals +<strong>2</strong> DMG. Deals +<strong>2</strong> hits at low HP.</td>
 </tr>
 <tr>
 <td>Imp</td>
-<td><code>M51303</code></td>
+<td><code class="nowrap">M51303</code></td>
 <td>S</td>
 <td>Sabotage</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Swings a giant scythe wildly. Targets the nearest <strong>2</strong> enemies first. Deals <strong>2</strong> hits of <strong>4</strong> DMG, applying <strong>4</strong> stacks of Vulnerable per hit. Increases multi-hit skill count by <strong>1</strong>, up to +<strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Imp</td>
-<td><code>M51303_000</code></td>
+<td><code class="nowrap">M51303_000</code></td>
 <td>S</td>
 <td>Forced Sleep</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code>, <code class="nowrap">Conditional</code></td>
 <td>Swings a giant doll wildly. Targets the nearest <strong>2</strong> enemies first. Deals <strong>3</strong> hits of <strong>1</strong> DMG and applies <strong>8</strong> stacks of Fear. Gains <strong>5</strong> Mana per target, or <strong>10</strong> Mana if the target's Weakness is exposed.</td>
 </tr>
 <tr>
 <td>Imp</td>
-<td><code>M51303_001</code></td>
+<td><code class="nowrap">M51303_001</code></td>
 <td>S</td>
 <td>Supercharge</td>
-<td><code>Heal</code>, <code>Buff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code></td>
 <td>The Naughty Demon charges up for Ultra Smash, restoring <strong>3</strong> times <strong>4</strong> HP to self. Each time increases the next basic attack's Basic DMG percentage by <strong>50</strong>%. Meanwhile, for every <strong>2</strong> stacks of Soothe on self, the next basic attack deals +<strong>1</strong> Basic DMG, and consumes all Soothe.</td>
 </tr>
 <tr>
 <td>Isekai Wanderer</td>
-<td><code>M14303</code></td>
+<td><code class="nowrap">M14303</code></td>
 <td>S</td>
 <td>Bugfix</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Conditional</code></td>
 <td>Isekai Traveler pulls out a massive syringe to repair damage, prioritizing the most injured ally and restoring <strong>16</strong> HP. If the target has Weakness exposed, high HP, or debuffs, it gains <strong>16</strong> stacks of Fortitude, Reversal, and Cleanse respectively. For each of the three conditions not met this time, the target gains <strong>5</strong> Mana.</td>
 </tr>
 <tr>
 <td>Legion Commander</td>
-<td><code>M11301</code></td>
+<td><code class="nowrap">M11301</code></td>
 <td>S</td>
 <td>Command Banner</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Mana-Gen</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Mana-Gen</code>, <code class="nowrap">Conditional</code></td>
 <td>Commands teammates with her banner. Targets the ally with highest ATK (excluding self) first. Restores <strong>14</strong> HP and grants <strong>14</strong> stacks of Inspire. If the target isn't self, they immediately take <strong>1</strong> extra actions.</td>
 </tr>
 <tr>
 <td>Legion Commander</td>
-<td><code>M11301_000</code></td>
+<td><code class="nowrap">M11301_000</code></td>
 <td>S</td>
 <td>Crushing Stomp</td>
-<td><code>ST</code>, <code>Buff</code>, <code>Conditional</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Tramples enemies with fierce might. Targets the front enemy first. Deals <strong>14</strong> DMG and gains <strong>16</strong> stacks of Bloodlust. For every <strong>10</strong> stacks of Bloodlust, deals +<strong>1</strong> DMG. Deals double DMG to the nearest enemy.</td>
 </tr>
 <tr>
 <td>Minotaur Brave</td>
-<td><code>M11304</code></td>
+<td><code class="nowrap">M11304</code></td>
 <td>S</td>
 <td>Demonic Berserk</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Counter</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Counter</code></td>
 <td>Devours all her Mana. Restores <strong>16</strong> HP, gains +<strong>1</strong> Counter attacks, but receives -<strong>1</strong> Mana.</td>
 </tr>
 <tr>
 <td>Minotaur Brave</td>
-<td><code>M11304_000</code></td>
+<td><code class="nowrap">M11304_000</code></td>
 <td>S</td>
 <td>Formation Clash</td>
-<td><code>AoE</code>, <code>Mana-Gen</code>, <code>Summon</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Mana-Gen</code>, <code class="nowrap">Summon</code></td>
 <td>Calls legion spirits to form a charging formation. Deals <strong>7</strong> DMG to all enemies and increases ally count by <strong>2</strong>. Each target immediately takes <strong>1</strong> extra actions against the unit and neither side gains Mana during this action.</td>
 </tr>
 <tr>
 <td>Minotaur Brave</td>
-<td><code>M11304_001</code></td>
+<td><code class="nowrap">M11304_001</code></td>
 <td>S</td>
 <td>Counter Charge</td>
-<td><code>Self</code>, <code>Heal</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">Heal</code></td>
 <td>Braces for a counterattack. Restores <strong>16</strong> HP and deals +<strong>50</strong>% Counter DMG this turn.</td>
 </tr>
 <tr>
 <td>Naga General</td>
-<td><code>M11307</code></td>
+<td><code class="nowrap">M11307</code></td>
 <td>S</td>
 <td>Spiral Slash</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Buff</code></td>
 <td>Slashes with all four arms in rapid succession. Targets the front enemy first, dealing <strong>4</strong> hits of <strong>2</strong> DMG. Each hit grants <strong>4</strong> stacks of Soothe to self. DMG increases by <strong>10</strong>% per hit, up to <strong>100</strong>%.</td>
 </tr>
 <tr>
 <td>Rose Sovereign</td>
-<td><code>M13307</code></td>
+<td><code class="nowrap">M13307</code></td>
 <td>S</td>
 <td>Rose Garden</td>
-<td><code>AoE</code>, <code>Ally-Target</code>, <code>Buff</code>, <code>Conditional</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Ally-Target</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Rose Sovereign summons a field of thorny roses across the battlefield. Deals <strong>7</strong> DMG to all enemies and grants <strong>8</strong> stacks of Thorns to all allies. For every <strong>1</strong> stacks of Thorns applied this way, gains <strong>1</strong> stacks of Growth.</td>
 </tr>
 <tr>
 <td>Rose Sovereign</td>
-<td><code>M13307_000</code></td>
+<td><code class="nowrap">M13307_000</code></td>
 <td>S</td>
 <td>Dark Offering</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Conditional</code></td>
 <td>Rose Sovereign summons a swarm of bats across the battlefield. Deals <strong>2</strong> hits of <strong>2</strong> DMG to all enemies, applying <strong>2</strong> stacks of Expose per hit. For every <strong>1</strong> stacks of Expose applied, drain <strong>1</strong> HP from target.</td>
 </tr>
 <tr>
 <td>Serene Undine</td>
-<td><code>M24301</code></td>
+<td><code class="nowrap">M24301</code></td>
 <td>S</td>
 <td>Soothing Waters</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code></td>
 <td>Controls water orbs rich in life energy. Prioritizes the most injured ally, restoring <strong>6</strong> HP <strong>2</strong> times and granting <strong>16</strong> stacks of Soothe. For every <strong>10</strong> stacks of Soothe the target has, this heal increases by <strong>1</strong>.</td>
 </tr>
 <tr>
 <td>Serene Undine</td>
-<td><code>M24301_000</code></td>
+<td><code class="nowrap">M24301_000</code></td>
 <td>S</td>
 <td>Pure Light</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Cleanse</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Cleanse</code>, <code class="nowrap">Conditional</code></td>
 <td>Radiates silver light full of purity. Restores <strong>7</strong> HP to all allies and grants <strong>5</strong> stacks of Cleanse to the target. For every <strong>2</strong> debuffs cleansed, the target gains <strong>1</strong> Toughness. If the target has no debuffs, restores double HP.</td>
 </tr>
 <tr>
 <td>Shadow Dragoness</td>
-<td><code>M11302</code></td>
+<td><code class="nowrap">M11302</code></td>
 <td>S</td>
 <td>Dragon Roar</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code>, <code class="nowrap">Conditional</code></td>
 <td>Roars deafeningly. Deals <strong>2</strong> hits of <strong>2</strong> DMG to all enemies, applying <strong>2</strong> stacks of Fear per hit. If the target's Weakness is exposed, each hit applies an extra <strong>2</strong> stacks of Stun.</td>
 </tr>
 <tr>
 <td>Shadow Dragoness</td>
-<td><code>M11302_000</code></td>
+<td><code class="nowrap">M11302_000</code></td>
 <td>S</td>
 <td>Pale Grasp</td>
-<td><code>AoE</code>, <code>Shield</code>, <code>DoT</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Shield</code>, <code class="nowrap">DoT</code></td>
 <td>Commands bones to invade the battlefield. Deals <strong>7</strong> DMG to all enemies, but loses <strong>25</strong>% of max HP and gains Shield equal to HP lost. Triggers all allies' defeat effects.</td>
 </tr>
 <tr>
 <td>Shadow Dragoness</td>
-<td><code>M11302_001</code></td>
+<td><code class="nowrap">M11302_001</code></td>
 <td>S</td>
 <td>Loud Singing</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Buff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Buff</code></td>
 <td>Gloom Dragon Girl sings a captivating high-pitched song, dealing <strong>2</strong> hits of <strong>2</strong> DMG to all enemies. Each hit grants <strong>2</strong> stacks of Fortitude to all targets on both sides. If all targets on both sides have max Toughness, all allies additionally gain <strong>1</strong> stacks of Inspire each time.</td>
 </tr>
 <tr>
 <td>Silent Hunter</td>
-<td><code>M12209</code></td>
+<td><code class="nowrap">M12209</code></td>
 <td>S</td>
 <td>Venom Sting</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Fires a deadly venom needle. Targets the enemy with the most Hinder first. Deals <strong>16</strong> DMG. For every <strong>5</strong> stacks of Hinder on the target, reduces the target's max HP by <strong>1</strong>. If the target is at max Hinder stacks, increases this max HP reduction by <strong>200</strong>%.</td>
 </tr>
 <tr>
 <td>Silent Hunter</td>
-<td><code>M12209_000</code></td>
+<td><code class="nowrap">M12209_000</code></td>
 <td>S</td>
 <td>Hunter's Mark</td>
-<td><code>ST</code>, <code>Multi-Hit</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code></td>
 <td>Fires custom demon-hunting rounds. Targets the enemy with the most Mana first. Deals <strong>3</strong> hits of <strong>4</strong> DMG. Each hit applies <strong>6</strong> stacks of Decay. For each point of Distance between self and target, deals +<strong>20</strong>% DMG. If Distance exceeds <strong>3</strong>, the target takes +<strong>50</strong>% Decay stacks this turn.</td>
 </tr>
 <tr>
 <td>Slime Queen</td>
-<td><code>M23301</code></td>
+<td><code class="nowrap">M23301</code></td>
 <td>S</td>
 <td>Light Rain</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Mana-Gen</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Mana-Gen</code>, <code class="nowrap">Cleanse</code></td>
 <td>Unleashes a barrage of magic missiles. Targets the enemy with highest SPI first. Deals <strong>3</strong> hits of <strong>4</strong> DMG, applying <strong>5</strong> stacks of Cleanse per hit. For every <strong>2</strong> Max Mana, deals +<strong>1</strong> DMG.</td>
 </tr>
 <tr>
 <td>Slime Queen</td>
-<td><code>M23301_000</code></td>
+<td><code class="nowrap">M23301_000</code></td>
 <td>S</td>
 <td>Prismatic Beam</td>
-<td><code>AoE</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Conditional</code></td>
 <td>Summons a crystal shooting rainbow light. Deals <strong>7</strong> DMG to all enemies and applies <strong>5</strong> stacks of Decay. Each skill cast increases skill DMG by <strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Slime Queen</td>
-<td><code>M23301_001</code></td>
+<td><code class="nowrap">M23301_001</code></td>
 <td>S</td>
 <td>Meteor Shower</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Calls down a storm of meteors. Deals <strong>2</strong> hits of <strong>2</strong> DMG to all enemies, applying <strong>2</strong> stacks of Burn per hit. Targets lose DEF equal to <strong>100</strong>% of Burn stacks applied.</td>
 </tr>
 <tr>
 <td>Snowman Knightess</td>
-<td><code>M11303</code></td>
+<td><code class="nowrap">M11303</code></td>
 <td>S</td>
 <td>Frozen Maw</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code></td>
 <td>Devours surrounding cold. Restores <strong>16</strong> HP and gains <strong>10</strong> Toughness and max Toughness. Removes Chill from all allies equal to their current Toughness.</td>
 </tr>
 <tr>
 <td>Snowman Knightess</td>
-<td><code>M11303_002</code></td>
+<td><code class="nowrap">M11303_002</code></td>
 <td>S</td>
 <td>Flame Devour</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code></td>
 <td>Devours surrounding flames. Restores <strong>16</strong> HP and gains <strong>20</strong> max HP. Removes Burn from all allies equal to half of own max HP.</td>
 </tr>
 <tr>
 <td>Stellar Archer</td>
-<td><code>M52301</code></td>
+<td><code class="nowrap">M52301</code></td>
 <td>S</td>
 <td>Stellar Blessing</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Follow-Up</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Follow-Up</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Summons countless spectral arms. Restores <strong>16</strong> HP, gains +<strong>1</strong> Follow-Up attacks and +<strong>1</strong> Attack Range, but Action Mana -<strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Stellar Archer</td>
-<td><code>M52301_000</code></td>
+<td><code class="nowrap">M52301_000</code></td>
 <td>S</td>
 <td>Phantom Edge</td>
-<td><code>Self</code>, <code>Heal</code>, <code>Mana-Gen</code>, <code>Follow-Up</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Mana-Gen</code>, <code class="nowrap">Follow-Up</code></td>
 <td>Achieves perfect unity of blade and spirit. Restores <strong>16</strong> HP and immediately takes <strong>1</strong> Extra Actions. For each Follow-Up or Counter performed, the following Extra Action deals +<strong>4</strong> total DMG.</td>
 </tr>
 <tr>
 <td>Timeless Lord</td>
-<td><code>M21302</code></td>
+<td><code class="nowrap">M21302</code></td>
 <td>S</td>
 <td>Desert Sabre</td>
-<td><code>AoE</code>, <code>Control</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Control</code>, <code class="nowrap">Conditional</code></td>
 <td>Swings a blade forged from condensed sand. Deals <strong>7</strong> DMG to all enemies. Deals +<strong>1</strong> DMG per <strong>10</strong> stacks of Slow across all enemies. Deals double DMG to targets with SPD below 0.</td>
 </tr>
 <tr>
 <td>Timeless Lord</td>
-<td><code>M21302_000</code></td>
+<td><code class="nowrap">M21302_000</code></td>
 <td>S</td>
 <td>Hanging Blade</td>
-<td><code>Shield</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Shield</code>, <code class="nowrap">Conditional</code></td>
 <td>Summons a golden blade crashing from above. Targets the enemy with the least Shield, dealing <strong>16</strong> DMG. For every <strong>5</strong> stacks of Shield the unit has, deals +<strong>1</strong> DMG. Deals +<strong>50</strong>% DMG per enemy action this turn.</td>
 </tr>
 <tr>
 <td>Titan Lancer</td>
-<td><code>M31303</code></td>
+<td><code class="nowrap">M31303</code></td>
 <td>S</td>
 <td>Titan's Might</td>
-<td><code>Self</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Activates the core's full power. Restores herself <strong>16</strong> HP and increases basic attack targets by <strong>1</strong>. Each additional target increases basic attack DMG by <strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Titan Lancer</td>
-<td><code>M31303_000</code></td>
+<td><code class="nowrap">M31303_000</code></td>
 <td>S</td>
 <td>Thunder Pierce</td>
-<td><code>AoE</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Conditional</code></td>
 <td>Wields thunder to pierce enemies. Deals <strong>7</strong> DMG to all enemies and applies <strong>5</strong> stacks of Shock. For every <strong>10</strong> stacks of Shock on all enemies, increases next basic attack DMG by <strong>1</strong>. This attack cannot be Countered.</td>
 </tr>
 <tr>
 <td>Troll Sorceress</td>
-<td><code>M12303</code></td>
+<td><code class="nowrap">M12303</code></td>
 <td>S</td>
 <td>Mana Bomb</td>
-<td><code>ST</code>, <code>Mana-Gen</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Mana-Gen</code></td>
 <td>Hurls a custom-made Mana Bomb. Targets the enemy with highest Mana first, dealing <strong>16</strong> DMG. Increases Max Mana by <strong>5</strong> for both sides. For every <strong>1</strong> total Max Mana of both sides, deals +<strong>1</strong> DMG.</td>
 </tr>
 <tr>
 <td>Troll Sorceress</td>
-<td><code>M12303_000</code></td>
+<td><code class="nowrap">M12303_000</code></td>
 <td>S</td>
 <td>Alchemic Bomb</td>
-<td><code>AoE</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Conditional</code></td>
 <td>The Troll Warlock hurls a custom-made alchemy potion, dealing <strong>7</strong> DMG to all enemies and applying <strong>5</strong> stacks of Hinder to each target every time. For every <strong>10</strong> stacks of Hinder on all enemies, this attack deals +<strong>1</strong> DMG. Additionally, for each enemy at max Hinder stacks, this attack deals +<strong>100</strong>% DMG.</td>
 </tr>
 <tr>
 <td>Velvet Thorn</td>
-<td><code>M14215</code></td>
+<td><code class="nowrap">M14215</code></td>
 <td>S</td>
 <td>Needle Wrap</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code></td>
 <td>Wraps allies in a soft, spiny blanket. Restores <strong>7</strong> HP to all allies and grants <strong>8</strong> stacks of Thorns. For every <strong>10</strong> stacks of Thorns on her, grants +<strong>1</strong> Thorns stacks.</td>
 </tr>
 <tr>
 <td>Wasp Witch</td>
-<td><code>M13304</code></td>
+<td><code class="nowrap">M13304</code></td>
 <td>S</td>
 <td>Wasp Swarm</td>
-<td><code>AoE</code>, <code>Debuff</code>, <code>DoT</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">DoT</code>, <code class="nowrap">Conditional</code></td>
 <td>Summons a swarm of wasps to break enemy resistance, dealing <strong>5</strong> DMG to all enemies, applying <strong>8</strong> stacks of Hinder per hit. Hinder stacks applied +<strong>2</strong>. For every <strong>1</strong> stacks of Hinder applied by this skill, the target loses <strong>1</strong> HP.</td>
 </tr>
 <tr>
 <td>Wasp Witch</td>
-<td><code>M13304_001</code></td>
+<td><code class="nowrap">M13304_001</code></td>
 <td>S</td>
 <td>Frostbee Swarm</td>
-<td>—</td>
-<td>[CN: 黄蜂魔女召唤大量冰蜂使敌人失温],[CN: 对敌方全体目标造成<strong>5</strong>点伤害],[CN: 每次对目标造成<strong>8</strong>层冰冷],[CN: 并使自身造成冰冷层数+<strong>2</strong>。][CN: 本次每造成<strong>1</strong>层冰冷使目标失去<strong>1</strong>点生命]</td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">DoT</code>, <code class="nowrap">Conditional</code></td>
+<td>Summons a swarm of frostbees to sap the heat from her enemies, dealing <strong>5</strong> DMG to all enemies, applying <strong>8</strong> stacks of Chill per hit. Chill stacks applied +<strong>2</strong>. For every <strong>1</strong> stacks of Chill applied by this skill, the target loses <strong>1</strong> HP.</td>
 </tr>
 <tr>
 <td>Windstrider</td>
-<td><code>M12205</code></td>
+<td><code class="nowrap">M12205</code></td>
 <td>S</td>
 <td>Deadly Snipe</td>
-<td><code>ST</code>, <code>Buff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code></td>
 <td>Takes aim at her mark. Targets the back enemy first. Deals <strong>14</strong> DMG. For every <strong>10</strong> stacks of Precision, deals +<strong>1</strong> DMG. Deals double DMG to the farthest target.</td>
 </tr>
 <tr>
 <td>Windstrider</td>
-<td><code>M12205_000</code></td>
+<td><code class="nowrap">M12205_000</code></td>
 <td>S</td>
 <td>Lucky Draw</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Shoots a golden card. Targets the nearest <strong>1</strong> enemies first. Deals <strong>10</strong> DMG. For every <strong>2</strong> Luck above the target, deals +<strong>1</strong> DMG. Deals double DMG to targets with lower Luck.</td>
 </tr>
 <tr>
 <td>Windstrider</td>
-<td><code>M12205_001</code></td>
+<td><code class="nowrap">M12205_001</code></td>
 <td>S</td>
 <td>Hydro Cannon</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Buff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Buff</code></td>
 <td>Blasts a massive water jet from her water gun. Deals <strong>2</strong> hits of <strong>2</strong> DMG to all enemies. Consumes all own Soothe. Deals +<strong>1</strong> DMG per <strong>2</strong> stacks of Soothe consumed. Deals +<strong>100</strong>% DMG at max Soothe stacks.</td>
 </tr>
 <tr>
 <td>Wish Djinn</td>
-<td><code>M34301</code></td>
+<td><code class="nowrap">M34301</code></td>
 <td>S</td>
 <td>Wish Spell</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Grants different wishes to each ally. Restores <strong>10</strong> HP to other allies. Grants <strong>8</strong> stacks of Regen, Faith, or Haste based on Front, Mid, or Back position. Grants +<strong>1</strong> stacks of these statuses per <strong>5</strong> Luck. At the highest Luck, grants all statuses regardless of position.</td>
 </tr>
 <tr>
 <td>Wish Djinn</td>
-<td><code>M34301_000</code></td>
+<td><code class="nowrap">M34301_000</code></td>
 <td>S</td>
 <td>Prayer Spell</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Grants different wishes to each ally. Restores <strong>10</strong> HP to other allies. Grants <strong>5</strong> STR, SPI, or AGI based on Front, Mid, or Back position. Grants +<strong>1</strong> stat bonus per <strong>50</strong> SPI. At the highest SPI, grants all stats regardless of position.</td>
 </tr>
 <tr>
 <td>Academy Mentor</td>
-<td><code>M13203</code></td>
+<td><code class="nowrap">M13203</code></td>
 <td>A</td>
 <td>Flame Blast</td>
-<td><code>AoE</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Conditional</code></td>
 <td>Unleashes powerful destructive magic. Deals <strong>5</strong> DMG to all enemies. Deals double DMG to mid enemies.</td>
 </tr>
 <tr>
 <td>Alchemy Witch</td>
-<td><code>M13210</code></td>
+<td><code class="nowrap">M13210</code></td>
 <td>A</td>
 <td>Decompose</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Breaks matter down to fragments. Targets the enemy with most Shield first. Deals <strong>12</strong> DMG and applies <strong>12</strong> stacks of Vulnerable. Removes <strong>25</strong>% of the target's Shield stacks.</td>
 </tr>
 <tr>
 <td>Aqua Commander</td>
-<td><code>M11207</code></td>
+<td><code class="nowrap">M11207</code></td>
 <td>A</td>
 <td>Spike Shift</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Changes her armor's shape. Restores <strong>12</strong> HP and gains <strong>12</strong> stacks of Thorns.</td>
 </tr>
 <tr>
 <td>Astral Guardian</td>
-<td><code>M51201</code></td>
+<td><code class="nowrap">M51201</code></td>
 <td>A</td>
 <td>Astral Ward</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Counter</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Counter</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Summons astral energy around herself. Restores <strong>12</strong> HP and gains +<strong>1</strong> Counter range.</td>
 </tr>
 <tr>
 <td>Astral Guardian</td>
-<td><code>M51201_001</code></td>
+<td><code class="nowrap">M51201_001</code></td>
 <td>A</td>
 <td>Frost Vengeance</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code></td>
 <td>Summons frost energy around herself. Restores <strong>12</strong> HP and increases Chill applied by <strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Boom Shroom</td>
-<td><code>M14204</code></td>
+<td><code class="nowrap">M14204</code></td>
 <td>A</td>
 <td>Mana Surge</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Unleashes all stored energy. Targets the front enemy first. Deals <strong>12</strong> DMG. For every <strong>10</strong> HP lost, deals +<strong>1</strong> DMG.</td>
 </tr>
 <tr>
 <td>Botanist</td>
-<td><code>M14207</code></td>
+<td><code class="nowrap">M14207</code></td>
 <td>A</td>
 <td>Fruit Essence</td>
-<td><code>No-Damage</code>, <code>Buff</code></td>
+<td><code class="nowrap">No-Damage</code>, <code class="nowrap">Buff</code></td>
 <td>Shares cultivated fruits with all allies to restore them <strong>5</strong> HP, and grants <strong>4</strong> HP Gain to the target.</td>
 </tr>
 <tr>
 <td>Botanist</td>
-<td><code>M14207_000</code></td>
+<td><code class="nowrap">M14207_000</code></td>
 <td>A</td>
 <td>Joyful Melody</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code></td>
 <td>Botanist plays a cheerful tune, restoring <strong>5</strong> HP to all allies and granting them <strong>4</strong> stacks of Fortitude. If targets have high Toughness, they gain <strong>4</strong> Mana.</td>
 </tr>
 <tr>
 <td>Boulder Gunner</td>
-<td><code>M22201</code></td>
+<td><code class="nowrap">M22201</code></td>
 <td>A</td>
 <td>Piercing Shot</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Fires a piercing cannonball. Deals <strong>5</strong> DMG to all enemies and applies <strong>4</strong> stacks of Vulnerable.</td>
 </tr>
 <tr>
 <td>Boulder Gunner</td>
-<td><code>M22201_002</code></td>
+<td><code class="nowrap">M22201_002</code></td>
 <td>A</td>
 <td>Incendiary Shell</td>
-<td><code>ST</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Conditional</code></td>
 <td>Fires an incendiary shell. Targets the front enemy first. Deals <strong>12</strong> DMG and applies <strong>12</strong> stacks of Burn. If the target already has Burn, increases existing Burn stacks by <strong>25</strong>%.</td>
 </tr>
 <tr>
 <td>Broken Blade</td>
-<td><code>M31201</code></td>
+<td><code class="nowrap">M31201</code></td>
 <td>A</td>
 <td>Bladestorm</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Sends blades scattering. Deals <strong>5</strong> DMG to all enemies and applies <strong>4</strong> stacks of Expose.</td>
 </tr>
 <tr>
 <td>Candy</td>
-<td><code>M12207</code></td>
+<td><code class="nowrap">M12207</code></td>
 <td>A</td>
 <td>Enchanted Arrow</td>
-<td><code>Self</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Enchants arrows with piercing magic. Restores herself <strong>12</strong> HP, increases basic attack targets by <strong>1</strong> and basic attack DMG by <strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Candy</td>
-<td><code>M12207_000</code></td>
+<td><code class="nowrap">M12207_000</code></td>
 <td>A</td>
 <td>Focused Stance</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Mana-Gen</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Mana-Gen</code></td>
 <td>Focuses all her concentration. Restores <strong>12</strong> HP and immediately takes <strong>2</strong> extra actions. These actions don't gain Mana.</td>
 </tr>
 <tr>
 <td>Coco Tosser</td>
-<td><code>M12203</code></td>
+<td><code class="nowrap">M12203</code></td>
 <td>A</td>
 <td>Coco Barrage</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Throws multiple giant coconuts. Targets the mid enemy first. Deals <strong>2</strong> hits of <strong>4</strong> DMG. For every hit, deals +<strong>2</strong> DMG.</td>
 </tr>
 <tr>
 <td>Dire Wolf</td>
-<td><code>M11205</code></td>
+<td><code class="nowrap">M11205</code></td>
 <td>A</td>
 <td>Fang Breaker</td>
-<td><code>ST</code>, <code>Multi-Hit</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code></td>
 <td>Launches a storm of attacks. Targets the front enemy first. Deals <strong>2</strong> hits of <strong>5</strong> DMG. Deals +<strong>1</strong> hits to targets with lower SPD.</td>
 </tr>
 <tr>
 <td>Dire Wolf</td>
-<td><code>M11205_001</code></td>
+<td><code class="nowrap">M11205_001</code></td>
 <td>A</td>
 <td>Icebreaker Strike</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Charges with a powerful strike. Targets the enemy with most Chill first. Deals <strong>10</strong> DMG. For every <strong>10</strong> stacks of Chill, deals +<strong>1</strong> DMG.</td>
 </tr>
 <tr>
 <td>Dune Herald</td>
-<td><code>M23205</code></td>
+<td><code class="nowrap">M23205</code></td>
 <td>A</td>
 <td>Burial Sands</td>
-<td><code>Multi-Hit</code>, <code>Control</code></td>
+<td><code class="nowrap">Multi-Hit</code>, <code class="nowrap">Control</code></td>
 <td>Crushes enemies with compressed sand. Targets the lowest SPD enemy first, dealing <strong>2</strong> hits of <strong>5</strong> DMG. Deals +<strong>1</strong> DMG per <strong>10</strong> stacks of Slow on target.</td>
 </tr>
 <tr>
 <td>Elder Dryad</td>
-<td><code>M23202</code></td>
+<td><code class="nowrap">M23202</code></td>
 <td>A</td>
 <td>Verdant Drain</td>
-<td><code>AoE</code>, <code>Buff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Buff</code></td>
 <td>Grows trees to bind enemies. Deals <strong>5</strong> DMG to all enemies. Each hit grants self <strong>4</strong> stacks of Growth.</td>
 </tr>
 <tr>
 <td>Fire Banshee</td>
-<td><code>M21205</code></td>
+<td><code class="nowrap">M21205</code></td>
 <td>A</td>
 <td>Flame Whip</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Lashes with a flame whip to burn everything. Deals <strong>5</strong> DMG to all enemies and applies <strong>4</strong> stacks of Burn.</td>
 </tr>
 <tr>
 <td>Fish Herder</td>
-<td><code>M13105</code></td>
+<td><code class="nowrap">M13105</code></td>
 <td>A</td>
 <td>School Rush</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Commands a school of fish to charge. Targets the front enemy first. Deals <strong>2</strong> hits of <strong>5</strong> DMG. For every ally count, deals +<strong>1</strong> DMG.</td>
 </tr>
 <tr>
 <td>Fishfolk Vanguard</td>
-<td><code>M11208</code></td>
+<td><code class="nowrap">M11208</code></td>
 <td>A</td>
 <td>Piercing Lance</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Thrusts with her spear. Targets the nearest <strong>2</strong> enemies first. Deals <strong>7</strong> DMG. Deals +<strong>12</strong> DMG to secondary targets.</td>
 </tr>
 <tr>
 <td>Gale Warrior</td>
-<td><code>M21202</code></td>
+<td><code class="nowrap">M21202</code></td>
 <td>A</td>
 <td>Rending Claw</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Claws at the enemy fiercely. Targets the front enemy first. Deals <strong>12</strong> DMG and applies <strong>12</strong> stacks of Expose.</td>
 </tr>
 <tr>
 <td>Gale Warrior</td>
-<td><code>M21202_000</code></td>
+<td><code class="nowrap">M21202_000</code></td>
 <td>A</td>
 <td>Thunder Claw</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Rakes with continuous claws. Targets the front enemy first. Deals <strong>2</strong> hits of <strong>5</strong> DMG, applying <strong>6</strong> stacks of Shock per hit.</td>
 </tr>
 <tr>
 <td>Ghost Mate</td>
-<td><code>M41201</code></td>
+<td><code class="nowrap">M41201</code></td>
 <td>A</td>
 <td>Vicious Roar</td>
-<td><code>AoE</code>, <code>Debuff</code>, <code>Control</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code></td>
 <td>Roars with magical power. Deals <strong>5</strong> DMG to all enemies and applies <strong>4</strong> stacks of Taunt.</td>
 </tr>
 <tr>
 <td>Giant Slime</td>
-<td><code>M21203</code></td>
+<td><code class="nowrap">M21203</code></td>
 <td>A</td>
 <td>Devour's Bite</td>
-<td><code>ST</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Swells to devour prey. Targets the front enemy first. Deals <strong>12</strong> DMG and gains <strong>12</strong> stacks of Growth.</td>
 </tr>
 <tr>
 <td>Gilt Archer</td>
-<td><code>M22202</code></td>
+<td><code class="nowrap">M22202</code></td>
 <td>A</td>
 <td>Golden Arrow</td>
-<td><code>ST</code>, <code>Multi-Hit</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code></td>
 <td>Fires a volley of light arrows. Targets the back enemy first. Deals <strong>2</strong> hits of <strong>4</strong> DMG. Deals +<strong>1</strong> hits to back enemies.</td>
 </tr>
 <tr>
 <td>Gilt Archer</td>
-<td><code>M22202_002</code></td>
+<td><code class="nowrap">M22202_002</code></td>
 <td>A</td>
 <td>Flame Rain</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Rains fire across the battlefield. Deals <strong>2</strong> DMG to all enemies and applies <strong>8</strong> stacks of Burn. Applies double Burn stacks to targets already afflicted with Burn.</td>
 </tr>
 <tr>
 <td>Goblin Priest</td>
-<td><code>M14202</code></td>
+<td><code class="nowrap">M14202</code></td>
 <td>A</td>
 <td>Haste</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Prays for ancestral power. Restores <strong>5</strong> HP to all allies and grants <strong>4</strong> stacks of Haste.</td>
 </tr>
 <tr>
 <td>Goblin Priest</td>
-<td><code>M14202_000</code></td>
+<td><code class="nowrap">M14202_000</code></td>
 <td>A</td>
 <td>Fear Curse</td>
-<td><code>AoE</code>, <code>Debuff</code>, <code>Control</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code></td>
 <td>Unleashes the prey's inner fear. Deals <strong>5</strong> DMG to all enemies and applies <strong>4</strong> stacks of Fear.</td>
 </tr>
 <tr>
 <td>Goblin Priest</td>
-<td><code>M14202_001</code></td>
+<td><code class="nowrap">M14202_001</code></td>
 <td>A</td>
 <td>Soothe Chant</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Refreshes allies' body and soul. Restores <strong>5</strong> HP to all allies and grants <strong>4</strong> stacks of Soothe.</td>
 </tr>
 <tr>
 <td>Green Cap</td>
-<td><code>M14208</code></td>
+<td><code class="nowrap">M14208</code></td>
 <td>A</td>
 <td>Breeze Spore</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code></td>
 <td>Continuously releases spores that restores <strong>1</strong> HP <strong>2</strong> times to all allies. For every <strong>10</strong> stacks of Haste the unit has, this heal increases by <strong>1</strong>.</td>
 </tr>
 <tr>
 <td>Hunter Brave</td>
-<td><code>M11201</code></td>
+<td><code class="nowrap">M11201</code></td>
 <td>A</td>
 <td>Hunter's Rush</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Strikes at weakened prey. Targets the enemy with lowest HP first. Deals <strong>10</strong> DMG. Deals +<strong>10</strong> DMG against low HP targets.</td>
 </tr>
 <tr>
 <td>Hunter Brave</td>
-<td><code>M11201_000</code></td>
+<td><code class="nowrap">M11201_000</code></td>
 <td>A</td>
 <td>Nightmare Assault</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Strikes at desperate prey. Targets the enemy with lowest Toughness first. Deals <strong>10</strong> DMG. For every <strong>2</strong> Toughness lost, deals +<strong>1</strong> DMG.</td>
 </tr>
 <tr>
 <td>Jade Golem</td>
-<td><code>M33101</code></td>
+<td><code class="nowrap">M33101</code></td>
 <td>A</td>
 <td>Mana Pulse</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Disrupts nearby Mana. Targets the enemy with highest Mana first. Deals <strong>10</strong> DMG and applies <strong>10</strong> stacks of Decay.</td>
 </tr>
 <tr>
 <td>Jungle Hunter</td>
-<td><code>M13205</code></td>
+<td><code class="nowrap">M13205</code></td>
 <td>A</td>
 <td>Rage Sweep</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Swings her spear wildly. Targets the front enemy first. Deals <strong>12</strong> DMG. For every <strong>5</strong> Toughness lost this battle, deals +<strong>1</strong> DMG.</td>
 </tr>
 <tr>
 <td>Jungle Hunter</td>
-<td><code>M13205_000</code></td>
+<td><code class="nowrap">M13205_000</code></td>
 <td>A</td>
 <td>Fortitude Shock</td>
-<td><code>Conditional</code></td>
+<td><code class="nowrap">Conditional</code></td>
 <td>Jungle Hunter strikes the drum to send shockwaves, prioritizing front-row enemies, dealing <strong>12</strong> DMG, and gaining <strong>12</strong> stacks of Fortitude. For every <strong>5</strong> stacks of Fortitude gained this battle, this attack's damage +<strong>1</strong>.</td>
 </tr>
 <tr>
 <td>Legion Cavalry</td>
-<td><code>M11204</code></td>
+<td><code class="nowrap">M11204</code></td>
 <td>A</td>
 <td>Fearless Charge</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Charges at the enemy. Targets the front enemy first. Deals <strong>12</strong> DMG. Deals +<strong>12</strong> DMG to targets with lower SPD.</td>
 </tr>
 <tr>
 <td>Lizard Archer</td>
-<td><code>M12107</code></td>
+<td><code class="nowrap">M12107</code></td>
 <td>A</td>
 <td>Focused Shot</td>
-<td><code>Self</code>, <code>Heal</code>, <code>Mana-Gen</code>, <code>Follow-Up</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Mana-Gen</code>, <code class="nowrap">Follow-Up</code>, <code class="nowrap">Conditional</code></td>
 <td>Focuses her aim. Restores <strong>12</strong> HP and immediately takes <strong>1</strong> Extra Actions. For every <strong>20</strong> stacks of Hinder on the target, these Extra Actions deal +<strong>1</strong> Total DMG. If the target has Hinder, always performs a Follow-Up.</td>
 </tr>
 <tr>
 <td>Lost Aegis</td>
-<td><code>M31202</code></td>
+<td><code class="nowrap">M31202</code></td>
 <td>A</td>
 <td>Shield Bash</td>
-<td><code>ST</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Bashes with her shield. Targets the front enemy first. Deals <strong>12</strong> DMG and gains <strong>12</strong> stacks of Thorns.</td>
 </tr>
 <tr>
 <td>Lunar Priest</td>
-<td><code>M14213</code></td>
+<td><code class="nowrap">M14213</code></td>
 <td>A</td>
 <td>Deep Moonlight</td>
-<td><code>AoE</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Cleanse</code></td>
 <td>Summons the moon's radiance. Deals <strong>5</strong> DMG to all enemies and applies <strong>4</strong> stacks of Cleanse and Decay.</td>
 </tr>
 <tr>
 <td>Lurking Shadow</td>
-<td><code>M12201</code></td>
+<td><code class="nowrap">M12201</code></td>
 <td>A</td>
 <td>Sharp Blade</td>
-<td><code>ST</code>, <code>Multi-Hit</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code></td>
 <td>Controls multiple flying blades. Targets the back enemy first. Deals <strong>2</strong> hits of <strong>4</strong> DMG. Deals +<strong>1</strong> hits to targets with lower SPD.</td>
 </tr>
 <tr>
 <td>Lurking Shadow</td>
-<td><code>M12201_000</code></td>
+<td><code class="nowrap">M12201_000</code></td>
 <td>A</td>
 <td>Infinite Cards</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Throws a flurry of cards. Deals <strong>2</strong> hits of <strong>1</strong> DMG to all enemies. For every <strong>5</strong> Luck, deals +<strong>1</strong> DMG.</td>
 </tr>
 <tr>
 <td>Magic Attendant</td>
-<td><code>M13204</code></td>
+<td><code class="nowrap">M13204</code></td>
 <td>A</td>
 <td>Card Scatter</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code></td>
 <td>Throws cards to mislead. Targets the back enemy first. Deals <strong>2</strong> hits of <strong>4</strong> DMG and applies <strong>12</strong> stacks of Taunt.</td>
 </tr>
 <tr>
 <td>Magic Attendant</td>
-<td><code>M13204_000</code></td>
+<td><code class="nowrap">M13204_000</code></td>
 <td>A</td>
 <td>Splash Volley</td>
-<td><code>AoE</code>, <code>Buff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Buff</code></td>
 <td>Hurls a barrage of water balloons. Deals <strong>5</strong> DMG to all enemies and applies <strong>5</strong> stacks of Soothe to self and targets.</td>
 </tr>
 <tr>
 <td>Marshes Nymph</td>
-<td><code>M11211</code></td>
+<td><code class="nowrap">M11211</code></td>
 <td>A</td>
 <td>Rapid Bloom</td>
-<td><code>No-Damage</code>, <code>Buff</code>, <code>Counter</code></td>
+<td><code class="nowrap">No-Damage</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Counter</code></td>
 <td>Wraps herself in petals. Restores <strong>2</strong> hits of <strong>5</strong> HP. Each hit grants <strong>6</strong> stacks of Growth. At max Growth stacks, gains +<strong>1</strong> Counter Attacks this turn.</td>
 </tr>
 <tr>
 <td>Marshes Traveler</td>
-<td><code>M14212</code></td>
+<td><code class="nowrap">M14212</code></td>
 <td>A</td>
 <td>Clearwater Song</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Sings a clear, pleasant song. Restores <strong>5</strong> HP to all allies. Allies with Weakness Exposed gain <strong>5</strong> stacks of Fortitude. Allies without Weakness Exposed gain <strong>5</strong> stacks of Inspire.</td>
 </tr>
 <tr>
 <td>Mercenary Gunner</td>
-<td><code>M12210</code></td>
+<td><code class="nowrap">M12210</code></td>
 <td>A</td>
 <td>Quick Shot</td>
-<td><code>ST</code>, <code>Multi-Hit</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code></td>
 <td>Fires all bullets at once. Targets the front enemy first. Deals <strong>6</strong> hits of <strong>1</strong> DMG. This attack's hit count cannot be modified.</td>
 </tr>
 <tr>
 <td>Minotaur Blade</td>
-<td><code>M11209</code></td>
+<td><code class="nowrap">M11209</code></td>
 <td>A</td>
 <td>Desperate Flurry</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Swings her sword wildly with everything she has. Targets the front enemy first. Deals <strong>2</strong> hits of <strong>5</strong> DMG. If her Weakness is exposed, deals +<strong>2</strong> hits.</td>
 </tr>
 <tr>
 <td>Minotaur Blade</td>
-<td><code>M11209_000</code></td>
+<td><code class="nowrap">M11209_000</code></td>
 <td>A</td>
 <td>Melon Smash</td>
-<td><code>ST</code>, <code>Multi-Hit</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code></td>
 <td>Swings a bat around wildly. Targets the front enemy first, dealing <strong>2</strong> hits of <strong>5</strong> DMG. Deals +<strong>2</strong> hits while having Soothe.</td>
 </tr>
 <tr>
 <td>Minotaur Priest</td>
-<td><code>M14205</code></td>
+<td><code class="nowrap">M14205</code></td>
 <td>A</td>
 <td>Warmonger's Call</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Conditional</code></td>
 <td>Greatly stirs fighting spirit. Restores <strong>5</strong> HP to all allies and grants <strong>3</strong> stacks of Bloodlust. If the target has no Bloodlust, grants <strong>6</strong> stacks instead.</td>
 </tr>
 <tr>
 <td>Naga Archer</td>
-<td><code>M12204</code></td>
+<td><code class="nowrap">M12204</code></td>
 <td>A</td>
 <td>Chilling Shot</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Quickly locks onto enemy weaknesses. Deals <strong>5</strong> DMG to all enemies and applies <strong>4</strong> stacks of Chill.</td>
 </tr>
 <tr>
 <td>Pepper</td>
-<td><code>M11203</code></td>
+<td><code class="nowrap">M11203</code></td>
 <td>A</td>
 <td>Fortress Horn</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Shield</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Shield</code></td>
 <td>Sounds a mighty horn. Restores <strong>5</strong> HP to all allies and grants <strong>3</strong> stacks of Shield. Gains an extra <strong>3</strong> stacks.</td>
 </tr>
 <tr>
 <td>Pepper</td>
-<td><code>M11203_000</code></td>
+<td><code class="nowrap">M11203_000</code></td>
 <td>A</td>
 <td>Wild Charge</td>
-<td><code>ST</code>, <code>Shield</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Shield</code>, <code class="nowrap">Conditional</code></td>
 <td>Charges with her greatsword. Targets the front enemy first. Deals <strong>12</strong> DMG. For every <strong>10</strong> stacks of Shield, deals +<strong>1</strong> DMG.</td>
 </tr>
 <tr>
 <td>Poppy</td>
-<td><code>M13201</code></td>
+<td><code class="nowrap">M13201</code></td>
 <td>A</td>
 <td>Time Warp</td>
-<td><code>AoE</code>, <code>Buff</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Debuff</code></td>
 <td>Manipulates time briefly. Deals <strong>5</strong> DMG to all enemies and applies <strong>4</strong> stacks of Reversal.</td>
 </tr>
 <tr>
 <td>Poppy</td>
-<td><code>M13201_000</code></td>
+<td><code class="nowrap">M13201_000</code></td>
 <td>A</td>
 <td>Multicast</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Unleashes all her Mana. Deals <strong>5</strong> DMG to all enemies and applies <strong>4</strong> stacks of Burn (front), Shock (mid), or Chill (back) based on position.</td>
 </tr>
 <tr>
 <td>Quicksand Assassin</td>
-<td><code>M22203</code></td>
+<td><code class="nowrap">M22203</code></td>
 <td>A</td>
 <td>Shifting Blades</td>
-<td><code>Multi-Hit</code></td>
+<td><code class="nowrap">Multi-Hit</code></td>
 <td>Sends countless sand blades through the enemy. Targets the lowest SPD enemy first, dealing <strong>2</strong> hits of <strong>5</strong> DMG. Deals +<strong>2</strong> hits to Slowed targets.</td>
 </tr>
 <tr>
 <td>Red Fox Priestess</td>
-<td><code>M14211</code></td>
+<td><code class="nowrap">M14211</code></td>
 <td>A</td>
 <td>Fortune's Grace</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code></td>
 <td>Bestows a blessing in the name of fortune. Restores <strong>5</strong> HP to all allies and grants them +<strong>5</strong> Luck. Each ally gains <strong>1</strong> Mana per <strong>10</strong> Luck.</td>
 </tr>
 <tr>
 <td>Silent Shaman</td>
-<td><code>M13208</code></td>
+<td><code class="nowrap">M13208</code></td>
 <td>A</td>
 <td>Silencing Hex</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Conditional</code></td>
 <td>Casts a silencing curse. Targets the enemy with the most Hinder first. Deals <strong>3</strong> hits of <strong>2</strong> DMG. Each hit applies <strong>4</strong> stacks of Hinder. If the target is at max Hinder stacks, each hit also applies <strong>8</strong> stacks of Decay.</td>
 </tr>
 <tr>
 <td>Silver Fox Oracle</td>
-<td><code>M14210</code></td>
+<td><code class="nowrap">M14210</code></td>
 <td>A</td>
 <td>Begone!</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Cleanse</code></td>
 <td>Despises all impurities. Targets the ally with most debuffs first. Restores <strong>12</strong> HP and applies <strong>10</strong> stacks of Cleanse. Grants the target HP equal to <strong>25</strong>% of debuff stacks removed.</td>
 </tr>
 <tr>
 <td>Silver Ranger</td>
-<td><code>M12208</code></td>
+<td><code class="nowrap">M12208</code></td>
 <td>A</td>
 <td>Flash Strike</td>
-<td><code>ST</code>, <code>Buff</code>, <code>Debuff</code>, <code>Control</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Fires a surprise shot. Targets the back enemy first. Deals <strong>6</strong> DMG and applies <strong>10</strong> stacks of Taunt. Gains <strong>10</strong> stacks of Precision.</td>
 </tr>
 <tr>
 <td>Solar Priest</td>
-<td><code>M13207</code></td>
+<td><code class="nowrap">M13207</code></td>
 <td>A</td>
 <td>Solar Radiance</td>
-<td><code>AoE</code>, <code>Multi-Hit</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Cleanse</code></td>
 <td>Summons the sun's radiance. Deals <strong>2</strong> hits of <strong>1</strong> DMG to all enemies, applying <strong>2</strong> stacks of Cleanse and Burn per hit.</td>
 </tr>
 <tr>
 <td>Soul Mage</td>
-<td><code>M13202</code></td>
+<td><code class="nowrap">M13202</code></td>
 <td>A</td>
 <td>Soul Sacrifice</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Sacrifices her own soul. Targets the enemy with lowest HP first. Deals <strong>10</strong> DMG and triggers own defeat effect. Max <strong>2</strong> times per turn.</td>
 </tr>
 <tr>
 <td>Soul Mage</td>
-<td><code>M13202_000</code></td>
+<td><code class="nowrap">M13202_000</code></td>
 <td>A</td>
 <td>Aqua Prison</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Buff</code></td>
 <td>Traps enemies in a water prison. Targets the enemy with the most Soothe stacks first. Deals <strong>3</strong> hits of <strong>2</strong> DMG. Each hit applies <strong>4</strong> stacks of Soothe to the target, and triggers the target's on-defeat effect.</td>
 </tr>
 <tr>
 <td>Spore Witch</td>
-<td><code>M13206</code></td>
+<td><code class="nowrap">M13206</code></td>
 <td>A</td>
 <td>Spore Blast</td>
-<td><code>AoE</code></td>
+<td><code class="nowrap">AoE</code></td>
 <td>Activates all spores. Deals <strong>5</strong> DMG to all enemies. Consumes <strong>50</strong>% of Hinder stacks to deal equal HP loss.</td>
 </tr>
 <tr>
 <td>Stinger Assassin</td>
-<td><code>M11210</code></td>
+<td><code class="nowrap">M11210</code></td>
 <td>A</td>
 <td>Ambush Sting</td>
-<td><code>ST</code>, <code>DoT</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">DoT</code></td>
 <td>Launches her tail stinger at blinding speed. Targets the enemy with most Hinder stacks first, dealing <strong>12</strong> DMG. Target loses <strong>1</strong> HP per <strong>3</strong> stacks of Hinder.</td>
 </tr>
 <tr>
 <td>Stone Guard</td>
-<td><code>M21201</code></td>
+<td><code class="nowrap">M21201</code></td>
 <td>A</td>
 <td>Stone Shield</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Shield</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Shield</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Forms a stone shield. Restores <strong>12</strong> HP and gains <strong>12</strong> stacks of Shield.</td>
 </tr>
 <tr>
 <td>Stone Guard</td>
-<td><code>M21201_002</code></td>
+<td><code class="nowrap">M21201_002</code></td>
 <td>A</td>
 <td>Magma Shield</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Shield</code>, <code>Debuff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Shield</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Forms a shield from molten rock. Restores <strong>12</strong> HP and gains <strong>6</strong> stacks of Shield. For the rest of this battle, applies <strong>4</strong> stacks of Burn to attackers when hit.</td>
 </tr>
 <tr>
 <td>Tempest Herald</td>
-<td><code>M23204</code></td>
+<td><code class="nowrap">M23204</code></td>
 <td>A</td>
 <td>Tempest</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Controls a tearing storm. Targets the enemy with highest SPD first. Deals <strong>3</strong> hits of <strong>2</strong> DMG and applies <strong>12</strong> stacks of Expose.</td>
 </tr>
 <tr>
 <td>Tempest Herald</td>
-<td><code>M23204_000</code></td>
+<td><code class="nowrap">M23204_000</code></td>
 <td>A</td>
 <td>Thunderstrike</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Controls thundering storm clouds. Targets the front enemy first. Deals <strong>3</strong> hits of <strong>2</strong> DMG, applying <strong>4</strong> stacks of Shock per hit.</td>
 </tr>
 <tr>
 <td>Thorn Archer</td>
-<td><code>M12304</code></td>
+<td><code class="nowrap">M12304</code></td>
 <td>A</td>
 <td>Needle Rain</td>
-<td><code>AoE</code>, <code>Buff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Buff</code></td>
 <td>Unleashes every spine from her body. Deals <strong>5</strong> DMG to all enemies. Deals +<strong>1</strong> DMG per <strong>10</strong> stacks of Thorns.</td>
 </tr>
 <tr>
 <td>Thorn Dryad</td>
-<td><code>M23203</code></td>
+<td><code class="nowrap">M23203</code></td>
 <td>A</td>
 <td>Vine Entangle</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code>, <code>Control</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code></td>
 <td>Ensnares prey with vines. Targets the enemy with highest SPD first. Deals <strong>2</strong> hits of <strong>4</strong> DMG and applies <strong>12</strong> stacks of Slow.</td>
 </tr>
 <tr>
 <td>Tide Guard</td>
-<td><code>M21204</code></td>
+<td><code class="nowrap">M21204</code></td>
 <td>A</td>
 <td>Tidal Fury</td>
-<td><code>ST</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Cleanse</code></td>
 <td>Calls forth a tidal wave. Targets the nearest <strong>2</strong> enemies first. Deals <strong>7</strong> DMG and applies <strong>5</strong> stacks of Cleanse.</td>
 </tr>
 <tr>
 <td>Troll Overseer</td>
-<td><code>M14206</code></td>
+<td><code class="nowrap">M14206</code></td>
 <td>A</td>
 <td>Work Harder</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Mana-Gen</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Mana-Gen</code></td>
 <td>Constantly pushes her teammates. Restores <strong>7</strong> HP to other allies and each takes <strong>1</strong> extra actions, but reduces Action Mana by <strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Troll Overseer</td>
-<td><code>M14206_002</code></td>
+<td><code class="nowrap">M14206_002</code></td>
 <td>A</td>
 <td>Rage Taunt</td>
-<td><code>ST</code>, <code>Mana-Gen</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Mana-Gen</code></td>
 <td>Provokes enemies into a fury. Targets the nearest <strong>2</strong> enemies. Deals <strong>7</strong> DMG. Each target immediately takes <strong>1</strong> Extra Actions without gaining Mana.</td>
 </tr>
 <tr>
 <td>War Priest</td>
-<td><code>M14201</code></td>
+<td><code class="nowrap">M14201</code></td>
 <td>A</td>
 <td>War Drums</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Awakens wolf spirits. Restores <strong>5</strong> HP to all allies and grants <strong>3</strong> stacks of Bloodlust. Grants an extra <strong>3</strong> stacks to the ally with highest ATK.</td>
 </tr>
 <tr>
 <td>War Priest</td>
-<td><code>M14201_001</code></td>
+<td><code class="nowrap">M14201_001</code></td>
 <td>A</td>
 <td>Cold Snap</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Awakens frozen undead. Deals <strong>5</strong> DMG to all enemies and applies <strong>3</strong> stacks of Chill. Applies an extra <strong>3</strong> stacks to the enemy with highest ATK.</td>
 </tr>
 <tr>
 <td>Warg Archer</td>
-<td><code>M12202</code></td>
+<td><code class="nowrap">M12202</code></td>
 <td>A</td>
 <td>Hunter's Mark</td>
-<td><code>ST</code>, <code>Follow-Up</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Follow-Up</code></td>
 <td>Shoots a heavy arrow. Targets the back enemy first. Deals <strong>10</strong> DMG and increases Follow-Up DMG by <strong>4</strong>.</td>
 </tr>
 <tr>
 <td>Warg Archer</td>
-<td><code>M12202_001</code></td>
+<td><code class="nowrap">M12202_001</code></td>
 <td>A</td>
 <td>Frost Mark</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Shoots a tracking ice arrow. Targets the enemy with most Chill first. Deals <strong>10</strong> DMG and increases Chill received by <strong>2</strong> this battle.</td>
 </tr>
 <tr>
 <td>Wasteland Hunter</td>
-<td><code>M11202</code></td>
+<td><code class="nowrap">M11202</code></td>
 <td>A</td>
 <td>Blazing Rush</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Rapidly thrusts in succession. Targets the front enemy first. Deals <strong>2</strong> hits of <strong>5</strong> DMG and gains <strong>12</strong> stacks of Bloodlust.</td>
 </tr>
 <tr>
 <td>Water Mage</td>
-<td><code>M23201</code></td>
+<td><code class="nowrap">M23201</code></td>
 <td>A</td>
 <td>Aqua Volley</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Cleanse</code></td>
 <td>Fires a stream of water bullets. Targets the front enemy first. Deals <strong>2</strong> hits of <strong>5</strong> DMG and applies <strong>10</strong> stacks of Cleanse per hit.</td>
 </tr>
 <tr>
 <td>Wild Beastmaster</td>
-<td><code>M11206</code></td>
+<td><code class="nowrap">M11206</code></td>
 <td>A</td>
 <td>Earthsplitter</td>
-<td><code>AoE</code></td>
+<td><code class="nowrap">AoE</code></td>
 <td>Cleaves the ground with her greatsword. Deals <strong>20</strong> DMG to all enemies. For each enemy, deals -<strong>4</strong> DMG.</td>
 </tr>
 <tr>
 <td>Zhaocai</td>
-<td><code>M14203</code></td>
+<td><code class="nowrap">M14203</code></td>
 <td>A</td>
 <td>Fortune Beckon</td>
-<td><code>Ally-Target</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Converts life energy into fortune. Targets the ally with least DMG taken. Restores <strong>10</strong> HP and grants <strong>10</strong> stacks of Inspire.</td>
 </tr>
 <tr>
 <td>Zhaocai</td>
-<td><code>M14203_000</code></td>
+<td><code class="nowrap">M14203_000</code></td>
 <td>A</td>
 <td>Umbra Moon</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Summons dark orbs. Targets the enemy with lowest HP first. Deals <strong>2</strong> hits of <strong>4</strong> DMG. For every point of DMG dealt, restores <strong>1</strong> HP.</td>
 </tr>
 <tr>
 <td>Academy Apprentice</td>
-<td><code>M13106</code></td>
+<td><code class="nowrap">M13106</code></td>
 <td>B</td>
 <td>Magic Missile</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Conditional</code></td>
 <td>Fires tracking missiles. Targets the front enemy first. Deals <strong>2</strong> hits of <strong>2</strong> DMG. Deals +<strong>6</strong> DMG if the target's Weakness is exposed.</td>
 </tr>
 <tr>
 <td>Academy Priest</td>
-<td><code>M14101</code></td>
+<td><code class="nowrap">M14101</code></td>
 <td>B</td>
 <td>Healing</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code></td>
 <td>Uses a healing spell. Targets the most injured ally first. Restores <strong>4</strong> HP. Restores +<strong>6</strong> HP to low HP targets.</td>
 </tr>
 <tr>
 <td>Aqua Soldier</td>
-<td><code>M11113</code></td>
+<td><code class="nowrap">M11113</code></td>
 <td>B</td>
 <td>Charging Stance</td>
-<td><code>Self</code></td>
+<td><code class="nowrap">Self</code></td>
 <td>Builds power in secret. Restores herself <strong>6</strong> HP and increases the DMG of her next basic attack by <strong>6</strong>.</td>
 </tr>
 <tr>
 <td>Blueshark Drill</td>
-<td><code>M11110</code></td>
+<td><code class="nowrap">M11110</code></td>
 <td>B</td>
 <td>Snap Out</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Cracks a whip to rally teammates. Restores <strong>3</strong> HP to other allies and grants <strong>3</strong> stacks of Bloodlust.</td>
 </tr>
 <tr>
 <td>Brawler Girl</td>
-<td><code>M11114</code></td>
+<td><code class="nowrap">M11114</code></td>
 <td>B</td>
 <td>Seismic Slam</td>
-<td><code>ST</code>, <code>Debuff</code>, <code>Control</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code></td>
 <td>Swings her hammer with full force. Targets the front enemy first. Deals <strong>6</strong> DMG and applies <strong>6</strong> stacks of Stun.</td>
 </tr>
 <tr>
 <td>Desert Guard</td>
-<td><code>M11115</code></td>
+<td><code class="nowrap">M11115</code></td>
 <td>B</td>
 <td>Solar Aura</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code></td>
 <td>Activates the sun's protection. Restores <strong>2</strong> HP to all allies and reduces their Burn and Chill received by <strong>2</strong>. Deactivates upon defeat.</td>
 </tr>
 <tr>
 <td>Fairy Archer</td>
-<td><code>M32101</code></td>
+<td><code class="nowrap">M32101</code></td>
 <td>B</td>
 <td>Precise Arrow</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Takes precise aim. Targets the back enemy first. Deals <strong>4</strong> DMG. Deals +<strong>6</strong> DMG to back enemies.</td>
 </tr>
 <tr>
 <td>Fighter Apprentice</td>
-<td><code>M11111</code></td>
+<td><code class="nowrap">M11111</code></td>
 <td>B</td>
 <td>Haymaker</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Charges up a strike. Targets the front enemy first. Deals <strong>6</strong> DMG. Deals +<strong>6</strong> DMG if the target's Weakness is exposed.</td>
 </tr>
 <tr>
 <td>Ghost Gunner</td>
-<td><code>M42101</code></td>
+<td><code class="nowrap">M42101</code></td>
 <td>B</td>
 <td>Buckshot Barrage</td>
-<td><code>AoE</code>, <code>Conditional</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Conditional</code></td>
 <td>Fires countless bullets instantly. Deals <strong>2</strong> DMG to all enemies. For every <strong>1</strong> fewer enemies, deals +<strong>3</strong> DMG.</td>
 </tr>
 <tr>
 <td>Ghost Sailor</td>
-<td><code>M41101</code></td>
+<td><code class="nowrap">M41101</code></td>
 <td>B</td>
 <td>Lifesteal Strike</td>
-<td><code>ST</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Launches a swift assault. Targets the front enemy first. Deals <strong>6</strong> DMG and gains <strong>6</strong> stacks of Reversal.</td>
 </tr>
 <tr>
 <td>Goblin Mage</td>
-<td><code>M13102</code></td>
+<td><code class="nowrap">M13102</code></td>
 <td>B</td>
 <td>Greater Fireball</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Launches a massive fireball. Targets the front enemy first. Deals <strong>6</strong> DMG and applies <strong>6</strong> stacks of Burn.</td>
 </tr>
 <tr>
 <td>Goblin Warrior</td>
-<td><code>M11105</code></td>
+<td><code class="nowrap">M11105</code></td>
 <td>B</td>
 <td>Greatsword Sweep</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Sweeps with a greatsword. Targets the nearest <strong>2</strong> enemies. Deals <strong>6</strong> DMG.</td>
 </tr>
 <tr>
 <td>Grand Explorer</td>
-<td><code>M12104</code></td>
+<td><code class="nowrap">M12104</code></td>
 <td>B</td>
 <td>Rally</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Cheers on her teammates. Restores <strong>3</strong> HP to other allies and grants <strong>2</strong> stacks of Inspire.</td>
 </tr>
 <tr>
 <td>Harpy Girl</td>
-<td><code>M11109</code></td>
+<td><code class="nowrap">M11109</code></td>
 <td>B</td>
 <td>Aerial Kick</td>
-<td><code>ST</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Dives with a fierce kick. Targets the front enemy first. Deals <strong>6</strong> DMG and gains <strong>6</strong> stacks of Haste.</td>
 </tr>
 <tr>
 <td>Harpy Girl</td>
-<td><code>M11109_001</code></td>
+<td><code class="nowrap">M11109_001</code></td>
 <td>B</td>
 <td>Glacial Kick</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Dives with a cold kick. Targets the front enemy first. Deals <strong>6</strong> DMG and applies <strong>6</strong> stacks of Chill.</td>
 </tr>
 <tr>
 <td>Legion Archer</td>
-<td><code>M12105</code></td>
+<td><code class="nowrap">M12105</code></td>
 <td>B</td>
 <td>Split Shot</td>
-<td><code>AoE</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Shoots splitting arrows. Deals <strong>2</strong> DMG to all enemies and gains <strong>6</strong> stacks of Haste.</td>
 </tr>
 <tr>
 <td>Lizard Warrior</td>
-<td><code>M11116</code></td>
+<td><code class="nowrap">M11116</code></td>
 <td>B</td>
 <td>Venom Spray</td>
-<td><code>Debuff</code>, <code>DoT</code>, <code>Conditional</code></td>
+<td><code class="nowrap">Debuff</code>, <code class="nowrap">DoT</code>, <code class="nowrap">Conditional</code></td>
 <td>Spits a glob of venom. Targets the most injured enemy first. Deals <strong>6</strong> DMG and applies <strong>6</strong> stacks of Hinder. For every <strong>2</strong> stacks of Hinder applied, the target loses <strong>1</strong> HP.</td>
 </tr>
 <tr>
 <td>Lost Soul</td>
-<td><code>M43101</code></td>
+<td><code class="nowrap">M43101</code></td>
 <td>B</td>
 <td>Dissonance</td>
-<td><code>AoE</code></td>
+<td><code class="nowrap">AoE</code></td>
 <td>Emits a disorienting sound. Deals <strong>2</strong> DMG to all enemies and reduces their Toughness by <strong>2</strong>.</td>
 </tr>
 <tr>
 <td>Ruin Seeker</td>
-<td><code>M13107</code></td>
+<td><code class="nowrap">M13107</code></td>
 <td>B</td>
 <td>Focused Beam</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Throws ancient machines to focus fire. Targets the mid enemy first. Deals <strong>2</strong> hits of <strong>2</strong> DMG, applying <strong>3</strong> stacks of Burn per hit.</td>
 </tr>
 <tr>
 <td>Shell Maiden</td>
-<td><code>M12103</code></td>
+<td><code class="nowrap">M12103</code></td>
 <td>B</td>
 <td>Hit &amp; Run</td>
-<td><code>ST</code>, <code>Shield</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Shield</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Fires a giant pearl. Targets the mid enemy first. Deals <strong>4</strong> DMG and gains <strong>6</strong> stacks of Shield.</td>
 </tr>
 <tr>
 <td>Shining Maiden</td>
-<td><code>M11102</code></td>
+<td><code class="nowrap">M11102</code></td>
 <td>B</td>
 <td>Chi Strike</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Strikes with rapid punches. Targets the front enemy first. Deals <strong>2</strong> hits of <strong>2</strong> DMG and gains <strong>6</strong> stacks of Haste.</td>
 </tr>
 <tr>
 <td>Silver Songstress</td>
-<td><code>M24102</code></td>
+<td><code class="nowrap">M24102</code></td>
 <td>B</td>
 <td>Silver Gleam</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Radiates holy light. Restores <strong>2</strong> HP to all allies and gains <strong>6</strong> stacks of Faith.</td>
 </tr>
 <tr>
 <td>Silverscale Guard</td>
-<td><code>M11107</code></td>
+<td><code class="nowrap">M11107</code></td>
 <td>B</td>
 <td>Shimmering Scales</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Cleanse</code></td>
 <td>Cleanses herself with ocean power. Restores <strong>6</strong> HP and gains <strong>4</strong> stacks of Cleanse.</td>
 </tr>
 <tr>
 <td>Silverscale Siren</td>
-<td><code>M14104</code></td>
+<td><code class="nowrap">M14104</code></td>
 <td>B</td>
 <td>Ocean's Blessing</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Heals with flowing water. Restores <strong>3</strong> HP to the most injured <strong>2</strong> allies and grants <strong>3</strong> stacks of Soothe.</td>
 </tr>
 <tr>
 <td>Slime Maid</td>
-<td><code>M24101</code></td>
+<td><code class="nowrap">M24101</code></td>
 <td>B</td>
 <td>Catchy Voice</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Cleanse</code></td>
 <td>Cleanses hearts with songs. Restores <strong>3</strong> HP to other allies and grants <strong>2</strong> stacks of Cleanse.</td>
 </tr>
 <tr>
 <td>Sparkbolt</td>
-<td><code>M11108</code></td>
+<td><code class="nowrap">M11108</code></td>
 <td>B</td>
 <td>Focus</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Focuses quickly. Restores <strong>6</strong> HP and gains <strong>6</strong> stacks of Precision.</td>
 </tr>
 <tr>
 <td>Spore Archer</td>
-<td><code>M12106</code></td>
+<td><code class="nowrap">M12106</code></td>
 <td>B</td>
 <td>Spore Burst</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Sprays spores. Targets the front enemy first. Deals <strong>6</strong> DMG and applies <strong>6</strong> stacks of Hinder.</td>
 </tr>
 <tr>
 <td>Spore Guard</td>
-<td><code>M11112</code></td>
+<td><code class="nowrap">M11112</code></td>
 <td>B</td>
 <td>Spore Ram</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Rams with force. Targets the front enemy first. Deals <strong>6</strong> DMG and applies <strong>6</strong> stacks of Hinder.</td>
 </tr>
 <tr>
 <td>Star Pupil</td>
-<td><code>M13103</code></td>
+<td><code class="nowrap">M13103</code></td>
 <td>B</td>
 <td>Starfall</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Summons a falling meteor. Targets the front enemy first. Deals <strong>6</strong> DMG. Deals +<strong>6</strong> DMG to low HP targets.</td>
 </tr>
 <tr>
 <td>Treant Guard</td>
-<td><code>M21101</code></td>
+<td><code class="nowrap">M21101</code></td>
 <td>B</td>
 <td>Ironbark</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Shield</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Shield</code></td>
 <td>Hardens her bark. Restores <strong>2</strong> HP to all allies and grants <strong>2</strong> stacks of Shield.</td>
 </tr>
 <tr>
 <td>Troll Guard</td>
-<td><code>M11106</code></td>
+<td><code class="nowrap">M11106</code></td>
 <td>B</td>
 <td>Concussive Blow</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Swings her hammer to smash the ground. Targets the front enemy first. Deals <strong>6</strong> DMG and reduces the target's Toughness by <strong>6</strong>.</td>
 </tr>
 <tr>
 <td>Troll Guard</td>
-<td><code>M11106_002</code></td>
+<td><code class="nowrap">M11106_002</code></td>
 <td>B</td>
 <td>Magma Smash</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Swings her hammer to smash the ground. Targets the nearest <strong>2</strong> enemies. Deals <strong>3</strong> DMG and applies <strong>3</strong> stacks of Burn.</td>
 </tr>
 <tr>
 <td>Troll Hurler</td>
-<td><code>M12102</code></td>
+<td><code class="nowrap">M12102</code></td>
 <td>B</td>
 <td>Boulder Toss</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Hurls a boulder with force. Targets the mid enemy first. Deals <strong>4</strong> DMG and reduces the target's Toughness by <strong>6</strong>.</td>
 </tr>
 <tr>
 <td>Troll Hurler</td>
-<td><code>M12102_002</code></td>
+<td><code class="nowrap">M12102_002</code></td>
 <td>B</td>
 <td>Magma Hurl</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Hurls molten rock with force. Targets the front enemy first. Deals <strong>2</strong> DMG and applies <strong>10</strong> stacks of Burn.</td>
 </tr>
 <tr>
 <td>Wandering Doll</td>
-<td><code>M32103</code></td>
+<td><code class="nowrap">M32103</code></td>
 <td>B</td>
 <td>Cold Backstab</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Backstabs from the shadows. Targets the back enemy first. Deals <strong>10</strong> DMG.</td>
 </tr>
 <tr>
 <td>Warg Warrior</td>
-<td><code>M11103</code></td>
+<td><code class="nowrap">M11103</code></td>
 <td>B</td>
 <td>Ground Roar</td>
-<td><code>AoE</code></td>
+<td><code class="nowrap">AoE</code></td>
 <td>Roars to intimidate enemies. Deals <strong>2</strong> DMG to all enemies.</td>
 </tr>
 <tr>
 <td>Warg Warrior</td>
-<td><code>M11103_001</code></td>
+<td><code class="nowrap">M11103_001</code></td>
 <td>B</td>
 <td>Frostroar</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Roars with freezing breath. Deals <strong>2</strong> DMG to all enemies and applies <strong>2</strong> stacks of Chill.</td>
 </tr>
 <tr>
 <td>Wolfkin Hunter</td>
-<td><code>M12101</code></td>
+<td><code class="nowrap">M12101</code></td>
 <td>B</td>
 <td>Fang Flurry</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Fires rapidly. Targets the front enemy first. Deals <strong>2</strong> hits of <strong>2</strong> DMG and applies <strong>6</strong> stacks of Expose.</td>
 </tr>
 <tr>
 <td>Wolfkin Hunter</td>
-<td><code>M12101_001</code></td>
+<td><code class="nowrap">M12101_001</code></td>
 <td>B</td>
 <td>Frostbite Shot</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Shoots a magic ice arrow. Targets the enemy with highest ATK first. Deals <strong>4</strong> DMG and applies <strong>6</strong> stacks of Chill.</td>
 </tr>
 <tr>
 <td>Wolfkin Shaman</td>
-<td><code>M13104</code></td>
+<td><code class="nowrap">M13104</code></td>
 <td>B</td>
 <td>Cleansing Link</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Cleanse</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Cleanse</code></td>
 <td>Awakens allies' enhancement abilities. Targets the most injured ally first. Restores <strong>4</strong> HP and grants <strong>2</strong> stacks of Cleanse to self and target.</td>
 </tr>
 <tr>
 <td>Wolfkin Shaman</td>
-<td><code>M13104_001</code></td>
+<td><code class="nowrap">M13104_001</code></td>
 <td>B</td>
 <td>Warmth Link</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code></td>
 <td>Awakens allies' cold resistance. Targets the most injured ally first. Restores <strong>4</strong> HP and removes all Chill.</td>
 </tr>
 <tr>
 <td>Bee Hunter</td>
-<td><code>M12003</code></td>
+<td><code class="nowrap">M12003</code></td>
 <td>C</td>
 <td>Stinger Shot</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Coats arrows with unknown toxins. Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Hinder.</td>
 </tr>
 <tr>
 <td>Bee Hunter</td>
-<td><code>M12003_001</code></td>
+<td><code class="nowrap">M12003_001</code></td>
 <td>C</td>
 <td>Iceshard Bolt</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Shoots an icy cold arrow. Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Chill.</td>
 </tr>
 <tr>
 <td>Bee Warrior</td>
-<td><code>M11005</code></td>
+<td><code class="nowrap">M11005</code></td>
 <td>C</td>
 <td>Rapid Sting</td>
-<td><code>ST</code>, <code>Multi-Hit</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Multi-Hit</code>, <code class="nowrap">Debuff</code></td>
 <td>Coats blades with unknown toxins (slurp). Targets the front enemy first. Deals <strong>2</strong> hits of <strong>1</strong> DMG and applies <strong>4</strong> stacks of Hinder per hit.</td>
 </tr>
 <tr>
 <td>Bee Warrior</td>
-<td><code>M11005_001</code></td>
+<td><code class="nowrap">M11005_001</code></td>
 <td>C</td>
 <td>Iceshard Pierce</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Her blade is icy cold (sticky). Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Chill.</td>
 </tr>
 <tr>
 <td>Blue Shroom</td>
-<td><code>M13002</code></td>
+<td><code class="nowrap">M13002</code></td>
 <td>C</td>
 <td>Chilling Spore</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Rapidly spreads chilling spores. Deals <strong>1</strong> DMG to all enemies and applies <strong>1</strong> stacks of Chill.</td>
 </tr>
 <tr>
 <td>Desert Hunter</td>
-<td><code>M11009</code></td>
+<td><code class="nowrap">M11009</code></td>
 <td>C</td>
 <td>Flame Slash</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Slashes the enemy. Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Burn.</td>
 </tr>
 <tr>
 <td>Desert Rogue</td>
-<td><code>M11008</code></td>
+<td><code class="nowrap">M11008</code></td>
 <td>C</td>
 <td>Umbra Pierce</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Ambushes from behind. Targets the back enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Decay.</td>
 </tr>
 <tr>
 <td>Fishfolk Priest</td>
-<td><code>M13001</code></td>
+<td><code class="nowrap">M13001</code></td>
 <td>C</td>
 <td>Bloodlust Blessing</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Stirs allies' fighting spirit. Targets the front ally first. Restores <strong>4</strong> HP and grants <strong>4</strong> stacks of Bloodlust.</td>
 </tr>
 <tr>
 <td>Fishfolk Scout</td>
-<td><code>M11003</code></td>
+<td><code class="nowrap">M11003</code></td>
 <td>C</td>
 <td>Harpoon Strike</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Thrusts her harpoon. Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Chill.</td>
 </tr>
 <tr>
 <td>Fishfolk Warrior</td>
-<td><code>M11004</code></td>
+<td><code class="nowrap">M11004</code></td>
 <td>C</td>
 <td>Piercing Blow</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Thrusts her harpoon forcefully. Targets the nearest <strong>2</strong> enemies first. Deals <strong>2</strong> DMG and applies <strong>2</strong> stacks of Chill.</td>
 </tr>
 <tr>
 <td>Goblin Hunter</td>
-<td><code>M12002</code></td>
+<td><code class="nowrap">M12002</code></td>
 <td>C</td>
 <td>Sharp Dart</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Fires a poison dart. Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Expose.</td>
 </tr>
 <tr>
 <td>Goblin Scout</td>
-<td><code>M11002</code></td>
+<td><code class="nowrap">M11002</code></td>
 <td>C</td>
 <td>Quick Draw</td>
-<td><code>ST</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Draws her blade swiftly. Targets the front enemy first. Deals <strong>4</strong> DMG and gains <strong>4</strong> stacks of Haste.</td>
 </tr>
 <tr>
 <td>Gold Digger</td>
-<td><code>M11007</code></td>
+<td><code class="nowrap">M11007</code></td>
 <td>C</td>
 <td>Power Smash</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Slams down her pickaxe. Targets the front enemy first. Deals <strong>4</strong> DMG. Deals +<strong>4</strong> DMG to targets without Shield.</td>
 </tr>
 <tr>
 <td>Gold Digger</td>
-<td><code>M11007_002</code></td>
+<td><code class="nowrap">M11007_002</code></td>
 <td>C</td>
 <td>Shovel Slam</td>
-<td><code>ST</code>, <code>Conditional</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Conditional</code></td>
 <td>Slams down her shovel. Targets the front enemy first. Deals <strong>4</strong> DMG. Deals +<strong>4</strong> DMG to targets with Burn.</td>
 </tr>
 <tr>
 <td>Legion Priest</td>
-<td><code>M14103</code></td>
+<td><code class="nowrap">M14103</code></td>
 <td>C</td>
 <td>Ancestral Wind</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Calls upon ancestral power. Restores <strong>1</strong> HP to the most injured <strong>2</strong> allies and grants <strong>2</strong> stacks of Bloodlust.</td>
 </tr>
 <tr>
 <td>Legion Scout</td>
-<td><code>M11006</code></td>
+<td><code class="nowrap">M11006</code></td>
 <td>C</td>
 <td>Mighty Throw</td>
-<td><code>ST</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Throws her weapon. Targets the front enemy first. Deals <strong>4</strong> DMG and gains <strong>4</strong> stacks of Bloodlust.</td>
 </tr>
 <tr>
 <td>Mine Gatherer</td>
-<td><code>M12004</code></td>
+<td><code class="nowrap">M12004</code></td>
 <td>C</td>
 <td>Hurl</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Hurls a rock. Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Vulnerable.</td>
 </tr>
 <tr>
 <td>Mine Gatherer</td>
-<td><code>M12004_002</code></td>
+<td><code class="nowrap">M12004_002</code></td>
 <td>C</td>
 <td>Crystal Hurl</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Hurls a fire crystal. Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Burn.</td>
 </tr>
 <tr>
 <td>Shroom Charmer</td>
-<td><code>M14102</code></td>
+<td><code class="nowrap">M14102</code></td>
 <td>C</td>
 <td>Mushroom Spore</td>
-<td><code>AoE</code>, <code>Debuff</code></td>
+<td><code class="nowrap">AoE</code>, <code class="nowrap">Debuff</code></td>
 <td>Rapidly spreads toxic spores. Deals <strong>1</strong> DMG to all enemies and applies <strong>1</strong> stacks of Hinder.</td>
 </tr>
 <tr>
 <td>Silent Hunter</td>
-<td><code>M11101</code></td>
+<td><code class="nowrap">M11101</code></td>
 <td>C</td>
 <td>Precision Blessing</td>
-<td><code>Self</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code>, <code>Self-Buff</code></td>
+<td><code class="nowrap">Self</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code>, <code class="nowrap">Self-Buff</code></td>
 <td>Focuses quickly. Restores <strong>4</strong> HP and gains <strong>4</strong> stacks of Precision.</td>
 </tr>
 <tr>
 <td>Slime Mage</td>
-<td><code>M23001</code></td>
+<td><code class="nowrap">M23001</code></td>
 <td>C</td>
 <td>Slime Shot</td>
-<td><code>ST</code>, <code>Debuff</code>, <code>Control</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code>, <code class="nowrap">Control</code></td>
 <td>Fires a sticky slime shot. Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Slow.</td>
 </tr>
 <tr>
 <td>Slime Priest</td>
-<td><code>M24001</code></td>
+<td><code class="nowrap">M24001</code></td>
 <td>C</td>
 <td>Rallying Cure</td>
-<td><code>Ally-Target</code>, <code>No-Damage</code>, <code>Heal</code>, <code>Buff</code></td>
+<td><code class="nowrap">Ally-Target</code>, <code class="nowrap">No-Damage</code>, <code class="nowrap">Heal</code>, <code class="nowrap">Buff</code></td>
 <td>Channels life energy. Targets the most injured ally first. Restores <strong>4</strong> HP and grants <strong>2</strong> stacks of Inspire.</td>
 </tr>
 <tr>
 <td>Slime Warrior</td>
-<td><code>M21001</code></td>
+<td><code class="nowrap">M21001</code></td>
 <td>C</td>
 <td>Burning Charge</td>
-<td><code>ST</code>, <code>Debuff</code></td>
+<td><code class="nowrap">ST</code>, <code class="nowrap">Debuff</code></td>
 <td>Charges with all her strength. Targets the front enemy first. Deals <strong>4</strong> DMG and applies <strong>4</strong> stacks of Burn.</td>
 </tr>
 <tr>
 <td>Wildcat Hunter</td>
-<td><code>M12001</code></td>
+<td><code class="nowrap">M12001</code></td>
 <td>C</td>
 <td>Rock Throw</td>
-<td><code>ST</code></td>
+<td><code class="nowrap">ST</code></td>
 <td>Hurls a rock with all her might. Targets the front enemy first. Deals <strong>4</strong> DMG and reduces the target's Toughness by <strong>4</strong>.</td>
 </tr>
 </tbody>
 </table></div>
 <hr>
-<p><em>Total: 230 units · No skill name (shown as —): 0 · No English description yet (<code>[CN: …]</code>): 1 · Descriptions with unfilled placeholders: 0</em></p>
+<p><em>Total: 230 units · No skill name (shown as —): 0 · No English description yet (<code>[CN: …]</code>): 0 · Descriptions with unfilled placeholders: 0</em></p>
 </div>
 </main>
 <footer class="site-foot">

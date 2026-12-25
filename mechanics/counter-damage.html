@@ -34,27 +34,28 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Counter Damage &amp; the Counter-Stun Condition</span></nav>
 <div class="prose">
 <h1 id="counter-damage-the-counter-stun-condition">Counter Damage &amp; the Counter-Stun Condition</h1>
-<p><strong>How Counter DMG is calculated, how raw Counter DMG from Jewels stacks, and — critically — what actually triggers a counter's on-hit <a href="../keywords/debuff-stun.html">Stun</a> rider (Rogue set / Pommel-Strike style talents).</strong></p>
-<p>Community-tested in-game (training dummy), not decompile-verified. Complements the base keyword page <a href="../keywords/mechanic-counter.html">Counter</a> and the stat pipeline in <a href="../mechanics/stat-calculation.html">stat-calculation</a>.</p>
+<p><strong>How Counter DMG is calculated, how raw Counter DMG from Jewels stacks, and — critically — what actually triggers a counter's on-hit <a href="../keywords/debuff-stun.html">Stun</a> rider (the Pommel Strike talent).</strong></p>
+<p>Tested in-game on a training dummy and checked against the game code. Complements the base keyword page <a href="../keywords/mechanic-counter.html">Counter</a> and the stat pipeline in <a href="../mechanics/stat-calculation.html">stat-calculation</a>.</p>
 <h2 id="tldr">TL;DR</h2>
 <ul>
-<li><strong>Counter = your DEF measured against the enemy's ATK.</strong> When you take a hit while within Counter range, you deal Counter DMG back.</li>
+<li><strong>Counter = your DEF measured against the enemy's ATK.</strong> When you take a hit while within Counter range, you deal Counter DMG back. The base is <strong>1</strong>.</li>
 <li><strong>Every 5 DEF above the enemy's ATK = +1 Counter DMG.</strong> (Only Warriors have a base Counter range of 1 — see <a href="../keywords/mechanic-counter.html">Counter</a>.)</li>
 <li><strong><a href="../mechanics/godstone.html">Jewels</a> add raw Counter DMG on top</strong> — up to <strong>8 Counter DMG per line</strong>, <strong>24 per Jewel</strong>, <strong>144 across 6 Jewels</strong>. That raw bonus is equivalent to ≈ <strong>720 DEF above the enemy's ATK</strong>, but it does <strong>not</strong> bypass the counter calculation — it just adds on top of it.</li>
-<li><strong>⚠️ The counter-stun rider needs <em>actual</em> DEF &gt; enemy ATK — not merely dealing ≥ 1 Counter DMG.</strong> Raw Counter DMG from Jewels can make a counter <em>deal damage</em> while your DEF is still below the enemy's ATK, and in that state <strong>the stun does NOT trigger</strong>. To reliably proc the stun, run <strong>green DEF-affix Jewels</strong>, not Counter-DMG Jewels.</li>
+<li><strong>⚠️ The counter-stun rider needs <em>actual</em> DEF &gt; enemy ATK — not merely dealing ≥ 1 Counter DMG.</strong> Raw Counter DMG from Jewels can make a counter <em>deal damage</em> while your DEF is still below the enemy's ATK, and in that state <strong>the stun does NOT trigger</strong>. To reliably proc the stun, run Jewels with your class's DEF stat (SPI for a Warrior), not Counter-DMG Jewels.</li>
 </ul>
 <h2 id="counter-dmg-formula">Counter DMG formula</h2>
-<pre><code>CounterDMG = floor( (yourDEF − enemyATK) / 5 )   [floored at 0]
+<pre><code>CounterDMG = 1                                   [base]
+           + floor( (yourDEF − enemyATK) / 5 )   [never below 0]
            + rawCounterDMG (from Jewels / other sources)
 </code></pre>
 <ul>
-<li><code>yourDEF</code> and <code>enemyATK</code> are the class-mapped combat stats (see the ATK/DEF dispatch table in <a href="../mechanics/stat-calculation.html">stat-calculation</a> — e.g. a Warrior's DEF reads from INT).</li>
-<li>The <code>(DEF − ATK)/5</code> term rounds <strong>down</strong> and cannot go below 0. So at DEF 100 vs ATK 99 the term is <code>floor(1/5) = 0</code> — zero counter damage from the DEF term alone.</li>
-<li>Raw Counter DMG (Jewels) is added afterward and is unconditional — it lands even when the DEF term is 0, or when DEF is <em>below</em> ATK.</li>
+<li><code>yourDEF</code> and <code>enemyATK</code> are the class-mapped combat stats (see the ATK/DEF dispatch table in <a href="../mechanics/stat-calculation.html">stat-calculation</a> — e.g. a Warrior's DEF reads from SPI). While your Weakness is exposed, your Weakness stat is used instead of DEF.</li>
+<li>The <code>(DEF − ATK)/5</code> term rounds <strong>down</strong> and cannot go below 0. So at DEF 100 vs ATK 99 the term is <code>floor(1/5) = 0</code>, and the counter deals only the base 1.</li>
+<li>Raw Counter DMG (Jewels) is added to the same sum — it counts even when the DEF term is 0, or when DEF is <em>below</em> ATK.</li>
 </ul>
-<p>You can further scale the result with <strong>Counter DMG%</strong> and <strong>Total DMG</strong> modifiers, same as any other damage source.</p>
+<p><strong>Counter DMG%</strong> and <strong>Total DMG</strong> modifiers then scale the sum, same as any other damage source. The enemy's damage reduction can still bring it down.</p>
 <h2 id="the-stun-trigger-condition-the-important-finding">The stun-trigger condition (the important finding)</h2>
-<p>The counter-stun rider (Rogue set on Archers/Warriors, and Pommel-Strike-style talents) has a <strong>separate, stricter gate</strong> than "did the counter deal damage":</p>
+<p>The counter-stun rider of Pommel Strike ("Apply 4 stacks of Stun to target after successful counter." at tier A, 8 stacks at S) has a <strong>separate, stricter gate</strong> than "did the counter deal damage":</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -68,19 +69,19 @@
 <tr>
 <td>Lower DEF, no Counter Jewel</td>
 <td>DEF &lt; ATK</td>
-<td>0</td>
+<td>1 (base)</td>
 <td>❌ No</td>
 </tr>
 <tr>
 <td>Lower DEF + Counter-DMG Jewel</td>
 <td>DEF &lt; ATK</td>
-<td>✅ 1+ (raw)</td>
+<td>✅ 1 + raw</td>
 <td>❌ <strong>No</strong></td>
 </tr>
 <tr>
 <td>Higher DEF, DEF term rounds to 0</td>
 <td>DEF 100 vs ATK 99</td>
-<td>0 (floored)</td>
+<td>1 (base)</td>
 <td>✅ <strong>Yes</strong></td>
 </tr>
 <tr>
@@ -91,26 +92,25 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Conclusion:</strong> the stun keys off <strong>actual DEF &gt; enemy ATK</strong>, <em>not</em> off the final Counter DMG number. A counter that deals 1 damage purely from a Jewel bonus, while DEF &lt; ATK, still fails to stun. Conversely, once DEF just edges above ATK, the stun fires even if the <code>(DEF−ATK)/5</code> term floors to 0 Counter DMG.</p>
-<p>This mirrors the "successful attack" condition discussed for ATK-side effects: a hit is only "successful" when it overcomes the opposing stat, not merely when it chips the life pool. The two sides may share one underlying mechanism, but the ATK-side equivalent was not confirmed in this test.</p>
+<p><strong>Conclusion:</strong> the stun keys off <strong>actual DEF &gt; enemy ATK</strong>, <em>not</em> off the final Counter DMG number. A counter that deals damage from the base and a Jewel bonus, while DEF &lt; ATK, still fails to stun. Conversely, once DEF just edges above ATK, the stun fires even if the <code>(DEF−ATK)/5</code> term floors to 0. Equal DEF and ATK does not stun.</p>
+<p>This mirrors the "successful attack" condition of ATK-side effects: a hit is only "successful" when it overcomes the opposing stat, not merely when it chips the life pool.</p>
 <h2 id="practical-build-implication">Practical build implication</h2>
 <ul>
-<li><strong>To proc counter-stun reliably:</strong> stack <strong>green DEF-affix Jewels</strong> so your raw DEF genuinely clears the enemy's ATK. Counter-DMG Jewels raise the number you see but do nothing for the stun gate.</li>
-<li><strong>For the Rogue set on Archers / Warriors</strong> (which grants +50% ATK until your ATK naturally exceeds enemy DEF): the intended play is to run <em>low ATK</em> and scale damage from other sources, keeping the trigger live as long as possible.</li>
+<li><strong>To proc counter-stun reliably:</strong> stack Jewel affixes that add your class's DEF stat (Warrior SPI, Archer STR, Mage AGI) so your DEF genuinely clears the enemy's ATK. Counter-DMG Jewels raise the number you see but do nothing for the stun gate.</li>
 </ul>
-<h2 id="open-question">Open question</h2>
-<p>Whether the ATK side behaves identically — i.e. whether "successful attack" riders require ATK &gt; enemy DEF rather than merely dealing life damage — is untested here (the <a href="../keywords/debuff-stun.html">Stun</a>-immune / high-ATK Isekai portal enemy made this hard to isolate). Flagged for a future dedicated test.</p>
-<h2 id="references">References</h2>
+<h2 id="the-atk-side">The ATK side</h2>
+<p>"Successful attack" works the same way: your ATK must be higher than the enemy's DEF. The Swift Arrows bond, for example, checks exactly this.</p>
+<h2 id="related-pages">Related pages</h2>
 <ul>
 <li>Base keyword: <a href="../keywords/mechanic-counter.html">Counter</a> · <a href="../keywords/debuff-stun.html">Stun</a> · <a href="../keywords/stat-toughness.html">Toughness</a></li>
 <li>Jewel affix system: <a href="../mechanics/godstone.html">godstone</a></li>
 <li>Stat/combat pipeline: <a href="../mechanics/stat-calculation.html">stat-calculation</a></li>
-<li>Referenced page (author's own wiki): <code>gomg-wiki.pages.dev/mechanics/stat-calculation</code></li>
 </ul>
-<blockquote>
-<p><strong>Source (original)</strong><br>
-Discord discussion, quoted <strong>ZerGPT</strong> (vault author) and <strong>Changed Name</strong>, 4:08–5:36 PM. Testing done on a training dummy with mirrored DEF/SPI vs the dummy's ATK. Key confirmations: (1) raw Counter DMG from Jewels adds on top of, and does not bypass, the DEF-vs-ATK counter calculation; (2) the counter-stun rider only fires when actual DEF exceeds enemy ATK, even when a Counter-DMG Jewel makes the counter deal ≥ 1 damage at DEF &lt; ATK; (3) DEF 100 vs ATK 99 (Counter DMG floored to 0) still triggers the stun.</p>
-</blockquote>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Game code: <code>CalculateRevengeResult</code>, <code>GetPassiveHpChangeDelta</code>, <code>TF10107</code> (Pommel Strike), <code>JN60009</code> (Swift Arrows)</li>
+<li>Tables: <code>TalentDataTable</code>, <code>GodStoneEffectDataTable</code></li>
+</ul>
 </div>
 </main>
 <footer class="site-foot">

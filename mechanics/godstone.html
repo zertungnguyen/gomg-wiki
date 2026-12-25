@@ -34,14 +34,15 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Jewel (神石) &amp; GoldenVault (黄金宝库)</span></nav>
 <div class="prose">
 <h1 id="jewel-goldenvault">Jewel (神石) &amp; GoldenVault (黄金宝库)</h1>
-<blockquote>
-<p><strong>Source tables:</strong> <code>data-session/mgg_datamine/GodstoneDataTable.md</code> (8 Jewels), <code>data-session/mgg_datamine/GodstoneEffectDataTable.md</code> (88 effects), <code>data-session/mgg_datamine/GoldenVaultDataTable.md</code> (25 vault entries). Shipped in manifest <code>Main_2026-05-27-1013</code>. <code>MainScripts.dll</code> byte-identical to prior pull — no new gameplay-logic classes. New content runs via DataTable additions only (existing infra).</p>
-</blockquote>
 <h2 id="tldr">TL;DR</h2>
-<p><strong>Jewels</strong> (神石, in-game EN: "Jewel") are crafting currencies used to roll affixes onto gear — a Path-of-Exile-style orb system where each Jewel type biases results toward a specific effect category (stat buffs, offensive modifiers, debuff-application, etc.). <strong>GoldenVault</strong> (黄金宝库) is a vault of 25 weighted-random treasures in three layers (outer, inner, core) that holds Jewels among gear, runes and consumables; each layer is unlocked with Gold and gives one treasure, and the layers nearer the core hold the higher-rarity Jewels and loot. Together they extend gear progression beyond the base <a href="../mechanics/starup.html">star-up</a> system: star-up amplifies fixed base stats, while Jewels add rolled free-form affixes layered on top.</p>
+<p><strong>Jewels</strong> (神石, in-game EN: "Jewel") are items you equip on a girl, up to 6 per girl. Each Jewel carries 1–3 random affixes, and its type makes one effect category (stat buffs, offensive modifiers, debuff-application, etc.) more likely. <strong>GoldenVault</strong> (黄金宝库) is a vault of 25 weighted-random treasures in three layers (outer, inner, core) that holds Jewels among gear, runes and consumables; each layer is unlocked with Gold and gives one treasure, and the layers nearer the core hold the higher-rarity Jewels and loot. Jewels work alongside <a href="../mechanics/starup.html">star-up</a>: star-up raises the fixed stats of your gear, while Jewel affixes are random and belong to the Jewel, not to the gear.</p>
+<h2 id="slots-and-affixes">Slots and affixes</h2>
+<p><strong>Jewel slots.</strong> A girl has up to 6 Jewel slots, the first open from the start and one more at Lv. 20, 40, 60, 80 and 100.</p>
+<p><strong>Affixes per Jewel.</strong> A Jewel holds at most 1 affix at C, 2 at B, 3 at A and S.</p>
+<p><strong>Changing affixes.</strong> An Awakening Stone adds a new affix to a Jewel, a Sever Stone removes one. Each use takes one stone; the game client shows no Gold cost.</p>
 <hr>
 <h2 id="jewel-catalog">Jewel catalog</h2>
-<p>All 8 Jewels from <code>GodstoneDataTable</code>. <code>Weight</code> is the drop weight inside GoldenVault (lower = rarer). <code>Pool size</code> = count of effects in <code>GodstoneEffectDataTable</code> that share the same <code>Type</code> as the Jewel's <code>Tag</code>.</p>
+<p>All 8 Jewels. <code>Weight</code> is the Jewel's own weight in the game's Jewel table (lower = rarer). <code>Matching affixes</code> = number of affixes whose type matches the Jewel's tag. A Jewel is more likely to get those, but it can get others too.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -51,7 +52,7 @@
 <th>Step</th>
 <th>Weight</th>
 <th>Tag (CN/EN)</th>
-<th>Effect pool size</th>
+<th>Matching affixes</th>
 </tr>
 </thead>
 <tbody>
@@ -62,7 +63,7 @@
 <td>C</td>
 <td>10000</td>
 <td>通用 / All</td>
-<td><strong>88</strong> (universal — any effect)</td>
+<td><strong>88</strong> (no favoured type)</td>
 </tr>
 <tr>
 <td>BS60001</td>
@@ -129,74 +130,26 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Clear Jewel</strong> is the universal option — its Tag is <code>通用/All</code> meaning it can land on any of the 88 effects regardless of category. All other Jewels restrict the roll to effects matching their Tag bucket, which shrinks the pool but biases toward a specific archetype.</p>
-<blockquote>
-<p><strong>Translation note:</strong> 7 of 8 Jewels share description <code>更容易出现{0}相关的词缀。</code> which renders as <code>[CN: ...]</code> in the current bilingual MDs. Placeholder pending fix — see <a href="#open-questions">Open questions</a>.</p>
-</blockquote>
+<p><strong>Clear Jewel</strong> is the universal option: its Tag is <code>通用/All</code>, so it favours no category. In-game text: "May produce any effect, with endless possibilities." The other seven Jewels are "More likely to produce effects related to" their Tag. That raises the chance of one category, it does not shut out the others. Not known: how much more likely.</p>
 <hr>
 <h2 id="affix-pool-structure">Affix pool structure</h2>
-<p><code>GodstoneEffectDataTable</code> holds the 88 rollable affixes. Each row:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Column</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>IDs</code></td>
-<td>Effect ID (BS-prefix; shares prefix space with Jewel IDs)</td>
-</tr>
-<tr>
-<td><code>Step</code></td>
-<td>Rarity tier of the effect (C / B / A / S) — higher tiers have lower <code>Weight</code> and stronger scaled values</td>
-</tr>
-<tr>
-<td><code>Weight</code></td>
-<td>Roll weight within the pool (C=10000, B=4600, A=600, S=125)</td>
-</tr>
-<tr>
-<td><code>Location</code></td>
-<td><code>前缀</code> (prefix) for all 88 effects — all effects in this table are prefixes</td>
-</tr>
-<tr>
-<td><code>Type</code></td>
-<td>Effect category in CN (<code>数值/防御/治疗/攻击/抗性/增益/减益</code>) — maps to the Tag of the matching Jewel</td>
-</tr>
-<tr>
-<td><code>Effect_EN</code></td>
-<td>Verb-templated EN description with <code>{0}/{1}</code> placeholders (e.g. <code>Gain {0} STR.</code>)</td>
-</tr>
-<tr>
-<td><code>Value0</code></td>
-<td>Four comma-separated values for C/B/A/S roll tiers (e.g. <code>5,10,15,20</code>)</td>
-</tr>
-<tr>
-<td><code>Value1</code></td>
-<td>Second stat value when the effect modifies two stats simultaneously (e.g. paired <code>STR +{0}, SPI +{1}</code>)</td>
-</tr>
-<tr>
-<td><code>FilterTags</code> / <code>PositiveTags</code> / <code>NegativeTags</code></td>
-<td>Denormalized search tags for the in-game filter / conflict resolution</td>
-</tr>
-<tr>
-<td><code>CanRepeat</code></td>
-<td><code>1</code> on all 88 entries — duplicate rolls are permitted</td>
-</tr>
-</tbody>
-</table></div>
-<p>Effect entries reference existing bond IDs via <code>EffectI2</code> keys in the <code>Equipbond/Name_Skilldetaildes_JN*</code> and <code>Items/Divine_Stone_Effect*</code> namespaces. This confirms the system <strong>reuses the GambleShop affix pool</strong> (previously dormant — GambleShop had 0 client entries at launch, was fully populated server-side in the 1.1.1.0 breakthrough). The studio recycled existing infra rather than building a separate effect library.</p>
+<p>There are 88 affixes a Jewel can have. Each one has:</p>
+<ul>
+<li><strong>Rarity (C / B / A / S).</strong> Higher rarities have a lower roll weight: C 10000, B 4600, A 600, S 125.</li>
+<li><strong>Type</strong> (Value, Tank, Healer, Attack, Resistant, Buff, Debuff). It matches the tag of one Jewel.</li>
+<li><strong>Four values</strong>, lowest first, e.g. <code>5,10,15,20</code> for the affix that reads "Gain 5 STR." at its lowest and "Gain 20 STR." at its highest. Dual-stat affixes have a second set of values for the second stat.</li>
+</ul>
+<p>All 88 are prefixes, and all 88 can appear more than once on the same Jewel.</p>
 <hr>
 <h2 id="effect-pool-by-type">Effect pool by Type</h2>
-<p>Full breakdown of the 88 effects by category (matching each Jewel's Tag):</p>
+<p>Full breakdown of the 88 effects by category (the same names as the Jewel Tags):</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Type (CN)</th>
 <th>Type (EN)</th>
 <th>Effect count</th>
-<th>Jewel that targets this bucket</th>
+<th>Jewel that favours this type</th>
 </tr>
 </thead>
 <tbody>
@@ -246,21 +199,21 @@
 <td><strong>Total</strong></td>
 <td></td>
 <td><strong>88</strong></td>
-<td>(Clear Jewel covers all)</td>
+<td>(Clear Jewel favours none)</td>
 </tr>
 </tbody>
 </table></div>
-<p>Notable depth differences: <strong>Buff has the largest pool (26 effects)</strong> covering all 9 persistent buffs (Shield, Soothe, Bloodlust, Regen, Faith, Thorns, Growth, Haste, Precision) each with two variants ("self gains +N stacks" vs "applies +N stacks to targets"), plus 4 instant-state buffs (Inspire, Fortitude, Cleanse, Reversal) in both self-gain and outgoing-apply forms. <strong>Tank and Attack each have the smallest focused pools (7 effects)</strong> — direct DMG reduction / DMG bonus per attack type (basic / skill / follow-up / counter), plus a universal all-DMG entry at higher rarity.</p>
-<p>The Value bucket merits attention: it covers single-stat flat bonuses (STR / SPI / AGI / HP / SPD / Toughness at C-rarity), dual-stat combos (all 6 pairings of the 3 combat stats + secondary stats at B-rarity), and the mana-family stats (Starting Mana, Max Mana, Action Mana, Hit Mana, Luck) at A/S-rarity. <strong>Mana stats are only reachable via White Jewel or Clear Jewel</strong> — no other targeted Jewel covers the Value bucket.</p>
+<p>Notable depth differences: <strong>Buff has the largest pool (26 effects)</strong> covering all 9 persistent buffs (Shield, Soothe, Bloodlust, Regen, Faith, Thorns, Growth, Haste, Precision) each with two variants ("self gains +N stacks" vs "applies +N stacks to targets"), plus 4 instant-state buffs (Inspire, Fortitude, Cleanse, Reversal) in both self-gain and outgoing-apply forms. <strong>Tank and Attack are the smallest types (7 effects each)</strong> — direct DMG reduction / DMG bonus per attack type (basic / skill / follow-up / counter), plus a universal all-DMG entry at higher rarity.</p>
+<p>The Value bucket merits attention: it covers single-stat flat bonuses (STR / SPI / AGI / HP / SPD / Toughness at C-rarity), dual-stat combos (all 6 pairings of the 3 combat stats + secondary stats at B-rarity), and the mana-family stats (Starting Mana, Max Mana, Action Mana, Hit Mana, Luck) at A/S-rarity. <strong>For mana stats, White Jewel is the one to look for</strong>: it is the only Jewel that favours the Value type.</p>
 <hr>
 <h2 id="goldenvault">GoldenVault</h2>
-<p><code>GoldenVaultDataTable</code> defines the weighted-random loot pool of the GoldenVault (黄金宝库). It has <strong>25 entries</strong> across <strong>5 rarity sets</strong>, each set containing 6 drop categories (Jewels / Gear-normal / Runes / Gear-Legacy / Clover / Items):</p>
-<p>The <code>Level</code> field on each row lists which layer(s) of a vault can hold that entry: <code>1</code> is the outer layer, <code>2</code> the inner layer, <code>3</code> the core. Lower-rarity sets sit in the outer layers, higher-rarity sets nearer the core.</p>
+<p>The GoldenVault (黄金宝库) draws its treasures from a weighted loot pool. The pool has <strong>25 entries</strong> across <strong>5 rarity sets</strong>: the C, B, A and S sets each hold 6 drop categories (Jewels / normal Gear / Runes / Legacy Gear / Clover / Items), and the SS set holds a single entry:</p>
+<p>The Layer column lists which layer(s) of a vault can hold that set: <code>1</code> is the outer layer, <code>2</code> the inner layer, <code>3</code> the core. Lower-rarity sets sit in the outer layers, higher-rarity sets nearer the core.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Rarity set</th>
-<th>Level field</th>
+<th>Layer</th>
 <th>Jewel drop</th>
 <th>Normal Gear</th>
 <th>Rune</th>
@@ -272,7 +225,7 @@
 <tbody>
 <tr>
 <td>C-tier</td>
-<td><code>1</code> only</td>
+<td><code class="nowrap">1</code> only</td>
 <td>Random C Jewel</td>
 <td>Random C Gear</td>
 <td>Random C Rune</td>
@@ -282,7 +235,7 @@
 </tr>
 <tr>
 <td>B-tier</td>
-<td><code>1,2</code></td>
+<td><code class="nowrap">1,2</code></td>
 <td>Random B Jewel</td>
 <td>Random B Gear</td>
 <td>Random B Rune</td>
@@ -292,7 +245,7 @@
 </tr>
 <tr>
 <td>A-tier</td>
-<td><code>1,2,3</code></td>
+<td><code class="nowrap">1,2,3</code></td>
 <td>Random A Jewel</td>
 <td>Random A Gear</td>
 <td>Random A Rune</td>
@@ -302,7 +255,7 @@
 </tr>
 <tr>
 <td>S-tier</td>
-<td><code>2,3</code></td>
+<td><code class="nowrap">2,3</code></td>
 <td>Random S Jewel</td>
 <td>Random S Gear</td>
 <td>Random S Rune</td>
@@ -312,7 +265,7 @@
 </tr>
 <tr>
 <td>SS-tier</td>
-<td><code>3</code> only</td>
+<td><code class="nowrap">3</code> only</td>
 <td>—</td>
 <td>SS Legacy Gear only</td>
 <td>—</td>
@@ -322,9 +275,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>The SS-tier set has only 1 entry (<code>BK00001_041</code>): a random SS Legacy gear, Weight=1. No SS Jewel entry exists — the highest Jewel rarity is S (Violet Jewel).</p>
-<p><strong><code>Level</code> is a layer of one vault, not a level the player advances.</strong> The game's own text (<code>Divine_Stone_UI_Map_Text01..03</code>) says: spend Gold to unlock the vault's outer, inner and core layers, then take one treasure from each layer. The save format lays a vault's 25 treasures on a 5×5 grid: the 16 on the edge are the outer layer, the 8 inside them the inner layer, the middle one the core. The outer layer holds C/B/A rows, the inner layer B/A/S rows, the core A/S/SS rows. The Gold price of a layer is not in the game files — see <a href="#open-questions">Open questions</a>.</p>
-<p><strong>Weight structure per category within each set</strong> (from <code>Weight</code> column):</p>
+<p>The SS-tier set has only 1 entry: a random SS Legacy gear, Weight=1. No SS Jewel entry exists — the highest Jewel rarity is S (Violet Jewel).</p>
+<p><strong>How a vault works.</strong> Spend Gold to unlock the vault's outer, inner and core layers, then take one treasure from each layer. The 25 treasures lie on a 5×5 grid: the 16 on the edge are the outer layer, the 8 inside them the inner layer, the middle one the core. The outer layer holds C/B/A sets, the inner layer B/A/S sets, the core A/S/SS sets. The Gold price of a layer is not in the game files — see <a href="#open-questions">Open questions</a>.</p>
+<p><strong>Weight structure per category within each set</strong>:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -380,31 +333,16 @@
 </tr>
 </tbody>
 </table></div>
-<p>Jewels are the <strong>most common drop</strong> within every rarity set (weight 5000 at C/B, 2500 at A, 500 at S). Normal Gear and Runes are equally weighted at half the Jewel rate. Legacy Gear is 1/10 of Jewels. Clover and Talent Fruit items share equal lower weight.</p>
+<p>Jewels are the <strong>most common drop</strong> within the C, B, A and S sets (weight 5000 at C/B, 2500 at A, 500 at S). Normal Gear and Runes always share one weight: half the Jewel weight in the C and B sets, a tenth of it in the A set, a twentieth in the S set. Legacy Gear is a fifth of the normal Gear weight in every set. Clover and Talent Fruit share one weight, the lowest in each set (in the S set, the same as Legacy Gear).</p>
 <hr>
 <h2 id="open-questions">Open questions</h2>
-<p>These gaps are documented for follow-up — they do not block use of the mechanic, but in-game verification is needed before the wiki can be considered complete on these points.</p>
-<p><strong>1. Where is the in-game UI?</strong>
-No new C# class shipped in <code>MainScripts.dll</code> (bytewise-identical to prior pull). The affix-roll screen either reuses the existing GambleShop UI, is served from a new server-side screen, or shares logic with another existing system. Has not been verified in-game yet — check the Smithy / Crafting / Item Use menus on next play session.</p>
-<p><strong>2. Affix re-roll cost</strong>
-What currency does the player spend to use a Jewel? Not encoded in either DataTable. Likely a hardcoded constant in the gameplay DLL or a separate <code>/Currency/*</code> API call. Worth logging next time a network capture is feasible.</p>
-<p><strong>3. Per-gear affix slot count</strong>
-How many Jewel-rolled affixes can a single gear piece carry simultaneously? DataTable is silent on this. Could be 1, could be multiple (some PoE-adjacent systems allow prefix + suffix slots).</p>
-<p><strong>4. Translation gap — Jewel description</strong>
-<code>更容易出现{0}相关的词缀。</code> (the description shared by all 7 non-Clear Jewels) renders as <code>[CN: 更容易出现{0}相关的词缀。]</code> in the current bilingual MDs because the template string with embedded <code>{0}</code> didn't match loc CSV lookup. The fix is straightforward: add one entry to <code>data-session/tools/seed_dict.json</code>:</p>
-<pre><code class="language-json">&quot;更容易出现{0}相关的词缀。&quot;: &quot;More likely to roll {0}-related affixes.&quot;
-</code></pre>
-<p>Then re-run <code>py data-session/tools/translate.py</code> to refresh all MDs. <strong>Deferred</strong> — not blocking for wiki or web use; Clear Jewel's description already translates correctly.</p>
-<p><strong>5. GoldenVault layer prices</strong>
-The Gold it costs to unlock each layer is not in any DataTable or decompiled file. Community data gives 10,000 / 20,000 / 40,000 Gold for the outer layer, inner layer and core; not confirmed in the game. How the 25 treasures of a vault are rolled is server-side.</p>
+<p><strong>GoldenVault layer prices.</strong> The Gold it costs to unlock each layer is not in the game files. Community data gives 10,000 / 20,000 / 40,000 Gold for the outer layer, inner layer and core; not confirmed in the game. Not known: how the game picks the 25 treasures of a vault (the server does it).</p>
 <hr>
-<h2 id="source-references">Source references</h2>
+<h2 id="sources">Sources</h2>
 <ul>
-<li><code>data-session/mgg_datamine/GodstoneDataTable.md</code> — 8 Jewels</li>
-<li><code>data-session/mgg_datamine/GodstoneEffectDataTable.md</code> — 88 affix effects</li>
-<li><code>data-session/mgg_datamine/GoldenVaultDataTable.md</code> — 25 vault entries</li>
-<li><code>data-session/CHANGELOG.md</code> — 2026-05-28 entry (manifest -1013 patch notes, NEW SYSTEM sections)</li>
-<li><code>data-session/intermediate/decompiled_full_mainscripts.cs</code> — bytewise-unchanged; no new classes for Godstone/GoldenVault logic; system runs via existing infra</li>
+<li>Tables: <code>GodStoneDataTable</code> (8 Jewels), <code>GodStoneEffectDataTable</code> (88 affixes), <code>GoldenVaultDataTable</code> (25 vault entries), <code>SpecialItemDataTable</code> (Awakening Stone, Sever Stone)</li>
+<li>Game code: <code>SaveData.Role.GetUnlockedGodStoneSlotCount</code> (Jewel slots), <code>SaveData.GodStone.GetAffixLimit</code> (affixes per Jewel), <code>IsGoldenVaultInitialized</code> (vault layers)</li>
+<li>In-game Jewel and Golden Vault text</li>
 </ul>
 </div>
 </main>

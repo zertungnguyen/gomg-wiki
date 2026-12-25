@@ -34,61 +34,57 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Artifact System</span></nav>
 <div class="prose">
 <h1 id="artifact-system">Artifact System</h1>
-<p>New gameplay layer added in <strong>v1.1.1.0</strong>. Artifacts are equippable modifiers that apply flat stat boosts or combat-behavior overrides at the start of battle. They are defined as concrete C# classes in <code>MainScripts.dll</code> (HotUpdate), not as DataTable rows.</p>
-<blockquote>
-<p><strong>Status (2026-05-14):</strong> Code present in <code>MainScripts.dll</code> (<code>e3f9f8c4</code>). Player-facing UI and acquisition flows not yet observed in live game — likely activates alongside a future content patch. Source: <code>data-session/intermediate/decompile_diff_full.cs</code> lines 17–1115.</p>
-</blockquote>
-<h2 id="base-class">Base class</h2>
-<pre><code class="language-csharp">// decompile_diff_full.cs line 21
-public class ArtifactBase : BattleModifier
-{
-    public int level;
-    public int value0;
-    public int value1;
-}
-</code></pre>
-<p>Each artifact has <code>level</code>, <code>value0</code>, and <code>value1</code>. The level field likely governs scaling (not yet visible in DataTable). <code>value0</code> and <code>value1</code> are the two primary stat parameters.</p>
-<p><code>RacePassiveArtifactBase&lt;T&gt;</code> is a second base class (generic wrapper over a <code>SubSkill</code> type <code>T</code>) — the decompiler could not fully resolve the generic definition, but the usage pattern is clear: <code>BS31041 : RacePassiveArtifactBase&lt;BD20010&gt;</code> means the artifact applies the <code>BD20010</code> sub-skill effect as if the unit had that passive.</p>
-<h2 id="artifact-catalog-78-bs-prefix-classes">Artifact catalog (78 BS-prefix classes)</h2>
-<h3 id="bs00-single-stat-boosts-6-artifacts">BS00 — Single-stat boosts (6 artifacts)</h3>
+<p>"Artifact" is a name from the game's code. Players see artifacts as <strong>Jewel affixes</strong>: each artifact is one affix effect, and it works while the Jewel that carries it is equipped on a girl. The word "Artifact" does not appear in the game's text. For the Jewels themselves see <a href="../mechanics/godstone.html">godstone</a>.</p>
+<h2 id="how-to-get-and-equip-them">How to get and equip them</h2>
+<ul>
+<li><strong>Getting them:</strong> through Jewels. Jewels come from the Golden Vault, from the Treasure Hunt task (one random A or S Jewel), from multi-tile rewards, and from merging 5 Jewels of the same tier into a random higher-tier one. An Awakening Stone adds a new affix to a Jewel, a Sever Stone removes one. This list may not be complete.</li>
+<li><strong>Jewel slots per girl:</strong> up to 6. The first is open from the start, the others open at Lv. 20, 40, 60, 80 and 100.</li>
+<li><strong>Affixes per Jewel:</strong> at most 1 on a C Jewel, 2 on a B Jewel, 3 on an A or S Jewel.</li>
+<li><strong>Maximum:</strong> 6 Jewels × 3 affixes = 18 affixes on one girl.</li>
+</ul>
+<h2 id="values">Values</h2>
+<p>Each affix has up to four value tiers. <strong>X</strong> and <strong>Y</strong> in the tables below are the affix's first and second value; the rolled tier decides the number.</p>
+<h2 id="artifact-catalog-78-effects">Artifact catalog (78 effects)</h2>
+<p>The May 2026 client holds 78 artifact effects. <strong>21 of them are in the current Jewel affix table</strong> ("Yes" in the last column). The other 57 are in the code and most have in-game text, but no Jewel can roll them in the current data. The affix table has 88 affixes in total; the other 67 are not in this catalog because the May 2026 client has no artifact effect of their own for them.</p>
+<h3 id="bs00-bs01-single-stat-boosts-6-artifacts">BS00 / BS01 — Single-stat boosts (6 artifacts)</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>ID</th>
 <th>Effect</th>
-<th>Code</th>
+<th>On Jewels now</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>BS00001</code></td>
-<td>STR += value0</td>
-<td><code>ChangeAttrFirst</code></td>
+<td><code class="nowrap">BS00001</code></td>
+<td>STR +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS00002</code></td>
-<td>INT (SPI) += value0</td>
-<td><code>ChangeAttrFirst</code></td>
+<td><code class="nowrap">BS00002</code></td>
+<td>SPI +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS00003</code></td>
-<td>DEX (AGI) += value0</td>
-<td><code>ChangeAttrFirst</code></td>
+<td><code class="nowrap">BS00003</code></td>
+<td>AGI +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS01001</code></td>
-<td>CONS (HP) += value0</td>
-<td><code>ChangeAttrFirst</code></td>
+<td><code class="nowrap">BS01001</code></td>
+<td>HP +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS01002</code></td>
-<td>SPD += value0</td>
-<td><code>ChangeAttrFirst</code></td>
+<td><code class="nowrap">BS01002</code></td>
+<td>SPD +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS01003</code></td>
-<td>Tough += value0</td>
-<td><code>ChangeAttrFirst</code></td>
+<td><code class="nowrap">BS01003</code></td>
+<td>Toughness +X</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table></div>
@@ -98,179 +94,198 @@ public class ArtifactBase : BattleModifier
 <tr>
 <th>ID</th>
 <th>Effect</th>
+<th>On Jewels now</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>BS10001</code></td>
-<td>STR += value0, INT += value1</td>
+<td><code class="nowrap">BS10001</code></td>
+<td>STR +X, SPI +Y</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS10002</code></td>
-<td>STR += value0, DEX += value1</td>
+<td><code class="nowrap">BS10002</code></td>
+<td>STR +X, AGI +Y</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS10003</code></td>
-<td>DEX += value0, INT += value1</td>
+<td><code class="nowrap">BS10003</code></td>
+<td>AGI +X, SPI +Y</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS11001</code></td>
-<td>CONS += value0, SPD += value1</td>
+<td><code class="nowrap">BS11001</code></td>
+<td>HP +X, SPD +Y</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS11002</code></td>
-<td>CONS += value0, Tough += value1</td>
+<td><code class="nowrap">BS11002</code></td>
+<td>HP +X, Toughness +Y</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS11003</code></td>
-<td>Tough += value0, SPD += value1</td>
+<td><code class="nowrap">BS11003</code></td>
+<td>Toughness +X, SPD +Y</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="bs20-bs21-mana-and-team-count-modifiers-4-artifacts">BS20 / BS21 — Mana and team-count modifiers (4 artifacts)</h3>
+<h3 id="bs20-bs21-starting-mana-ally-count-and-target-choice-11-artifacts">BS20 / BS21 — Starting Mana, Ally Count and target choice (11 artifacts)</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>ID</th>
 <th>Effect</th>
-<th>Override</th>
+<th>On Jewels now</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>BS20001</code></td>
-<td>InitialMagic (Starting Mana) += value0</td>
-<td><code>ChangeAttrFirst</code></td>
+<td><code class="nowrap">BS20001</code></td>
+<td>Starting Mana +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS20002</code></td>
-<td>Extra support teammate count += value0</td>
-<td><code>ExtraTeammateCount</code></td>
+<td><code class="nowrap">BS20002</code></td>
+<td>Ally Count +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS21002</code></td>
-<td>Extra support teammate count += value0</td>
-<td><code>ExtraTeammateCount</code></td>
+<td><code class="nowrap">BS21002</code></td>
+<td>Ally Count +X</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>BS21061–BS21068 — Target-sort overrides (8 artifacts):</strong> These set an <code>ExternalComparer</code> on the unit's normal attack and unique skill at battle start, changing which targets are prioritized. Behaviors:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>ID</th>
-<th>Sort priority</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>BS21061</code></td>
-<td>Targets sorted by highest DEF stat (attack-type skills only)</td>
-</tr>
-<tr>
-<td><code>BS21062</code></td>
-<td>Targets sorted by lowest ATK stat (attack-type skills only)</td>
-</tr>
-<tr>
-<td><code>BS21063</code></td>
-<td>Targets sorted by position index ascending (attack-type)</td>
-</tr>
-<tr>
-<td><code>BS21064</code></td>
-<td>Middle target (index % 3 == 1) prioritized last (attack-type)</td>
-</tr>
-<tr>
-<td><code>BS21065</code></td>
-<td>Targets sorted by position index descending (attack-type)</td>
-</tr>
-<tr>
-<td><code>BS21066</code></td>
-<td>Owner excluded from targeting priority (heal-type skills only)</td>
-</tr>
-<tr>
-<td><code>BS21067</code></td>
-<td>Targets sorted by highest DEF stat (heal-type skills only)</td>
-</tr>
-<tr>
-<td><code>BS21068</code></td>
-<td>Targets sorted by lowest ATK stat (heal-type skills only)</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="bs30-combat-modifiers-21-artifacts">BS30 — Combat modifiers (21 artifacts)</h3>
-<h4 id="stat-regen">Stat regen</h4>
+<p><strong>BS21061–BS21068 — Target choice (8 artifacts):</strong> these change which target the girl's basic attack and skill pick first.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>ID</th>
 <th>Effect</th>
+<th>On Jewels now</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>BS30001</code></td>
-<td>Luck += value0</td>
+<td><code class="nowrap">BS21061</code></td>
+<td>Attacks pick the enemy with the lowest DEF first</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30002</code></td>
-<td>ActionMagic (Action Mana) += value0</td>
+<td><code class="nowrap">BS21062</code></td>
+<td>Attacks pick the enemy with the highest ATK first</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code class="nowrap">BS21063</code></td>
+<td>Attacks pick the front position first</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code class="nowrap">BS21064</code></td>
+<td>Attacks pick the middle position first</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code class="nowrap">BS21065</code></td>
+<td>Attacks pick the back position first</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code class="nowrap">BS21066</code></td>
+<td>Heals pick the girl herself first</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code class="nowrap">BS21067</code></td>
+<td>Heals pick the ally with the lowest DEF first</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code class="nowrap">BS21068</code></td>
+<td>Heals pick the ally with the highest ATK first</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
-<h4 id="damage-boosts-flat-applied-via-changedamagebeforeresolveglobal-or-modifyresult">Damage boosts (flat, applied via <code>ChangeDamageBeforeResolveGlobal</code> or <code>ModifyResult*</code>)</h4>
+<h3 id="bs30-combat-modifiers-23-artifacts">BS30 — Combat modifiers (23 artifacts)</h3>
+<h4 id="stats">Stats</h4>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>ID</th>
-<th>Trigger</th>
 <th>Effect</th>
+<th>On Jewels now</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>BS30004</code></td>
-<td>Any outgoing damage</td>
-<td>+value0 flat DMG</td>
+<td><code class="nowrap">BS30001</code></td>
+<td>LUK +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS30006</code></td>
-<td>Toughness damage dealt</td>
-<td>-value0 Tough reduction (i.e. unit deals more Tough damage)</td>
+<td><code class="nowrap">BS30002</code></td>
+<td>Action Mana +X</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="damage">Damage</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Effect</th>
+<th>On Jewels now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="nowrap">BS30004</code></td>
+<td>HP Loss inflicted +X (HP Loss effects only, not normal DMG)</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS30016</code></td>
-<td>Normal attack (isAttack)</td>
-<td>+value0% DMG</td>
+<td><code class="nowrap">BS30006</code></td>
+<td>Toughness Loss inflicted +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS30017</code></td>
-<td>Follow-up attack (isAttack)</td>
-<td>+value0% follow DMG</td>
+<td><code class="nowrap">BS30016</code></td>
+<td>Basic attack DMG +X%</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30018</code></td>
-<td>Counter/revenge (isDefending)</td>
-<td>+value0% revenge DMG</td>
+<td><code class="nowrap">BS30017</code></td>
+<td>Follow-Up DMG +X%</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30019</code></td>
-<td>Single-hit skill (Times == 1)</td>
-<td>+value0% skill DMG</td>
+<td><code class="nowrap">BS30018</code></td>
+<td>Counter DMG +X%</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30020</code></td>
-<td>Single-target skill (MaxTarget == 1)</td>
-<td>+value0% skill DMG</td>
+<td><code class="nowrap">BS30019</code></td>
+<td>Skill DMG +X% if the skill hits once</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30021</code></td>
-<td>Multi-target skill (MaxTarget &gt; 1)</td>
-<td>+value0% skill DMG</td>
+<td><code class="nowrap">BS30020</code></td>
+<td>Skill DMG +X% if the skill has one target</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30022</code></td>
-<td>Multi-hit skill (Times &gt; 1)</td>
-<td>+value0% skill DMG</td>
+<td><code class="nowrap">BS30021</code></td>
+<td>Skill DMG +X% if the skill has more than one target</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code class="nowrap">BS30022</code></td>
+<td>Skill DMG +X% if the skill hits more than once</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
@@ -280,243 +295,278 @@ public class ArtifactBase : BattleModifier
 <tr>
 <th>ID</th>
 <th>Effect</th>
+<th>On Jewels now</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>BS30011</code></td>
-<td>+value0 extra counter/revenge actions</td>
+<td><code class="nowrap">BS30011</code></td>
+<td>+X Counters</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30012</code></td>
-<td>+value0 extra follow-up actions</td>
+<td><code class="nowrap">BS30012</code></td>
+<td>+X Follow-Ups</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30013</code></td>
-<td>+value0 extra normal attack targets</td>
+<td><code class="nowrap">BS30013</code></td>
+<td>+X basic attack targets</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30014</code></td>
-<td>+value0 extra targets for Special-type skill</td>
+<td><code class="nowrap">BS30014</code></td>
+<td>+X skill targets (attack skills)</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30015</code></td>
-<td>+value0 extra hits for multi-hit skill (Times &gt; 1)</td>
+<td><code class="nowrap">BS30015</code></td>
+<td>+X skill hits (only skills that already hit more than once)</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
-<h4 id="heal-boosts">Heal boosts</h4>
+<h4 id="healing">Healing</h4>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>ID</th>
-<th>Trigger</th>
 <th>Effect</th>
+<th>On Jewels now</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>BS30031</code></td>
-<td>Normal heal</td>
-<td>+value0 extra heal targets</td>
+<td><code class="nowrap">BS30031</code></td>
+<td>+X basic heal targets</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30032</code></td>
-<td>Heal-type skill</td>
-<td>+value0 extra skill heal targets</td>
+<td><code class="nowrap">BS30032</code></td>
+<td>+X skill targets (healing skills)</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30033</code></td>
-<td>Normal heal (isAttack context)</td>
-<td>+value0% normal heal amount</td>
+<td><code class="nowrap">BS30033</code></td>
+<td>Basic healing +X%</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30034</code></td>
-<td>Single-hit skill heal (Times == 1)</td>
-<td>+value0% skill heal</td>
+<td><code class="nowrap">BS30034</code></td>
+<td>Skill healing +X% if the skill heals once</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30035</code></td>
-<td>Multi-hit skill heal (Times &gt; 1)</td>
-<td>+value0% skill heal</td>
+<td><code class="nowrap">BS30035</code></td>
+<td>Skill healing +X% if the skill heals more than once</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30036</code></td>
-<td>Single-target skill heal (MaxTarget == 1)</td>
-<td>+value0% skill heal</td>
+<td><code class="nowrap">BS30036</code></td>
+<td>Skill healing +X% if the skill has one target</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS30037</code></td>
-<td>Multi-target skill heal (MaxTarget &gt; 1)</td>
-<td>+value0% skill heal</td>
+<td><code class="nowrap">BS30037</code></td>
+<td>Skill healing +X% if the skill has more than one target</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="bs31-mana-flow-and-race-passive-artifacts-32-artifacts">BS31 — Mana flow and race-passive artifacts (32 artifacts)</h3>
-<h4 id="mana-modifiers">Mana modifiers</h4>
+<h3 id="bs31-mana-flow-and-race-passives-32-artifacts">BS31 — Mana flow and race passives (32 artifacts)</h3>
+<h4 id="mana">Mana</h4>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>ID</th>
-<th>Trigger</th>
 <th>Effect</th>
+<th>On Jewels now</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>BS31002</code></td>
-<td>Any mana gain (dest == self)</td>
-<td>+value0 mana on gain</td>
+<td><code class="nowrap">BS31002</code></td>
+<td>May 2026 code: Mana Gain +X. Current affix table: HP Gain +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS31005</code></td>
-<td>Any mana loss (dest == self)</td>
-<td>+value0 mana recovered on loss</td>
+<td><code class="nowrap">BS31005</code></td>
+<td>Mana Loss taken -X</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>BS31008</code></td>
-<td>Flat stat</td>
-<td>MaxMagic (Max Mana) += value0</td>
+<td><code class="nowrap">BS31008</code></td>
+<td>Max Mana +X</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>BS31009</code></td>
-<td>Flat stat</td>
-<td>HitMagic (Hit Mana) += value0</td>
+<td><code class="nowrap">BS31009</code></td>
+<td>Hit Mana +X</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table></div>
-<h4 id="race-passive-wraps-bs31041bs31068-28-artifacts">Race-passive wraps (BS31041–BS31068, 28 artifacts)</h4>
-<p>These artifacts inject a <code>SubSkill</code> passive (normally a set-bond effect or race passive) directly onto the unit as an artifact effect, bypassing the normal bond-equip requirement. Each <code>BS3104x/BS3106x</code> is <code>RacePassiveArtifactBase&lt;BD&lt;id&gt;&gt;</code>:</p>
+<p><code>BS31002</code>: the two sources disagree. The affix table is newer than the code. Not confirmed in the game files: which of the two the current client does.</p>
+<h4 id="race-passives-bs31041bs31068-28-artifacts">Race passives (BS31041–BS31068, 28 artifacts)</h4>
+<p>Each of these gives a girl the passive of another race. None of them is in the current Jewel affix table. The effect column is the race passive as the race itself has it. Not confirmed in the game files: whether the affix version uses the same numbers.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Artifact</th>
-<th>Wrapped SubSkill</th>
+<th>ID</th>
+<th>Race</th>
+<th>Race passive</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>BS31041</code></td>
-<td>BD20010</td>
+<td><code class="nowrap">BS31041</code></td>
+<td>Gelatinous</td>
+<td>Gain <strong>15</strong> Mana after enemy is defeated.</td>
 </tr>
 <tr>
-<td><code>BS31042</code></td>
-<td>BD20008</td>
+<td><code class="nowrap">BS31042</code></td>
+<td>Goblinoid</td>
+<td>Gain +<strong>1</strong> ATK per <strong>1</strong> ally count.</td>
 </tr>
 <tr>
-<td><code>BS31043</code></td>
-<td>BD20104</td>
+<td><code class="nowrap">BS31043</code></td>
+<td>Canine</td>
+<td>Gain +<strong>1</strong>SPD per <strong>1</strong> ally count.</td>
 </tr>
 <tr>
-<td><code>BS31044</code></td>
-<td>BD20103</td>
+<td><code class="nowrap">BS31044</code></td>
+<td>Feline</td>
+<td>Increase total DMG dealt and HP restored to low HP targets by <strong>12</strong>.</td>
 </tr>
 <tr>
-<td><code>BS31045</code></td>
-<td>BD20102</td>
+<td><code class="nowrap">BS31045</code></td>
+<td>Taurian</td>
+<td>When at low HP, increase total DMG dealt and HP restored by <strong>12</strong>.</td>
 </tr>
 <tr>
-<td><code>BS31046</code></td>
-<td>BD20101</td>
+<td><code class="nowrap">BS31046</code></td>
+<td>Centauran</td>
+<td>When acting first, increase total DMG dealt and HP restored by <strong>12</strong>.</td>
 </tr>
 <tr>
-<td><code>BS31047</code></td>
-<td>BD20007</td>
+<td><code class="nowrap">BS31047</code></td>
+<td>Aquatic</td>
+<td>+<strong>8</strong> all stats. Effect doubles on Ocean maps.</td>
 </tr>
 <tr>
-<td><code>BS31048</code></td>
-<td>BD20005</td>
+<td><code class="nowrap">BS31048</code></td>
+<td>Fungal</td>
+<td>Apply <strong>10</strong> stacks of Hinder to the nearest enemy after taking DMG.</td>
 </tr>
 <tr>
-<td><code>BS31049</code></td>
-<td>BD20106</td>
+<td><code class="nowrap">BS31049</code></td>
+<td>Rodent</td>
+<td>+<strong>2</strong> Counter range when afflicted with Weakness Exposed.</td>
 </tr>
 <tr>
-<td><code>BS31050</code></td>
-<td>BD20105</td>
+<td><code class="nowrap">BS31050</code></td>
+<td>Leporine</td>
+<td>Enemy Follow-Up attacks count as -<strong>3</strong>.</td>
 </tr>
 <tr>
-<td><code>BS31051</code></td>
-<td>BD20107</td>
+<td><code class="nowrap">BS31051</code></td>
+<td>Vulpine</td>
+<td>Apply +<strong>2</strong> stacks of all statuses to targets with Weakness exposed.</td>
 </tr>
 <tr>
-<td><code>BS31052</code></td>
-<td>BD20009</td>
+<td><code class="nowrap">BS31052</code></td>
+<td>Trollish</td>
+<td>Gain <strong>5</strong> stacks of Regen after taking DMG.</td>
 </tr>
 <tr>
-<td><code>BS31053</code></td>
-<td>BD20002</td>
+<td><code class="nowrap">BS31053</code></td>
+<td>Avian</td>
+<td>+<strong>1</strong> Attack Range.</td>
 </tr>
 <tr>
-<td><code>BS31054</code></td>
-<td>BD20003</td>
+<td><code class="nowrap">BS31054</code></td>
+<td>Insectoid</td>
+<td>Deal +<strong>2</strong> Follow-Up Attacks to targets with Weakness Exposed.</td>
 </tr>
 <tr>
-<td><code>BS31055</code></td>
-<td>BD20006</td>
+<td><code class="nowrap">BS31055</code></td>
+<td>Botanical</td>
+<td>Gain <strong>6</strong> stacks of Growth when getting HP Gain effects.</td>
 </tr>
 <tr>
-<td><code>BS31056</code></td>
-<td>BD20004</td>
+<td><code class="nowrap">BS31056</code></td>
+<td>Draconic</td>
+<td>Deal +<strong>2</strong> multi-hit skill hits to targets with Weakness exposed.</td>
 </tr>
 <tr>
-<td><code>BS31057</code></td>
-<td>BD20108</td>
+<td><code class="nowrap">BS31057</code></td>
+<td>Gigantic</td>
+<td>+<strong>1</strong> Basic attack targets.</td>
 </tr>
 <tr>
-<td><code>BS31058</code></td>
-<td>BD20011</td>
+<td><code class="nowrap">BS31058</code></td>
+<td>Elemental</td>
+<td>Apply +<strong>1</strong> stacks of all statuses.</td>
 </tr>
 <tr>
-<td><code>BS31059</code></td>
-<td>BD20016</td>
+<td><code class="nowrap">BS31059</code></td>
+<td>Metallic</td>
+<td>HP Loss effects cannot cause defeat.</td>
 </tr>
 <tr>
-<td><code>BS31060</code></td>
-<td>BD20017</td>
+<td><code class="nowrap">BS31060</code></td>
+<td>Crystalline</td>
+<td>Gain +<strong>1</strong> Mana.</td>
 </tr>
 <tr>
-<td><code>BS31061</code></td>
-<td>BD20013</td>
+<td><code class="nowrap">BS31061</code></td>
+<td>Construct</td>
+<td>Cannot lose Toughness from non-attack effects.</td>
 </tr>
 <tr>
-<td><code>BS31062</code></td>
-<td>BD20012</td>
+<td><code class="nowrap">BS31062</code></td>
+<td>Relic Soul</td>
+<td>Take -<strong>4</strong> stacks of Stun.</td>
 </tr>
 <tr>
-<td><code>BS31063</code></td>
-<td>BD20014</td>
+<td><code class="nowrap">BS31063</code></td>
+<td>Undead</td>
+<td>Survive with <strong>1</strong> HP when taking fatal DMG for the first time.</td>
 </tr>
 <tr>
-<td><code>BS31064</code></td>
-<td>BD20015</td>
+<td><code class="nowrap">BS31064</code></td>
+<td>Divine</td>
+<td>Target loses <strong>3</strong> Toughness after taking DMG.</td>
 </tr>
 <tr>
-<td><code>BS31065</code></td>
-<td>BD20501</td>
+<td><code class="nowrap">BS31065</code></td>
+<td>Demonic</td>
+<td>Target loses <strong>4</strong> Toughness after dealing DMG.</td>
 </tr>
 <tr>
-<td><code>BS31066</code></td>
-<td>BD20111 <em>(new in 1.1.1.0 — Tough-floor mechanic)</em></td>
+<td><code class="nowrap">BS31066</code></td>
+<td>Dummy</td>
+<td>Min Toughness: <strong>1</strong>.</td>
 </tr>
 <tr>
-<td><code>BS31067</code></td>
-<td>BD20110 <em>(new — Fear-on-attached)</em></td>
+<td><code class="nowrap">BS31067</code></td>
+<td>Djinn Soul</td>
+<td>Take -<strong>8</strong> stacks of Fear.</td>
 </tr>
 <tr>
-<td><code>BS31068</code></td>
-<td>BD20109 <em>(new — Slow-on-attaching / Peel-on-attached)</em></td>
+<td><code class="nowrap">BS31068</code></td>
+<td>Sandborne</td>
+<td>Apply +<strong>2</strong> Slow stacks. Take -<strong>2</strong> stacks of Expose.</td>
 </tr>
 </tbody>
 </table></div>
-<p>To look up the effect of a wrapped SubSkill, cross-reference its BD-id in <code>SubSkillDataTable.md</code>.</p>
 <h2 id="summary-table">Summary table</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Family</th>
 <th>Count</th>
-<th>Mechanism</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
@@ -528,22 +578,22 @@ public class ArtifactBase : BattleModifier
 <tr>
 <td>BS10 / BS11</td>
 <td>6</td>
-<td>Dual flat stats</td>
+<td>Two flat stats</td>
 </tr>
 <tr>
 <td>BS20 / BS21</td>
-<td>12</td>
-<td>Mana / extra teammate count / target sort</td>
+<td>11</td>
+<td>Starting Mana / Ally Count / target choice</td>
 </tr>
 <tr>
 <td>BS30</td>
-<td>21</td>
-<td>Combat modifiers (DMG, heal, extra actions)</td>
+<td>23</td>
+<td>LUK, Action Mana, damage, healing, extra actions</td>
 </tr>
 <tr>
 <td>BS31</td>
 <td>32</td>
-<td>Mana flow + race-passive wraps</td>
+<td>Mana flow + race passives</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
@@ -552,11 +602,11 @@ public class ArtifactBase : BattleModifier
 </tr>
 </tbody>
 </table></div>
-<h2 id="decompile-references">Decompile references</h2>
+<h2 id="sources">Sources</h2>
 <ul>
-<li><code>ArtifactBase</code> definition: <code>decompile_diff_full.cs</code> line 21</li>
-<li>All BS classes: lines 85–1115</li>
-<li><code>RacePassiveArtifactBase</code> definition: decompiler error on generic resolution (line 3653–3670) — usage pattern clear from concrete subclasses</li>
+<li>Game code: <code>ArtifactBase</code> and its <code>BS…</code> classes (effects), <code>RoleHelper.TryCreateGodStoneArtifact</code> (a Jewel affix becomes an artifact), <code>SaveData.Role.GetUnlockedGodStoneSlotCount</code> (Jewel slots), <code>SaveData.GodStone.GetAffixLimit</code> (affixes per Jewel)</li>
+<li>Tables: <code>GodStoneEffectDataTable</code> (affixes), <code>SubSkillDataTable</code> (race passives), <code>GoldenVaultDataTable</code>, <code>TaskDataTable</code>, <code>ForetellDataTable</code></li>
+<li>In-game Jewel text</li>
 </ul>
 </div>
 </main>

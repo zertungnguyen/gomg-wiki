@@ -208,7 +208,7 @@
     $("sim1").textContent = isMerchant() ? "Buy once" : "Open this layer";
     $("sim10").textContent = isMerchant() ? "Buy 10 times" : "Open 10 times";
     $("simNote").textContent = isMerchant()
-      ? `Each purchase is one draw from the rewards of the ${poolTitle()}. A merchant sells it once, so 10 purchases stand for 10 merchants.`
+      ? `Each purchase is one draw from the rewards of the ${poolTitle()}. A merchant sells it once, so 10 purchases stand for 10 merchants. The rewards of the last press are listed.`
       : many
         ? `Each opening draws the ${slots()} treasures of the ${poolTitle()}, one by one. In the game you then take one of them. Only the last opening is listed.`
         : `Each opening draws the single treasure of the ${poolTitle()}. Only the last opening is listed.`;
@@ -245,7 +245,10 @@
   function chime(hasSS, hasS) {
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      if (audio.state === "suspended") audio.resume();
+      if (audio.state === "suspended") {
+        const woken = audio.resume();
+        if (woken) woken.catch(() => { /* the browser keeps sound blocked */ });
+      }
       const now = audio.currentTime;
       if (hasSS) [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone("triangle", f, now + i * 0.08, 0.18, 0.28));
       else if (hasS) [587.33, 880].forEach((f, i) => tone("sine", f, now + i * 0.09, 0.12, 0.22));
@@ -266,14 +269,17 @@
     const p = pool();
     if (!p.items.length || !p.total_weight) return;
     const rec = records.get(recordKey()) || blank();
+    const drawn = [];     // everything this press drew: the sound answers to all of it
     for (let t = 0; t < times; t++) {
-      rec.last = Array.from({ length: slots() }, () => draw(p));
+      const go = Array.from({ length: slots() }, () => draw(p));
+      drawn.push(...go);
+      rec.last = isMerchant() ? drawn : go;
       rec.goes++;
-      for (const tier of new Set(rec.last.map(tierOf))) rec.hits[tier] = (rec.hits[tier] || 0) + 1;
+      for (const tier of new Set(go.map(tierOf))) rec.hits[tier] = (rec.hits[tier] || 0) + 1;
     }
     rec.gold += (p.cost_gold || 0) * times;
     records.set(recordKey(), rec);
-    chime(rec.last.some((it) => tierOf(it) === "SS"), rec.last.some((it) => tierOf(it) === "S"));
+    chime(drawn.some((it) => tierOf(it) === "SS"), drawn.some((it) => tierOf(it) === "S"));
     renderSim();
   }
 

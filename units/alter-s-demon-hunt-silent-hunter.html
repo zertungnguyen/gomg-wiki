@@ -181,7 +181,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
+<p>Base L1 is the sum of the five columns before it: the unit's class, element, type, terrain and tier.</p>
 </blockquote>
 <p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← AGI · <a href="../keywords/stat-def.html">DEF</a> pool ← STR · <a href="../keywords/stat-weakness.html">Weakness</a> ← SPI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
@@ -257,7 +257,7 @@
 <td>Cast Skill</td>
 <td>Skill — Hunter's Mark</td>
 <td>1 Enemy</td>
-<td>—</td>
+<td>the enemy with the most Mana</td>
 <td>1.1</td>
 <td><strong>3×4 DMG</strong> (12 total)</td>
 </tr>
@@ -274,7 +274,6 @@
 </table></div>
 <p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
 <ul>
-<li>Targets the enemy with the most Mana first.</li>
 <li>For each point of Distance between self and target, deals +20% DMG.</li>
 <li>If Distance exceeds 3, the target takes +50% Decay stacks this turn.</li>
 </ul>

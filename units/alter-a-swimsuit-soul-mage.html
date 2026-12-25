@@ -116,7 +116,7 @@
 </tr>
 <tr>
 <td>SpecifyRoleIDs</td>
-<td><code>M13202_000</code></td>
+<td><code class="nowrap">M13202_000</code></td>
 </tr>
 <tr>
 <td>Description</td>
@@ -255,7 +255,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
+<p>Base L1 is the sum of the five columns before it: the unit's class, element, type, terrain and tier.</p>
 </blockquote>
 <p><strong>Combat-stat mapping (<a href="../keywords/class-mage.html">Mage</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← SPI · <a href="../keywords/stat-def.html">DEF</a> pool ← AGI · <a href="../keywords/stat-weakness.html">Weakness</a> ← STR. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
@@ -331,7 +331,7 @@
 <td>Cast Skill</td>
 <td>Skill — Aqua Prison</td>
 <td>1 Enemy</td>
-<td>—</td>
+<td>the enemy with the most Soothe stacks</td>
 <td>1.1</td>
 <td><strong>3×2 DMG</strong> (6 total)</td>
 </tr>
@@ -346,10 +346,6 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
-<ul>
-<li>Targets the enemy with the most Soothe stacks first.</li>
-</ul>
 <blockquote>
 <p><strong>Filled description:</strong> Traps enemies in a water prison. Targets the enemy with the most Soothe stacks first. Deals 3 hits of 2 DMG. Each hit applies 4 stacks of Soothe to the target, and triggers the target's on-defeat effect.</p>
 </blockquote>

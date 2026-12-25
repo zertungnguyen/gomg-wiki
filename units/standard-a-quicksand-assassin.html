@@ -116,7 +116,7 @@
 </tr>
 <tr>
 <td>SpecifyRoleIDs</td>
-<td><code>M22203</code></td>
+<td><code class="nowrap">M22203</code></td>
 </tr>
 <tr>
 <td>Description</td>
@@ -255,7 +255,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p>Sum of 5 axes from <code>BasicAttrDataTable</code> filtered by <code>Type_EN ∈ {Class, Elements, Race, Terrain, Tier}</code>. HP/STR/SPI/AGI don't have keyword pages so labels stay plain.</p>
+<p>Base L1 is the sum of the five columns before it: the unit's class, element, type, terrain and tier.</p>
 </blockquote>
 <p><strong>Combat-stat mapping (<a href="../keywords/class-archer.html">Archer</a> class):</strong> <a href="../keywords/stat-atk.html">ATK</a> pool ← AGI · <a href="../keywords/stat-def.html">DEF</a> pool ← STR · <a href="../keywords/stat-weakness.html">Weakness</a> ← SPI. The <code>initialAttack/Defence/Weak</code> from BasicAttr per-axis adds to the mapped raw stat (not separate combat stats).</p>
 <div class="table-wrap"><table>
@@ -313,7 +313,34 @@
 </blockquote>
 <h2 id="activities">Activities</h2>
 <p><strong>Shifting Blades</strong> (<code>UniqueDataTable.M22203</code>)</p>
-<p><em>(Effect parser found no atomic effects in this skill — see filled description below.)</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Trigger Timing</th>
+<th>Trigger</th>
+<th>Target</th>
+<th>Target Condition</th>
+<th>Effect #</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>#1</strong></td>
+<td>Cast Skill</td>
+<td>Skill — Shifting Blades</td>
+<td>1 Enemy</td>
+<td>the lowest SPD enemy</td>
+<td>1.1</td>
+<td><strong>2×5 DMG</strong> (10 total)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Additional clauses (riders / modifiers, not atomized by Phase 1 parser):</strong></p>
+<ul>
+<li>Deals +2 hits to Slowed targets.</li>
+</ul>
 <blockquote>
 <p><strong>Filled description:</strong> Sends countless sand blades through the enemy. Targets the lowest SPD enemy first, dealing 2 hits of 5 DMG. Deals +2 hits to Slowed targets.</p>
 </blockquote>
