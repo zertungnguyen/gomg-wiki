@@ -867,7 +867,7 @@ ${ch._expanded ? bodyHtml(ch, i) : ""}</li>`;
     if (state && (e.key === STORAGE_KEY || e.key === null)) start("");
   });
 
-  fetch("talent-manage-data.json?v=d55f576f").then((r) => {
+  fetch("talent-manage-data.json?v=2aa5fe6d").then((r) => {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }).then((data) => {

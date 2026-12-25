@@ -706,21 +706,6 @@
       "reward": "5 Gem"
     },
     {
-      "id": "LM02001",
-      "name": "Gelatinous",
-      "name_cn": "史莱姆",
-      "icon": "assets/icons/Lime/LM02001.png",
-      "step": "C",
-      "weight": 20000,
-      "rate_pct": 4.3898,
-      "area_type": "World",
-      "block": "Any",
-      "background": "Dawnstep Plains",
-      "type": "Transformation",
-      "description": "Pretends to be some mysterious object. But it's really not.",
-      "reward": "5 Gem"
-    },
-    {
       "id": "LM02003",
       "name": "Mage Rym",
       "name_cn": "法师莱姆",
@@ -733,6 +718,21 @@
       "background": "Dawnstep Plains",
       "type": "Transformation",
       "description": "Wears a pointy hat. Makes the whole Rym look smarter.",
+      "reward": "5 Gem"
+    },
+    {
+      "id": "LM02001",
+      "name": "Slime Rym",
+      "name_cn": "史莱姆",
+      "icon": "assets/icons/Lime/LM02001.png",
+      "step": "C",
+      "weight": 20000,
+      "rate_pct": 4.3898,
+      "area_type": "World",
+      "block": "Any",
+      "background": "Dawnstep Plains",
+      "type": "Transformation",
+      "description": "Pretends to be some mysterious object. But it's really not.",
       "reward": "5 Gem"
     },
     {

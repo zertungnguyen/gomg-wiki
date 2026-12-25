@@ -21,7 +21,7 @@
       "name": "Crimson Dragoness",
       "step": "S",
       "cls": "Warrior",
-      "race": "Inferno Dragon",
+      "race": "Pyre Drake",
       "element": "Fire"
     },
     {
@@ -377,14 +377,6 @@
       "element": "Dark"
     },
     {
-      "id": "M52301_000",
-      "name": "[Fairy World] Stellar Archer",
-      "step": "S",
-      "cls": "Warrior",
-      "race": "Immortal",
-      "element": "Wind"
-    },
-    {
       "id": "M53301_001",
       "name": "[Frostbound] Astral Fiend",
       "step": "S",
@@ -449,6 +441,14 @@
       "element": "Light"
     },
     {
+      "id": "M52301_000",
+      "name": "[Immortal] Stellar Archer",
+      "step": "S",
+      "cls": "Warrior",
+      "race": "Immortal",
+      "element": "Wind"
+    },
+    {
       "id": "M54301_000",
       "name": "[Inferno] Forest Nymph",
       "step": "S",
@@ -477,7 +477,7 @@
       "name": "[Lava] Golden Maiden",
       "step": "S",
       "cls": "Warrior",
-      "race": "Lava Elemental",
+      "race": "Lava Pulse",
       "element": "Fire"
     },
     {
@@ -493,7 +493,7 @@
       "name": "[Lava] Snowman Knightess",
       "step": "S",
       "cls": "Warrior",
-      "race": "Lava Elemental",
+      "race": "Lava Pulse",
       "element": "Fire"
     },
     {
@@ -1205,7 +1205,7 @@
       "name": "[Lava] Boulder Gunner",
       "step": "A",
       "cls": "Archer",
-      "race": "Lava Elemental",
+      "race": "Lava Pulse",
       "element": "Fire"
     },
     {
@@ -1213,7 +1213,7 @@
       "name": "[Lava] Gilt Archer",
       "step": "A",
       "cls": "Archer",
-      "race": "Lava Elemental",
+      "race": "Lava Pulse",
       "element": "Fire"
     },
     {
@@ -1221,7 +1221,7 @@
       "name": "[Lava] Stone Guard",
       "step": "A",
       "cls": "Warrior",
-      "race": "Lava Elemental",
+      "race": "Lava Pulse",
       "element": "Fire"
     },
     {
@@ -3858,6 +3858,13 @@
       "type": "Talent"
     },
     {
+      "id": "TF01070",
+      "name": "Morale Boost",
+      "effect": "Gain 2 Mana when another ally becomes Weakness Exposed.",
+      "step": "S",
+      "type": "Talent"
+    },
+    {
       "id": "TF17302_004",
       "name": "Motion Vision",
       "effect": "Gain +1 SPD per 5 stacks of Precision.",
@@ -3992,7 +3999,7 @@
     },
     {
       "id": "TF16804_004",
-      "name": "Ocean's Blessing",
+      "name": "Ocean's Grace",
       "effect": "Survive lethal DMG with 1 HP at max Soothe stacks, but lose all Soothe.",
       "step": "S",
       "type": "Talent"
@@ -4299,13 +4306,6 @@
       "type": "Talent"
     },
     {
-      "id": "TF01070",
-      "name": "Rally",
-      "effect": "Gain 2 Mana when another ally becomes Weakness Exposed.",
-      "step": "S",
-      "type": "Talent"
-    },
-    {
       "id": "TF12904_004",
       "name": "Rapid Ascent",
       "effect": "Deal +6 total DMG next action after casting skill.",
@@ -4406,7 +4406,7 @@
     {
       "id": "TF00067",
       "name": "Sacred Blessing",
-      "effect": "Take -15 debuff stacks coming from next attacks when having no current debuffs.",
+      "effect": "Take -15 debuff stacks when having no debuffs.",
       "step": "S",
       "type": "Talent"
     },
@@ -5071,7 +5071,7 @@
     {
       "id": "TF12802_004",
       "name": "Tough Regen",
-      "effect": "Gain Regen stacks equal to 60% current Toughness at turn start.",
+      "effect": "Gain Regen stacks equal to 60% of current Toughness at turn start.",
       "step": "S",
       "type": "Talent"
     },
@@ -6863,7 +6863,7 @@
     {
       "id": "TF12802_003",
       "name": "Tough Regen",
-      "effect": "Gain Regen stacks equal to 45% current Toughness at turn start.",
+      "effect": "Gain Regen stacks equal to 45% of current Toughness at turn start.",
       "step": "A",
       "type": "Talent"
     },
@@ -7486,7 +7486,7 @@
     {
       "id": "TF12802_002",
       "name": "Tough Regen",
-      "effect": "Gain Regen stacks equal to 30% current Toughness at turn start.",
+      "effect": "Gain Regen stacks equal to 30% of current Toughness at turn start.",
       "step": "B",
       "type": "Talent"
     },
@@ -7990,7 +7990,7 @@
     {
       "id": "TF12802_001",
       "name": "Tough Regen",
-      "effect": "Gain Regen stacks equal to 15% current Toughness at turn start.",
+      "effect": "Gain Regen stacks equal to 15% of current Toughness at turn start.",
       "step": "C",
       "type": "Talent"
     },
@@ -8057,7 +8057,7 @@
       "name": "Axe of Blood",
       "step": "SS",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -8582,7 +8582,7 @@
       "name": "Charged Staff",
       "step": "S",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -9286,12 +9286,12 @@
       "cls": "Priest",
       "bonds": [
         {
-          "name": "Resolute",
+          "name": "Firm",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Defiant",
+          "name": "Unyielding",
           "count": 1,
           "source": "Pure"
         },
@@ -9426,12 +9426,12 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Primal",
+          "name": "Wild",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -9706,7 +9706,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -9781,7 +9781,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -10157,7 +10157,7 @@
       "name": "Rose Whip",
       "step": "S",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -10266,7 +10266,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -10297,7 +10297,7 @@
       "name": "Spellbreak Blade",
       "step": "S",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -10752,7 +10752,7 @@
       "name": "Withered Wand",
       "step": "S",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -11011,7 +11011,7 @@
           "source": "Pure"
         },
         {
-          "name": "Swift Strike",
+          "name": "Speed Is Key",
           "count": 1,
           "source": "Enhance"
         }
@@ -11041,7 +11041,7 @@
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -11106,7 +11106,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -11452,7 +11452,7 @@
       "name": "Clover Rod",
       "step": "A",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -11627,7 +11627,7 @@
       "name": "Dissolve Wand",
       "step": "A",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -12237,7 +12237,7 @@
           "source": "Pure"
         },
         {
-          "name": "Swift Arrows",
+          "name": "Swift Arrow",
           "count": 1,
           "source": "Enhance"
         }
@@ -12542,7 +12542,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -12783,7 +12783,7 @@
       "name": "Parched Staff",
       "step": "A",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -12829,8 +12829,7 @@
         {
           "name": "Shatter",
           "count": 1,
-          "source": "Pure",
-          "key": "Shatter#JN01503"
+          "source": "Pure"
         },
         {
           "name": "Shatter Gaze",
@@ -12924,7 +12923,7 @@
       "name": "Pure Rod",
       "step": "A",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -13138,7 +13137,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -13239,7 +13238,7 @@
       "name": "Sharpwilled Rod",
       "step": "A",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -13309,7 +13308,7 @@
       "name": "Solid Sword",
       "step": "A",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -13423,7 +13422,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -13698,7 +13697,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -13768,7 +13767,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -14473,7 +14472,7 @@
           "source": "Title"
         },
         {
-          "name": "Serene",
+          "name": "Serenity",
           "count": 1,
           "source": "Pure"
         },
@@ -14758,7 +14757,7 @@
           "source": "Pure"
         },
         {
-          "name": "Frostfang Bolts",
+          "name": "Frost Fang Arrow",
           "count": 1,
           "source": "Enhance"
         }
@@ -15864,7 +15863,7 @@
       "name": "Flawed Staff",
       "step": "C",
       "type": "Main Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -16774,7 +16773,7 @@
       "name": "Charged Orb",
       "step": "S",
       "type": "Off Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -17163,12 +17162,12 @@
       "cls": "Warrior,Priest",
       "bonds": [
         {
-          "name": "Resolute",
+          "name": "Firm",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Defiant",
+          "name": "Unyielding",
           "count": 1,
           "source": "Pure"
         },
@@ -17303,7 +17302,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -17413,7 +17412,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -17453,7 +17452,7 @@
           "source": "Pure"
         },
         {
-          "name": "Stand Firm",
+          "name": "Stand Strong",
           "count": 1,
           "source": "Enhance"
         }
@@ -17793,7 +17792,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -17824,7 +17823,7 @@
       "name": "Spellbreak Shield",
       "step": "S",
       "type": "Off Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -18104,7 +18103,7 @@
       "name": "Withered Orb",
       "step": "S",
       "type": "Off Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -18563,7 +18562,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -18769,7 +18768,7 @@
       "name": "Dissolve Orb",
       "step": "A",
       "type": "Off Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -18923,7 +18922,7 @@
           "source": "Pure"
         },
         {
-          "name": "Swift Arrows",
+          "name": "Swift Arrow",
           "count": 1,
           "source": "Enhance"
         }
@@ -19088,7 +19087,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -19228,7 +19227,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -19375,8 +19374,7 @@
         {
           "name": "Shatter",
           "count": 1,
-          "source": "Pure",
-          "key": "Shatter#JN01503"
+          "source": "Pure"
         },
         {
           "name": "Shatter Gaze",
@@ -19544,7 +19542,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -19680,7 +19678,7 @@
       "name": "Sharpwilled Talisman",
       "step": "A",
       "type": "Off Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -19715,7 +19713,7 @@
       "name": "Solid Shield",
       "step": "A",
       "type": "Off Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -20424,7 +20422,7 @@
           "source": "Title"
         },
         {
-          "name": "Serene",
+          "name": "Serenity",
           "count": 1,
           "source": "Pure"
         },
@@ -20639,7 +20637,7 @@
           "source": "Pure"
         },
         {
-          "name": "Frostfang Bolts",
+          "name": "Frost Fang Arrow",
           "count": 1,
           "source": "Enhance"
         }
@@ -21514,7 +21512,7 @@
           "source": "Pure"
         },
         {
-          "name": "Water Absorb",
+          "name": "Aqua Siphon",
           "count": 1,
           "source": "Enhance"
         }
@@ -21675,7 +21673,7 @@
       "name": "Flawed Orb",
       "step": "C",
       "type": "Off Hand",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -22389,7 +22387,7 @@
           "source": "Pure"
         },
         {
-          "name": "Eternal Flame",
+          "name": "Undying Flame",
           "count": 1,
           "source": "Enhance"
         }
@@ -22694,7 +22692,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Primal",
+          "name": "Wild",
           "count": 1,
           "source": "Title"
         },
@@ -23359,12 +23357,12 @@
       "cls": "Priest",
       "bonds": [
         {
-          "name": "Resolute",
+          "name": "Firm",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Defiant",
+          "name": "Unyielding",
           "count": 1,
           "source": "Pure"
         },
@@ -23464,7 +23462,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -23894,7 +23892,7 @@
           "source": "Pure"
         },
         {
-          "name": "Stand Firm",
+          "name": "Stand Strong",
           "count": 1,
           "source": "Enhance"
         }
@@ -24125,7 +24123,7 @@
       "name": "Rose Crown",
       "step": "S",
       "type": "Head",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -24335,7 +24333,7 @@
       "name": "Spellbreak Helm",
       "step": "S",
       "type": "Head",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -24545,7 +24543,7 @@
       "name": "Undying Mask",
       "step": "S",
       "type": "Head",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior,Mage",
       "bonds": [
         {
@@ -24874,7 +24872,7 @@
           "source": "Pure"
         },
         {
-          "name": "Swift Strike",
+          "name": "Speed Is Key",
           "count": 1,
           "source": "Enhance"
         }
@@ -24939,7 +24937,7 @@
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -25175,7 +25173,7 @@
       "name": "Clover Crown",
       "step": "A",
       "type": "Head",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -25469,7 +25467,7 @@
           "source": "Pure"
         },
         {
-          "name": "Deep Sea Sneak",
+          "name": "Deep Sea Lurk",
           "count": 1,
           "source": "Enhance"
         }
@@ -25890,7 +25888,7 @@
           "source": "Pure"
         },
         {
-          "name": "Swift Arrows",
+          "name": "Swift Arrow",
           "count": 1,
           "source": "Enhance"
         }
@@ -26055,7 +26053,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -26415,7 +26413,7 @@
           "source": "Pure"
         },
         {
-          "name": "First Mover",
+          "name": "First Strike",
           "count": 1,
           "source": "Enhance"
         }
@@ -26657,8 +26655,7 @@
         {
           "name": "Shatter",
           "count": 1,
-          "source": "Pure",
-          "key": "Shatter#JN01503"
+          "source": "Pure"
         },
         {
           "name": "Petrify Gaze",
@@ -26717,7 +26714,7 @@
       "name": "Pure Crown",
       "step": "A",
       "type": "Head",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -26791,12 +26788,12 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -26857,7 +26854,7 @@
       "name": "Rewind Helm",
       "step": "A",
       "type": "Head",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -26931,7 +26928,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -26966,7 +26963,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -27102,7 +27099,7 @@
       "name": "Solid Helm",
       "step": "A",
       "type": "Head",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -27286,7 +27283,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -27421,7 +27418,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -27456,7 +27453,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -27491,7 +27488,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -28022,7 +28019,7 @@
           "source": "Title"
         },
         {
-          "name": "Serene",
+          "name": "Serenity",
           "count": 1,
           "source": "Pure"
         },
@@ -28162,7 +28159,7 @@
           "source": "Title"
         },
         {
-          "name": "Greedy",
+          "name": "Greed",
           "count": 1,
           "source": "Pure"
         },
@@ -28272,7 +28269,7 @@
           "source": "Pure"
         },
         {
-          "name": "Blood Boil",
+          "name": "Blood Boils",
           "count": 1,
           "source": "Enhance"
         }
@@ -28412,7 +28409,7 @@
           "source": "Pure"
         },
         {
-          "name": "Sanity Loss",
+          "name": "Sanity Lost",
           "count": 1,
           "source": "Enhance"
         }
@@ -28853,7 +28850,7 @@
       "name": "Warded Helm",
       "step": "B",
       "type": "Head",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -29802,7 +29799,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Primal",
+          "name": "Wild",
           "count": 1,
           "source": "Title"
         },
@@ -30008,7 +30005,7 @@
       "name": "Charged Device",
       "step": "S",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -30537,12 +30534,12 @@
       "cls": "Priest",
       "bonds": [
         {
-          "name": "Resolute",
+          "name": "Firm",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Defiant",
+          "name": "Unyielding",
           "count": 1,
           "source": "Pure"
         },
@@ -30642,7 +30639,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -31037,7 +31034,7 @@
           "source": "Pure"
         },
         {
-          "name": "Stand Firm",
+          "name": "Stand Strong",
           "count": 1,
           "source": "Enhance"
         }
@@ -31373,7 +31370,7 @@
       "name": "Rose Robe",
       "step": "S",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -31548,7 +31545,7 @@
       "name": "Spellbreak Armor",
       "step": "S",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -31793,7 +31790,7 @@
       "name": "Undying Robe",
       "step": "S",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior,Mage",
       "bonds": [
         {
@@ -31982,7 +31979,7 @@
           "source": "Pure"
         },
         {
-          "name": "Swift Strike",
+          "name": "Speed Is Key",
           "count": 1,
           "source": "Enhance"
         }
@@ -32318,7 +32315,7 @@
       "name": "Clover Robe",
       "step": "A",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -32577,7 +32574,7 @@
           "source": "Pure"
         },
         {
-          "name": "Deep Sea Sneak",
+          "name": "Deep Sea Lurk",
           "count": 1,
           "source": "Enhance"
         }
@@ -32783,7 +32780,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -33058,7 +33055,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -33418,7 +33415,7 @@
           "source": "Pure"
         },
         {
-          "name": "First Mover",
+          "name": "First Strike",
           "count": 1,
           "source": "Enhance"
         }
@@ -33695,8 +33692,7 @@
         {
           "name": "Shatter",
           "count": 1,
-          "source": "Pure",
-          "key": "Shatter#JN01503"
+          "source": "Pure"
         },
         {
           "name": "Petrify Gaze",
@@ -33755,7 +33751,7 @@
       "name": "Pure Robe",
       "step": "A",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -33895,7 +33891,7 @@
       "name": "Rewind Armor",
       "step": "A",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -34004,7 +34000,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -34039,7 +34035,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -34105,7 +34101,7 @@
       "name": "Sharpwilled Cape",
       "step": "A",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -34175,7 +34171,7 @@
       "name": "Solid Armor",
       "step": "A",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -34494,7 +34490,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -34529,7 +34525,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -35095,7 +35091,7 @@
           "source": "Title"
         },
         {
-          "name": "Serene",
+          "name": "Serenity",
           "count": 1,
           "source": "Pure"
         },
@@ -35270,7 +35266,7 @@
           "source": "Title"
         },
         {
-          "name": "Greedy",
+          "name": "Greed",
           "count": 1,
           "source": "Pure"
         },
@@ -35305,7 +35301,7 @@
           "source": "Title"
         },
         {
-          "name": "Greedy",
+          "name": "Greed",
           "count": 1,
           "source": "Pure"
         },
@@ -35450,7 +35446,7 @@
           "source": "Pure"
         },
         {
-          "name": "Blood Boil",
+          "name": "Blood Boils",
           "count": 1,
           "source": "Enhance"
         }
@@ -35625,7 +35621,7 @@
           "source": "Pure"
         },
         {
-          "name": "Sanity Loss",
+          "name": "Sanity Lost",
           "count": 1,
           "source": "Enhance"
         }
@@ -35716,7 +35712,7 @@
       "name": "Reserve Armor",
       "step": "B",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -36136,7 +36132,7 @@
       "name": "Warded Armor",
       "step": "B",
       "type": "Body",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -37260,7 +37256,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Primal",
+          "name": "Wild",
           "count": 1,
           "source": "Title"
         },
@@ -38030,7 +38026,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -38065,12 +38061,12 @@
       "cls": "Warrior,Priest",
       "bonds": [
         {
-          "name": "Resolute",
+          "name": "Firm",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Defiant",
+          "name": "Unyielding",
           "count": 1,
           "source": "Pure"
         },
@@ -38135,12 +38131,12 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Primal",
+          "name": "Wild",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -38385,7 +38381,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -38481,7 +38477,7 @@
       "name": "Miracle Gloves",
       "step": "S",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -38835,7 +38831,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -38901,7 +38897,7 @@
       "name": "Spellbreak Gauntlets",
       "step": "S",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -39076,7 +39072,7 @@
       "name": "Undying Gloves",
       "step": "S",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior,Mage",
       "bonds": [
         {
@@ -39286,7 +39282,7 @@
       "name": "Withered Gloves",
       "step": "S",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -39575,7 +39571,7 @@
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -39640,7 +39636,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -39920,7 +39916,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -40161,7 +40157,7 @@
       "name": "Dissolve Gloves",
       "step": "A",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -40485,7 +40481,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -41001,7 +40997,7 @@
       "name": "Parched Gauntlets",
       "step": "A",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -41082,8 +41078,7 @@
         {
           "name": "Shatter",
           "count": 1,
-          "source": "Pure",
-          "key": "Shatter#JN01503"
+          "source": "Pure"
         },
         {
           "name": "Shatter Gaze",
@@ -41116,7 +41111,7 @@
           "source": "Title"
         },
         {
-          "name": "Greedy",
+          "name": "Greed",
           "count": 1,
           "source": "Pure"
         },
@@ -41142,7 +41137,7 @@
       "name": "Pure Gloves",
       "step": "A",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -41212,7 +41207,7 @@
       "name": "Rewind Gauntlets",
       "step": "A",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -41251,7 +41246,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -41317,7 +41312,7 @@
       "name": "Solid Gauntlets",
       "step": "A",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -41531,7 +41526,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -41706,7 +41701,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -42272,7 +42267,7 @@
           "source": "Title"
         },
         {
-          "name": "Greedy",
+          "name": "Greed",
           "count": 1,
           "source": "Pure"
         },
@@ -42473,7 +42468,7 @@
       "name": "Mutant Gloves",
       "step": "B",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -42613,7 +42608,7 @@
       "name": "Reserve Gauntlets",
       "step": "B",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -42907,7 +42902,7 @@
           "source": "Pure"
         },
         {
-          "name": "Water Absorb",
+          "name": "Aqua Siphon",
           "count": 1,
           "source": "Enhance"
         }
@@ -43103,7 +43098,7 @@
       "name": "Charred Gauntlets",
       "step": "C",
       "type": "Gloves",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -43978,7 +43973,7 @@
       "name": "Charged Core",
       "step": "S",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -44682,7 +44677,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -44757,7 +44752,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -45067,7 +45062,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -45168,7 +45163,7 @@
       "name": "Undying Belt",
       "step": "S",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior,Mage",
       "bonds": [
         {
@@ -45658,7 +45653,7 @@
       "name": "Clover Belt",
       "step": "A",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -45697,7 +45692,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -46568,7 +46563,7 @@
       "name": "Parched Belt",
       "step": "A",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -46638,7 +46633,7 @@
       "name": "Pure Sash",
       "step": "A",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -46743,7 +46738,7 @@
       "name": "Rewind Belt",
       "step": "A",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -46817,7 +46812,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -46997,7 +46992,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -47307,7 +47302,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -47697,7 +47692,7 @@
           "source": "Title"
         },
         {
-          "name": "Serene",
+          "name": "Serenity",
           "count": 1,
           "source": "Pure"
         },
@@ -47872,7 +47867,7 @@
           "source": "Title"
         },
         {
-          "name": "Greedy",
+          "name": "Greed",
           "count": 1,
           "source": "Pure"
         },
@@ -47912,7 +47907,7 @@
           "source": "Pure"
         },
         {
-          "name": "Blood Boil",
+          "name": "Blood Boils",
           "count": 1,
           "source": "Enhance"
         }
@@ -47982,7 +47977,7 @@
           "source": "Pure"
         },
         {
-          "name": "Sanity Loss",
+          "name": "Sanity Lost",
           "count": 1,
           "source": "Enhance"
         }
@@ -48003,7 +47998,7 @@
       "name": "Mutant Belt",
       "step": "B",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -48143,7 +48138,7 @@
       "name": "Reserve Belt",
       "step": "B",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -48668,7 +48663,7 @@
       "name": "Charred Belt",
       "step": "C",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -48703,7 +48698,7 @@
       "name": "Flawed Belt",
       "step": "C",
       "type": "Belt",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -49797,7 +49792,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -49858,7 +49853,7 @@
       "name": "Miracle Boots",
       "step": "S",
       "type": "Boots",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -50138,7 +50133,7 @@
       "name": "Spellbreak Boots",
       "step": "S",
       "type": "Boots",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -50173,7 +50168,7 @@
       "name": "Undying Boots",
       "step": "S",
       "type": "Boots",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior,Mage",
       "bonds": [
         {
@@ -50887,7 +50882,7 @@
           "source": "Pure"
         },
         {
-          "name": "Deep Sea Sneak",
+          "name": "Deep Sea Lurk",
           "count": 1,
           "source": "Enhance"
         }
@@ -51057,7 +51052,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -51307,7 +51302,7 @@
           "source": "Pure"
         },
         {
-          "name": "First Mover",
+          "name": "First Strike",
           "count": 1,
           "source": "Enhance"
         }
@@ -51372,7 +51367,7 @@
           "source": "Title"
         },
         {
-          "name": "Greedy",
+          "name": "Greed",
           "count": 1,
           "source": "Pure"
         },
@@ -51468,7 +51463,7 @@
       "name": "Rewind Boots",
       "step": "A",
       "type": "Boots",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -51682,7 +51677,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -51892,7 +51887,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -52387,7 +52382,7 @@
           "source": "Title"
         },
         {
-          "name": "Greedy",
+          "name": "Greed",
           "count": 1,
           "source": "Pure"
         },
@@ -52518,7 +52513,7 @@
       "name": "Mutant Boots",
       "step": "B",
       "type": "Boots",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -52882,7 +52877,7 @@
           "source": "Pure"
         },
         {
-          "name": "Water Absorb",
+          "name": "Aqua Siphon",
           "count": 1,
           "source": "Enhance"
         }
@@ -53148,7 +53143,7 @@
       "name": "Charred Shoes",
       "step": "C",
       "type": "Boots",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -53953,7 +53948,7 @@
       "name": "Charged Cell",
       "step": "S",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -54517,12 +54512,12 @@
       "cls": "Priest",
       "bonds": [
         {
-          "name": "Resolute",
+          "name": "Firm",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Defiant",
+          "name": "Unyielding",
           "count": 1,
           "source": "Pure"
         },
@@ -55073,7 +55068,7 @@
       "name": "Miracle Heart",
       "step": "S",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -55213,7 +55208,7 @@
       "name": "Rose Necklace",
       "step": "S",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -55427,7 +55422,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -55703,7 +55698,7 @@
       "name": "Withered Heart",
       "step": "S",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -56022,7 +56017,7 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -56228,7 +56223,7 @@
       "name": "Clover Necklace",
       "step": "A",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -56272,7 +56267,7 @@
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -56508,7 +56503,7 @@
       "name": "Dissolve Necklace",
       "step": "A",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -57108,7 +57103,7 @@
       "cls": "Priest",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -57524,7 +57519,7 @@
       "name": "Parched Necklace",
       "step": "A",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -57570,8 +57565,7 @@
         {
           "name": "Shatter",
           "count": 1,
-          "source": "Pure",
-          "key": "Shatter#JN01503"
+          "source": "Pure"
         },
         {
           "name": "Petrify Gaze",
@@ -57739,12 +57733,12 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -57805,7 +57799,7 @@
       "name": "Rewind Necklace",
       "step": "A",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -57879,7 +57873,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Title"
         },
@@ -57945,7 +57939,7 @@
       "name": "Sharpwilled Amulet",
       "step": "A",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -58264,7 +58258,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -58505,7 +58499,7 @@
       "name": "Alert Necklace",
       "step": "B",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Archer,Mage",
       "bonds": [
         {
@@ -58649,7 +58643,7 @@
       "cls": "Archer,Mage",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -59149,7 +59143,7 @@
           "source": "Pure"
         },
         {
-          "name": "Bane Turn",
+          "name": "Turn Fortune",
           "count": 1,
           "source": "Enhance"
         }
@@ -59240,7 +59234,7 @@
       "name": "Mutant Necklace",
       "step": "B",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -59730,7 +59724,7 @@
       "name": "Warded Necklace",
       "step": "B",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -60255,7 +60249,7 @@
       "name": "Spiked Necklace",
       "step": "C",
       "type": "Amulet",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -60959,12 +60953,12 @@
       "cls": "Priest",
       "bonds": [
         {
-          "name": "Resolute",
+          "name": "Firm",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Defiant",
+          "name": "Unyielding",
           "count": 1,
           "source": "Pure"
         },
@@ -61029,12 +61023,12 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Primal",
+          "name": "Wild",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -61174,7 +61168,7 @@
           "source": "Title"
         },
         {
-          "name": "Vigilant",
+          "name": "Vigilance",
           "count": 1,
           "source": "Pure"
         },
@@ -61305,7 +61299,7 @@
       "name": "Rose Ring",
       "step": "S",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -61484,7 +61478,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -61620,7 +61614,7 @@
       "name": "Undying Ring",
       "step": "S",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior,Mage",
       "bonds": [
         {
@@ -61760,7 +61754,7 @@
       "name": "Withered Eye",
       "step": "S",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -62329,7 +62323,7 @@
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -62600,7 +62594,7 @@
       "name": "Dissolve Ring",
       "step": "A",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -63200,7 +63194,7 @@
       "cls": "Priest",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -63445,7 +63439,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -63616,7 +63610,7 @@
       "name": "Parched Ring",
       "step": "A",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -63695,7 +63689,7 @@
           "source": "Title"
         },
         {
-          "name": "Greedy",
+          "name": "Greed",
           "count": 1,
           "source": "Pure"
         },
@@ -63795,12 +63789,12 @@
       "cls": "Warrior",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -64036,7 +64030,7 @@
       "name": "Sharpwilled Ring",
       "step": "A",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -64106,7 +64100,7 @@
       "name": "Solid Ring",
       "step": "A",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Warrior",
       "bonds": [
         {
@@ -64460,7 +64454,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -64701,7 +64695,7 @@
       "name": "Alert Ring",
       "step": "B",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Archer,Mage",
       "bonds": [
         {
@@ -64810,7 +64804,7 @@
       "cls": "Archer,Mage",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -65060,7 +65054,7 @@
           "source": "Title"
         },
         {
-          "name": "Serene",
+          "name": "Serenity",
           "count": 1,
           "source": "Pure"
         },
@@ -65345,7 +65339,7 @@
           "source": "Pure"
         },
         {
-          "name": "Frostfang Bolts",
+          "name": "Frost Fang Arrow",
           "count": 1,
           "source": "Enhance"
         }
@@ -65450,7 +65444,7 @@
           "source": "Pure"
         },
         {
-          "name": "Bane Turn",
+          "name": "Turn Fortune",
           "count": 1,
           "source": "Enhance"
         }
@@ -65506,7 +65500,7 @@
       "name": "Mutant Ring",
       "step": "B",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -66521,7 +66515,7 @@
       "name": "Spiked Ring",
       "step": "C",
       "type": "Ring",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -66770,7 +66764,7 @@
       "cls": "Archer",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -67011,7 +67005,7 @@
       "name": "Charged Badge",
       "step": "S",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -67400,12 +67394,12 @@
       "cls": "Priest",
       "bonds": [
         {
-          "name": "Resolute",
+          "name": "Firm",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Defiant",
+          "name": "Unyielding",
           "count": 1,
           "source": "Pure"
         },
@@ -67505,12 +67499,12 @@
       "cls": "Warrior,Priest",
       "bonds": [
         {
-          "name": "Resolute",
+          "name": "Firm",
           "count": 1,
           "source": "Title"
         },
         {
-          "name": "Defiant",
+          "name": "Unyielding",
           "count": 1,
           "source": "Pure"
         },
@@ -67921,7 +67915,7 @@
       "name": "Rose Badge",
       "step": "S",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -68306,7 +68300,7 @@
       "name": "Withered Badge",
       "step": "S",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -68901,7 +68895,7 @@
       "name": "Clover Badge",
       "step": "A",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -68945,7 +68939,7 @@
           "source": "Title"
         },
         {
-          "name": "Savage",
+          "name": "Berserk",
           "count": 1,
           "source": "Pure"
         },
@@ -69006,7 +69000,7 @@
       "name": "Dissolve Badge",
       "step": "A",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Mage",
       "bonds": [
         {
@@ -69571,7 +69565,7 @@
       "cls": "Priest",
       "bonds": [
         {
-          "name": "Loyal",
+          "name": "Devotion",
           "count": 1,
           "source": "Title"
         },
@@ -69952,7 +69946,7 @@
       "name": "Parched Badge",
       "step": "A",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -70057,7 +70051,7 @@
       "name": "Pure Badge",
       "step": "A",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -70232,7 +70226,7 @@
       "name": "Sharpwilled Badge",
       "step": "A",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Priest",
       "bonds": [
         {
@@ -70446,7 +70440,7 @@
       "cls": "Warrior,Archer",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -70652,7 +70646,7 @@
       "name": "Alert Badge",
       "step": "B",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "Archer,Mage",
       "bonds": [
         {
@@ -70726,7 +70720,7 @@
       "cls": "Archer,Mage",
       "bonds": [
         {
-          "name": "Ruinous",
+          "name": "Ruin",
           "count": 1,
           "source": "Title"
         },
@@ -71331,7 +71325,7 @@
           "source": "Pure"
         },
         {
-          "name": "Bane Turn",
+          "name": "Turn Fortune",
           "count": 1,
           "source": "Enhance"
         }
@@ -71422,7 +71416,7 @@
       "name": "Mutant Badge",
       "step": "B",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -72087,7 +72081,7 @@
       "name": "Spiked Badge",
       "step": "C",
       "type": "Badge",
-      "area": "Deadwood Jungle",
+      "area": "Withered Timberland",
       "cls": "All-Class",
       "bonds": [
         {
@@ -73381,33 +73375,6 @@
       "value1Count": 0
     },
     {
-      "id": "BS30002",
-      "effect": "+4 Action Mana.",
-      "step": "S",
-      "location": "Prefix",
-      "type": "Value",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
-      "id": "BS31002",
-      "effect": "+4 HP Gain.",
-      "step": "S",
-      "location": "Prefix",
-      "type": "Healer",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
-      "id": "BS20042",
-      "effect": "Apply +2 Cleanse stacks.",
-      "step": "S",
-      "location": "Prefix",
-      "type": "Buff",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
       "id": "BS20037",
       "effect": "Apply 2 more stacks of Bloodlust.",
       "step": "S",
@@ -73431,6 +73398,15 @@
       "step": "S",
       "location": "Prefix",
       "type": "Debuff",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
+      "id": "BS20042",
+      "effect": "Apply 2 more stacks of Cleanse.",
+      "step": "S",
+      "location": "Prefix",
+      "type": "Buff",
       "value0Count": 4,
       "value1Count": 0
     },
@@ -73642,8 +73618,8 @@
       "value1Count": 0
     },
     {
-      "id": "BS31009",
-      "effect": "Gain 2 Hit Mana.",
+      "id": "BS30002",
+      "effect": "Gain +4 Action Mana.",
       "step": "S",
       "location": "Prefix",
       "type": "Value",
@@ -73652,7 +73628,34 @@
     },
     {
       "id": "BS30001",
-      "effect": "Gain 8 Luck.",
+      "effect": "Gain +8 Luck.",
+      "step": "S",
+      "location": "Prefix",
+      "type": "Value",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
+      "id": "BS31002",
+      "effect": "HP Gain +4.",
+      "step": "S",
+      "location": "Prefix",
+      "type": "Healer",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
+      "id": "BS11004",
+      "effect": "HP Loss taken -10.",
+      "step": "S",
+      "location": "Prefix",
+      "type": "Tank",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
+      "id": "BS31009",
+      "effect": "Hit Mana +2.",
       "step": "S",
       "location": "Prefix",
       "type": "Value",
@@ -73661,19 +73664,10 @@
     },
     {
       "id": "BS30004",
-      "effect": "HP Loss inflicted increases by 10 .",
+      "effect": "Inflict +10 HP Loss.",
       "step": "S",
       "location": "Prefix",
       "type": "Attack",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
-      "id": "BS11004",
-      "effect": "HP Loss taken reduces by 10 .",
-      "step": "S",
-      "location": "Prefix",
-      "type": "Tank",
       "value0Count": 4,
       "value1Count": 0
     },
@@ -73705,8 +73699,8 @@
       "value1Count": 0
     },
     {
-      "id": "BS20021",
-      "effect": "+6 Total HP restored to targets.",
+      "id": "BS11023",
+      "effect": "+9 Total HP restored to self.",
       "step": "A",
       "location": "Prefix",
       "type": "Healer",
@@ -73714,11 +73708,11 @@
       "value1Count": 0
     },
     {
-      "id": "BS11023",
-      "effect": "+9 Total HP restored to self.",
+      "id": "BS20002",
+      "effect": "Ally Count +3.",
       "step": "A",
       "location": "Prefix",
-      "type": "Healer",
+      "type": "Value",
       "value0Count": 4,
       "value1Count": 0
     },
@@ -73814,7 +73808,7 @@
     },
     {
       "id": "BS31008",
-      "effect": "Gain 15 Max Mana.",
+      "effect": "Max Mana +15.",
       "step": "A",
       "location": "Prefix",
       "type": "Value",
@@ -73823,55 +73817,10 @@
     },
     {
       "id": "BS20001",
-      "effect": "Gain 15 Starting Mana.",
+      "effect": "Starting Mana +15.",
       "step": "A",
       "location": "Prefix",
       "type": "Value",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
-      "id": "BS20002",
-      "effect": "Gain 3 ally count.",
-      "step": "A",
-      "location": "Prefix",
-      "type": "Value",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
-      "id": "BS11031",
-      "effect": "Take -12 stacks of Fear.",
-      "step": "A",
-      "location": "Prefix",
-      "type": "Resistant",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
-      "id": "BS11033",
-      "effect": "Take -12 stacks of Stun.",
-      "step": "A",
-      "location": "Prefix",
-      "type": "Resistant",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
-      "id": "BS11041",
-      "effect": "Take -12 stacks of Taunt.",
-      "step": "A",
-      "location": "Prefix",
-      "type": "Resistant",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
-      "id": "BS11015",
-      "effect": "Take -9 total DMG.",
-      "step": "A",
-      "location": "Prefix",
-      "type": "Tank",
       "value0Count": 4,
       "value1Count": 0
     },
@@ -73894,11 +73843,56 @@
       "value1Count": 0
     },
     {
+      "id": "BS11031",
+      "effect": "Take 12 fewer stacks of Fear.",
+      "step": "A",
+      "location": "Prefix",
+      "type": "Resistant",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
       "id": "BS11035",
       "effect": "Take 12 fewer stacks of Slow.",
       "step": "A",
       "location": "Prefix",
       "type": "Resistant",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
+      "id": "BS11033",
+      "effect": "Take 12 fewer stacks of Stun.",
+      "step": "A",
+      "location": "Prefix",
+      "type": "Resistant",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
+      "id": "BS11041",
+      "effect": "Take 12 fewer stacks of Taunt.",
+      "step": "A",
+      "location": "Prefix",
+      "type": "Resistant",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
+      "id": "BS11015",
+      "effect": "Take 9 less total DMG.",
+      "step": "A",
+      "location": "Prefix",
+      "type": "Tank",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
+      "id": "BS20021",
+      "effect": "Total HP restored to targets +6.",
+      "step": "A",
+      "location": "Prefix",
+      "type": "Healer",
       "value0Count": 4,
       "value1Count": 0
     },
@@ -74002,8 +73996,17 @@
       "value1Count": 4
     },
     {
+      "id": "BS11038",
+      "effect": "Take 12 fewer stacks of Burn.",
+      "step": "B",
+      "location": "Prefix",
+      "type": "Resistant",
+      "value0Count": 4,
+      "value1Count": 0
+    },
+    {
       "id": "BS11037",
-      "effect": "Take -12 stacks of Chill.",
+      "effect": "Take 12 fewer stacks of Chill.",
       "step": "B",
       "location": "Prefix",
       "type": "Resistant",
@@ -74012,16 +74015,7 @@
     },
     {
       "id": "BS11040",
-      "effect": "Take -12 stacks of Hinder.",
-      "step": "B",
-      "location": "Prefix",
-      "type": "Resistant",
-      "value0Count": 4,
-      "value1Count": 0
-    },
-    {
-      "id": "BS11038",
-      "effect": "Take 12 fewer stacks of Burn.",
+      "effect": "Take 12 fewer stacks of Hinder.",
       "step": "B",
       "location": "Prefix",
       "type": "Resistant",
@@ -74647,27 +74641,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "+1 Action Mana."
+          "effect": "Gain 1 Action Mana."
         },
         {
           "pieces": 4,
-          "effect": "+2 Action Mana."
+          "effect": "Gain 2 Action Mana."
         },
         {
           "pieces": 6,
-          "effect": "+3 Action Mana."
+          "effect": "Gain 3 Action Mana."
         },
         {
           "pieces": 8,
-          "effect": "+4 Action Mana."
+          "effect": "Gain 4 Action Mana."
         },
         {
           "pieces": 10,
-          "effect": "+5 Action Mana."
+          "effect": "Gain 5 Action Mana."
         },
         {
           "pieces": 12,
-          "effect": "+6 Action Mana."
+          "effect": "Gain 6 Action Mana."
         }
       ],
       "tags": "Action Mana, Generic Effect",
@@ -74709,33 +74703,33 @@
         "Hit Mana"
       ]
     },
-    "Ruinous": {
-      "name": "Ruinous",
+    "Ruin": {
+      "name": "Ruin",
       "basicDesc": "Deal +total DMG.",
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Deal +1 total DMG."
+          "effect": "Deal 1 more total DMG."
         },
         {
           "pieces": 4,
-          "effect": "Deal +2 total DMG."
+          "effect": "Deal 2 more total DMG."
         },
         {
           "pieces": 6,
-          "effect": "Deal +3 total DMG."
+          "effect": "Deal 3 more total DMG."
         },
         {
           "pieces": 8,
-          "effect": "Deal +4 total DMG."
+          "effect": "Deal 4 more total DMG."
         },
         {
           "pieces": 10,
-          "effect": "Deal +5 total DMG."
+          "effect": "Deal 5 more total DMG."
         },
         {
           "pieces": 12,
-          "effect": "Deal +6 total DMG."
+          "effect": "Deal 6 more total DMG."
         }
       ],
       "tags": "Attacking, Increase DMG, Global DMG",
@@ -74995,27 +74989,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Take -1 total DMG."
+          "effect": "Take 1 less total DMG."
         },
         {
           "pieces": 4,
-          "effect": "Take -2 total DMG."
+          "effect": "Take 2 less total DMG."
         },
         {
           "pieces": 6,
-          "effect": "Take -3 total DMG."
+          "effect": "Take 3 less total DMG."
         },
         {
           "pieces": 8,
-          "effect": "Take -4 total DMG."
+          "effect": "Take 4 less total DMG."
         },
         {
           "pieces": 10,
-          "effect": "Take -5 total DMG."
+          "effect": "Take 5 less total DMG."
         },
         {
           "pieces": 12,
-          "effect": "Take -6 total DMG."
+          "effect": "Take 6 less total DMG."
         }
       ],
       "tags": "Take Hit, Reduce DMG Taken, Global DMG Reduction",
@@ -75238,8 +75232,8 @@
         "STR"
       ]
     },
-    "Primal": {
-      "name": "Primal",
+    "Wild": {
+      "name": "Wild",
       "basicDesc": "+HP. Deal +total DMG.",
       "tiers": [
         {
@@ -75604,27 +75598,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "+2 Luck. Take -1 total DMG."
+          "effect": "Luck +2. Take -1 total DMG."
         },
         {
           "pieces": 4,
-          "effect": "+4 Luck. Take -2 total DMG."
+          "effect": "Luck +4. Take -2 total DMG."
         },
         {
           "pieces": 6,
-          "effect": "+6 Luck. Take -3 total DMG."
+          "effect": "Luck +6. Take -3 total DMG."
         },
         {
           "pieces": 8,
-          "effect": "+8 Luck. Take -4 total DMG."
+          "effect": "Luck +8. Take -4 total DMG."
         },
         {
           "pieces": 10,
-          "effect": "+10 Luck. Take -5 total DMG."
+          "effect": "Luck +10. Take -5 total DMG."
         },
         {
           "pieces": 12,
-          "effect": "+12 Luck. Take -6 total DMG."
+          "effect": "Luck +12. Take -6 total DMG."
         }
       ],
       "tags": "Take Hit, Reduce DMG Taken, Luck, Global DMG Reduction, LUK Stack",
@@ -76354,8 +76348,8 @@
         "Increase DMG"
       ]
     },
-    "Savage": {
-      "name": "Savage",
+    "Berserk": {
+      "name": "Berserk",
       "basicDesc": "Deal +total DMG at low HP.",
       "tiers": [
         {
@@ -76468,27 +76462,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Deal +2 total DMG to low HP targets."
+          "effect": "Deal 2 more total DMG to low HP targets."
         },
         {
           "pieces": 4,
-          "effect": "Deal +4 total DMG to low HP targets."
+          "effect": "Deal 4 more total DMG to low HP targets."
         },
         {
           "pieces": 6,
-          "effect": "Deal +6 total DMG to low HP targets."
+          "effect": "Deal 6 more total DMG to low HP targets."
         },
         {
           "pieces": 8,
-          "effect": "Deal +8 total DMG to low HP targets."
+          "effect": "Deal 8 more total DMG to low HP targets."
         },
         {
           "pieces": 10,
-          "effect": "Deal +10 total DMG to low HP targets."
+          "effect": "Deal 10 more total DMG to low HP targets."
         },
         {
           "pieces": 12,
-          "effect": "Deal +12 total DMG to low HP targets."
+          "effect": "Deal 12 more total DMG to low HP targets."
         }
       ],
       "tags": "Enemy Low HP, Attacking, Increase DMG, Global DMG",
@@ -78249,8 +78243,8 @@
         "Bloodlust"
       ]
     },
-    "Vigilant": {
-      "name": "Vigilant",
+    "Vigilance": {
+      "name": "Vigilance",
       "basicDesc": "Gain Shield at turn start.",
       "tiers": [
         {
@@ -79964,8 +79958,8 @@
         "Growth"
       ]
     },
-    "Defiant": {
-      "name": "Defiant",
+    "Unyielding": {
+      "name": "Unyielding",
       "basicDesc": "Gain Faith after taking a hit.",
       "tiers": [
         {
@@ -80489,8 +80483,8 @@
         "Hinder"
       ]
     },
-    "Serene": {
-      "name": "Serene",
+    "Serenity": {
+      "name": "Serenity",
       "basicDesc": "Gain Cleanse after basic attack.",
       "tiers": [
         {
@@ -80699,8 +80693,8 @@
         "Shield"
       ]
     },
-    "Greedy": {
-      "name": "Greedy",
+    "Greed": {
+      "name": "Greed",
       "basicDesc": "Gain Haste after basic attack.",
       "tiers": [
         {
@@ -82134,8 +82128,8 @@
         "Decay"
       ]
     },
-    "Insane": {
-      "name": "Insane",
+    "Nightmare": {
+      "name": "Nightmare",
       "basicDesc": "Apply Fear to enemies after casting skill.",
       "tiers": [
         {
@@ -83009,8 +83003,8 @@
         "Decay"
       ]
     },
-    "Nightmare": {
-      "name": "Nightmare",
+    "Incubus": {
+      "name": "Incubus",
       "basicDesc": "Apply Fear to target after following up.",
       "tiers": [
         {
@@ -83114,7 +83108,7 @@
         "Chill"
       ]
     },
-    "Shatter#JN01503": {
+    "Shatter": {
       "name": "Shatter",
       "basicDesc": "Apply Vulnerable to target after following up.",
       "tiers": [
@@ -83989,8 +83983,8 @@
         "Slow"
       ]
     },
-    "Shatter#JN60204": {
-      "name": "Shatter",
+    "Crack": {
+      "name": "Crack",
       "basicDesc": "Apply Expose to target after countering.",
       "tiers": [
         {
@@ -84312,27 +84306,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Apply +1 stacks of debuffs."
+          "effect": "Apply 1 more stacks of debuffs."
         },
         {
           "pieces": 4,
-          "effect": "Apply +2 stacks of debuffs."
+          "effect": "Apply 2 more stacks of debuffs."
         },
         {
           "pieces": 6,
-          "effect": "Apply +3 stacks of debuffs."
+          "effect": "Apply 3 more stacks of debuffs."
         },
         {
           "pieces": 8,
-          "effect": "Apply +4 stacks of debuffs."
+          "effect": "Apply 4 more stacks of debuffs."
         },
         {
           "pieces": 10,
-          "effect": "Apply +5 stacks of debuffs."
+          "effect": "Apply 5 more stacks of debuffs."
         },
         {
           "pieces": 12,
-          "effect": "Apply +6 stacks of debuffs."
+          "effect": "Apply 6 more stacks of debuffs."
         }
       ],
       "tags": "Debuffs, Increase Stacks, Generic Effect",
@@ -84347,27 +84341,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Take -1 debuff stacks."
+          "effect": "-1 debuff stacks received."
         },
         {
           "pieces": 4,
-          "effect": "Take -2 debuff stacks."
+          "effect": "-2 debuff stacks received."
         },
         {
           "pieces": 6,
-          "effect": "Take -3 debuff stacks."
+          "effect": "-3 debuff stacks received."
         },
         {
           "pieces": 8,
-          "effect": "Take -4 debuff stacks."
+          "effect": "-4 debuff stacks received."
         },
         {
           "pieces": 10,
-          "effect": "Take -5 debuff stacks."
+          "effect": "-5 debuff stacks received."
         },
         {
           "pieces": 12,
-          "effect": "Take -6 debuff stacks."
+          "effect": "-6 debuff stacks received."
         }
       ],
       "tags": "Debuffs, Reduce Stacks, Generic Effect",
@@ -84490,27 +84484,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Apply +1 Cleanse stacks."
+          "effect": "Apply 1 more stacks of Cleanse."
         },
         {
           "pieces": 4,
-          "effect": "Apply +2 Cleanse stacks."
+          "effect": "Apply 2 more stacks of Cleanse."
         },
         {
           "pieces": 6,
-          "effect": "Apply +3 Cleanse stacks."
+          "effect": "Apply 3 more stacks of Cleanse."
         },
         {
           "pieces": 8,
-          "effect": "Apply +4 Cleanse stacks."
+          "effect": "Apply 4 more stacks of Cleanse."
         },
         {
           "pieces": 10,
-          "effect": "Apply +5 Cleanse stacks."
+          "effect": "Apply 5 more stacks of Cleanse."
         },
         {
           "pieces": 12,
-          "effect": "Apply +6 Cleanse stacks."
+          "effect": "Apply 6 more stacks of Cleanse."
         }
       ],
       "tags": "Cleanse, Increase Stacks, Cleanse Enemy, Cleanse Ally, Cleanse Self",
@@ -84659,8 +84653,8 @@
         "Increase Stacks"
       ]
     },
-    "Loyal": {
-      "name": "Loyal",
+    "Devotion": {
+      "name": "Devotion",
       "basicDesc": "Apply +Precision stacks.",
       "tiers": [
         {
@@ -84834,8 +84828,8 @@
         "Increase Stacks"
       ]
     },
-    "Resolute": {
-      "name": "Resolute",
+    "Firm": {
+      "name": "Firm",
       "basicDesc": "Apply +Faith stacks.",
       "tiers": [
         {
@@ -85295,27 +85289,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Take -2 stacks of Fear."
+          "effect": "Take 2 fewer stacks of Fear."
         },
         {
           "pieces": 4,
-          "effect": "Take -4 stacks of Fear."
+          "effect": "Take 4 fewer stacks of Fear."
         },
         {
           "pieces": 6,
-          "effect": "Take -6 stacks of Fear."
+          "effect": "Take 6 fewer stacks of Fear."
         },
         {
           "pieces": 8,
-          "effect": "Take -8 stacks of Fear."
+          "effect": "Take 8 fewer stacks of Fear."
         },
         {
           "pieces": 10,
-          "effect": "Take -10 stacks of Fear."
+          "effect": "Take 10 fewer stacks of Fear."
         },
         {
           "pieces": 12,
-          "effect": "Take -12 stacks of Fear."
+          "effect": "Take 12 fewer stacks of Fear."
         }
       ],
       "tags": "Fear, Reduce Stacks, Generic Effect",
@@ -85330,27 +85324,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Take -1 stacks of Stun."
+          "effect": "Take 1 fewer stacks of Stun."
         },
         {
           "pieces": 4,
-          "effect": "Take -2 stacks of Stun."
+          "effect": "Take 2 fewer stacks of Stun."
         },
         {
           "pieces": 6,
-          "effect": "Take -3 stacks of Stun."
+          "effect": "Take 3 fewer stacks of Stun."
         },
         {
           "pieces": 8,
-          "effect": "Take -4 stacks of Stun."
+          "effect": "Take 4 fewer stacks of Stun."
         },
         {
           "pieces": 10,
-          "effect": "Take -5 stacks of Stun."
+          "effect": "Take 5 fewer stacks of Stun."
         },
         {
           "pieces": 12,
-          "effect": "Take -6 stacks of Stun."
+          "effect": "Take 6 fewer stacks of Stun."
         }
       ],
       "tags": "Stun, Reduce Stacks, Generic Effect",
@@ -85365,27 +85359,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Take -2 stacks of Taunt."
+          "effect": "Take 2 fewer stacks of Taunt."
         },
         {
           "pieces": 4,
-          "effect": "Take -4 stacks of Taunt."
+          "effect": "Take 4 fewer stacks of Taunt."
         },
         {
           "pieces": 6,
-          "effect": "Take -6 stacks of Taunt."
+          "effect": "Take 6 fewer stacks of Taunt."
         },
         {
           "pieces": 8,
-          "effect": "Take -8 stacks of Taunt."
+          "effect": "Take 8 fewer stacks of Taunt."
         },
         {
           "pieces": 10,
-          "effect": "Take -10 stacks of Taunt."
+          "effect": "Take 10 fewer stacks of Taunt."
         },
         {
           "pieces": 12,
-          "effect": "Take -12 stacks of Taunt."
+          "effect": "Take 12 fewer stacks of Taunt."
         }
       ],
       "tags": "Taunt, Reduce Stacks, Generic Effect",
@@ -85400,27 +85394,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Take -2 stacks of Chill."
+          "effect": "Take 2 fewer stacks of Chill."
         },
         {
           "pieces": 4,
-          "effect": "Take -4 stacks of Chill."
+          "effect": "Take 4 fewer stacks of Chill."
         },
         {
           "pieces": 6,
-          "effect": "Take -6 stacks of Chill."
+          "effect": "Take 6 fewer stacks of Chill."
         },
         {
           "pieces": 8,
-          "effect": "Take -8 stacks of Chill."
+          "effect": "Take 8 fewer stacks of Chill."
         },
         {
           "pieces": 10,
-          "effect": "Take -10 stacks of Chill."
+          "effect": "Take 10 fewer stacks of Chill."
         },
         {
           "pieces": 12,
-          "effect": "Take -12 stacks of Chill."
+          "effect": "Take 12 fewer stacks of Chill."
         }
       ],
       "tags": "Chill, Reduce Stacks, Generic Effect",
@@ -85610,27 +85604,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Take -2 stacks of Hinder."
+          "effect": "Take 2 fewer stacks of Hinder."
         },
         {
           "pieces": 4,
-          "effect": "Take -4 stacks of Hinder."
+          "effect": "Take 4 fewer stacks of Hinder."
         },
         {
           "pieces": 6,
-          "effect": "Take -6 stacks of Hinder."
+          "effect": "Take 6 fewer stacks of Hinder."
         },
         {
           "pieces": 8,
-          "effect": "Take -8 stacks of Hinder."
+          "effect": "Take 8 fewer stacks of Hinder."
         },
         {
           "pieces": 10,
-          "effect": "Take -10 stacks of Hinder."
+          "effect": "Take 10 fewer stacks of Hinder."
         },
         {
           "pieces": 12,
-          "effect": "Take -12 stacks of Hinder."
+          "effect": "Take 12 fewer stacks of Hinder."
         }
       ],
       "tags": "Hinder, Reduce Stacks, Generic Effect",
@@ -86732,27 +86726,27 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Deal +2 total DMG when Weakness is exposed."
+          "effect": "Deal 2 more total DMG when Weakness is exposed."
         },
         {
           "pieces": 4,
-          "effect": "Deal +4 total DMG when Weakness is exposed."
+          "effect": "Deal 4 more total DMG when Weakness is exposed."
         },
         {
           "pieces": 6,
-          "effect": "Deal +6 total DMG when Weakness is exposed."
+          "effect": "Deal 6 more total DMG when Weakness is exposed."
         },
         {
           "pieces": 8,
-          "effect": "Deal +8 total DMG when Weakness is exposed."
+          "effect": "Deal 8 more total DMG when Weakness is exposed."
         },
         {
           "pieces": 10,
-          "effect": "Deal +10 total DMG when Weakness is exposed."
+          "effect": "Deal 10 more total DMG when Weakness is exposed."
         },
         {
           "pieces": 12,
-          "effect": "Deal +12 total DMG when Weakness is exposed."
+          "effect": "Deal 12 more total DMG when Weakness is exposed."
         }
       ],
       "tags": "Exposed, Attacking, Increase DMG, Global DMG",
@@ -87654,15 +87648,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Gain 1 Hit Mana but take 4 more total DMG."
+          "effect": "+1 Hit Mana but take +4 total DMG."
         },
         {
           "pieces": 3,
-          "effect": "Gain 2 Hit Mana but take 4 more total DMG."
+          "effect": "+2 Hit Mana but take +4 total DMG."
         },
         {
           "pieces": 6,
-          "effect": "Gain 3 Hit Mana but take 4 more total DMG."
+          "effect": "+3 Hit Mana but take +4 total DMG."
         }
       ],
       "tags": "Hit Mana, Generic Effect, Skill DMG Reduction",
@@ -91153,15 +91147,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Apply +1 stacks of Hinder at turn start."
+          "effect": "Apply 1 more stacks of Hinder at turn start."
         },
         {
           "pieces": 3,
-          "effect": "Apply +2 stacks of Hinder at turn start."
+          "effect": "Apply 2 more stacks of Hinder at turn start."
         },
         {
           "pieces": 6,
-          "effect": "Apply +3 stacks of Hinder at turn start."
+          "effect": "Apply 3 more stacks of Hinder at turn start."
         }
       ],
       "tags": "Turn Start, Hinder, Increase Stacks, Hinder-Related",
@@ -92097,8 +92091,8 @@
         "HP Loss"
       ]
     },
-    "Frostfang Bolts": {
-      "name": "Frostfang Bolts",
+    "Frost Fang Arrow": {
+      "name": "Frost Fang Arrow",
       "basicDesc": "Apply Chill per Follow-Up hit.",
       "tiers": [
         {
@@ -92211,8 +92205,8 @@
         "Reduce DMG Taken"
       ]
     },
-    "Sanity Loss": {
-      "name": "Sanity Loss",
+    "Sanity Lost": {
+      "name": "Sanity Lost",
       "basicDesc": "Gain Bloodlust and Taunt after taking DMG.",
       "tiers": [
         {
@@ -93325,7 +93319,7 @@
     },
     "Fatal Strike": {
       "name": "Fatal Strike",
-      "basicDesc": "Deal +total DMG to vulnerable targets.",
+      "basicDesc": "Deal +total DMG to targets with Vulnerable.",
       "tiers": [
         {
           "pieces": 1,
@@ -93827,8 +93821,8 @@
         "Increase DMG"
       ]
     },
-    "Stand Firm": {
-      "name": "Stand Firm",
+    "Stand Strong": {
+      "name": "Stand Strong",
       "basicDesc": "Deal +Counter DMG based on debuff count.",
       "tiers": [
         {
@@ -93927,8 +93921,8 @@
         "Increase DMG"
       ]
     },
-    "Swift Strike": {
-      "name": "Swift Strike",
+    "Speed Is Key": {
+      "name": "Speed Is Key",
       "basicDesc": "Deal +Follow-Up attacks & DMG while having Bloodlust.",
       "tiers": [
         {
@@ -94566,19 +94560,19 @@
     },
     "Nature Bond": {
       "name": "Nature Bond",
-      "basicDesc": "Apply +Growth stacks.",
+      "basicDesc": "Apply +stacks of Growth.",
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Apply 1 more stacks of Growth."
+          "effect": "Apply +1 stacks of Growth."
         },
         {
           "pieces": 3,
-          "effect": "Apply 2 more stacks of Growth."
+          "effect": "Apply +2 stacks of Growth."
         },
         {
           "pieces": 6,
-          "effect": "Apply 3 more stacks of Growth."
+          "effect": "Apply +3 stacks of Growth."
         }
       ],
       "tags": "Growth, Increase Stacks, Growth-Related",
@@ -94710,11 +94704,11 @@
       "tiers": [
         {
           "pieces": 2,
-          "effect": "Apply +4 stacks of all statuses."
+          "effect": "Apply 4 more stacks of all statuses."
         },
         {
           "pieces": 3,
-          "effect": "Apply +8 stacks of all statuses."
+          "effect": "Apply 8 more stacks of all statuses."
         }
       ],
       "tags": "All Status, Increase Stacks, Generic Effect",
@@ -94848,15 +94842,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Take -4 stacks of Chill."
+          "effect": "Take 4 fewer stacks of Chill."
         },
         {
           "pieces": 3,
-          "effect": "Take -8 stacks of Chill."
+          "effect": "Take 8 fewer stacks of Chill."
         },
         {
           "pieces": 6,
-          "effect": "Take -12 stacks of Chill."
+          "effect": "Take 12 fewer stacks of Chill."
         }
       ],
       "tags": "Chill, Reduce Stacks, Generic Effect",
@@ -94967,15 +94961,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Take -2 stacks of Hinder."
+          "effect": "Take 2 fewer stacks of Hinder."
         },
         {
           "pieces": 3,
-          "effect": "Take -4 stacks of Hinder."
+          "effect": "Take 4 fewer stacks of Hinder."
         },
         {
           "pieces": 6,
-          "effect": "Take -6 stacks of Hinder."
+          "effect": "Take 6 fewer stacks of Hinder."
         }
       ],
       "tags": "Hinder, Reduce Stacks, Generic Effect",
@@ -95061,15 +95055,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "All enemies take +1 stacks of Chill."
+          "effect": "All enemies take 1 more stacks of Chill."
         },
         {
           "pieces": 3,
-          "effect": "All enemies take +2 stacks of Chill."
+          "effect": "All enemies take 2 more stacks of Chill."
         },
         {
           "pieces": 6,
-          "effect": "All enemies take +3 stacks of Chill."
+          "effect": "All enemies take 3 more stacks of Chill."
         }
       ],
       "tags": "Chill, Increase Stacks, Chill-Related",
@@ -95130,15 +95124,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "All enemies take +1 stacks of Hinder."
+          "effect": "All enemies take 1 more stacks of Hinder."
         },
         {
           "pieces": 3,
-          "effect": "All enemies take +2 stacks of Hinder."
+          "effect": "All enemies take 2 more stacks of Hinder."
         },
         {
           "pieces": 6,
-          "effect": "All enemies take +3 stacks of Hinder."
+          "effect": "All enemies take 3 more stacks of Hinder."
         }
       ],
       "tags": "Hinder, Increase Stacks, Hinder-Related",
@@ -95153,15 +95147,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "All enemies take +1 stacks of Hinder."
+          "effect": "All enemies take 1 more stacks of Hinder."
         },
         {
           "pieces": 3,
-          "effect": "All enemies take +2 stacks of Hinder."
+          "effect": "All enemies take 2 more stacks of Hinder."
         },
         {
           "pieces": 6,
-          "effect": "All enemies take +3 stacks of Hinder."
+          "effect": "All enemies take 3 more stacks of Hinder."
         }
       ],
       "tags": "Hinder, Increase Stacks, Hinder-Related",
@@ -95286,8 +95280,8 @@
         "Increase Stacks"
       ]
     },
-    "Blood Boil": {
-      "name": "Blood Boil",
+    "Blood Boils": {
+      "name": "Blood Boils",
       "basicDesc": "Gain +Bloodlust stacks and take -Fear stacks.",
       "tiers": [
         {
@@ -96445,8 +96439,8 @@
         "HP Loss"
       ]
     },
-    "Deep Sea Sneak": {
-      "name": "Deep Sea Sneak",
+    "Deep Sea Lurk": {
+      "name": "Deep Sea Lurk",
       "basicDesc": "Gain +Action Mana on Ocean maps.",
       "tiers": [
         {
@@ -96503,8 +96497,8 @@
       "tags": "",
       "ftags": []
     },
-    "Bane Turn": {
-      "name": "Bane Turn",
+    "Turn Fortune": {
+      "name": "Turn Fortune",
       "basicDesc": "Some Luck affects DEF when Weakness is exposed.",
       "tiers": [
         {
@@ -96688,8 +96682,8 @@
         "Change Target"
       ]
     },
-    "Swift Arrows": {
-      "name": "Swift Arrows",
+    "Swift Arrow": {
+      "name": "Swift Arrow",
       "basicDesc": "Deal +Follow-Up attacks & DMG on successful attack.",
       "tiers": [
         {
@@ -96785,8 +96779,8 @@
         "Extra Targets"
       ]
     },
-    "Eternal Flame": {
-      "name": "Eternal Flame",
+    "Undying Flame": {
+      "name": "Undying Flame",
       "basicDesc": "Increases Burn effect cap on all enemies.",
       "tiers": [
         {
@@ -96852,7 +96846,7 @@
     },
     "Fear Reap": {
       "name": "Fear Reap",
-      "basicDesc": "Receive HP Gain after applying Fear.",
+      "basicDesc": "Gain HP after applying Fear.",
       "tiers": [
         {
           "pieces": 1,
@@ -97082,8 +97076,8 @@
         "Burn"
       ]
     },
-    "First Mover": {
-      "name": "First Mover",
+    "First Strike": {
+      "name": "First Strike",
       "basicDesc": "Apply +stacks of Burn after acting first each turn.",
       "tiers": [
         {
@@ -97732,15 +97726,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Deal 1 more total DMG to high HP targets."
+          "effect": "Deal +1 total DMG to high HP targets."
         },
         {
           "pieces": 3,
-          "effect": "Deal 2 more total DMG to high HP targets."
+          "effect": "Deal +2 total DMG to high HP targets."
         },
         {
           "pieces": 6,
-          "effect": "Deal 3 more total DMG to high HP targets."
+          "effect": "Deal +3 total DMG to high HP targets."
         }
       ],
       "tags": "Enemy High HP, Attacking, Increase DMG",
@@ -97779,15 +97773,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Take 2 fewer stacks of Slow."
+          "effect": "Take -2 Slow stacks."
         },
         {
           "pieces": 3,
-          "effect": "Take 4 fewer stacks of Slow."
+          "effect": "Take -4 Slow stacks."
         },
         {
           "pieces": 6,
-          "effect": "Take 6 fewer stacks of Slow."
+          "effect": "Take -6 Slow stacks."
         }
       ],
       "tags": "Slow, Reduce Stacks",
@@ -97872,15 +97866,15 @@
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Take 4 fewer stacks of Burn."
+          "effect": "Take -4 Burn stacks."
         },
         {
           "pieces": 3,
-          "effect": "Take 8 fewer stacks of Burn."
+          "effect": "Take -8 Burn stacks."
         },
         {
           "pieces": 6,
-          "effect": "Take 12 fewer stacks of Burn."
+          "effect": "Take -12 Burn stacks."
         }
       ],
       "tags": "Burn, Reduce Stacks",
@@ -98345,7 +98339,7 @@
     },
     "Desert Sovereign": {
       "name": "Desert Sovereign",
-      "basicDesc": "Deal +Skill DMG after casting skill.",
+      "basicDesc": "Deal +Skill DMG after casting a skill.",
       "tiers": [
         {
           "pieces": 1,
@@ -99139,7 +99133,7 @@
           "effect": "Deal +3 total DMG after taking Burn. Deactivates when not afflicted with Burn."
         }
       ],
-      "tags": "Burn, Countering, Increase DMG, Counter DMG, Normal Attack",
+      "tags": "Burn, Countering, Increase DMG, Counter DMG, Basic Attack",
       "ftags": [
         "Burn",
         "Countering",
@@ -99894,19 +99888,19 @@
     },
     "Antimagic Force": {
       "name": "Antimagic Force",
-      "basicDesc": "Apply Decay to targets after basic attacks.",
+      "basicDesc": "Apply Decay to targets after Basic Attack.",
       "tiers": [
         {
           "pieces": 1,
-          "effect": "Apply 6 stacks of Decay to target after a basic attack."
+          "effect": "Apply 6 stacks of Decay to target after Basic Attack."
         },
         {
           "pieces": 3,
-          "effect": "Apply 12 stacks of Decay to target after a basic attack."
+          "effect": "Apply 12 stacks of Decay to target after Basic Attack."
         },
         {
           "pieces": 6,
-          "effect": "Apply 18 stacks of Decay to target after a basic attack."
+          "effect": "Apply 18 stacks of Decay to target after Basic Attack."
         }
       ],
       "tags": "Basic Attack, Decay, Decay-Related",
@@ -100213,8 +100207,8 @@
         "Soothe"
       ]
     },
-    "Water Absorb": {
-      "name": "Water Absorb",
+    "Aqua Siphon": {
+      "name": "Aqua Siphon",
       "basicDesc": "+Total HP Restored to self while having Soothe.",
       "tiers": [
         {

@@ -81,7 +81,7 @@
           "diff_color": "#10b981",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Hold Breath"
           ]
         },
@@ -181,7 +181,7 @@
           "diff_color": "#3b82f6",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Hold Breath"
           ]
         },
@@ -261,7 +261,7 @@
           "diff_color": "#f59e0b",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Ammo Up"
           ]
         },
@@ -301,7 +301,7 @@
           "diff_color": "#f59e0b",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Hold Breath"
           ]
         },
@@ -461,7 +461,7 @@
           "diff_color": "#ef4444",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Ammo Up"
           ]
         },
@@ -501,7 +501,7 @@
           "diff_color": "#ef4444",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Ammo Up"
           ]
         },
@@ -589,7 +589,7 @@
           "bonds": [
             "Wildfire",
             "Incinerate",
-            "Eternal Flame"
+            "Undying Flame"
           ]
         },
         {
@@ -1194,8 +1194,8 @@
           "diff_name": "Easy",
           "diff_color": "#10b981",
           "bonds": [
-            "Savage",
-            "Primal",
+            "Berserk",
+            "Wild",
             "Total Madness"
           ]
         },
@@ -1374,8 +1374,8 @@
           "diff_name": "Easy",
           "diff_color": "#10b981",
           "bonds": [
-            "Savage",
-            "Primal",
+            "Berserk",
+            "Wild",
             "Total Madness"
           ]
         },
@@ -1394,8 +1394,8 @@
           "diff_name": "Normal",
           "diff_color": "#3b82f6",
           "bonds": [
-            "Savage",
-            "Primal",
+            "Berserk",
+            "Wild",
             "Total Madness"
           ]
         },
@@ -1615,7 +1615,7 @@
           "diff_color": "#f59e0b",
           "bonds": [
             "Strength",
-            "Primal",
+            "Wild",
             "Beast Remnant"
           ]
         },
@@ -1635,7 +1635,7 @@
           "diff_color": "#f59e0b",
           "bonds": [
             "Strength",
-            "Primal",
+            "Wild",
             "Beast Remnant"
           ]
         },
@@ -1675,7 +1675,7 @@
           "diff_color": "#f59e0b",
           "bonds": [
             "Strength",
-            "Primal",
+            "Wild",
             "Beast Remnant"
           ]
         },
@@ -4271,7 +4271,7 @@
           "bonds": [
             "Manipulate",
             "Stalwart",
-            "Stand Firm"
+            "Stand Strong"
           ]
         },
         {
@@ -4371,7 +4371,7 @@
           "bonds": [
             "Manipulate",
             "Stalwart",
-            "Stand Firm"
+            "Stand Strong"
           ]
         },
         {
@@ -4471,7 +4471,7 @@
           "bonds": [
             "Manipulate",
             "Stalwart",
-            "Stand Firm"
+            "Stand Strong"
           ]
         },
         {
@@ -5810,8 +5810,8 @@
           "diff_name": "Easy",
           "diff_color": "#10b981",
           "bonds": [
-            "Defiant",
-            "Resolute",
+            "Unyielding",
+            "Firm",
             "Tenacious Force"
           ]
         },
@@ -5850,8 +5850,8 @@
           "diff_name": "Easy",
           "diff_color": "#10b981",
           "bonds": [
-            "Defiant",
-            "Resolute",
+            "Unyielding",
+            "Firm",
             "Tenacious Force"
           ]
         },
@@ -5870,8 +5870,8 @@
           "diff_name": "Easy",
           "diff_color": "#10b981",
           "bonds": [
-            "Defiant",
-            "Resolute",
+            "Unyielding",
+            "Firm",
             "Tenacious Force"
           ]
         },
@@ -6110,8 +6110,8 @@
           "diff_name": "Hard",
           "diff_color": "#f59e0b",
           "bonds": [
-            "Defiant",
-            "Resolute",
+            "Unyielding",
+            "Firm",
             "Holy Sanctuary"
           ]
         },
@@ -6150,8 +6150,8 @@
           "diff_name": "Hard",
           "diff_color": "#f59e0b",
           "bonds": [
-            "Defiant",
-            "Resolute",
+            "Unyielding",
+            "Firm",
             "Holy Sanctuary"
           ]
         },
@@ -6190,8 +6190,8 @@
           "diff_name": "Hard",
           "diff_color": "#f59e0b",
           "bonds": [
-            "Defiant",
-            "Resolute",
+            "Unyielding",
+            "Firm",
             "Holy Radiance"
           ]
         },
@@ -6250,8 +6250,8 @@
           "diff_name": "Hard",
           "diff_color": "#f59e0b",
           "bonds": [
-            "Defiant",
-            "Resolute",
+            "Unyielding",
+            "Firm",
             "Holy Radiance"
           ]
         },
@@ -6270,8 +6270,8 @@
           "diff_name": "Hard",
           "diff_color": "#f59e0b",
           "bonds": [
-            "Defiant",
-            "Resolute",
+            "Unyielding",
+            "Firm",
             "Holy Sanctuary"
           ]
         },
@@ -6290,8 +6290,8 @@
           "diff_name": "Extreme",
           "diff_color": "#ef4444",
           "bonds": [
-            "Defiant",
-            "Resolute",
+            "Unyielding",
+            "Firm",
             "Holy Radiance"
           ]
         }
@@ -7044,7 +7044,7 @@
           "diff_name": "Easy",
           "diff_color": "#10b981",
           "bonds": [
-            "Vigilant",
+            "Vigilance",
             "Guard",
             "Magma Body"
           ]
@@ -7104,7 +7104,7 @@
           "diff_name": "Easy",
           "diff_color": "#10b981",
           "bonds": [
-            "Vigilant",
+            "Vigilance",
             "Guard",
             "Magma Body"
           ]
@@ -7124,7 +7124,7 @@
           "diff_name": "Easy",
           "diff_color": "#10b981",
           "bonds": [
-            "Vigilant",
+            "Vigilance",
             "Guard",
             "Magma Body"
           ]
@@ -7204,7 +7204,7 @@
           "diff_name": "Easy",
           "diff_color": "#10b981",
           "bonds": [
-            "Vigilant",
+            "Vigilance",
             "Guard",
             "Magma Buildup"
           ]
@@ -7344,7 +7344,7 @@
           "diff_name": "Normal",
           "diff_color": "#3b82f6",
           "bonds": [
-            "Vigilant",
+            "Vigilance",
             "Guard",
             "Magma Buildup"
           ]
@@ -7444,7 +7444,7 @@
           "diff_name": "Normal",
           "diff_color": "#3b82f6",
           "bonds": [
-            "Vigilant",
+            "Vigilance",
             "Guard",
             "Magma Buildup"
           ]
@@ -7553,7 +7553,7 @@
     },
     {
       "map_cn": "枯木丛林",
-      "map_en": "Deadwood Jungle",
+      "map_en": "Withered Timberland",
       "item_count": 34,
       "items": [
         {
@@ -9633,7 +9633,7 @@
           "diff_color": "#ef4444",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Eye of the Divine Eagle"
           ]
         },
@@ -10013,7 +10013,7 @@
           "diff_color": "#3b82f6",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Covert Sniper"
           ]
         },
@@ -10253,7 +10253,7 @@
           "diff_color": "#f59e0b",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Covert Sniper"
           ]
         },
@@ -10273,7 +10273,7 @@
           "diff_color": "#f59e0b",
           "bonds": [
             "Huntress",
-            "Loyal",
+            "Devotion",
             "Covert Sniper"
           ]
         },

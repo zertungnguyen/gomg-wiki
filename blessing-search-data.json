@@ -3198,8 +3198,8 @@
       "step": "C",
       "pc": 1,
       "weight": 5000,
-      "effect": "Deal 25 more total DMG to targets with Weakness exposed.",
-      "effectTpl": "Deal {0} more total DMG to targets with Weakness exposed.",
+      "effect": "Deal 25 more total DMG to targets with Weakness Exposed.",
+      "effectTpl": "Deal {0} more total DMG to targets with Weakness Exposed.",
       "valueDivisors": [
         4,
         0,
@@ -3350,8 +3350,8 @@
       "step": "C",
       "pc": 1,
       "weight": 5000,
-      "effect": "Deal 20 more total DMG to targets with Weakness exposed.",
-      "effectTpl": "Deal {0} more total DMG to targets with Weakness exposed.",
+      "effect": "Deal 20 more total DMG to targets with Weakness Exposed.",
+      "effectTpl": "Deal {0} more total DMG to targets with Weakness Exposed.",
       "valueDivisors": [
         5,
         0,
@@ -3844,8 +3844,8 @@
       "step": "C",
       "pc": 0,
       "weight": 1250,
-      "effect": "+2 Counter Range.",
-      "effectTpl": "+{0} Counter Range.",
+      "effect": "+2 Counter range.",
+      "effectTpl": "+{0} Counter range.",
       "valueDivisors": [
         50,
         0,
@@ -3863,8 +3863,8 @@
       "step": "C",
       "pc": 0,
       "weight": 0,
-      "effect": "HP Loss effects cannot cause defeat.",
-      "effectTpl": "HP Loss effects cannot cause defeat.",
+      "effect": "Cannot be defeated by HP Loss effects.",
+      "effectTpl": "Cannot be defeated by HP Loss effects.",
       "valueDivisors": [
         0,
         0,

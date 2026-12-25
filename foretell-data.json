@@ -287,17 +287,6 @@
       "min_diff": 21
     },
     {
-      "id": "YY00022_003",
-      "name": "Elf",
-      "name_cn": "精灵",
-      "step": "A",
-      "weight": 2000,
-      "area": "Any",
-      "duration": "1-3",
-      "effect": "Multi-tile rewards include at least 1 Ryms.",
-      "min_diff": 21
-    },
-    {
       "id": "YY00013_004",
       "name": "Elite",
       "name_cn": "强敌",
@@ -383,6 +372,17 @@
       "area": "Any",
       "duration": "1-3",
       "effect": "At least 1 Jewels from multi-tile rewards.",
+      "min_diff": 21
+    },
+    {
+      "id": "YY00022_003",
+      "name": "Spirits",
+      "name_cn": "精灵",
+      "step": "A",
+      "weight": 2000,
+      "area": "Any",
+      "duration": "1-3",
+      "effect": "Multi-tile rewards include at least 1 Ryms.",
       "min_diff": 21
     },
     {
