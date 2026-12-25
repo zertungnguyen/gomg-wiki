@@ -421,6 +421,45 @@
 <p>Luck gained during a battle does not count: the in-game text says "non-combat".</p>
 <h3 id="rerolling-at-point-20">Rerolling at Point 20</h3>
 <p>In-game text: "Rolling above 20 increases Gear drops by 1. Reroll anyway?" So a Clover spent when the die already shows 20 adds <strong>+1 gear drop</strong>. Not known: how many times this can be repeated in one battle.</p>
+<h2 id="blitz">Blitz</h2>
+<p>A Blitz skips the battles of a stage. Its rewards come from the server in one reply, and the reward screen has no Fate Die to reroll.</p>
+<p>The game data caps the die of a skipped battle by the stage's difficulty:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th style="text-align: right;">Highest Point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>21–30</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>31–40</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>41–50</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>51–60</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>61 and up</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The client code for a skipped battle rolls the die with the weights of the table at the top, without the faces above the cap, and picks the drops by the rules under "Drop tier priority". Nothing in the current client calls that code: the server rolls the rewards of a Blitz. So the cap is in the game data, but it is not confirmed for the live game.</p>
+<p>If the server applies the cap, a skipped battle below difficulty 41 gives 1 gear and no rune, and Point 20 can come up only from difficulty 61.</p>
 <h2 id="strategy-implications">Strategy implications</h2>
 <ul>
 <li><strong>The number of drops only grows from Point 16.</strong> Points 1–15 all give 1 gear and no rune. On the reroll assumption above, the first reroll lands at 12–13 on average and reaches 16 or more about 29% of the time.</li>
@@ -430,8 +469,8 @@
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>
-<li>Game code: <code>BattleResultPanel.GenerateDroppingItemsByDice</code>, <code>BattleResultPanel.Reroll</code>, <code>WeightTableHelper.GetBattleDice</code></li>
-<li>Table: <code>DiceDataTable</code></li>
+<li>Game code: <code>BattleResultPanel.GenerateDroppingItemsByDice</code>, <code>BattleResultPanel.Reroll</code>, <code>WeightTableHelper.GetBattleDice</code>, <code>MapSkipPanel.SkipBattleEvent</code></li>
+<li>Tables: <code>DiceDataTable</code>, <code>DifficultySpecDataTable</code> (column <code>SkipMaxDice</code>)</li>
 <li>In-game text: Luck description, Fate Die reroll prompts</li>
 </ul>
 </div>

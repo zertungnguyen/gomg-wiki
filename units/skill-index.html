@@ -34,9 +34,8 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Units</a><span aria-hidden="true">/</span><span aria-current="page">Skill Index — Active Skills (230 units)</span></nav>
 <div class="prose">
 <h1 id="skill-index-active-skills-230-units">Skill Index — Active Skills (230 units)</h1>
-<p><em>Auto-generated from <code>RoleDataTable</code> + <code>UniqueDataTable</code>. Re-run with <code>py visualise-session/tools/generate_skill_index.py</code> after a datamine pull.</em></p>
 <blockquote>
-<p><strong>Where the text comes from:</strong> each description is the skill's <code>Description_EN</code> in <code>UniqueDataTable</code>, word for word, with that skill's own numbers filled in (bold). A description shown as <code>[CN: …]</code> has no English text in the game files yet. Tags are derived from the wording of the description, not from the numbers.</p>
+<p><strong>Where the text comes from:</strong> each description is the game's own English text of the skill, word for word, with that skill's numbers filled in (bold). A description shown as <code>[CN: …]</code> has no English text in the game files yet. Tags are derived from the wording of the description, not from the numbers.</p>
 </blockquote>
 <h2 id="tag-taxonomy">Tag taxonomy</h2>
 <div class="table-wrap"><table>
@@ -51,7 +50,7 @@
 <tr>
 <td><code class="nowrap">ST</code></td>
 <td>Targets a single enemy (front/back/mid/lowest-HP/highest-ATK/etc.).</td>
-<td>Targets the front enemy first | Targets the back enemy first | Targets the mid enemy first | Targets the nearest <code class="nowrap">{0}</code> enemies first | Targets the enemy with [the] (lowest|highest|most)</td>
+<td>Targets the front enemy first | Targets the back enemy first | Targets the mid enemy first | Targets the nearest N enemies first | Targets the enemy with [the] (lowest|highest|most)</td>
 </tr>
 <tr>
 <td><code class="nowrap">AoE</code></td>
@@ -66,12 +65,12 @@
 <tr>
 <td><code class="nowrap">Self</code></td>
 <td>Effect is solely on the caster (self-heal or self-buff, no ally/enemy targeting).</td>
-<td>Restores <code class="nowrap">{2}</code> HP [no ally qualifier] | herself <code class="nowrap">{2}</code> HP | gains <code class="nowrap">{N}</code> stacks of X (caster only)</td>
+<td>Restores N HP [no ally qualifier] | herself N HP | gains N stacks of X (caster only)</td>
 </tr>
 <tr>
 <td><code class="nowrap">Multi-Hit</code></td>
 <td>Deals several hits in one cast, each a separate damage instance.</td>
-<td>Deals <code class="nowrap">{1}</code> hits of <code class="nowrap">{2}</code> DMG | dealing <code class="nowrap">{1}</code> hits of <code class="nowrap">{2}</code> DMG</td>
+<td>Deals N hits of N DMG | dealing N hits of N DMG</td>
 </tr>
 <tr>
 <td><code class="nowrap">No-Damage</code></td>
@@ -81,7 +80,7 @@
 <tr>
 <td><code class="nowrap">Heal</code></td>
 <td>Restores HP to any target (self, single ally, or all allies).</td>
-<td>Restores <code class="nowrap">{2}</code> HP | restoring <code class="nowrap">{2}</code> HP | restores <code class="nowrap">{2}</code> HP <code class="nowrap">{1}</code> times | restoring <code class="nowrap">{1}</code> times <code class="nowrap">{2}</code> HP</td>
+<td>Restores N HP | restoring N HP | restores N HP N times | restoring N times N HP</td>
 </tr>
 <tr>
 <td><code class="nowrap">Shield</code></td>
@@ -101,7 +100,7 @@
 <tr>
 <td><code class="nowrap">Follow-Up</code></td>
 <td>Grants Follow-Up attacks or buffs Follow-Up damage.</td>
-<td>Follow-Up attacks | Follow-Up DMG | instances for the next <code class="nowrap">{N}</code> Follow-Ups</td>
+<td>Follow-Up attacks | Follow-Up DMG | instances for the next N Follow-Ups</td>
 </tr>
 <tr>
 <td><code class="nowrap">Counter</code></td>
@@ -111,12 +110,12 @@
 <tr>
 <td><code class="nowrap">Cleanse</code></td>
 <td>Applies Cleanse stacks (debuff removal) to self or allies.</td>
-<td>stacks of Cleanse | applying <code class="nowrap">{N}</code> stacks of Cleanse</td>
+<td>stacks of Cleanse | applying N stacks of Cleanse</td>
 </tr>
 <tr>
 <td><code class="nowrap">Debuff</code></td>
 <td>Applies any negative status stack to enemies: Expose, Hinder, Vulnerable, Nullify, Lure, Shock, Burn, Chill, Fear, Taunt, Slow, Stun.</td>
-<td>applies <code class="nowrap">{N}</code> stacks of <debuff> | applying <code class="nowrap">{N}</code> stacks of <debuff></td>
+<td>applies N stacks of <debuff> | applying N stacks of <debuff></td>
 </tr>
 <tr>
 <td><code class="nowrap">Control</code></td>
@@ -126,12 +125,12 @@
 <tr>
 <td><code class="nowrap">DoT</code></td>
 <td>Causes ongoing HP loss (target loses HP per Hinder stacks, HP drain per hit, Burn HP loss at max stacks, etc.).</td>
-<td>loses <code class="nowrap">{N}</code> HP per | loses HP equal | loses <code class="nowrap">{5}</code> HP | HP equal to <code class="nowrap">{4}</code>% of Hinder</td>
+<td>loses N HP per | loses HP equal | loses N HP | HP equal to N% of Hinder</td>
 </tr>
 <tr>
 <td><code class="nowrap">Conditional</code></td>
 <td>Has a conditional bonus: 'if' clause (HP%, shield, exposed weakness), or 'For every X' scaling rider that gates a bonus damage/effect.</td>
-<td>If the target has | If her | Deals + DMG if | For every <code class="nowrap">{N}</code> stacks | Deals double DMG to | at low HP</td>
+<td>If the target has | If her | Deals + DMG if | For every N stacks | Deals double DMG to | at low HP</td>
 </tr>
 <tr>
 <td><code class="nowrap">Summon</code></td>
@@ -141,7 +140,7 @@
 <tr>
 <td><code class="nowrap">Self-Buff</code></td>
 <td>Grants stacks or stats only to the caster (increases basic attack, gains stacks with no ally qualifier, buff applies to self not the team).</td>
-<td>increases basic attack targets | increases own | gains <code class="nowrap">{N}</code> stacks of X (self, no ally)</td>
+<td>increases basic attack targets | increases own | gains N stacks of X (self, no ally)</td>
 </tr>
 </tbody>
 </table></div>

@@ -34,7 +34,8 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Mechanics</a><span aria-hidden="true">/</span><span aria-current="page">Stat Calculation Pipeline</span></nav>
 <div class="prose">
 <h1 id="stat-calculation-pipeline">Stat Calculation Pipeline</h1>
-<p><strong>How a unit's displayed stat (HP / STR / SPI / DEX / SPD / Tough / Luck / Mana) is computed at runtime.</strong></p>
+<p><strong>How a unit's displayed stat (HP / STR / SPI / AGI / SPD / Tough / Luck / Mana) is computed at runtime.</strong></p>
+<p>Stat names on this page are the ones the game shows. In the game tables HP is the <code>CONS</code> column, SPI the <code>INT</code> column and AGI the <code>DEX</code> column.</p>
 <p>The base stats were checked against the running game for 8 units, and all matched. The final stats were checked for one unit, Shadow Dragoness, and matched too.</p>
 <h2 id="tldr-7-layer-additive-pipeline">TL;DR — 7-layer additive pipeline</h2>
 <pre><code>FINAL = LegalTrim(
@@ -76,7 +77,7 @@ STR = Σ axes.InitialSTR + (axes.initialAttack if Class.attack==STR)
                         + (axes.initialDefence if Class.defence==STR)
                         + (axes.initialWeak if Class.weakness==STR)
 SPI = same pattern with SPI
-DEX = same pattern with DEX
+AGI = same pattern with AGI
 </code></pre>
 <p>The combat-stat dispatch uses <code>BattleHelper.GetAttackingAttr(Class)</code> / <code>GetDefendingAttr</code> / <code>GetWeaknessAttr</code>:</p>
 <div class="table-wrap"><table>
@@ -93,17 +94,17 @@ DEX = same pattern with DEX
 <td>Warrior</td>
 <td>STR</td>
 <td>SPI</td>
-<td>DEX</td>
+<td>AGI</td>
 </tr>
 <tr>
 <td>Mage</td>
 <td>SPI</td>
-<td>DEX</td>
+<td>AGI</td>
 <td>STR</td>
 </tr>
 <tr>
 <td>Archer</td>
-<td>DEX</td>
+<td>AGI</td>
 <td>STR</td>
 <td>SPI</td>
 </tr>
@@ -111,7 +112,7 @@ DEX = same pattern with DEX
 <td>Priest</td>
 <td>SPI</td>
 <td>STR</td>
-<td>DEX</td>
+<td>AGI</td>
 </tr>
 </tbody>
 </table></div>
@@ -144,7 +145,7 @@ DEX = same pattern with DEX
 <pre><code>attr.CONS  = equip.data.CONS
 attr.STR   = equip.data.STR
 attr.SPI   = equip.data.SPI
-attr.DEX   = equip.data.DEX
+attr.AGI   = equip.data.AGI
 attr.SPD   = equip.data.SPD
 attr.Luck  = equip.data.Luck
 attr.Tough = equip.data.Tough
@@ -222,7 +223,7 @@ for i in range(equip.star * n):
 </code></pre>
 <p><strong>Only 4 stats are clamped.</strong> Notable consequences:</p>
 <ul>
-<li><strong>STR / SPI / DEX / SPD / Luck / ActionMagic / HitMagic</strong> can go arbitrarily negative. One boss, M21204, ended with <code>SPD = -52</code> — game proceeds normally with negative SPD (likely interpreted as "very slow / acts last" in turn-order code).</li>
+<li><strong>STR / SPI / AGI / SPD / Luck / ActionMagic / HitMagic</strong> can go arbitrarily negative. One boss, M21204, ended with <code>SPD = -52</code> — game proceeds normally with negative SPD (likely interpreted as "very slow / acts last" in turn-order code).</li>
 <li><strong>CONS / Tough</strong> clamp to <strong>1</strong>, not 0. The game's combat logic separately tracks "alive" — a unit can never be brought to 0 HP via Attr math alone; combat damage must explicitly reduce HP via <code>LoseLife</code>.</li>
 <li><strong>MaxMagic = 1 floor</strong> prevents division by zero in mana-percent formulas.</li>
 <li><strong>InitialMagic = 0 floor</strong> means a unit can never start a battle with negative mana, but can end up with 0 (already does for non-Mages).</li>
@@ -240,7 +241,7 @@ for i in range(equip.star * n):
 <li>
 <p><strong>Insight Relic adds a modest spread of stats</strong> (typical: ~30-50 total points across 4-6 stats):</p>
 <ul>
-<li>CONS +0..+16, SPI +2..+20, DEX 0..+6, SPD 0..+16, Tough +4..+8, Luck +4..+12.</li>
+<li>CONS +0..+16, SPI +2..+20, AGI 0..+6, SPD 0..+16, Tough +4..+8, Luck +4..+12.</li>
 <li>Notable: Luck/SPD/Tough are stats poorly served by bonds/talents — Insight is the main player-side source for these.</li>
 </ul>
 </li>
@@ -252,12 +253,12 @@ for i in range(equip.star * n):
 <ul>
 <li>ExtraCONS ≈ 600 in level+Pass2 layer for current difficulty</li>
 <li>ExtraATK ≈ 370 (routed to Class's attack stat — SPI for Mage M23201)</li>
-<li>ExtraDEF ≈ 200 (routed to defense stat — DEX for Mage)</li>
+<li>ExtraDEF ≈ 200 (routed to defense stat — AGI for Mage)</li>
 <li>ExtraWEK ≈ 150 (routed to weakness stat — STR for Mage)</li>
 <li>These are flat per-tier scaling, not multiplicative.</li>
 </ul>
 <p><strong>Map/Prefix debuff visible</strong> — both enemies show identical <code>-84 SPD</code> in Pass1, regardless of unit type. Likely a map-effect modifier applied to all enemies on this map (or a shared <code>Sluggish</code>-type prefix).</p>
-<p><strong>LegalTrim is selective.</strong> M21204 ended with <code>SPD = -52</code> (negative!) despite the call to LegalTrim — the limits apply only to the four stats listed in Stage 6 (CONS, Tough, Max Mana, Starting Mana), not to SPD/STR/SPI/DEX. Not known: why another enemy, M23201, ended at <code>SPD = 0</code> instead of -24.</p>
+<p><strong>LegalTrim is selective.</strong> M21204 ended with <code>SPD = -52</code> (negative!) despite the call to LegalTrim — the limits apply only to the four stats listed in Stage 6 (CONS, Tough, Max Mana, Starting Mana), not to SPD/STR/SPI/AGI. Not known: why another enemy, M23201, ended at <code>SPD = 0</code> instead of -24.</p>
 <p><strong>Pass 3 (<code>ChangeAttrFinal</code>) modifiers are rare but strong.</strong> Only 1 of 4 player units had any Pass3 contribution (<code>Luck +24</code>). Most talents/bonds register in Pass 1 or 2. For enemies, Pass 3 is dominated by <code>BossConsBuff</code>.</p>
 <h3 id="edge-cases">Edge cases</h3>
 <p><strong>Dummy tutorial unit has +1002 CONS modifier from somewhere.</strong> Dummy showed BASE=16 CONS but FINAL=1018. Some hidden tutorial-only bond/relic gives Dummy effectively infinite HP — "tutorial scaling", not a normal modifier source.</p>
