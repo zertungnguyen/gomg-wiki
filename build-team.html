@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team builder - GMG Wiki</title>
-<meta name="description" content="Plan a Guild of Monster Girls team of up to three units with gear, talents, borrowed passives, runes and jewels, and see the gear stats and active set bonds.">
+<meta name="description" content="Plan a Guild of Monster Girls team of up to three units with gear, talents, borrowed passives, runes and jewels, and see the gear stats and set bonds at each piece&#x27;s stars and Legacy.">
 <meta property="og:title" content="Team builder - GMG Wiki">
-<meta property="og:description" content="Plan a Guild of Monster Girls team of up to three units with gear, talents, borrowed passives, runes and jewels, and see the gear stats and active set bonds.">
+<meta property="og:description" content="Plan a Guild of Monster Girls team of up to three units with gear, talents, borrowed passives, runes and jewels, and see the gear stats and set bonds at each piece&#x27;s stars and Legacy.">
 <meta property="og:site_name" content="GMG Wiki">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://gomg-wiki.pages.dev/build-team">
+<meta property="og:url" content="https://gomg-wiki.pages.dev/build-team">
+<meta property="og:image" content="https://gomg-wiki.pages.dev/assets/site/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GMG Wiki, the Guild of Monster Girls wiki">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f1f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12111b" media="(prefers-color-scheme: dark)">
@@ -115,7 +122,7 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
 <div class="app">
 <nav class="sidenav" id="sitenav" aria-label="Site">
 <div class="sidenav-head"><a class="brand" href="index.html"><svg viewBox="0 0 17 10" width="51" height="30" shape-rendering="crispEdges" role="img" aria-label="GMG" focusable="false"><g class="logo-ink"><rect x="1" y="0" width="3" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></g><rect class="logo-gold" x="0" y="8" width="17" height="1"/><rect class="logo-shade" x="0" y="9" width="17" height="1"/></svg><span>Wiki</span></a><button class="icon-btn" id="navHide" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 3.5v11M12 7l-2 2 2 2"/></svg></button></div>
-<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html" aria-current="page">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
+<div class="nav-scroll"><div class="nav-group"><h2 id="navg0">Units</h2><ul aria-labelledby="navg0"><li><a href="gacha-optimizer.html">Recruit optimizer</a></li><li><a href="units/index.html">Unit list</a></li><li><a href="search-unit.html">Unit search</a></li><li><a href="build-team.html" aria-current="page">Team builder</a></li><li><a href="keywords/index.html">Keywords</a></li></ul></div><div class="nav-group"><h2 id="navg1">Talents</h2><ul aria-labelledby="navg1"><li><a href="search-talent.html">Talent search</a></li><li><a href="search-talent-new.html">Talent text search</a></li><li><a href="talent-simulator.html">Reroll simulator</a></li><li><a href="talent-manage.html">My talents</a></li></ul></div><div class="nav-group"><h2 id="navg2">Gear</h2><ul aria-labelledby="navg2"><li><a href="search-gear.html">Gear search</a></li><li><a href="gear-drop-rates.html">Drop rates</a></li><li><a href="search-runes.html">Runes</a></li><li><a href="search-godstone.html">Jewels</a></li></ul></div><div class="nav-group"><h2 id="navg3">Guild</h2><ul aria-labelledby="navg3"><li><a href="search-blessing.html">Blessings</a></li><li><a href="search-limes.html">Ryms</a></li><li><a href="search-vault.html">Shops and vaults</a></li><li><a href="search-foretell.html">Prophecies</a></li><li><a href="story.html">Story</a></li><li><a href="mechanics/index.html">Mechanics</a></li></ul></div><div class="nav-solo"><ul><li><a href="news.html">News</a></li></ul></div></div>
 <div class="sidenav-foot"><span class="foot-label" id="themeLabel">Theme</span><div class="seg seg--block" role="radiogroup" aria-labelledby="themeLabel"><label><input type="radio" name="gmg-theme" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gmg-theme" value="light"><span>Light</span></label><label><input type="radio" name="gmg-theme" value="dark"><span>Dark</span></label></div><a class="donate" href="https://www.buymeacoffee.com/zergpt" rel="noopener">Buy me a coffee</a></div>
 </nav>
 <div class="main-col">
@@ -147,7 +154,7 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
     <section class="panel bt-totals" id="totals" aria-labelledby="totalsTitle">
       <h2 id="totalsTitle">Gear totals</h2>
       <dl class="bt-stats" id="stats"></dl>
-      <p class="note">Base values of the equipped gear. Stars and Legacy are kept with the team but not added to these stats or bond counts.</p>
+      <p class="note">Each piece counts at the stars and Legacy set on it: stars raise its stats and its bond levels, Legacy raises its bond levels. Talents, runes and jewels are not added. How both work: <a href="mechanics/starup.html">Star-up</a>, <a href="mechanics/legacy.html">Legacy</a>.</p>
       <h3>Active set bonds <span class="count" id="bondCount"></span></h3>
       <ul class="bt-bonds" id="bonds"></ul>
       <p class="note" id="noBonds"></p>
@@ -240,18 +247,21 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="build-team-data.js?v=abdb0f08"></script>
+<script src="build-team-data.js?v=89ca46f8"></script>
 <script>
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
   const esc = GMG.esc;
   const DATA = window.BUILD_TEAM_DATA;
-  if (!DATA || !Array.isArray(DATA.roles) || !Array.isArray(DATA.equips) || !Array.isArray(DATA.slotTypes)) { $("loadError").hidden = false; return; }
+  const UP = DATA && DATA.starUp;      // how gear grows with stars: steps per star by rarity, the star cap, the bond slots
+  if (!DATA || !Array.isArray(DATA.roles) || !Array.isArray(DATA.equips) || !Array.isArray(DATA.slotTypes)
+    || !UP || !UP.times || !Array.isArray(UP.slots)) { $("loadError").hidden = false; return; }
 
   const MAX_TEAM = 3;        // the game fields at most three
   const MAX_LOADED = 20;     // teams saved by the older page could hold up to 20 entries: they still open
-  const MAX_STARS = 3;
+  const MAX_STARS = 3;       // runes
+  const GEAR_STARS = Number.isInteger(UP.maxStars) && UP.maxStars >= 0 ? UP.maxStars : 0;
   const TALENTS = 4, JEWELS = 6, AFFIXES = 3;
   const STEPS = ["SS", "S", "A", "B", "C"];
   const SUPPORT_LABELS = ["Perk", "Trait", "Title"];   // index = position in the saved and exported list
@@ -269,7 +279,7 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
   const unitWord = (n) => `${n} ${n === 1 ? "unit" : "units"}`;
 
   // ---- the team ----
-  const emptyGear = () => ({ IDs: "", star: 3, Heritage: true });
+  const emptyGear = () => ({ IDs: "", star: GEAR_STARS, Heritage: true });
   const emptyRune = () => ({ IDs: "", star: 3 });
   const emptyAffix = () => ({ IDs: "", tier0: 1, tier1: 1 });
   const times = (n, make) => Array.from({ length: n }, (_, i) => make(i));
@@ -289,7 +299,7 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
     const n = parseInt(v, 10);
     return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
   }
-  const readGear = (e) => (e && e.IDs ? { IDs: str(e.IDs), star: clampInt(e.star, 0, MAX_STARS, 3), Heritage: !!e.Heritage } : emptyGear());
+  const readGear = (e) => (e && e.IDs ? { IDs: str(e.IDs), star: clampInt(e.star, 0, GEAR_STARS, GEAR_STARS), Heritage: !!e.Heritage } : emptyGear());
   const readRune = (r) => (r && r.IDs ? { IDs: str(r.IDs), star: clampInt(r.star, 0, MAX_STARS, 3) } : emptyRune());
   function readAffix(a) {
     if (!a || !a.IDs) return emptyAffix();
@@ -373,23 +383,50 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
     return out;
   }
 
-  // ---- gear totals: sum of base stats, and pieces per set bond ----
+  // ---- one piece at its stars and Legacy, as the game works it out ----
+  // Stats: every star adds a number of steps set by the rarity, and a step adds 1 to the next stat of
+  // the piece's star-up list, going round the list. Bond levels: a slot gains a level once the piece
+  // has more stars than the slot's place in UP.slots, Legacy adds a level to every bond of the piece,
+  // and a bond never goes above its highest level.
+  function pieceAt(eq, slot) {
+    const stats = Object.assign({}, eq.stats), order = list(eq.upg);
+    const steps = order.length ? slot.star * (UP.times[eq.step] || 0) : 0;
+    for (let n = 0; n < steps; n++) {
+      for (const k of str(order[n % order.length]).split("+")) if (k) stats[k] = (stats[k] || 0) + 1;
+    }
+    const bonds = new Map();
+    for (const b of list(eq.bonds)) {
+      if (!b || !b.name) continue;
+      const k = bondKey(b), at = UP.slots.indexOf(b.source), had = bonds.get(k);
+      const level = (b.count || 1) + (at >= 0 && slot.star > at ? 1 : 0);
+      bonds.set(k, { ref: had ? had.ref : b, level: (had ? had.level : 0) + level });
+    }
+    for (const [k, v] of bonds) {
+      if (slot.Heritage) v.level += 1;
+      const tiers = list((BONDS[k] || {}).tiers);
+      if (tiers.length) v.level = Math.min(v.level, tiers[tiers.length - 1].pieces);
+    }
+    return { stats, bonds };
+  }
+  const bondsNow = (p) => [...p.bonds].map(([k, v]) => `${bondName(k, v.ref)} ${v.level}`).join(", ");
+  const statsNow = (p) => Object.entries(p.stats).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(", ");
+
+  // ---- gear totals: stats and bond levels of every piece, added up ----
   function totalsOf(c) {
-    const stats = {}, pieces = new Map(), first = {};
+    const stats = {}, levels = new Map(), first = {};
     for (const s of ["STR", "SPI", "AGI", "HP", "SPD", "Luck", "Tough", "Mana"]) stats[s] = 0;
     for (const slot of c.equipList) {
       const eq = EQUIP.get(slot.IDs);
       if (!eq) continue;
-      for (const [k, v] of Object.entries(eq.stats || {})) if (v) stats[k] = (stats[k] || 0) + v;
-      for (const b of list(eq.bonds)) {
-        if (!b || !b.name) continue;
-        const k = bondKey(b);
-        first[k] = first[k] || b;
-        pieces.set(k, (pieces.get(k) || 0) + (b.count || 1));
+      const p = pieceAt(eq, slot);
+      for (const [k, v] of Object.entries(p.stats)) if (v) stats[k] = (stats[k] || 0) + v;
+      for (const [k, v] of p.bonds) {
+        first[k] = first[k] || v.ref;
+        levels.set(k, (levels.get(k) || 0) + v.level);
       }
     }
     const active = [], pending = [];
-    for (const [k, count] of pieces) {
+    for (const [k, count] of levels) {
       const bd = BONDS[k], name = bondName(k, first[k]);
       if (!bd || !list(bd.tiers).length) { pending.push({ name, count, need: 0, effect: "No bond data for this set." }); continue; }
       let reached = null, next = null;
@@ -438,7 +475,7 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
       title: (i) => `Choose ${SLOT_TYPES[i]} gear`, noun: "pieces", hint: "Name, set bond, area or ID", dir: "Equip", map: EQUIP, label: (i) => SLOT_TYPES[i],
       slots: () => SLOT_ORDER, get: (c, i) => c.equipList[i].IDs, set: (c, i, id) => { c.equipList[i].IDs = id; }, clear: (c, i) => { c.equipList[i] = emptyGear(); },
       pool: (c, i) => DATA.equips.filter((e) => e.type === SLOT_TYPES[i] && fits(e.cls, roleClass(c))),
-      sub: (e) => esc(bondList(e)), more: (e) => esc([statList(e), e.area === "Any" ? "Any area" : e.area].filter(Boolean).join(". ")),
+      sub: (e) => esc(bondList(e)), more: (e) => esc([statList(e) && `Base ${statList(e)}`, e.area === "Any" ? "Any area" : e.area].filter(Boolean).join(". ")),
       search: (e) => [e.name, e.id, e.area, e.cls, bondList(e)],
       filters: [["Rarity", (e) => e.step, STEPS]],
     },
@@ -474,7 +511,7 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
   const nameIn = (K, d) => (K.name ? K.name(d) : d.name);
 
   const options = (from, to, value, word) => times(to - from + 1, (n) => `<option value="${from + n}"${from + n === value ? " selected" : ""}>${word(from + n)}</option>`).join("");
-  const starSelect = (kind, i, value) => `<select data-set="${kind}Star" data-i="${i}" data-k="${kind}Star:${i}" aria-label="Stars, ${esc(SLOT_TYPES[i])} ${kind}">${options(0, MAX_STARS, value, (n) => `${n} ${n === 1 ? "star" : "stars"}`)}</select>`;
+  const starSelect = (kind, i, value) => `<select data-set="${kind}Star" data-i="${i}" data-k="${kind}Star:${i}" aria-label="Stars, ${esc(SLOT_TYPES[i])} ${kind}">${options(0, kind === "gear" ? GEAR_STARS : MAX_STARS, value, (n) => `${n} ${n === 1 ? "star" : "stars"}`)}</select>`;
   function tierSelects(a, i) {
     const d = AFFIX.get(a.IDs);
     if (!d) return "";
@@ -486,7 +523,10 @@ dialog.dialog.bt-dialog[open] { display: flex; flex-direction: column; }
     const K = KINDS[kind], id = K.get(c, i), d = K.map.get(id), label = K.label(i);
     const locked = kind === "gear" && !c.roleId;
     const art = !K.dir ? "" : d ? icon(K.dir, d.id) : '<span class="bt-blank"></span>';
-    const text = d ? `<span>${esc(nameIn(K, d))}</span><span class="bt-sub">${K.sub(d)}</span>`
+    // A piece of gear shows what it gives at its own stars and Legacy; the two lines are rewritten in place when those change.
+    const now = d && kind === "gear" ? pieceAt(d, c.equipList[i]) : null;
+    const text = now ? `<span>${esc(d.name)}</span><span class="bt-sub" data-now="bonds:${i}">${esc(bondsNow(now))}</span><span class="bt-sub" data-now="stats:${i}">${esc(statsNow(now))}</span>`
+      : d ? `<span>${esc(nameIn(K, d))}</span><span class="bt-sub">${K.sub(d)}</span>`
       : `<span class="muted">${id ? `Unknown ID ${esc(id)}` : locked ? "Choose a unit first" : "Choose"}</span>`;
     return `<div class="bt-slot${id ? "" : " is-blank"}"><div class="bt-slot-top">
 <button class="bt-pick" type="button" data-act="open" data-kind="${kind}" data-i="${i}" data-k="${kind}:${i}" aria-haspopup="dialog"${locked ? " disabled" : ""}>${art}<span class="bt-text"><span class="bt-label">${esc(label)}</span>${text}</span>${d ? GMG.badge(d.step) : ""}</button>
@@ -511,17 +551,16 @@ ${id ? `<button class="icon-btn" type="button" data-act="clear" data-kind="${kin
   function bondItem(b, pieces) {
     return `<li><div class="row"><strong>${esc(b.name)}</strong><span class="num muted">${pieces}</span></div><div class="bt-sub">${esc(b.effect)}</div></li>`;
   }
-  const pcs = (n) => `${n} ${n === 1 ? "piece" : "pieces"}`;
   function renderTotals(c) {
     const t = totalsOf(c);
     $("stats").innerHTML = Object.entries(t.stats).map(([k, v]) => `<div class="${v ? "" : "is-zero"}"><dt>${esc(k)}</dt><dd>${v ? "+" + v : 0}</dd></div>`).join("");
     $("bondCount").textContent = t.active.length;
-    $("bonds").innerHTML = t.active.map((b) => bondItem(b, b.next ? `${pcs(b.count)}, next at ${b.next}` : pcs(b.count))).join("");
+    $("bonds").innerHTML = t.active.map((b) => bondItem(b, b.next ? `Level ${b.count}, next at ${b.next}` : `Level ${b.count}`)).join("");
     $("noBonds").hidden = t.active.length > 0;
-    $("noBonds").textContent = t.pending.length ? "No set has enough pieces yet." : "Equip gear to see its set bonds.";
+    $("noBonds").textContent = t.pending.length ? "No set bond is high enough to take effect yet." : "Equip gear to see its set bonds.";
     $("pendingBox").hidden = !t.pending.length;
     $("pendingTitle").textContent = `${t.pending.length} not active yet`;
-    $("pending").innerHTML = t.pending.map((b) => bondItem(b, b.need ? `${b.count} of ${b.need} pieces` : pcs(b.count))).join("");
+    $("pending").innerHTML = t.pending.map((b) => bondItem(b, b.need ? `Level ${b.count}, starts at ${b.need}` : `Level ${b.count}`)).join("");
     const worn = team.reduce((n, x) => n + x.equipList.filter((e) => e.IDs).length, 0);
     $("teamGear").textContent = `Whole team: ${worn} of ${team.length * GEAR_SLOTS} gear slots filled.`;
   }
@@ -690,10 +729,21 @@ ${id ? `<button class="icon-btn" type="button" data-act="clear" data-kind="${kin
   });
   $("member").addEventListener("change", (e) => {
     const el = e.target, what = el.dataset.set, i = Number(el.dataset.i), c = team[current];
-    if (what === "gearStar") c.equipList[i].star = clampInt(el.value, 0, MAX_STARS, 3);
+    if (what === "gearStar") c.equipList[i].star = clampInt(el.value, 0, GEAR_STARS, GEAR_STARS);
     else if (what === "runeStar") c.runeList[i].star = clampInt(el.value, 0, MAX_STARS, 3);
     else if (what === "legacy") c.equipList[i].Heritage = el.checked;
     else if (what === "tier0" || what === "tier1") affixesOf(c)[i][what] = clampInt(el.value, 1, 99, 1);
+    if (what !== "gearStar" && what !== "legacy") return;
+    // The piece and the totals follow at once. The control that was changed stays as it is, so it keeps the focus.
+    const eq = EQUIP.get(c.equipList[i].IDs);
+    if (eq) {
+      const p = pieceAt(eq, c.equipList[i]);
+      for (const [part, text] of [["bonds", bondsNow(p)], ["stats", statsNow(p)]]) {
+        const line = document.querySelector(`#g-gear [data-now="${part}:${i}"]`);
+        if (line) line.textContent = text;
+      }
+    }
+    renderTotals(c);
   });
   $("unitNote").addEventListener("input", (e) => { team[current].comment = e.target.value; });
   $("teamNote").addEventListener("input", (e) => { teamNotes = e.target.value; });
