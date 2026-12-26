@@ -107,7 +107,7 @@
 </section>
 </div>
 
-<script src="vault-data.js?v=318c6f13"></script>
+<script src="vault-data.js?v=4835a321"></script>
 <script>
 (function () {
   "use strict";
@@ -175,7 +175,6 @@
       $("facts").innerHTML = fact("Treasures in this layer", slots() === 1 ? "1" : `${slots()}, and you take one`)
         + fact("Unlock price", p.cost_gold ? `${num(p.cost_gold)} Gold` : "Gold, amount not known") + fact("Total weight", num(p.total_weight));
       $("rule").textContent = `A vault holds ${total} treasures: ${layers.join(", ")}. You unlock a layer with Gold and take one treasure from it.`
-        + (p.cost_gold && p.cost_source === "community" ? " The layer prices come from community data, not from the game files, and have not been confirmed in the game." : "")
         + (p.cost_gold ? "" : " The price of this layer is not in the game data, so it is not shown here.");
     }
   }
