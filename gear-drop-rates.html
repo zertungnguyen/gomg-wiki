@@ -198,7 +198,10 @@ table.data td.gd-bonds { white-space: normal; min-width: 11rem; }
   let conf = CONFS.some(([c]) => String(c) === param("conf")) ? Number(param("conf")) : 95;
   const clampSt = (n) => Math.min(99, Math.max(1, n));
   let stamina = Number.isNaN(parseInt(param("stamina"), 10)) ? PRESETS[0] : clampSt(parseInt(param("stamina"), 10));
-  let mapIdx = Math.max(0, MAPS.findIndex((m) => m.map_en === param("map")));
+  // Links saved under a map's former name still open that map (the site's names changed on 2026-12-26).
+  const MAP_RENAMES = { "Deadwood Jungle": "Withered Timberland" };
+  const askedMap = MAP_RENAMES[param("map")] || param("map");
+  let mapIdx = Math.max(0, MAPS.findIndex((m) => m.map_en === askedMap));
   let gear = null;
   const linked = param("gear");
   if (linked) {

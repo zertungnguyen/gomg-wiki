@@ -1,0 +1,4 @@
+# Cloudflare Pages: addresses of pages that were renamed
+# Format: https://developers.cloudflare.com/pages/configuration/redirects/
+/units/alter-s-fairy-world-stellar-archer /units/alter-s-immortal-stellar-archer 301
+/units/alter-s-fairy-world-stellar-archer.html /units/alter-s-immortal-stellar-archer 301
